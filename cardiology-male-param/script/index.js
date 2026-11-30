@@ -42,8 +42,10 @@
     function hasPaperText(value) {
         return value.replace(/\{\{\s*(?:title|journal|year|coauthor)\s*\}\}/g, '').trim().length > 0;
     }
-    const shortcut = document.querySelector('[data-paper-titles]');
-    if (shortcut && !hasPaperText(shortcut.dataset.paperTitles)) shortcut.remove();
+    const shortcuts = document.querySelectorAll('[data-paper-titles]');
+    for (const shortcut of shortcuts) {
+        if (!hasPaperText(shortcut.dataset.paperTitles)) shortcut.remove();
+    }
 
     const section = document.getElementById('research-papers');
     if (!section) return;
@@ -71,7 +73,7 @@
     }
     if (!section.querySelector('.research-item')) {
         section.remove();
-        shortcut?.remove();
+        shortcuts.forEach(shortcut => shortcut.remove());
         document.querySelectorAll('a[href="#research-papers"]').forEach(link => link.remove());
     }
 })();

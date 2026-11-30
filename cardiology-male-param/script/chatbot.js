@@ -86,6 +86,7 @@
 
     /* ── Mount ── */
     var mount = document.getElementById('chatbot-mount');
+    var companion = mount && mount.querySelector('[data-chatbot-companion]');
     if (mount) {
         mount.outerHTML = widgetHTML;
     } else {
@@ -97,6 +98,7 @@
     /* ── DOM References ── */
     var wrap = document.getElementById('chatbotFabWrap');
     var fab = document.getElementById('chatbotFab');
+    if (companion) fab.before(companion);
     var closeBtn = document.getElementById('chatbotCloseBtn');
     var backdrop = document.getElementById('chatbotBackdrop');
     var window_ = document.getElementById('chatbotWindow');

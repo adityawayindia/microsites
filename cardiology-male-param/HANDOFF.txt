@@ -58,3 +58,6 @@ Typography correction: 90% of the prior .95 baseline, giving --type-scale: .855,
 Research & Articles background: assets/research-cardiology-atlas.webp. The param template references the standard GCS {{slug}} asset location; include the new WebP in the asset upload. Image provenance and complete generation prompt are in assets/IMAGE-SOURCES.txt.
 
 Hero background: include assets/hero-cardiology-bg.webp in deployment. Source CSS resolves ../assets/ from styles/; param uses the absolute GCS {{slug}} path. Original generated image and complete prompt recorded in assets/IMAGE-SOURCES.txt.
+
+Heart Myth Busters
+Render myth-busters.html at /{{slug}}/myth-busters with the same doctor and booking context as index.html. Deploy script/digidr-heart-myths.js and styles/heart-myths.css with the template. The section uses the existing slug and path fields. Saved questions, votes and discoveries are scoped to the doctor in browser storage.
