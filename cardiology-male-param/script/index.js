@@ -1,3 +1,42 @@
+(function initGallery() {
+  function hasImageSource(value) {
+    const src = (value || '').trim();
+    return src !== '' && !/\{\{|%7b%7b|^(?:null|undefined|n\/?a|-)$/i.test(src);
+  }
+
+  const gallery = document.getElementById('gallery');
+  if (gallery) {
+    for (const img of gallery.querySelectorAll('[data-gallery-src]')) {
+      const src = img.dataset.gallerySrc;
+      if (hasImageSource(src)) {
+        img.src = src.trim();
+        img.removeAttribute('data-gallery-src');
+      } else {
+        img.closest('.gallery-item').remove();
+      }
+    }
+  }
+
+  const hasImages = Boolean(gallery?.querySelector('.gallery-item img[src]'));
+  for (const link of document.querySelectorAll('a[href$="#gallery"]')) {
+    // Legal pages link back to the gallery and receive the same images list.
+    const available = gallery ? hasImages : (link.dataset.galleryImages || '').split('\n').some(hasImageSource);
+    if (available) {
+      link.hidden = false;
+      link.removeAttribute('data-gallery-images');
+    } else {
+      link.remove();
+    }
+  }
+
+  if (gallery && !hasImages) {
+    gallery.remove();
+    document.getElementById('galleryLightbox')?.remove();
+  } else if (gallery) {
+    gallery.hidden = false;
+  }
+})();
+
 (function initResearchPapers() {
     // A missing scalar can arrive as an empty string or an unexpanded field.
     function hasPaperText(value) {
