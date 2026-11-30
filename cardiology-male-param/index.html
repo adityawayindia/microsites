@@ -168,9 +168,46 @@
   </div>
 </article></li>{{/researchpaper}}</ol>
 </div></section>{{/hasresearchpaper}}
+{{#hasdoctoryoutube}}
+<section class="heart-videos" id="heart-videos" aria-labelledby="heart-videos-title" hidden>
+  <div class="container">
+    <div class="video-heading">
+      <h2 id="heart-videos-title">Videos</h2>
+      {{#hasyoutubechannel}}<a class="video-channel-link" href="{{youtubechannelurl}}" target="_blank" rel="noopener noreferrer">Visit YouTube channel</a>{{/hasyoutubechannel}}
+    </div>
+    <ul class="video-list" id="heart-video-list" role="list">
+      {{#doctoryoutube}}
+      <li class="video-widget" data-video-id="{{youtubevideoid}}">
+        <div class="video-screen">
+          <template class="video-embed">
+            <iframe src="{{youtubeembedurl}}"
+                    title="{{youtubetitle}}"
+                    loading="lazy"
+                    style="width:100%; aspect-ratio:16/9; border:0;"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen></iframe>
+          </template>
+          <a class="video-poster" href="{{youtubelink}}" target="_blank" rel="noopener noreferrer" data-play-label="{{youtubelinkname}}" data-ga-event="youtube_video_click">
+            <img class="video-thumbnail" data-src="{{youtubethumbnail}}" alt="" width="320" height="180" loading="lazy">
+            <img class="video-logo" src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/youtube-play.svg" alt="" width="160" height="110">
+          </a>
+        </div>
+        <div class="video-caption">
+          <small class="video-date">{{youtubepublisheddate}}</small>
+          <h3>{{youtubetitle}}</h3>
+          <p class="video-description">{{youtubedescription}}</p>
+        </div>
+      </li>
+      {{/doctoryoutube}}
+    </ul>
+    <button type="button" class="video-toggle" aria-controls="heart-video-list" aria-expanded="false" hidden>View more</button>
+  </div>
+</section>
+{{/hasdoctoryoutube}}
 <section class="gallery-section" id="gallery"><div class="container"><div class="section-heading"><span class="section-kicker">Practice gallery</span>
-<h2>{{#has_gallery_section_title}}{{gallery_section_title}}{{/has_gallery_section_title}}{{#no_gallery_section_title}}Inside cardiac care.{{/no_gallery_section_title}}</h2>
-<p>{{#has_gallery_section_subtitle}}{{gallery_section_subtitle}}{{/has_gallery_section_subtitle}}{{#no_gallery_section_subtitle}}A glimpse of the instruments used in heart assessments.{{/no_gallery_section_subtitle}}</p></div>
+<h2>{{#has_gallery_section_title}}{{gallery_section_title}}{{/has_gallery_section_title}}{{#no_gallery_section_title}}Behind the scenes{{/no_gallery_section_title}}</h2>
+<p>{{#has_gallery_section_subtitle}}{{gallery_section_subtitle}}{{/has_gallery_section_subtitle}}{{#no_gallery_section_subtitle}}A glimpse into my day-to-day work as a doctor.{{/no_gallery_section_subtitle}}</p></div>
 <div class="gallery-grid">{{#images}}<figure class="gallery-item">
 <img src="{{image}}" alt="Cardiology practice gallery image" width="1000" height="750" loading="lazy" tabindex="0" role="button" aria-label="Enlarge practice gallery image" />
 </figure>{{/images}}</div></div>
@@ -178,6 +215,16 @@
 <section class="faq-section" id="faq"><div class="container"><div class="section-heading"><span class="section-kicker">Patient questions</span>
 <h2>Frequently asked questions</h2>
 <p>Answers to common questions about heart health and cardiac care.</p></div>
+<template id="doctor-faqs">
+  {{#hasdoctorfaq}}
+  {{#doctorfaq}}
+  <article class="faq-item">
+    <h3><button class="faq-question" type="button"><span>{{faqquestion}}</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button></h3>
+    <div class="faq-answer" role="region"><div class="faq-answer-inner"><p>{{faqanswer}}</p></div></div>
+  </article>
+  {{/doctorfaq}}
+  {{/hasdoctorfaq}}
+</template>
 <div class="faq-list"><article class="faq-item is-active"><h3><button class="faq-question" id="question-0" type="button" aria-controls="answer-0" aria-expanded="true"><span>What is a calcium score scan?</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button></h3>
 <div class="faq-answer" id="answer-0" role="region" aria-labelledby="question-0"><div class="faq-answer-inner"><p>It is a quick CT scan that measures calcium in the heart arteries. A higher score signals more plaque and helps decide how strongly to prevent disease.</p></div></div></article>
 <article class="faq-item"><h3><button class="faq-question" id="question-1" type="button" aria-controls="answer-1" aria-expanded="false"><span>What is a Holter test?</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button></h3>

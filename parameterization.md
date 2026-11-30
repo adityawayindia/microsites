@@ -529,6 +529,7 @@ And at the end of `<body>`, in this order (the visitor script, §5b, comes last)
 <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/js/intlTelInput.min.js"></script>
 <script src="{{path}}/script/analytics.js"></script>
 <script src="{{path}}/script/index.js"></script>
+<script src="{{path}}/script/profile-share.js"></script>
 <script src="{{path}}/script/chatbot.js" defer></script>
 ```
 
@@ -2807,6 +2808,7 @@ Reference only (**do not implement yet**):
   |---|---|
   | `analytics.js` | GA4 + Clarity event helper (Appendix P.3). Leave as is during a conversion; add it if missing. |
   | `banner-module.js` | Shared banner script (Appendix P.2). Leave as is; add it if missing. |
+  | `profile-share.js` | Shared home-page rail script (AGENTS.md A.2a). Bind the profile and contact fields in HTML as shown in §5c. |
   | `chatbot.js` | In scope, §4a |
   | `auto-open-modal.js` | Not loaded by any HTML page. Leave as is; don't add a `<script>` for it. |
 
@@ -2885,6 +2887,47 @@ prefix (that is a broken link).
 
 ---
 
+## 5c. Profile quick-action rail
+
+Convert the home-page rail from [AGENTS.md §3.3](AGENTS.md#33-profile-quick-action-rail). Use the same rendered controls for the desktop rail and the mobile strip. The source and template can share the A.2a JavaScript unchanged. Bind these existing backend fields in `index.html`.
+
+| Action | Inputs | Rendered result |
+|---|---|---|
+| Share | `slug`, the public profile slug | Set `data-profile-url="https://digidr.app/{{slug}}"` on the Share button. Pass this URL and the doctor’s displayed name to the native share sheet. Use the same URL for clipboard/manual copy. `{{path}}` is for loading files. |
+| Call | `code` and `phone`, separate digit strings | Dial `tel:+{{code}}{{phone}}` when both fields are valid. Supply the country calling code without `+` (e.g. `91`) and the national number without a prefix, spaces or punctuation. A missing part disables Call. |
+| WhatsApp | `hasWhatsapp`, `noWhatsapp`, `whatsapp` | Follow §5a and the hero social icon. Use `https://wa.me/91{{whatsapp}}` for a bare ten-digit Indian WhatsApp number. `noWhatsapp` is the inverse of `hasWhatsapp`. The practice can use different numbers for calls and chat. |
+
+In the [A.2a reference markup](AGENTS.md#a2a-quick-action-rail), set the Share URL as above. Use the following Call and WhatsApp controls inside the group. Keep the accessible names, compact labels, read-only copy field and live status. Load `<script src="{{path}}/script/profile-share.js"></script>` once after the rail. All placeholders belong in rendered HTML.
+
+```html
+<a class="share-action call-action" data-profile-call data-call-code="{{code}}" data-call-phone="{{phone}}"
+   aria-label="Call practice" data-ga-event="phone_number_click">
+  <i class="fa-solid fa-phone" aria-hidden="true"></i>
+  <span class="share-label">Call</span><span class="compact-label">Call</span>
+</a>
+{{#hasWhatsapp}}
+<a class="share-action whatsapp-share" data-profile-whatsapp href="https://wa.me/91{{whatsapp}}"
+   target="_blank" rel="noopener noreferrer" aria-label="Message the practice on WhatsApp"
+   data-ga-event="whatsapp_contact_click">
+  <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+  <span class="share-label">WhatsApp</span><span class="compact-label">WhatsApp</span>
+</a>
+{{/hasWhatsapp}}
+{{#noWhatsapp}}
+<span class="share-action whatsapp-share" role="link" tabindex="0" aria-disabled="true"
+      aria-label="WhatsApp not enabled">
+  <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+  <span class="share-label">Not Enabled</span><span class="compact-label">WhatsApp</span>
+</span>
+{{/noWhatsapp}}
+```
+
+The A.2a handler validates the two rendered Call fields independently before assigning the dial link. An existing template may render the `tel:` href directly if it checks both inputs. A false WhatsApp flag renders the disabled span even when an old number is present. A true flag with a missing or malformed number also yields an inert control after validation. Neither disabled action carries a destination or click event. Keep other actions usable.
+
+For a smoke test, render `{"slug":"qa-heart","code":"44","phone":"2079460123","hasWhatsapp":true,"noWhatsapp":false,"whatsapp":"9123456789"}`. Expect `https://digidr.app/qa-heart`, `tel:+442079460123` and `https://wa.me/919123456789`. Repeat with each contact absent and with both disabled. Run the [rail verification matrix](verification.md#header-quick-action-rail) on the rendered page.
+
+---
+
 ## 6. Per-template conversion checklist (HTML only)
 
 For each `<Specialty>/microsite-*/` folder:
@@ -2953,6 +2996,7 @@ For each `<Specialty>/microsite-*/` folder:
 
 
 **Template-specific**
+- [ ] Verify the home-page rail (§5c). Share uses the rendered public slug, Call uses code + phone, and WhatsApp uses its own number and flags. Confirm valid and missing-data states on desktop and mobile.
 - [ ] Comment out any hand-written mock `<section id="social-media">` and its `#social-media`
       links (Decision 5).
 - [ ] Keep sections unique to this template hardcoded (Decision 8).

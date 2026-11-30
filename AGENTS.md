@@ -31,7 +31,7 @@
 Text](#01-global-body-text-rule) · [0.2 Typography Size Reference](#02-typography-size-reference-all-font-sizes-in-one-place)
 · [1. Global Tokens](#1-global-tokens) · [1.1 Colour & Contrast](#11-colour-proportion--contrast-rule-hard-bound-mandatory)
 · [2. Container](#2-container--page-grid) ·
-[3. Header](#3-header--navigation) · [4. Hero](#4-hero-section) · [5. About](#5-about-section)
+[3. Header](#3-header--navigation) · [3.3 Quick-action rail](#33-profile-quick-action-rail) · [4. Hero](#4-hero-section) · [5. About](#5-about-section)
 · [6. Services](#6-services-section) · [7. Philosophy](#7-care-philosophy-split-screen)
 · [8. Journey](#8-consultation-journey-4-step-timeline) · [9. Testimonials (removed)](#9-testimonials-removed)
 · [10. Gallery](#10-practice-gallery) · [11. Booking Modal](#11-booking-modal) ·
@@ -456,6 +456,19 @@ edited microsite header, especially ones with more nav links, a longer brand nam
 a wider CTA label than the example above.
 
 ---
+
+### 3.3 Profile quick-action rail
+
+Build one **Share / Call / WhatsApp** group on the home page, in that order, for both the source and the `-param` microsite. Place it directly inside the sticky header after the navbar. The **same three controls** become the mobile strip. They remain available while the hamburger menu is closed. Keep the hero social icons separate and retain the legal pages' Back-to-Home layout.
+
+| Detail | Desktop rail | Mobile header strip |
+|---|---|---|
+| Placement | Fixed, flush right, vertically centered with `top:50%` and `translateY(-50%)`. One column, zero gap, 48 × 48px targets. Round the two outer left corners to 15px and add a soft shadow. | At ≤640px, or on a coarse pointer in landscape at ≤480px high, place a full-width row beneath the navbar in normal header flow. Minimum target 44 × 44px. |
+| Spacing and icons | Use Font Awesome share-nodes, phone and WhatsApp. Center each glyph in a 22px box. Nominal glyphs are 20px for Share/Call and 23px for WhatsApp, before any sitewide type scale. | Show **Share**, **Call**, **WhatsApp** beside visually equal 18px glyphs in 20px boxes. Use a 5px icon/label gap and `justify-content:space-evenly` with zero horizontal padding so outer and inner spaces match. |
+| Colour | Share uses the brand fill and contrasting ink. Call uses a light brand tint and dark handset (cardiology uses rose `#efc9d1` with burgundy ink). WhatsApp uses `#25d366` and dark green ink. Disabled controls keep their respective colours. | Use a slightly translucent dark brand background (92% opacity, 10px backdrop blur) with light labels/icons. Keep the space between targets clear. |
+| Labels and layers | On hover or keyboard focus, show **Share Profile**, **Call**, or **WhatsApp** to the left. Show **Not Enabled** for an unavailable contact. Keep the rail within the header's stacking order, below open overlays. | Keep the action names visible. Show disabled tooltips beneath their control on focus or hover. Preserve room for a second row if manual copying is needed. |
+
+Use [Appendix A.2a](#a2a-quick-action-rail) for the markup, CSS and JavaScript. Share opens the browser/system share sheet from a user click, with clipboard and manual-copy fallbacks. Call opens the dialer. WhatsApp opens the same direct practice chat as the WhatsApp social icon. Missing contacts stay visible, keyboard discoverable and inert. Use the existing analytics listener (§40). See [verification.md, rail checks](verification.md#header-quick-action-rail) and [parameterization.md, rail fields](parameterization.md#5c-profile-quick-action-rail).
 
 ## 4. Hero Section
 
@@ -1054,6 +1067,7 @@ Each specialty lives in its own folder, one subfolder per microsite variant:
     legal.css         ← legal-page styles (§41, Appendix A.12), loaded only by the legal pages
   script/
     index.js          ← ALL JS lives here (counters, carousel, modal, grid logic, read-more)
+    profile-share.js  ← home-page quick-action rail (§3.3, Appendix A.2a)
     chatbot.js
     banner-module.js
     analytics.js      ← GA4 + Clarity event tracking (§40), loaded before index.js
@@ -1093,7 +1107,7 @@ verify that every existing file survives the rename. No automatic commit or push
 - CSS lives exclusively in `styles/style.css` (plus the separately-loaded
   `chatbot.css`/`banner-module.css`/`legal.css` module files) — never inline
   `style="..."` for layout rules.
-- JS lives exclusively in `script/index.js` (plus `chatbot.js`/`banner-module.js`/`analytics.js`).
+- JS lives in `script/index.js` and the `chatbot.js`, `banner-module.js`, `analytics.js` and `profile-share.js` modules.
   The only inline `<script>` blocks allowed are the Clarity and GA4 snippets in `<head>` (§27, §40).
 - Internal links between pages use relative paths (`privacy-policy.html`, `index.html#about`),
   never absolute URLs.
@@ -1151,7 +1165,7 @@ apply:
 
 | # | Section | Purpose | Spec |
 |---|---|---|---|
-| 1 | Header / Nav | Sticky header: doctor name, specialty role, nav links, booking CTA | §3, §32, A.2 |
+| 1 | Header / Nav | Sticky header, doctor identity, nav links, booking CTA and profile quick-action rail | §3, §3.3, §32, A.2–A.2a |
 | 2 | Hero | Portrait, credentials, key stats (animated counters), languages, social links, CTAs | §4, §33, A.3 |
 | 3 | About | Executive bio — no icons, premium typography, Read More toggle if long | §5, §24 |
 | 4 | Services | Responsive 12-track grid of core clinical services | §6, §23 |
@@ -1659,7 +1673,7 @@ Working order for building a new microsite from this file alone:
    finalizing.
 3. Add the mandatory global CSS block (§22) right after the `:root` block.
 4. Set up `.container` (§2) and the header (§3), including the nav-links auto-shift
-   pattern (§3.1) and a measured (not guessed) hamburger breakpoint (§3.2).
+   pattern (§3.1), a measured hamburger breakpoint (§3.2) and the desktop/mobile quick-action rail (§3.3, A.2a).
 5. Build each page section in order (§21), pulling exact values from that section's
    spec (§4–§10, §18.1) and the reference markup/CSS in Appendix A (A.2–A.11) as you go.
    Put the shared page JavaScript (Appendix A.13) into `script/index.js`.
@@ -2454,6 +2468,9 @@ a `data-ga-label` where several elements share an event):
 | Hero social icons | `hero_social_link_click` |
 | About Read More button | `read_more_click` |
 | Contact phone link | `phone_number_click` |
+| Rail Share | `profile_share_click` |
+| Rail Call, when enabled | `phone_number_click` |
+| Rail WhatsApp, when enabled | `whatsapp_contact_click` |
 | Contact email link | `email_click` |
 | Booking tab: Clinic Visit | `clinic_visit_tab_click` |
 | Booking tab: Online Consultation | `online_consult_tab_click` |
@@ -2967,6 +2984,7 @@ How to use it:
   <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/js/intlTelInput.min.js"></script>
   <script src="./script/analytics.js"></script>
   <script src="./script/index.js"></script>
+  <script src="./script/profile-share.js"></script>
   <script src="./script/chatbot.js" defer></script>
   <!-- Visitor counter: the §44 inline script, verbatim, goes here, last -->
 </body>
@@ -3012,11 +3030,233 @@ JSON-LD and no banner/intl-tel-input files, plus `./styles/legal.css` after `sty
       </button>
     </div>
   </div>
+  <!-- Insert the profile quick-action group from A.2a here. -->
 </header>
 ```
 
-Sizes and breakpoints: §3, §3.1, §3.2, §32. The mobile menu adds `.open` to `#mainNav` (A.13).
+Insert the A.2a group between the closing navbar `</div>` and `</header>`. Sizes and breakpoints: §3, §3.1–§3.3, §32. The mobile menu adds `.open` to `#mainNav` (A.13).
 Every element with class `cta-btn` opens the booking modal.
+
+### A.2a Quick-action rail
+
+Insert this group once in A.2. On a source site, set `data-profile-url` to the public profile URL when known. Call reads the existing `[data-contact-phone]` link. Use the Font Awesome solid and brands icons loaded by A.1.
+
+```html
+<div class="profile-side-rail" data-side-rail data-with-whatsapp data-share-scope
+     role="group" aria-label="Profile quick actions">
+  <button type="button" class="share-action" data-profile-share data-profile-url=""
+          aria-label="Share profile" data-ga-event="profile_share_click">
+    <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
+    <span class="share-label">Share Profile</span><span class="compact-label">Share</span>
+  </button>
+  <a class="share-action call-action" data-profile-call aria-label="Call practice"
+     data-ga-event="phone_number_click">
+    <i class="fa-solid fa-phone" aria-hidden="true"></i>
+    <span class="share-label">Call</span><span class="compact-label">Call</span>
+  </a>
+  <span class="share-action whatsapp-share" role="link" tabindex="0"
+        aria-disabled="true" aria-label="WhatsApp not enabled">
+    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+    <span class="share-label">Not Enabled</span><span class="compact-label">WhatsApp</span>
+  </span>
+  <label data-profile-copy hidden>Copy profile link
+    <input type="text" aria-label="Profile link" readonly>
+  </label>
+  <span data-profile-share-status role="status" aria-live="polite"></span>
+</div>
+```
+
+When the practice has WhatsApp, use an anchor for the third action. Give it the same classes, glyph and compact label as the span, and set its desktop label to **WhatsApp**. Use the hero WhatsApp icon’s direct-chat `href`, `data-profile-whatsapp`, `target="_blank"`, `rel="noopener noreferrer"`, `aria-label="Message the practice on WhatsApp"` and `data-ga-event="whatsapp_contact_click"`. The anchor’s native link semantics handle focus and activation. The template version of this anchor is in [parameterization.md §5c](parameterization.md#5c-profile-quick-action-rail).
+
+Add these rules to `styles/style.css`. Set `--rail-call-fill` and `--rail-call-ink` to the specialty's light tint and contrasting brand ink when needed. Keep the header above ordinary page content and its dropdown usable above the strip. The modal backdrop and dialog must cover the rail.
+
+```css
+.site-header > .profile-side-rail {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  width: 48px;
+  border-radius: 15px 0 0 15px;
+  box-shadow: 0 3px 14px rgb(0 0 0 / 15%);
+}
+.profile-side-rail .share-action {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--brand);
+  color: white;
+  font: 600 18px/1.2 var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+}
+.profile-side-rail .share-action:first-child { border-top-left-radius: inherit; }
+.profile-side-rail .call-action {
+  background: var(--rail-call-fill, var(--brand-light));
+  color: var(--rail-call-ink, var(--brand-dark));
+}
+.profile-side-rail .whatsapp-share {
+  border-bottom-left-radius: inherit;
+  background: #25d366;
+  color: #083a24;
+}
+.profile-side-rail .share-action i {
+  width: 22px;
+  color: inherit;
+  font-size: 20px;
+  text-align: center;
+}
+.profile-side-rail .whatsapp-share i { font-size: 23px; }
+.profile-side-rail [aria-disabled="true"] { cursor: default; }
+.profile-side-rail .share-action:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+.profile-side-rail .share-label {
+  position: absolute;
+  right: calc(100% + 5px);
+  width: max-content;
+  max-width: calc(100vw - 70px);
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--brand-dark);
+  color: white;
+  opacity: 0;
+  pointer-events: none;
+}
+.profile-side-rail .share-action:is(:hover, :focus-visible) > .share-label { opacity: 1; }
+.profile-side-rail .compact-label, .profile-side-rail [hidden] { display: none; }
+.profile-side-rail [data-profile-copy] {
+  position: absolute;
+  right: calc(100% + 6px);
+  top: 0;
+  width: min(250px, calc(100vw - 65px));
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+}
+.profile-side-rail input { box-sizing: border-box; width: 100%; min-height: 44px; font: inherit; }
+.profile-side-rail [role="status"] {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+}
+@media (min-width: 641px) and (hover: hover) and (pointer: fine) {
+  .profile-side-rail [data-profile-share]:hover { background: var(--brand-dark); }
+  .profile-side-rail .call-action[href]:hover { background: var(--rail-call-hover, var(--rail-call-fill, var(--brand-light))); }
+  .profile-side-rail .whatsapp-share[href]:hover { background: #20c15d; }
+}
+@media (max-width: 640px), (pointer: coarse) and (orientation: landscape) and (max-height: 480px) {
+  .site-header > .profile-side-rail {
+    position: relative; inset: auto; transform: none;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-evenly;
+    width: 100%; padding-inline: 0; border-radius: 0; box-shadow: none;
+    background: var(--brand-dark);
+    background: color-mix(in srgb, var(--brand-dark) 92%, transparent);
+    backdrop-filter: blur(10px);
+  }
+  .profile-side-rail .share-action {
+    min-width: 44px; min-height: 44px; gap: 5px;
+    background: transparent; color: white;
+  }
+  .profile-side-rail .compact-label { display: inline; color: inherit; }
+  .profile-side-rail .share-action i { width: 20px; font-size: 18px; }
+  .profile-side-rail .share-label { display: none; }
+  .profile-side-rail [aria-disabled="true"]:is(:hover, :focus-visible) > .share-label {
+    display: block; top: 100%; right: 0;
+  }
+  .profile-side-rail [data-profile-copy] { position: static; flex-basis: 100%; margin: 8px; }
+}
+```
+
+Save the following as `script/profile-share.js`. Load it once at the end of the home page as in A.1. Use a real click to invoke Web Share while the browser still has user activation. Clipboard failure exposes a selectable URL. A user cancelling the system sheet simply ends the action. The delegated analytics listener in A.14 already handles clicks.
+
+```js
+(() => {
+  const rail = document.querySelector('[data-side-rail]');
+  if (!rail) return;
+  const share = rail.querySelector('[data-profile-share]');
+  const call = rail.querySelector('[data-profile-call]');
+  const whatsapp = rail.querySelector('[data-profile-whatsapp]');
+  const copy = rail.querySelector('[data-profile-copy]');
+  const input = copy.querySelector('input');
+  const status = rail.querySelector('[data-profile-share-status]');
+
+  function setContact(link, href, label) {
+    if (!link) return; // The template may already have rendered a disabled span.
+    if (href) {
+      link.setAttribute('href', href);
+      return;
+    }
+    link.removeAttribute('href');
+    link.removeAttribute('data-ga-event');
+    link.setAttribute('role', 'link');
+    link.setAttribute('aria-disabled', 'true');
+    link.setAttribute('aria-label', label + ' not enabled');
+    link.tabIndex = 0;
+    link.querySelector('.share-label').textContent = 'Not Enabled';
+  }
+
+  // Template inputs are separate so a missing country code cannot yield a plausible dial link.
+  let phone = document.querySelector('[data-contact-phone]')?.getAttribute('href') || '';
+  if (call && call.hasAttribute('data-call-code')) {
+    const { callCode, callPhone } = call.dataset;
+    phone = /^[1-9]\d{0,2}$/.test(callCode) && /^\d+$/.test(callPhone)
+      ? 'tel:+' + callCode + callPhone : '';
+  }
+  setContact(call, /^tel:\+[1-9]\d{5,14}$/.test(phone) ? phone : '', 'Call');
+  const chat = whatsapp?.getAttribute('href') || '';
+  setContact(whatsapp, /^https:\/\/wa\.me\/91\d{10}$/.test(chat) ? chat : '', 'WhatsApp');
+
+  function publicUrl(raw) {
+    if (!raw || /[{}]|%7[bd]/i.test(raw)) return '';
+    try {
+      const url = new URL(raw);
+      if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password) return '';
+      if (url.hostname === 'digidr.app' && url.pathname === '/') return '';
+      url.search = '';
+      url.hash = '';
+      return url.href;
+    } catch { return ''; }
+  }
+  const configuredUrl = share.dataset.profileUrl;
+  const url = configuredUrl ? publicUrl(configuredUrl) :
+    publicUrl(document.querySelector('link[rel="canonical"]')?.href) || publicUrl(location.href);
+  const title = document.querySelector('h1')?.textContent.trim() || document.title;
+  let sharing = false;
+  input.addEventListener('blur', () => { copy.hidden = true; });
+  input.addEventListener('keydown', e => { if (e.key === 'Escape') share.focus(); });
+  share.addEventListener('click', async () => {
+    if (sharing) return;
+    copy.hidden = true;
+    status.textContent = '';
+    if (!url) { status.textContent = 'A public profile link is not configured yet.'; return; }
+    sharing = true;
+    try {
+      const data = { title, url };
+      try {
+        if (window.isSecureContext && typeof navigator.share === 'function' &&
+            (!navigator.canShare || navigator.canShare(data))) {
+          await navigator.share(data);
+          return;
+        }
+      } catch (error) { if (error.name === 'AbortError') return; }
+      try {
+        await navigator.clipboard.writeText(url);
+        status.textContent = 'Profile link copied.';
+      } catch {
+        input.value = url;
+        copy.hidden = false;
+        input.focus();
+        input.select();
+        status.textContent = 'Select and copy the profile link.';
+      }
+    } finally { sharing = false; }
+  });
+})();
+```
 
 ### A.3 Hero content
 

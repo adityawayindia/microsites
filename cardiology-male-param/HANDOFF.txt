@@ -26,7 +26,8 @@ Runtime configuration
 - Set meta[name="ga-measurement-id"] content to the assigned G-... Measurement ID on all three pages. The bootstrap initializes the event queue but loads GA4 only when this field is valid. No invented Measurement ID or another doctor's ID is included.
 - The shared Clarity project is ymqvcvdc4v. Parameterized tags use {{slug}} and the cardiology specialty.
 - Theme colors, fonts, radii and shadows are CSS custom properties in styles/style.css. No unsupported branding placeholders were invented.
-- Standard social has/no flags, services and gallery loops, banner fields, credentials, contact values and section-text fallbacks are supported. The specialty-specific preparation section and the PDF FAQs remain static as required by the playbook.
+- Standard social has/no flags, services and gallery loops, banner fields, credentials, contact values and section-text fallbacks are supported. The specialty-specific preparation section remains static.
+- Set hasdoctorfaq to true and supply doctorfaq as an ordered list of records with plain-text faqquestion and faqanswer fields. Only complete pairs are displayed. The six default cardiology FAQs appear when the flag is off or no complete pairs are available.
 - Upload assets for the assigned slug to https://storage.googleapis.com/digidr/microsites/<slug>/assets/. Static template imagery uses the {{slug}} storage path. Doctor portrait and gallery remain dynamic {{profile}} / {{image}} fields. Keep styles/fonts alongside styles/style.css.
 - Banner artwork includes a separate mobile version. The standalone banner is off by default; the parameterized has_banner block and configured dates/source values activate it.
 - SEO files are per-microsite drafts for backend merging at the shared domain root.

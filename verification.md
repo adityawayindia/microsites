@@ -99,6 +99,17 @@ with the full name does not satisfy this requirement.
    button (the span colour gotcha), and it does not wrap or overflow the header. On desktop it still
    reads "Book Appointment".
 
+### Header quick-action rail
+
+Run HQR1–HQR6 on the source home page and the rendered `-param` home page. Use [AGENTS.md §3.3](AGENTS.md#33-profile-quick-action-rail) for design and [parameterization.md §5c](parameterization.md#5c-profile-quick-action-rail) for inputs. Record viewport, availability data and the observed result for each check.
+
+- **HQR1 — Placement and layout.** At 1440px and just above 640px, find one right-aligned vertical group in Share → Call → WhatsApp order. Scroll and verify it stays vertically centered, with three adjoining 48px targets and rounded outer left corners. At 640px, 390px and 320px, verify the same controls form one translucent row beneath the navbar, even with the menu closed. Test a short landscape touch viewport (e.g. 844 × 390, coarse pointer). Verify the two outer spaces and both spaces between buttons are equal. Check that separators do not shift the labels. Check the 44px minimum mobile targets, matching mobile glyph sizes, readable contrast and no sideways scroll.
+- **HQR2 — Navigation and accessibility.** Tab through Share, Call and WhatsApp in order. Each control has a name, visible focus, and a legible tooltip on desktop hover and focus. On mobile, check that the three action names stay visible and disabled actions expose “Not Enabled” on focus. Verify the usual button colours in enabled and disabled states. At 200% zoom, open the hamburger, booking/consent dialogs, gallery lightbox and chatbot in turn. Check that the rail neither obscures their controls nor receives clicks through a modal backdrop. Check reduced-motion mode.
+- **HQR3 — Native Share.** On a supported secure page, activate Share by pointer and keyboard. Verify one system sheet with the doctor’s title and public profile URL. Repeat rapidly while the sheet is open, cancel, then try again. Cancellation must leave the page usable without copying or opening another sheet. Check the console for unhandled rejections. A file preview, unresolved placeholder, credential-bearing URL or tracking query must never reach the sheet. Record an actual browser/OS sheet check separately from mocked API results.
+- **HQR4 — Share fallbacks.** With Web Share unavailable, `canShare` false, or the native call rejected for a reason other than cancellation, verify the clipboard contains the expected profile URL and the live status confirms copying. With clipboard access blocked as well, verify a labelled, focused, selected read-only URL on desktop and mobile. Escape returns focus to Share and leaving the field dismisses it. There is no custom share menu. With no valid share URL, verify an unavailable status and no native or clipboard call.
+- **HQR5 — Contact destinations and missing data.** Render the distinct-number fixture in §5c. Inspect the actual `href` values and verify the enabled controls hand off to the dialer and the practice's direct WhatsApp chat (a link inspection or intercepted navigation is sufficient). Test Call-only, WhatsApp-only and neither. Also test an empty country code with a populated phone, an invalid phone, a false WhatsApp flag with a saved number, and a true flag with malformed WhatsApp digits. Expect exactly three controls in every case. Each unavailable action has no `href`, displays “Not Enabled” on hover/focus, and does nothing on click or Enter. The other actions still work.
+- **HQR6 — Analytics.** Use the S4 listener checks. Each Share activation sends one `profile_share_click`. Enabled Call and WhatsApp activations send one `phone_number_click` and one `whatsapp_contact_click`, respectively. Include clicks directly on the glyph. Disabled contacts send zero events. Test both layouts to catch duplicate listeners or duplicate desktop/mobile markup.
+
 ## B. HERO
 3. The profile details are four separate lines, each with an icon, in this order: Qualification,
    Medical Regd. No. (label must be "Medical Regd. No.", not "MCI"), Fellowship
@@ -349,7 +360,7 @@ gallery counts and run the additional grid stress checks below.
 ## O. PROJECT STRUCTURE & COMPLETENESS
 36. The folder contains exactly: index.html, privacy-policy.html, terms-of-service.html,
     robots.txt, sitemap.xml, llms.txt, styles/style.css, script/index.js and assets/. All CSS is in
-    style.css and all JS in index.js (plus chatbot.js, banner-module.js and analytics.js). No inline
+    style.css and all JS in index.js (plus chatbot.js, banner-module.js, analytics.js and profile-share.js). No inline
     layout styles and no inline scripts, apart from the Clarity and GA4 snippets.
 37. The index.html section order is: Header/Nav → Hero → About → Services → Social Media widget
     (only if present, see section E) → static specialty sections (item 10) → Contact → Practice
@@ -452,7 +463,10 @@ IIFE (AGENTS.md Appendix A.18 (C)).
 | Header "Book Appointment" CTA | `book_appointment_click` | label "Navbar"; every other Book CTA on the page also carries it with its own label |
 | Hero social icons | `hero_social_link_click` | one per social icon (8) |
 | About Read More button | `read_more_click` | 1 |
-| Contact phone link | `phone_number_click` | 1 |
+| Contact section phone link | `phone_number_click` | one in Contact when linked (count the rail separately) |
+| Rail Share | `profile_share_click` | one Share control |
+| Rail Call | `phone_number_click` | one when enabled, zero when disabled |
+| Rail WhatsApp | `whatsapp_contact_click` | one when enabled, zero when disabled |
 | Contact email link | `email_click` | 1 |
 | Booking tab: Clinic Visit | `clinic_visit_tab_click` | 1 |
 | Booking tab: Online Consultation | `online_consult_tab_click` | 1 |

@@ -37,6 +37,133 @@
     }
 })();
 
+(function initHeartVideos() {
+  const section = document.getElementById('heart-videos');
+  if (!section) return;
+  const list = section.querySelector('.video-list');
+  const channelHosts = ['youtube.com', 'www.youtube.com', 'm.youtube.com'];
+  const embedHosts = [...channelHosts, 'www.youtube-nocookie.com', 'youtube-nocookie.com'];
+  const idPattern = /^[\w-]{11}$/;
+
+  function publicUrl(value) {
+    if (!value || /[{}]|%7[bd]/i.test(value)) return null;
+    try {
+      const url = new URL(value);
+      return url.protocol === 'https:' && !url.username && !url.password ? url : null;
+    } catch { return null; }
+  }
+  function youtubeId(url) {
+    if (!url || url.port) return '';
+    const path = url.pathname.replace(/\/$/, '');
+    let id;
+    if (url.hostname === 'youtu.be' || url.hostname === 'www.youtu.be') id = path.slice(1);
+    else if (embedHosts.includes(url.hostname)) {
+      if (path === '/watch') id = url.searchParams.get('v');
+      else if (path === '/playlist') id = 'videoseries';
+      else id = path.match(/^\/(?:embed|shorts|live)\/([\w-]{11})$/)?.[1];
+    }
+    if (!idPattern.test(id || '') || (id === 'videoseries' && !url.searchParams.get('list'))) return '';
+    return id;
+  }
+
+  const channel = section.querySelector('.video-channel-link');
+  if (channel) {
+    const url = publicUrl(channel.getAttribute('href'));
+    if (!url || url.port || !channelHosts.includes(url.hostname)) channel.remove();
+  }
+
+  for (const widget of list.querySelectorAll('.video-widget')) {
+    const frame = widget.querySelector('.video-embed').content.querySelector('iframe');
+    const poster = widget.querySelector('.video-poster');
+    const watch = publicUrl(poster.getAttribute('href'));
+    const embed = publicUrl(frame.getAttribute('src'));
+    const embedId = embed?.pathname.startsWith('/embed/') && embedHosts.includes(embed.hostname) ? youtubeId(embed) : '';
+    const watchId = youtubeId(watch);
+    const suppliedId = (widget.dataset.videoId || '').trim();
+    const id = idPattern.test(suppliedId) && suppliedId !== 'videoseries' ? suppliedId : embedId || watchId;
+    if (!id) { widget.remove(); continue; }
+    widget.dataset.videoId = id;
+
+    // Keep matching publisher URLs verbatim, including their player options.
+    const playlist = (id === embedId && embed.searchParams.get('list')) || (id === watchId && watch.searchParams.get('list'));
+    if (watchId !== id) {
+      const destination = new URL(id === 'videoseries' ? 'https://www.youtube.com/playlist' : 'https://www.youtube.com/watch');
+      if (id !== 'videoseries') destination.searchParams.set('v', id);
+      if (playlist) destination.searchParams.set('list', playlist);
+      poster.href = destination.href;
+    }
+    if (embedId !== id) {
+      const player = new URL('https://www.youtube-nocookie.com/embed/' + id);
+      player.searchParams.set('autoplay', '1');
+      player.searchParams.set('playsinline', '1');
+      if (playlist) player.searchParams.set('list', playlist);
+      if (watchId === id) {
+        const start = watch.searchParams.get('start') || watch.searchParams.get('t');
+        if (/^\d+s?$/.test(start || '')) player.searchParams.set('start', start.replace(/s$/, ''));
+      }
+      frame.src = player.href;
+    }
+
+    const title = frame.title.trim();
+    frame.title = title && !title.includes('{{') ? title : 'YouTube video';
+    widget.querySelector('h3').textContent = frame.title;
+    for (const field of widget.querySelectorAll('.video-date, .video-description')) {
+      if (!field.textContent.trim() || field.textContent.includes('{{')) field.remove();
+    }
+    const action = poster.dataset.playLabel?.trim();
+    const label = action && !action.includes('{{') ? action : 'Play video';
+    poster.setAttribute('aria-label', label + ' — ' + frame.title);
+    poster.dataset.gaLabel = frame.title;
+
+    const thumbnail = poster.querySelector('.video-thumbnail');
+    const supplied = publicUrl(thumbnail.dataset.src);
+    const fallback = id === 'videoseries' ? '' : 'https://i.ytimg.com/vi/' + id + '/mqdefault.jpg';
+    thumbnail.removeAttribute('data-src');
+    thumbnail.addEventListener('error', () => {
+      if (fallback && thumbnail.src !== fallback) thumbnail.src = fallback;
+      else thumbnail.remove();
+    });
+    if (supplied || fallback) thumbnail.src = supplied?.href || fallback;
+    else thumbnail.remove();
+  }
+  if (!list.childElementCount) { section.remove(); return; }
+  let activeVideo;
+  const extraVideos = Array.from(list.children).slice(3);
+  if (extraVideos.length) {
+    const toggle = section.querySelector('.video-toggle');
+    for (const card of extraVideos) card.hidden = true;
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      const expand = toggle.getAttribute('aria-expanded') === 'false';
+      for (const card of extraVideos) card.hidden = !expand;
+      toggle.setAttribute('aria-expanded', String(expand));
+      toggle.textContent = expand ? 'View less' : 'View more';
+      if (expand) {
+        extraVideos[0].querySelector('.video-poster').focus();
+      } else if (activeVideo?.frame.closest('[hidden]')) {
+        activeVideo.frame.replaceWith(activeVideo.poster);
+        activeVideo = null;
+      }
+    });
+  }
+  section.hidden = false;
+
+  // File previews use the thumbnail's watch link because YouTube embeds require an HTTP referrer.
+  if (!['http:', 'https:'].includes(location.protocol)) return;
+  list.addEventListener('click', event => {
+    const poster = event.target.closest('.video-poster');
+    if (!poster || event.defaultPrevented || event.button !== 0 ||
+        event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const template = poster.parentElement.querySelector('.video-embed');
+    const frame = template.content.firstElementChild.cloneNode(true);
+    event.preventDefault();
+    if (activeVideo) activeVideo.frame.replaceWith(activeVideo.poster);
+    poster.replaceWith(frame);
+    frame.focus({ preventScroll: true });
+    activeVideo = { frame, poster };
+  });
+})();
+
 const API_BASE = "https://digidrapi.digidr.app";
 //const API_BASE = "https://localhost:7088";
 async function compressImage(file) {
@@ -1195,25 +1322,43 @@ document.addEventListener("click", (event) => {
 
 /* FAQ accordion — universal .faq-item / .faq-question / .faq-answer */
 (function () {
-  var faqList = document.querySelector(".faq-list");
+  const faqList = document.querySelector("#faq .faq-list");
   if (!faqList) return;
 
-  faqList.addEventListener("click", function (e) {
-    var btn = e.target.closest(".faq-question");
-    if (!btn) return;
-
-    var item = btn.closest(".faq-item");
-    var isActive = item.classList.contains("is-active");
-
-    faqList.querySelectorAll(".faq-item.is-active").forEach(function (openItem) {
-      if (openItem !== item) {
-        openItem.classList.remove("is-active");
-        openItem.querySelector(".faq-question").setAttribute("aria-expanded", "false");
-      }
+  const template = document.getElementById("doctor-faqs");
+  if (template) {
+    const customItems = Array.from(template.content.querySelectorAll(".faq-item")).filter(item => {
+      const question = item.querySelector(".faq-question span").textContent.trim();
+      const answer = item.querySelector(".faq-answer p").textContent.trim();
+      return [question, answer].every(value => value && !/^\{\{\s*(?:faqquestion|faqanswer)\s*\}\}$/.test(value));
     });
+    if (customItems.length) faqList.replaceChildren(...customItems);
+    template.remove();
+  }
 
-    item.classList.toggle("is-active", !isActive);
-    btn.setAttribute("aria-expanded", String(!isActive));
+  function setExpanded(item, expanded) {
+    item.classList.toggle("is-active", expanded);
+    item.querySelector(".faq-question").setAttribute("aria-expanded", String(expanded));
+    item.querySelector(".faq-answer").setAttribute("aria-hidden", String(!expanded));
+  }
+
+  faqList.querySelectorAll(".faq-item").forEach((item, index) => {
+    const button = item.querySelector(".faq-question");
+    const answer = item.querySelector(".faq-answer");
+    button.id = "question-" + index;
+    answer.id = "answer-" + index;
+    button.setAttribute("aria-controls", answer.id);
+    answer.setAttribute("aria-labelledby", button.id);
+    setExpanded(item, index === 0);
+  });
+
+  faqList.addEventListener("click", event => {
+    const button = event.target.closest(".faq-question");
+    if (!button) return;
+    const item = button.closest(".faq-item");
+    const openItem = faqList.querySelector(".is-active");
+    if (openItem && openItem !== item) setExpanded(openItem, false);
+    setExpanded(item, item !== openItem);
   });
 })();
 
