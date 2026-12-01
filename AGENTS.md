@@ -959,8 +959,10 @@ Apply to every microsite:
 5. **Prefer modern formats** (WebP/AVIF) with a JPEG/PNG fallback where the target
    browser support requires it; this workspace currently ships plain PNG/JPG — flag as
    a future improvement rather than a blocking requirement for now.
-6. **Preconnect + font-display:swap** for Google Fonts (`rel="preconnect"` +
-   `&display=swap`, as in Appendix A.1) — keep on every microsite.
+6. **Always load Google Fonts via the official CDN.** On every microsite page,
+   including parameterized templates, link the stylesheet from `fonts.googleapis.com/css2`
+   with `display=swap`, preconnect to `fonts.googleapis.com` and `fonts.gstatic.com`
+   as in Appendix A.1, and include a system fallback in each font stack.
 7. **No placeholder or broken external image URLs** — generate real images per
    the existing "No Placeholders" rule (generate real images, never a placeholder
    URL); this checklist just adds the
