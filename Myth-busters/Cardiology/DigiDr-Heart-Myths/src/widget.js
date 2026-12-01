@@ -43,6 +43,10 @@
     connectedCallback() {
       this.dataset.build = '5.0-top-mine-left-panel';
       if (this.shadowRoot.querySelector('.widget')) { if(this._onMotion)this.reduceMotion.addEventListener('change',this._onMotion);this.paused=this.reduceMotion.matches||this.local.paused===true;this.applyMotion();this.startLogoShow();return; }
+      const limit = Number(this.getAttribute('myth-limit'));
+      this.myths = Number.isInteger(limit) && limit > 0 ? MYTHS.slice(0, limit) : MYTHS;
+      const previewBase = Number(this.getAttribute('preview-vote-base'));
+      this.previewVoteBase = Number.isSafeInteger(previewBase) && previewBase >= 0 && previewBase < Number.MAX_SAFE_INTEGER ? previewBase : 0;
       this.storeKey = 'digidr-heart-myth-deck:v1:' + (this.getAttribute('storage-key') || 'default');
       try {
         const saved = JSON.parse(localStorage.getItem(this.storeKey));
@@ -63,16 +67,16 @@
               <button type="button" class="logo-tile" data-action="heart" aria-label="Animate the heart character" title="Tap the heart to celebrate"><span aria-hidden="true">${logoHeart()}</span></button>
               <button type="button" class="wordmark" data-action="replay" aria-label="Replay the Myth Busters celebration" title="Replay the celebration"><span class="wordmark-check" aria-hidden="true">${icon('check')}</span><span class="myth-word" aria-hidden="true">MYTH</span><span class="busters" aria-hidden="true">${'BUSTERS'.split('').map(x=>`<span>${x}</span>`).join('')}</span></button>
             </div>
-            <h1>11 heart myths.<span>Big surprises.</span></h1>
+            <h1>${this.myths.length} heart myths.<span>Big surprises.</span></h1>
             <p class="intro-description">Things you’ve heard. Answers worth knowing.<br> Pick a myth. See what the evidence says.</p>
             <div class="mini-instruction"><span>${icon('clock')}No timer. Your pace.</span><span>${icon('book')}Short answers. Trusted sources.</span></div>
           </div>
           <section class="deck" aria-label="Heart myth collections">
-            <div class="deck-heading deck-tab-header"><div class="collection-tabs" role="tablist" aria-label="Choose your myth collection"><button type="button" id="tab-top" role="tab" data-action="collection" data-tab="top" aria-controls="panel-top" aria-selected="true" tabindex="0">Top <span class="tab-count">11</span></button><button type="button" id="tab-mine" role="tab" data-action="collection" data-tab="mine" aria-controls="panel-mine" aria-selected="false" tabindex="-1" hidden>Mine <span class="tab-count" data-mine-count>0</span></button></div><button class="browse" type="button" data-action="browse" data-top-browse>${icon('grid')}Show all 11</button></div>
+            <div class="deck-heading deck-tab-header"><div class="collection-tabs" role="tablist" aria-label="Choose your myth collection"><button type="button" id="tab-top" role="tab" data-action="collection" data-tab="top" aria-controls="panel-top" aria-selected="true" tabindex="0">Top <span class="tab-count">${this.myths.length}</span></button><button type="button" id="tab-mine" role="tab" data-action="collection" data-tab="mine" aria-controls="panel-mine" aria-selected="false" tabindex="-1" hidden>Mine <span class="tab-count" data-mine-count>0</span></button></div><button class="browse" type="button" data-action="browse" data-top-browse>${icon('grid')}Show all ${this.myths.length}</button></div>
             <section id="panel-top" class="top-panel" role="tabpanel" aria-labelledby="tab-top">
-            <div class="stack"><article class="myth-card" tabindex="0" aria-roledescription="slide" aria-label="Myth 1 of 11"><div class="card-top"></div><div class="card-face"></div></article></div>
+            <div class="stack"><article class="myth-card" tabindex="0" aria-roledescription="slide" aria-label="Myth 1 of ${this.myths.length}"><div class="card-top"></div><div class="card-face"></div></article></div>
             <div class="deck-controls"><button type="button" class="nav-control" data-action="prev">Previous</button><span class="deck-position"></span><button type="button" class="nav-control" data-action="next">Next myth</button></div>
-            <nav class="rail" aria-label="Choose a myth">${MYTHS.map((m,i)=>`<button type="button" data-action="jump" data-index="${i}" aria-label="Myth ${i+1}: ${esc(m.category)}">${String(i+1).padStart(2,'0')}</button>`).join('')}</nav>
+            <nav class="rail" aria-label="Choose a myth">${this.myths.map((m,i)=>`<button type="button" data-action="jump" data-index="${i}" aria-label="Myth ${i+1}: ${esc(m.category)}">${String(i+1).padStart(2,'0')}</button>`).join('')}</nav>
             <p class="swipe-hint">Swipe a card or choose a number. No rush.</p>
             </section>
             <section id="panel-mine" class="mine-panel" role="tabpanel" aria-labelledby="tab-mine" tabindex="0" hidden><div class="mine-content"></div></section>
@@ -80,7 +84,7 @@
           <section class="add-section add-invitation" aria-labelledby="add-title"><div class="question-tile" aria-hidden="true">?</div><div class="add-copy"><h2 id="add-title">Heard a myth we haven’t busted?</h2><p>Add your question. Find it under Mine.</p></div><button class="add-myth-button" type="button" data-action="add">Add your myth ${icon('plus')}</button></section>
         </div>
         <footer class="widget-footer"><span class="footer-education">${icon('book')}General heart-health education. A starting point for your next conversation.</span><button type="button" class="motion-control" data-action="motion" aria-pressed="false"></button><button type="button" data-action="about">About the answers</button></footer>
-        <p class="preview-label">Interactive preview · Votes and saved myths stay on this device. No community totals or doctor replies are simulated.</p>
+        <p class="preview-label">Interactive preview · Votes and saved myths stay on this device. ${this.previewVoteBase ? `Each topic starts with a preview count of ${this.previewVoteBase}.` : 'No community totals or doctor replies are simulated.'}</p>
         <div class="sr-only" role="status" aria-live="polite" aria-atomic="true" data-live></div>
         <div class="toast" role="status" hidden></div>
         <dialog class="modal" aria-labelledby="modal-title"><div class="modal-inner"></div></dialog>
@@ -132,7 +136,7 @@
         this.selectTab(tabs[next].dataset.tab,true);
       });
       const card=this.$('.myth-card');
-      card.addEventListener('keydown',e=>{ if(e.target!==card)return;if(e.key==='ArrowRight'){e.preventDefault();this.go(this.index+1);}if(e.key==='ArrowLeft'){e.preventDefault();this.go(this.index-1);}if(e.key==='Home'){e.preventDefault();this.go(0);}if(e.key==='End'){e.preventDefault();this.go(MYTHS.length-1);} });
+      card.addEventListener('keydown',e=>{ if(e.target!==card)return;if(e.key==='ArrowRight'){e.preventDefault();this.go(this.index+1);}if(e.key==='ArrowLeft'){e.preventDefault();this.go(this.index-1);}if(e.key==='Home'){e.preventDefault();this.go(0);}if(e.key==='End'){e.preventDefault();this.go(this.myths.length-1);} });
       let gesture=null;
       card.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||e.target.closest('button,a,input,textarea,summary'))return;gesture={x:e.clientX,y:e.clientY};});
       card.addEventListener('pointerup',e=>{if(!gesture)return;const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y;gesture=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.4)this.go(this.index+(dx<0?1:-1));});
@@ -142,13 +146,14 @@
       this.shadowRoot.addEventListener('input',e=>{if(e.target.matches('textarea[name="claim"]'))this.$('.char-count').textContent=e.target.value.length+' / 240';});
     }
     votesFor(id){return this._transport ? Number(this.remoteVotes[id] || 0) : Number(this.local.votes.includes(id));}
+    displayVotesFor(id){return this.votesFor(id) + (this._transport ? 0 : this.previewVoteBase);}
     votedFor(id){return (this._transport ? this.remoteVoted : this.local.votes).includes(id);}
-    rankFor(id){const count=this.votesFor(id);return count>0?1+MYTHS.filter(m=>this.votesFor(m.id)>count).length:null;}
+    rankFor(id){const count=this.votesFor(id);return count>0?1+this.myths.filter(m=>this.votesFor(m.id)>count).length:null;}
     rankLabel(id){const rank=this.rankFor(id);return (this._transport?'Vote rank':'Preview rank')+' '+(rank?'#'+rank:'—');}
-    updateVoteRank(){const id=MYTHS[this.index].id,badge=this.$('[data-vote-rank]');if(badge){badge.textContent=this.rankLabel(id);badge.dataset.rankState=this.rankFor(id)?'ranked':'unranked';}}
+    updateVoteRank(){const id=this.myths[this.index].id,badge=this.$('[data-vote-rank]');if(badge){badge.textContent=this.rankLabel(id);badge.dataset.rankState=this.rankFor(id)?'ranked':'unranked';}}
     renderCard() {
-      const m=MYTHS[this.index],voted=this.votedFor(m.id),seen=this.local.seen.includes(m.id);
-      this.$('.card-top').innerHTML=`<div class="position-box"><span>CARD</span><strong class="big-number">${String(this.index+1).padStart(2,'0')}</strong></div><div class="topic-info"><div class="topic">${esc(m.category)}</div><div class="read-status">${this.face==='fact'?'A myth, uncovered':seen?'Discovered · explore again':'Tap to discover'}</div><div class="vote-rank" data-vote-rank data-rank-state="${this.rankFor(m.id)?'ranked':'unranked'}">${this.rankLabel(m.id)}</div></div><button type="button" class="vote" data-action="vote" ${this.pendingVotes.has(m.id)?'disabled':''} aria-pressed="${voted}" aria-label="${voted?'Remove upvote from':'Upvote'} this topic as worth exploring" title="Upvote means this topic is worth exploring, not that you agree with the myth">${icon('heart')}<span class="vote-count">${this.votesFor(m.id).toLocaleString()}</span><span class="vote-word">${voted?'Upvoted':'Upvote'}</span></button>`;
+      const m=this.myths[this.index],voted=this.votedFor(m.id),seen=this.local.seen.includes(m.id);
+      this.$('.card-top').innerHTML=`<div class="position-box"><span>CARD</span><strong class="big-number">${String(this.index+1).padStart(2,'0')}</strong></div><div class="topic-info"><div class="topic">${esc(m.category)}</div><div class="read-status">${this.face==='fact'?'A myth, uncovered':seen?'Discovered · explore again':'Tap to discover'}</div><div class="vote-rank" data-vote-rank data-rank-state="${this.rankFor(m.id)?'ranked':'unranked'}">${this.rankLabel(m.id)}</div></div><button type="button" class="vote" data-action="vote" ${this.pendingVotes.has(m.id)?'disabled':''} aria-pressed="${voted}" aria-label="${voted?'Remove upvote from':'Upvote'} this topic as worth exploring" title="Upvote means this topic is worth exploring, not that you agree with the myth">${icon('heart')}<span class="vote-count">${this.displayVotesFor(m.id).toLocaleString()}</span><span class="vote-word">${voted?'Upvoted':'Upvote'}</span></button>`;
       const face=this.$('.card-face');
       if(face.dataset.mythId!==m.id){
         face.dataset.mythId=m.id;
@@ -157,17 +162,17 @@
         face.innerHTML=`<div class="myth-heading"><p class="claim-label">THE MYTH</p><h2 class="question" id="active-question">“${esc(m.question)}”</h2></div><div class="discovery-stage"><figure class="visual-side"><div class="illustration">${sceneFor(m.id)}</div><figcaption><strong class="scene-caption-title"></strong><span class="scene-caption-detail"></span><button type="button" class="scene-replay" data-action="scene-replay">${icon('replay')}Replay scene</button></figcaption></figure><section class="answer-panel" aria-label="Discover the answer"><div class="answer-inner"></div></section></div>`;
       }
       this.renderAnswer();
-      this.$('.deck-position').innerHTML=`<b>${String(this.index+1).padStart(2,'0')}</b> <span aria-hidden="true">/</span><span class="sr-only">of</span> 11 myths`;
+      this.$('.deck-position').innerHTML=`<b>${String(this.index+1).padStart(2,'0')}</b> <span aria-hidden="true">/</span><span class="sr-only">of</span> ${this.myths.length} myths`;
       this.$('[data-action="prev"]').disabled=this.index===0;
-      this.$('.deck-controls [data-action="next"]').textContent=this.index===MYTHS.length-1?'Back to first':'Next myth';
+      this.$('.deck-controls [data-action="next"]').textContent=this.index===this.myths.length-1?'Back to first':'Next myth';
     }
     renderAnswer(){
-      const m=MYTHS[this.index],inner=this.$('.answer-inner');
+      const m=this.myths[this.index],inner=this.$('.answer-inner');
       if(this.face==='myth'){
         inner.innerHTML=`<div class="answer-prompt"><span class="reveal-emblem" aria-hidden="true">${icon('spark')}</span><p class="answer-eyebrow">A LITTLE CURIOSITY</p><h3 class="teaser-title">${esc(m.hook)}</h3><p class="reveal-description">One tap. A clearer picture.<br>Let’s uncover the answer.</p><button type="button" class="primary" data-action="reveal">Reveal the answer<span class="sparkle-disc">${icon('spark')}</span></button><p class="answer-note">A short explanation. Sources included.</p></div>`;
       } else {
         const urgent=['ecg','pain','stress'].includes(m.id),publisher=m.source.label.split(' · ')[0];
-        inner.innerHTML=`<div class="answer-revealed"><p class="fact-stamp">${icon('check')}MYTH BUSTED</p><h3 class="fact-title" id="active-answer" tabindex="-1">${esc(m.factTitle)}</h3><p class="fact-explanation">${esc(m.factExplanation)}</p>${urgent?'<p class="emergency-note">If you suspect a heart attack, call your local emergency number now.</p>':''}<details class="answer-details"><summary>${icon('chat')}Takeaway for your next visit<span aria-hidden="true">+</span></summary><p>${esc(m.takeaway)}</p></details><div class="source-row">${icon('book')}<span>Source:</span><a href="${esc(m.source.url)}" target="_blank" rel="noopener noreferrer" aria-label="Read the source: ${esc(m.source.label)}">${esc(publisher)}</a></div><div class="card-actions"><button class="primary next-discovery" type="button" data-action="next">${this.index===MYTHS.length-1?'Explore again':'Next discovery'}${icon('spark')}</button><button class="back-button" type="button" data-action="back">Hide answer</button></div></div>`;
+        inner.innerHTML=`<div class="answer-revealed"><p class="fact-stamp">${icon('check')}MYTH BUSTED</p><h3 class="fact-title" id="active-answer" tabindex="-1">${esc(m.factTitle)}</h3><p class="fact-explanation">${esc(m.factExplanation)}</p>${urgent?'<p class="emergency-note">If you suspect a heart attack, call your local emergency number now.</p>':''}<details class="answer-details"><summary>${icon('chat')}Takeaway for your next visit<span aria-hidden="true">+</span></summary><p>${esc(m.takeaway)}</p></details><div class="source-row">${icon('book')}<span>Source:</span><a href="${esc(m.source.url)}" target="_blank" rel="noopener noreferrer" aria-label="Read the source: ${esc(m.source.label)}">${esc(publisher)}</a></div><div class="card-actions"><button class="primary next-discovery" type="button" data-action="next">${this.index===this.myths.length-1?'Explore again':'Next discovery'}${icon('spark')}</button><button class="back-button" type="button" data-action="back">Hide answer</button></div></div>`;
       }
       this.$('.answer-panel').classList.toggle('is-revealed',this.face==='fact');
       this.$('.stack').classList.toggle('card-is-fact',this.face==='fact');
@@ -176,8 +181,8 @@
       this.$('.scene-caption-title').textContent=this.face==='fact'?sceneCopy.answerTitle:sceneCopy.questionTitle;
       this.$('.scene-caption-detail').textContent=this.face==='fact'?sceneCopy.answerDetail:sceneCopy.questionDetail;
       this.$('.read-status').textContent=this.face==='fact'?'A myth, uncovered':this.local.seen.includes(m.id)?'Discovered · explore again':'Tap to discover';
-      this.$('.myth-card').setAttribute('aria-label',`${this.face==='fact'?'Answer to myth':'Myth'} ${this.index+1} of ${MYTHS.length}: ${m.category}`);
-      this.shadowRoot.querySelectorAll('.rail button').forEach((btn,i)=>{btn.setAttribute('aria-current',String(i===this.index));btn.classList.toggle('discovered',this.local.seen.includes(MYTHS[i].id));});
+      this.$('.myth-card').setAttribute('aria-label',`${this.face==='fact'?'Answer to myth':'Myth'} ${this.index+1} of ${this.myths.length}: ${m.category}`);
+      this.shadowRoot.querySelectorAll('.rail button').forEach((btn,i)=>{btn.setAttribute('aria-current',String(i===this.index));btn.classList.toggle('discovered',this.local.seen.includes(this.myths[i].id));});
     }
     updateProgress(){this.updateCollections();}
     updateCollections(){
@@ -209,7 +214,7 @@
     }
     async go(next,forceFocus=false) {
       if(this.busy || !Number.isFinite(next))return;
-      const target=(next+MYTHS.length)%MYTHS.length;
+      const target=(next+this.myths.length)%this.myths.length;
       if(target===this.index)return;
       const direction=next>this.index?1:-1;
       const focusInside=forceFocus||this.$('.myth-card').contains(this.shadowRoot.activeElement);
@@ -218,11 +223,11 @@
       await this.animate(card,[{opacity:1,transform:'translateX(0)'},{opacity:0,transform:`translateX(${-28*direction}px)`}],170);
       this.index=target;this.face='myth';this.renderCard();
       await this.animate(card,[{opacity:0,transform:`translateX(${28*direction}px)`},{opacity:1,transform:'translateX(0)'}],230);
-      this.busy=false;if(this.activeTab==='top')this.announce(`Myth ${this.index+1} of 11. ${MYTHS[this.index].question}`);
+      this.busy=false;if(this.activeTab==='top')this.announce(`Myth ${this.index+1} of ${this.myths.length}. ${this.myths[this.index].question}`);
       if(focusInside&&this.activeTab==='top')card.focus({preventScroll:true});
-      this.dispatchEvent(new CustomEvent('digidr:navigate',{detail:{id:MYTHS[this.index].id,index:this.index},bubbles:true,composed:true}));
+      this.dispatchEvent(new CustomEvent('digidr:navigate',{detail:{id:this.myths[this.index].id,index:this.index},bubbles:true,composed:true}));
     }
-    reveal() {if(this.face==='fact'||this.busy)return;const id=MYTHS[this.index].id;if(!this.local.seen.includes(id)){this.local.seen.push(id);this.save();}this.swapFace('fact');}
+    reveal() {if(this.face==='fact'||this.busy)return;const id=this.myths[this.index].id;if(!this.local.seen.includes(id)){this.local.seen.push(id);this.save();}this.swapFace('fact');}
     async swapFace(next) {
       if(this.busy)return;this.busy=true;
       const panel=this.$('.answer-panel'),inner=this.$('.answer-inner');
@@ -235,8 +240,8 @@
         if(next==='fact'){
           this.particles(this.$('.fact-stamp'),12);
           if(this.local.seen.length===1)this.burstLogo();
-          this.announce(`Myth busted. ${MYTHS[this.index].factTitle}`);
-          this.dispatchEvent(new CustomEvent('digidr:reveal',{detail:{id:MYTHS[this.index].id},bubbles:true,composed:true}));
+          this.announce(`Myth busted. ${this.myths[this.index].factTitle}`);
+          this.dispatchEvent(new CustomEvent('digidr:reveal',{detail:{id:this.myths[this.index].id},bubbles:true,composed:true}));
         }
       }finally{this.busy=false;}
     }
@@ -247,7 +252,7 @@
       const scene=this.$('.illustration');
       if(scene.getAnimations)scene.getAnimations({subtree:true}).forEach(animation=>{animation.currentTime=0;animation.play();});
       this.animate(scene,[{transform:'scale(1)'},{transform:'scale(.97)',offset:.25},{transform:'scale(1)'}],420);
-      this.announce('Replaying the '+MYTHS[this.index].category.toLowerCase()+' scene.');
+      this.announce('Replaying the '+this.myths[this.index].category.toLowerCase()+' scene.');
     }
     burstLogo() {
       if(this.paused||this.reduceMotion.matches||this.logoBursting)return;
@@ -280,18 +285,18 @@
       if(stopped)this.animations.forEach(a=>{try{a.finish();}catch(_){a.cancel();}});
     }
     async vote(button) {
-      const m=MYTHS[this.index];if(this.pendingVotes.has(m.id))return;const next=!this.votedFor(m.id);this.pendingVotes.add(m.id);button.disabled=true;
+      const m=this.myths[this.index];if(this.pendingVotes.has(m.id))return;const next=!this.votedFor(m.id);this.pendingVotes.add(m.id);button.disabled=true;
       try {
         if(this._transport){const result=await this._transport.vote(m.id,next);this.remoteVotes[m.id]=Number(result.votes)||0;this.remoteVoted=this.remoteVoted.filter(x=>x!==m.id);if(result.voted)this.remoteVoted.push(m.id);}
         else {this.local.votes=this.local.votes.filter(x=>x!==m.id);if(next)this.local.votes.push(m.id);const saved=this.save();if(!saved)this.notify('Your vote is kept for this visit. Device storage is unavailable.');}
-        if(MYTHS[this.index].id===m.id){const active=this.$('.vote');active.setAttribute('aria-pressed',String(this.votedFor(m.id)));active.setAttribute('aria-label',`${this.votedFor(m.id)?'Remove upvote from':'Upvote'} this topic as worth exploring`);active.querySelector('.vote-count').textContent=this.votesFor(m.id).toLocaleString();active.querySelector('.vote-word').textContent=this.votedFor(m.id)?'Upvoted':'Upvote';if(next)this.particles(active,7);}this.updateVoteRank();this.announce(next?'Upvoted as worth exploring.':'Upvote removed.');this.dispatchEvent(new CustomEvent('digidr:vote',{detail:{id:m.id,voted:next,mode:this._transport?'live':'local'},bubbles:true,composed:true}));
+        if(this.myths[this.index].id===m.id){const active=this.$('.vote');active.setAttribute('aria-pressed',String(this.votedFor(m.id)));active.setAttribute('aria-label',`${this.votedFor(m.id)?'Remove upvote from':'Upvote'} this topic as worth exploring`);active.querySelector('.vote-count').textContent=this.displayVotesFor(m.id).toLocaleString();active.querySelector('.vote-word').textContent=this.votedFor(m.id)?'Upvoted':'Upvote';if(next)this.particles(active,7);}this.updateVoteRank();this.announce(next?'Upvoted as worth exploring.':'Upvote removed.');this.dispatchEvent(new CustomEvent('digidr:vote',{detail:{id:m.id,voted:next,mode:this._transport?'live':'local'},bubbles:true,composed:true}));
       } catch(error){this.notify(error.message||'The vote could not be saved. Please try again.');}
-      finally {this.pendingVotes.delete(m.id);button.disabled=false;if(MYTHS[this.index].id===m.id)this.$('.vote').disabled=false;}
+      finally {this.pendingVotes.delete(m.id);button.disabled=false;if(this.myths[this.index].id===m.id)this.$('.vote').disabled=false;}
     }
     openModal(content) {this.$('.modal-inner').innerHTML=content;const dialog=this.$('.modal');if(!dialog.open)dialog.showModal();else this.$('.modal-inner button, .modal-inner textarea')?.focus();}
     closeModal(){const d=this.$('.modal');if(d.open)d.close();}
     modalHead(title,description=''){return `<div class="modal-head"><div><h2 id="modal-title">${title}</h2>${description?`<p>${description}</p>`:''}</div><button class="close" data-action="close" type="button" aria-label="Close dialog">×</button></div>`;}
-    openBrowse(){this.openModal(this.modalHead('What makes you curious?','Pick any of the 11. There’s no wrong place to start.')+`<nav class="myth-menu" aria-label="All 11 heart myths">${MYTHS.map((m,i)=>`<button type="button" data-action="jump" data-index="${i}"><span class="menu-number">${String(i+1).padStart(2,'0')}</span><span><span class="menu-topic">${esc(m.category)}</span><span class="menu-question">${esc(m.question)}</span></span>${this.local.seen.includes(m.id)?`<span class="menu-check" aria-label="Discovered">${icon('check')}</span>`:''}</button>`).join('')}</nav>`);}
+    openBrowse(){this.openModal(this.modalHead('What makes you curious?',`Pick any of the ${this.myths.length}. There’s no wrong place to start.`)+`<nav class="myth-menu" aria-label="All ${this.myths.length} heart myths">${this.myths.map((m,i)=>`<button type="button" data-action="jump" data-index="${i}"><span class="menu-number">${String(i+1).padStart(2,'0')}</span><span><span class="menu-topic">${esc(m.category)}</span><span class="menu-question">${esc(m.question)}</span></span>${this.local.seen.includes(m.id)?`<span class="menu-check" aria-label="Discovered">${icon('check')}</span>`:''}</button>`).join('')}</nav>`);}
     openForm(){this.openModal(this.modalHead('Your curiosity belongs here.','Something you heard. Something you wonder. Start with a question.')+`<form class="myth-form" data-delivery="${this._transport?'live':'local'}"><label class="field-label" for="myth-claim">What myth have you heard?</label><textarea id="myth-claim" name="claim" minlength="10" maxlength="240" required placeholder="I’ve heard that… Is that really true?" aria-describedby="claim-help" autofocus></textarea><div class="field-meta"><span id="claim-help">Keep it general. Leave out personal health details.</span><span class="char-count">0 / 240</span></div><fieldset style="border:0;padding:0;margin:0"><legend class="field-label">What would you like to do with it?</legend><div class="choices"><label class="choice"><input type="radio" name="kind" value="doctor" checked>Ask my doctor<small>A question for my next visit.</small></label><label class="choice"><input type="radio" name="kind" value="community">Suggest a future topic<small>Allow a deidentified topic after review.</small></label></div></fieldset><p class="form-note">${this._transport?'Your submission starts private. If you choose a future topic, staff may review a deidentified version for publication. This is not an urgent care service.':'In this preview, your myth is saved only on this device. It is not sent to a doctor or published. You can copy it to take to your next visit.'}</p><p class="form-error" role="alert" hidden></p><div class="form-actions">${this.local.suggestions.length?'<button type="button" class="text-button" data-action="saved">View Mine</button>':'<span></span>'}<button type="submit" class="primary">${this._transport?'Submit my myth':'Save my myth'} ${icon('plus')}</button></div></form>`);}
     async submitForm(form){
       if(!form.reportValidity())return;const claim=form.elements.claim.value.trim(),kind=form.elements.kind.value;
@@ -315,7 +320,7 @@
       if(this.activeTab==='mine'){this.renderMine();if(focusedInside)this.$('#tab-mine').focus({preventScroll:true});}
       if(!persisted)this.notify('Removed for this visit. Browser storage could not be updated.');
     }
-    openAbout(){this.openModal(this.modalHead('A little context matters.')+`<div class="about-copy"><p><strong>Curated for curiosity.</strong> These 11 topics are an editorial selection, not a ranking from a patient survey. “Card 01” describes its position in the deck.</p><p><strong>Evidence you can open.</strong> Each answer links to a source from a professional medical organization or clinical guideline. The wording is an educational draft for clinician review, not individualized medical advice.</p><p><strong>A vote means “worth exploring.”</strong> It does not mean that the myth is true. ${this._transport?'Counts come from the connected service.':'Preview counts begin at zero and reflect only your choices on this device.'}</p><p><strong>Your privacy.</strong> ${this._transport?'The connected service handles submitted questions according to the clinic’s privacy policy.':'This preview has no account, analytics, third-party tracker or server submission. Votes, discoveries and saved myths use this browser’s local storage. Anyone with access to the same browser can see saved myths.'}</p></div>`);}
+    openAbout(){this.openModal(this.modalHead('A little context matters.')+`<div class="about-copy"><p><strong>Curated for curiosity.</strong> These ${this.myths.length} topics are an editorial selection, not a ranking from a patient survey. “Card 01” describes its position in the deck.</p><p><strong>Evidence you can open.</strong> Each answer links to a source from a professional medical organization or clinical guideline. The wording is an educational draft for clinician review, not individualized medical advice.</p><p><strong>A vote means “worth exploring.”</strong> It does not mean that the myth is true. ${this._transport?'Counts come from the connected service.':`Preview counts begin at ${this.previewVoteBase}. Your vote adds one on this device.`}</p><p><strong>Your privacy.</strong> ${this._transport?'The connected service handles submitted questions according to the clinic’s privacy policy.':'This preview has no account, analytics, third-party tracker or server submission. Votes, discoveries and saved myths use this browser’s local storage. Anyone with access to the same browser can see saved myths.'}</p></div>`);}
     async setTransport(transport){
       if(!transport||!['state','vote','submit'].every(k=>typeof transport[k]==='function'))throw new TypeError('Transport requires state(), vote(id, voted), and submit(data).');
       const state=await transport.state();

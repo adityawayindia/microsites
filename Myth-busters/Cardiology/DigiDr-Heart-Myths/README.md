@@ -10,7 +10,7 @@ The demo in `cardiology-male/myth-busters.html` and the backend template in `car
 python Myth-busters/Cardiology/DigiDr-Heart-Myths/scripts/build.py --microsite cardiology-male --microsite cardiology-male-param
 ```
 
-For another cardiology site, pass its directory to the same command. It installs `script/digidr-heart-myths.js` and `styles/heart-myths.css` in that site's deployment folder. The bundle includes the deck, sources and artwork. The player inherits the host's DigiDr brand, accent, surface and typography variables, including inside its dialogs. Shared styles live in `src/microsite.css` (player) and `src/microsite-page.css` (homepage invitation and page spacing).
+For another cardiology site, pass its directory to the same command. It installs `script/digidr-heart-myths.js`, `script/heart-myths-invitation.js` and `styles/heart-myths.css` in that site's deployment folder. The bundle includes the deck, sources and artwork. The player inherits the host's DigiDr brand, accent, surface and typography variables, including inside its dialogs. Shared styles live in `src/microsite.css` (player) and `src/microsite-page.css` (homepage invitation and page spacing).
 
 1. Use the new site's header, booking flow, footer and back-to-profile link around the player. Include its normal site stylesheet and then `styles/heart-myths.css`.
 2. Put the component and its script on the dedicated page. Set a unique profile key in a static site. On a parameterized site use the existing `slug` and `path` values.
@@ -22,10 +22,14 @@ For another cardiology site, pass its directory to the same command. It installs
 
    Mount the player inside the profile’s standard `.container` with the back link. The container supplies the page width and horizontal gutters. The deck uses its own responsive layout within that space.
 
-3. Link the homepage invitation before FAQ and the footer quick links to `myth-busters.html` in the static demo or `/{{slug}}/myth-busters` in the backend template. On DigiDr, serve that route by rendering `myth-busters.html` with the same doctor context as the profile. The homepage only needs the invitation stylesheet.
-4. For the floating “Try Myth Busters” link, use the homepage’s `.myths-launcher` anchor inside `#chatbot-mount`. The cardiology chatbot moves the optional `[data-chatbot-companion]` element directly before its launcher. This keeps the two controls aligned as the chat button changes size.
+3. Link the homepage invitation before FAQ and the footer quick links to `myth-busters.html` in the static demo or `/{{slug}}/myth-busters` in the backend template. On DigiDr, serve that route by rendering `myth-busters.html` with the same doctor context as the profile.
+4. To add the bottom-left question card, copy the homepage’s `.myths-peek` aside, use the same destination as the invitation and load `script/heart-myths-invitation.js` with `defer`. The card uses `styles/heart-myths.css` and rises from the bottom edge when the visitor scrolls past `.hero-section`, accounting for the sticky `.site-header`. Returning to the hero hides the card. Dismissing it lasts until the page is reloaded.
 
 Votes, discoveries and questions are browser-local and scoped to the profile key. The microsite integration uses the local player without the optional transport adapter.
+
+The two cardiology microsite pages set `myth-limit="4"` to show the first four topics in catalogue order. Omitting this attribute shows the full catalogue.
+
+The cardiology microsite pages set `preview-vote-base="107"` on the player. Each topic displays that starting count plus the visitor’s local vote. Preview ranks still use votes cast on the device. Connecting a transport displays its reported totals directly.
 
 ## Current format: Top / Mine and the left invitation
 

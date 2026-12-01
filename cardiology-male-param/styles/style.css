@@ -567,8 +567,8 @@ p, li, span, a, button, label {
 .booking-modal-close:hover { color: var(--text); }
 
 .booking-modal-tabs {
-  --tab-fill: #eee3e5;
-  --tab-line: #d1b9c0;
+  --tab-fill: color-mix(in srgb, var(--brand) 12%, var(--brand-light));
+  --tab-line: var(--brand);
   position: relative;
   isolation: isolate;
   display: flex;
@@ -580,9 +580,13 @@ p, li, span, a, button, label {
   position: relative;
   background: none; border: none; padding: 10px 20px;
   font-family: inherit; font-size:calc((16px) * var(--type-scale, .95)); font-weight: 600; color: var(--muted); cursor: pointer;
-  border-bottom: 3px solid transparent; margin-bottom: -2px;
+  border-radius: 9px 9px 0 0;
+  border-bottom: 4px solid transparent; margin-bottom: -2px;
 }
-.booking-tab.is-active { color: var(--brand-dark); border-bottom-color: var(--brand-dark); }
+.booking-tab.is-active {
+  background: var(--tab-fill); color: var(--brand-dark);
+  border-bottom-color: var(--tab-line); font-weight: 750;
+}
 
 /* Online-consultation info icon + tooltip (hover on desktop, focus, tap on touch) */
 .booking-tab-info {
@@ -1156,8 +1160,8 @@ footer .footer-disclaimer :is(p, a, li, span, strong, em, small) {
 .hero-section .social i{color:var(--brand)}
 .hero-section .social.is-disabled i{opacity:.5}
 .hero-layout{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.25fr) minmax(0,.62fr);gap:18px;align-items:stretch;padding-top:0;padding-bottom:24px}
-.hero-visual{min-width:0;display:flex;flex-direction:column;align-self:start;gap:12px;position:relative}
-.portrait-frame{position:relative;aspect-ratio:4/5;width:100%;margin:0;background:#eee4e2;border:6px solid #fff;border-radius:28px 88px 28px 88px;overflow:hidden;box-shadow:var(--shadow-card)}
+.hero-visual{min-width:0;display:flex;flex-direction:column;gap:12px;position:relative}
+.portrait-frame{position:relative;flex-grow:1;aspect-ratio:4/5;width:100%;margin:0;background:#eee4e2;border:6px solid #fff;border-radius:28px 88px 28px 88px;overflow:hidden;box-shadow:var(--shadow-card)}
 .portrait-frame img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
 
 .hero-content{display:flex;flex-direction:column;justify-content:center;gap:20px;min-width:0;padding:28px;background:radial-gradient(ellipse at 95% 38%,#b7738226,transparent 48%),linear-gradient(145deg,var(--brand),var(--brand-dark) 72%);border-radius:var(--radius-xl);box-shadow:inset 0 1px 0 #f5c9d229,0 8px 24px #3e17201f;position:relative;isolation:isolate}
@@ -1223,7 +1227,6 @@ footer .footer-disclaimer :is(p, a, li, span, strong, em, small) {
 .about-heading{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:36px;border-bottom:1px solid var(--border);padding-bottom:22px}
 .about-heading .section-kicker{margin:0;flex:none}.about-title{max-width:26ch;margin:0;text-align:right}
 .about-section .about-lede{font-family:var(--font-heading);font-size:calc((27px) * var(--type-scale, .95));font-weight:500;line-height:1.45;max-width:23ch;text-align:left;padding:8px 20px 8px 0;margin:0;color:var(--brand)}
-.about-section .about-lede::after{content:"";display:block;width:180px;height:56px;max-width:100%;margin-top:22px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%2256%22%20viewBox%3D%220%200%20180%2056%22%3E%3Cpath%20d%3D%22M2%2028h36c5%200%205-5%2010-5s5%205%2010%205h17l6%206%209-25%2011%2042%2010-23h21c6%200%207-8%2014-8s8%208%2014%208h18%22%20fill%3D%22none%22%20stroke%3D%22%23a44559%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") left center/contain no-repeat}
 .about-content{border-left:1px solid var(--border);padding-left:36px}
 .about-content p{font-size:calc((18px) * var(--type-scale, .95));line-height:1.6;max-width:75ch}
 .read-more-btn{color:var(--accent)}
@@ -1304,7 +1307,6 @@ footer .footer-disclaimer :is(p, a, li, span, strong, em, small) {
 .booking-submit-btn{background:var(--accent);color:white}
 .booking-submit-btn:hover{background:var(--accent-dark)}
 .booking-modal-header{background:#faf3f2}
-.booking-tab.is-active{background:var(--tab-fill);color:#4d353c;border-color:var(--tab-line)}
 @media (prefers-reduced-motion: no-preference) {
   .booking-modal-tabs.is-positioned::before {
     content: "";
@@ -1317,7 +1319,8 @@ footer .footer-disclaimer :is(p, a, li, span, strong, em, small) {
     height: var(--tab-height);
     transform: translateX(var(--tab-left));
     background: var(--tab-fill);
-    border-bottom: 3px solid var(--tab-line);
+    border-radius: 9px 9px 0 0;
+    border-bottom: 4px solid var(--tab-line);
     transition: transform 200ms ease-out, width 200ms ease-out;
   }
   .booking-modal-tabs.is-positioned .booking-tab.is-active {
@@ -1388,7 +1391,6 @@ footer .footer-disclaimer :is(p, a, li, span, strong, em, small) {
 .about-heading .section-kicker{margin-bottom:24px;background:#6b2431;border-color:#aa7e88;color:#fff}
 .about-title{text-align:left;color:#fff;max-width:18ch}
 .about-section .about-lede{padding:0;max-width:26ch;font-family:var(--font-heading);font-size:calc((24px) * var(--type-scale, .95));font-weight:400;line-height:1.5;color:#f4dce2;margin:0}
-.about-section .about-lede::after{margin-top:20px;filter:brightness(2);height:40px;width:140px}
 .about-content{display:flex;align-items:center;background:#fff;border:1px solid var(--border-light);border-left:0;border-radius:0 28px 28px 0;padding:38px}
 .about-content .read-more-wrap{width:100%;min-width:0}
 .about-content p{line-height:1.75}

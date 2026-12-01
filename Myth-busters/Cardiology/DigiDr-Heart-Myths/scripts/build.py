@@ -38,6 +38,7 @@ if sites:
     for site in sites:
         target = site / 'script/digidr-heart-myths.js'
         target.write_bytes(bundle.encode('utf-8'))
+        (site / 'script/heart-myths-invitation.js').write_bytes((ROOT / 'src/heart-myths-invitation.js').read_bytes())
         (site / 'styles/heart-myths.css').write_bytes((ROOT / 'src/microsite-page.css').read_bytes())
         print(target)
     raise SystemExit(0)
@@ -65,6 +66,7 @@ embed = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name
 (DIST/'embed-example.html').write_text(embed.replace('./digidr-heart-myths.js','./'+bundle_name))
 (DIST/'backend-adapter.js').write_text((ROOT/'src/backend-adapter.js').read_text(encoding='utf-8'))
 with zipfile.ZipFile(DIST/'DigiDr-Cardiologist-Myth-Busters-Left-Panel-Source.zip','w',zipfile.ZIP_DEFLATED) as z:
+    z.write(ROOT/'src/heart-myths-invitation.js', 'DigiDr-Heart-Myths/src/heart-myths-invitation.js')
     for name in ['README.md','src/microsite.css','src/microsite-page.css','src/widget.js','src/widget.css','src/refinement.css','src/collections.css','src/art.js','src/myths.json','src/scene-copy.json','src/backend-adapter.js','scripts/build.py','qa/cardio-top-mine.cjs','qa/cardio-fixture.cjs','qa/static-dom.cjs','qa/domparse.py','qa/cardio-top-mine-results.json','assets/GeneralSans-Semibold.woff2','assets/Inter-Variable.woff2','assets/Inter-LICENSE.txt','dist/index.html','dist/'+bundle_name,'dist/digidr-heart-myths.js','dist/DigiDr-Cardiologist-Myth-Busters-Left-Panel.html','dist/embed-example.html','dist/backend-adapter.js']:
         z.write(ROOT/name,'DigiDr-Heart-Myths/'+name)
 (DIST/'DigiDr-Heart-Myths-Source.zip').write_bytes((DIST/'DigiDr-Cardiologist-Myth-Busters-Left-Panel-Source.zip').read_bytes())
