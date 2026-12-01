@@ -13,8 +13,7 @@
   const canonical = document.querySelector('link[rel="canonical"]')?.href;
   const title = document.querySelector('.hero-identity h1')?.textContent.trim() || document.title;
   let sharing = false;
-  function validateContactLink(selector, pattern, unavailableLabel) {
-    const link = document.querySelector(selector);
+  function validateContactLink(link, pattern, unavailableLabel) {
     if (!link || pattern.test(link.getAttribute('href') || '')) return;
     link.removeAttribute('href');
     link.removeAttribute('data-ga-event');
@@ -26,8 +25,15 @@
     if (tooltip) tooltip.textContent = tooltip.dataset.disabledLabel;
     else link.title = unavailableLabel;
   }
-  validateContactLink('[data-profile-call]', /^tel:\+[1-9]\d{5,14}$/, 'Call not enabled');
-  validateContactLink('[data-profile-whatsapp]', /^https:\/\/wa\.me\/91\d{10}$/, 'WhatsApp not enabled');
+  const call = document.querySelector('[data-profile-call]');
+  if (call?.hasAttribute('data-call-code')) {
+    const { callCode, callPhone } = call.dataset;
+    if (/^[1-9]\d{0,2}$/.test(callCode) && /^\d+$/.test(callPhone)) {
+      call.setAttribute('href', 'tel:+' + callCode + callPhone);
+    }
+  }
+  validateContactLink(call, /^tel:\+[1-9]\d{5,14}$/, 'Call not enabled');
+  validateContactLink(document.querySelector('[data-profile-whatsapp]'), /^https:\/\/wa\.me\/91\d{10}$/, 'WhatsApp not enabled');
   buttons.forEach(button => {
   const url = publicUrl(button.dataset.profileUrl) || publicUrl(canonical) || publicUrl(location.href.split(/[?#]/)[0]);
   const scope = button.closest('[data-share-scope]');
