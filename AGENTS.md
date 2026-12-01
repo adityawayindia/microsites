@@ -1174,8 +1174,9 @@ apply:
 | 5 | Social Media widget | "From My Social Media" Facebook-posts carousel, straight after Services; hidden entirely when there are no posts (optional section) | §30, §30.1, A.4 |
 | 6–7 | Static specialty sections | Care Philosophy followed by Consultation Journey by default. Keep both, replace either, or replace both with one or more specialty-specific sections. | §39 (choice and design), §7/A.5 and §8/A.6 (defaults) |
 | 8 | Contact | Dedicated address/phone/email card (mandatory section) | §18.1, §35, A.7 |
+| 8a | Research & Articles | Optional publication cards after Contact, with conditional Research shortcuts | [A.7a](#a7a-research-and-articles) |
 | 9 | Practice Gallery | Grid + lightbox, equal-size images with centered incomplete rows | §10, §23, A.8 |
-| 10 | FAQ | Heading above a single vertical stack of at least 5 specialty-specific accordion cards, straight after the Gallery (`#faq`) | §39, A.9 |
+| 10 | FAQ | Single-column accordion after Gallery (`#faq`). Source demos use specialty FAQs. Parameterized sites show the doctor’s complete pairs when supplied. | §39, A.9 |
 | 11 | Booking Modal | Popup form: date/time, file upload, phone input, consent | §11, §25, §37, A.10 |
 | 12 | Footer | Branding, social links, quick/legal links, visitor badge, copyright | §12, §36, §44, A.11 |
 
@@ -2366,7 +2367,7 @@ The chatbot follows §13 with these additions:
 
 ## 39. Care Philosophy, Consultation Journey & FAQ: Static Sections and Default Designs
 
-**FAQ content source (mandatory for new microsites and FAQ content edits).** Read
+**FAQ content for standalone source demos.** Read
 `DigiDr_FAQ_6_Sets_22_Specialities.pdf` from this workspace before writing FAQs.
 Identify the doctor's specialty and take both questions and their corresponding
 answers from that specialty's section in the PDF. Do not invent replacement FAQs,
@@ -2374,8 +2375,7 @@ use generic appointment FAQs, or copy FAQs from an unrelated specialty when the
 PDF covers the required specialty. Use six question-and-answer pairs; the PDF permits
 one complete set or reshuffling pairs across its six sets. Preserve an existing
 valid selection. For a new numbered draft without an assigned selection, use its
-matching set number (1–6). Keep source and `-param` FAQ content identical; do not
-replace it with generic appointment FAQs during parameterization. General Medicine
+matching set number (1–6). General Medicine
 and General Physician map to General Medicine / Family Physician; Pediatrician to
 Paediatrics; Orthopedics to Orthopaedics; Dentist to Dentistry; Intensivist to Critical
 Care; Urologist to Urology; Plastic Surgery to Plastic and Cosmetic Surgery.
@@ -2385,9 +2385,11 @@ specialty's set. Run `node scripts/audit-faqs.cjs` (requires Poppler `pdftotext`
 check local FAQ content; results are saved in `faq-audit.json`. This content audit
 also flags commented-out sections, but does not verify rendered accordion behavior.
 
+**Doctor FAQs in parameterized sites.** Gate the entire section with `{{#hasdoctorfaq}}` and render one accordion item per complete `{{#doctorfaq}}` record, in backend order. Display `{{faqquestion}}` and `{{faqanswer}}` as escaped plain text. A single complete pair is sufficient. When the flag is false or missing, or there are zero complete pairs, omit the section and any links to it. The source demo’s FAQs are for that demo only. See the [template and accordion initializer](parameterization.md#5e-doctor-faqs).
+
 **Section order.** Place the static specialty sections after Social Media (after Services when
 Social Media is absent) and before Contact. The FAQ (`#faq`) comes straight after the Gallery
-and gets a nav link (§21).
+and any FAQ navigation link targets that section when it is present (§21).
 
 **Required FAQ layout for every source and `-param` microsite, including custom designs.**
 Place the section kicker, heading and subtitle together at the top, left-aligned with the cards
@@ -2435,13 +2437,11 @@ Kickers stay generic (no doctor names or "20+ years" claims).
   and a one-sentence description. The steps are: 1) Appointment Booking, 2) a diagnostic or
   evaluation step, 3) a personalised treatment plan, 4) recovery and follow-up.
 - **FAQ**: `section.faq-section#faq`. A header with an h2 ("Frequently Asked Questions") and a
-  one-line subtitle, then an accordion (`.faq-list`) of at least **five** questions
+  one-line subtitle, then an accordion (`.faq-list`) of at least **five** questions in a source demo or one or more complete doctor FAQs in a rendered template
   (`.faq-item`). Each item has a button (`.faq-question`: question text plus a chevron icon,
   `aria-expanded` set) and a collapsible answer (`.faq-answer` > `.faq-answer-inner` > `p`). The
   first item is open by default (`is-active`). Opening an item closes the others and rotates the
-  chevron, and it works with Enter/Space. Use the shared "FAQ accordion" block in Appendix A.13
-  unchanged. Write questions and answers specific to the doctor's specialty (conditions treated,
-  referral, what to bring, online vs clinic visit); never leave another specialty's wording.
+  chevron, and it works with Enter/Space. Use Appendix A.13 for the static demo and the [doctor FAQ initializer](parameterization.md#5e-doctor-faqs) for the parameterized accordion.
 
 ---
 
@@ -2449,7 +2449,7 @@ Kickers stay generic (no doctor names or "20+ years" claims).
 
 Clarity follows §27. GA4 is added on top of it.
 
-**Setup (every page: `index.html`, `privacy-policy.html`, `terms-of-service.html`):**
+**Setup for every page, including Myth Busters when present**
 - Add the GA4 `gtag.js` snippet in `<head>` once per page, with the microsite's own Measurement
   ID. Never leave `G-XXXXXXXXXX` in a finished microsite.
 - Add `script/analytics.js` (Appendix A.14, verbatim) and load it
@@ -2473,6 +2473,8 @@ a `data-ga-label` where several elements share an event):
 | Rail Share | `profile_share_click` |
 | Rail Call, when enabled | `phone_number_click` |
 | Rail WhatsApp, when enabled | `whatsapp_contact_click` |
+| Home-page Myth Busters invitation link | `myth_busters_card_click` with label `Floating invitation` or `In-page invitation` |
+| Evidence link inside a revealed myth | `myth_busters_source_click` with the curated myth ID as its label |
 | Contact email link | `email_click` |
 | Booking tab: Clinic Visit | `clinic_visit_tab_click` |
 | Booking tab: Online Consultation | `online_consult_tab_click` |
@@ -2491,6 +2493,8 @@ a `data-ga-label` where several elements share an event):
 | `consent_agreed` / `consent_dismissed` | the panel closes via I Agree / any other way | `method` (`agree_button`, `close_button`, `backdrop`, `escape_key`), `scrolled_to_bottom` |
 | `report_uploaded` | a valid report file is chosen | none |
 | `booking_submitted` | the booking form is submitted successfully | `appointment_type` |
+
+On the Myth Busters page, the normal GA4 configuration records the page view. The helper in [Appendix A.14](#a14-scriptanalyticsjs-40) listens on the `.myths-page` wrapper for the widget’s completed actions. It sends `myth_busters_navigate` with the curated `myth_id` and one-based `myth_position`, `myth_busters_reveal` with `myth_id`, and `myth_busters_vote` with `myth_id` and `vote_state` (`added` or `removed`). A successful question save sends `myth_busters_submission` with only the delivery `mode` (`local` or `live`). Set the evidence link’s tracking attributes inside the widget and the invitation attributes on the home-page CTA itself. This keeps dismissals and header or footer navigation distinct from invitation clicks.
 
 **Rules:** one event per action (no double-firing); disabled social icons (no link) never fire an
 event or navigate; no event may carry patient-entered data (name, phone, email, symptoms, file
@@ -3068,7 +3072,16 @@ Insert this group once in A.2. On a source site, set `data-profile-url` to the p
 </div>
 ```
 
-When the practice has WhatsApp, use an anchor for the third action. Give it the same classes, glyph and compact label as the span, and set its desktop label to **WhatsApp**. Use the hero WhatsApp icon’s direct-chat `href`, `data-profile-whatsapp`, `target="_blank"`, `rel="noopener noreferrer"`, `aria-label="Message the practice on WhatsApp"` and `data-ga-event="whatsapp_contact_click"`. The anchor’s native link semantics handle focus and activation. The template version of this anchor is in [parameterization.md §5c](parameterization.md#5c-profile-quick-action-rail).
+For a source profile with WhatsApp enabled, replace the third control above with this anchor. Copy the exact direct-chat destination from that doctor's WhatsApp social icon. Call resolves separately from the profile's `[data-contact-phone]` link. The complete backend-bound group is in [parameterization.md §5c](parameterization.md#5c-profile-quick-action-rail).
+
+```html
+<a class="share-action whatsapp-share" data-profile-whatsapp
+   href="https://wa.me/91[whatsapp-number]" target="_blank" rel="noopener noreferrer"
+   aria-label="Message the practice on WhatsApp" data-ga-event="whatsapp_contact_click">
+  <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+  <span class="share-label">WhatsApp</span><span class="compact-label">WhatsApp</span>
+</a>
+```
 
 Add these rules to `styles/style.css`. Set `--rail-call-fill` and `--rail-call-ink` to the specialty's light tint and contrasting brand ink when needed. Keep the header above ordinary page content and its dropdown usable above the strip. The modal backdrop and dialog must cover the rail.
 
@@ -3202,7 +3215,7 @@ Save the following as `script/profile-share.js`. Load it once at the end of the 
   }
 
   // Template inputs are separate so a missing country code cannot yield a plausible dial link.
-  let phone = document.querySelector('[data-contact-phone]')?.getAttribute('href') || '';
+  let phone = call?.getAttribute('href') || document.querySelector('[data-contact-phone]')?.getAttribute('href') || '';
   if (call && call.hasAttribute('data-call-code')) {
     const { callCode, callPhone } = call.dataset;
     phone = /^[1-9]\d{0,2}$/.test(callCode) && /^\d+$/.test(callPhone)
@@ -4336,6 +4349,120 @@ or darken these two fills to `--accent-dark`.
 
 `.contact-cta-btn` uses the §15 primary CTA size (`14px 30px`, 18px). The contact cleanup in A.13
 keeps both rows visible. A missing phone displays `Phone number: NA` and a missing email displays `Email: NA`.
+
+### A.7a Research and articles
+
+Place this optional section after Contact on the home page. Use **Research** as the header and footer link label. The example below uses one cardiology publication to show the markup. Use the doctor’s own publication records in their supplied order. Omit an unavailable metadata field with its label. A titled publication can appear without a link. With zero titled publications, omit the section and its navigation links.
+
+```html
+<section class="research-section" id="research-papers" aria-labelledby="research-title">
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-kicker">Publications</span>
+      <h2 id="research-title">Research &amp; Articles</h2>
+    </div>
+    <ol class="research-list" role="list">
+      <li class="research-item">
+        <article class="research-card">
+          <i class="research-marker fa-solid fa-book-open" aria-hidden="true"></i>
+          <div class="research-content">
+            <div class="research-meta">
+              <span class="research-year"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <span data-paper-value>2022</span></span>
+              <p><strong>Journal:</strong> <span data-paper-value>European Heart Journal – Case Reports</span></p>
+            </div>
+            <h3>A Case Report of Pseudoaneurysm of Coronary Artery Within a Month of Percutaneous Coronary Intervention</h3>
+            <div class="research-card-bottom">
+              <p><strong>Co-author:</strong> <span data-paper-value>Raghav Sharma</span></p>
+              <a class="research-link" href="https://pubmed.ncbi.nlm.nih.gov/35528126/" target="_blank" rel="noopener noreferrer"
+                 aria-label="View A Case Report of Pseudoaneurysm of Coronary Artery Within a Month of Percutaneous Coronary Intervention (opens in a new tab)"
+                 data-ga-event="research_publication_click" data-ga-label="A Case Report of Pseudoaneurysm of Coronary Artery Within a Month of Percutaneous Coronary Intervention">View <i class="fa-solid fa-book-open" aria-hidden="true"></i></a>
+            </div>
+          </div>
+        </article>
+      </li>
+    </ol>
+  </div>
+</section>
+```
+
+Use `href="#research-papers"` on the home page and `href="index.html#research-papers"` from another static page. Apply the site’s existing sticky-header scroll offset to this anchor, including the mobile contact strip where present. Use the existing `nav_link_click` or `footer_nav_link_click` event for these shortcuts and the shared delegated listener for the publication link.
+
+Add these rules to the site stylesheet. The example inherits the host’s typefaces, surfaces, shadows and radii. For a faded research image, optionally set `--research-bg-image` on the section to a licensed or generated image appropriate to that specialty. The tinted background also works on its own.
+
+```css
+.research-section {
+  padding-block: 32px;
+  background-color: var(--bg-2);
+  background-image: linear-gradient(color-mix(in srgb, var(--bg) 84%, transparent),
+                                    color-mix(in srgb, var(--bg) 92%, transparent)),
+                    var(--research-bg-image, none);
+  background-position: center;
+  background-size: cover;
+}
+.research-section .section-heading { margin-bottom: 24px; }
+.research-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.research-item { display: grid; grid-column: span 2; min-width: 0; }
+.research-item:last-child:nth-child(odd) { grid-column: 2 / span 2; }
+.research-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 16px;
+  padding: 20px 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+  font-family: var(--font-body);
+}
+.research-marker {
+  display: grid; place-items: center; align-self: start;
+  width: 44px; height: 44px;
+  background: var(--brand-light); color: var(--brand-dark);
+  border-radius: var(--radius-md);
+}
+.research-content { display: flex; flex-direction: column; min-width: 0; gap: 10px; }
+.research-meta, .research-card-bottom {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px;
+}
+.research-card p { min-width: 0; margin: 0; color: var(--muted); overflow-wrap: anywhere; }
+.research-year {
+  padding: 3px 10px; border-radius: var(--radius-pill);
+  background: var(--brand-light); color: var(--brand-dark); font-weight: 600;
+}
+.research-card h3 {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+  margin: 0; color: var(--brand-dark); font: 700 22px/1.35 var(--font-heading);
+  overflow-wrap: anywhere;
+}
+.research-card-bottom { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--border-light); }
+.research-link {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-left: auto;
+  color: var(--link, #165788); font-weight: 600;
+}
+.research-link, .research-link:hover { text-decoration: none; }
+.research-link i { flex: none; color: inherit; }
+.research-link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (max-width: 1100px) {
+  .research-list { grid-template-columns: minmax(0, 1fr); }
+  .research-item, .research-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .research-list { gap: 14px; }
+  .research-card { grid-template-columns: minmax(0, 1fr); padding: 18px; }
+  .research-marker { display: none; }
+  .research-card h3 { font-size: 20px; }
+}
+```
+
+Use [parameterization.md §5d](parameterization.md#5d-research-and-articles) for rendered data and conditional navigation. Run the [research checks](verification.md#research-and-articles) on the source and rendered template.
 
 ### A.8 Practice Gallery and lightbox
 
@@ -5862,7 +5989,7 @@ window.trackEvent = function trackEvent(eventName, params) {
 };
 
 document.addEventListener("click", (event) => {
-  const el = event.target.closest("[data-ga-event]");
+  const el = event.composedPath().find(node => node instanceof Element && node.hasAttribute("data-ga-event"));
   if (!el) return;
 
   window.trackEvent(el.getAttribute("data-ga-event"), {
@@ -5872,6 +5999,22 @@ document.addEventListener("click", (event) => {
       el.textContent.trim().slice(0, 60),
   });
 });
+
+const mythPage = document.querySelector(".myths-page");
+if (mythPage) {
+  mythPage.addEventListener("digidr:navigate", ({ detail }) => {
+    window.trackEvent("myth_busters_navigate", { myth_id: detail.id, myth_position: detail.index + 1 });
+  });
+  mythPage.addEventListener("digidr:reveal", ({ detail }) => {
+    window.trackEvent("myth_busters_reveal", { myth_id: detail.id });
+  });
+  mythPage.addEventListener("digidr:vote", ({ detail }) => {
+    window.trackEvent("myth_busters_vote", { myth_id: detail.id, vote_state: detail.voted ? "added" : "removed" });
+  });
+  mythPage.addEventListener("digidr:submission", ({ detail }) => {
+    window.trackEvent("myth_busters_submission", { mode: detail.mode });
+  });
+}
 ```
 
 ### A.15 `robots.txt`, `sitemap.xml`, `llms.txt` (§29)

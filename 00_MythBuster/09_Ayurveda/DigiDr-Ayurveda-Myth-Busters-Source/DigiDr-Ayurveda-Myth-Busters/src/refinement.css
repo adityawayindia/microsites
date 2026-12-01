@@ -1,0 +1,124 @@
+/* Shared DigiDr identity, persistent illustration and answer pane. */
+.widget{padding:38px 32px 24px;max-width:1512px}
+.main-layout{grid-template-columns:minmax(0,.74fr) minmax(0,1.26fr);gap:40px;align-items:start}
+.intro{container-type:inline-size;padding:10px 0 0}
+.intro>.eyebrow{font-size:12px;letter-spacing:.14em;margin-bottom:30px;color:#5c7196}
+.identity{gap:15px;align-items:center;margin:0 0 39px;position:relative}
+.logo-tile{width:96px;height:111px;border-radius:29px;transform:none;background:#ffda49;box-shadow:0 6px 0 #e8bd2c;overflow:hidden;position:relative}
+.logo-tile svg{width:90px;height:101px;transform:none;overflow:hidden}
+.wordmark{font-family:"DigiDr Display",Arial,sans-serif;font-weight:900;font-size:clamp(42px,16.7cqi,86px);font-optical-sizing:auto;font-variation-settings:"opsz" 32;letter-spacing:-.025em;line-height:.94;display:block;text-align:left;padding:0;position:relative;flex-shrink:0;overflow:visible}
+.wordmark .myth-word{display:block;color:#2454ff;margin:0;line-height:.93}
+.wordmark .busters{display:inline-flex;line-height:1.13;color:#101b31}
+.busters:after{height:15px;bottom:0;left:-5px;right:-8px;background:#ffda49;transform:rotate(-.8deg)}
+.wordmark-check{position:absolute;right:10px;top:4px;display:grid;place-items:center;border:2.5px solid #2454ff;background:#eef3ff;border-radius:12px;width:44px;height:34px;transform:rotate(-6deg)}
+.wordmark-check svg{width:25px;height:25px;stroke-width:3}
+.intro h1{font-family:"DigiDr Display",Arial,sans-serif;font-weight:850;letter-spacing:-.04em;line-height:1.08;font-size:clamp(41px,13cqi,69px);margin-bottom:25px;font-variation-settings:"opsz" 32}
+.intro h1 span{display:block}
+.intro-description{font-size:clamp(17px,4.15cqi,22px);line-height:1.75;letter-spacing:-.025em;max-width:none}
+.mini-instruction{display:none}
+.journey{margin-top:32px;max-width:420px;background:#fafbff;padding:18px 20px;border-radius:20px}
+.journey-caption{font-size:12px;line-height:1.6}
+.intro-tools{gap:10px 15px;margin-top:17px}
+.intro-tools .text-button{font-size:13px}
+.intro-tools .tool-divider{display:none}
+.deck{min-width:0;container-type:inline-size}
+.deck-heading{margin-bottom:15px}
+.deck-heading .eyebrow{font-size:12px;letter-spacing:.1em;color:#607596}
+.myth-card{min-height:0;padding:24px 24px 23px;border-radius:27px;background:#fff;border-color:#d6e0f4;overflow:hidden;box-shadow:0 10px 30px #254d9e06}
+.card-top{margin-bottom:22px;gap:15px}
+.position-box{min-width:38px}
+.position-box span{font-size:11px}
+.big-number{font-size:28px}
+.topic-info{padding-left:15px}
+.topic{font-size:12px;letter-spacing:.06em}
+.read-status{font-size:12px}
+.vote{min-height:45px;font-size:14px;padding:10px 12px;border-radius:14px}
+.vote svg{width:21px;height:21px}
+.card-face,.card-is-fact .card-face{display:block;min-height:0}
+.claim-label{font-size:12px;letter-spacing:.15em;margin-bottom:11px}
+.question{font-family:"DigiDr Display",Arial,sans-serif;font-weight:750;font-variation-settings:"opsz" 32;letter-spacing:-.025em;font-size:clamp(27px,4.2cqi,36px);line-height:1.19;min-height:0;text-wrap:pretty}
+.myth-heading{margin-bottom:25px;min-height:107px}
+.discovery-stage{display:grid;grid-template-columns:minmax(165px,.76fr) minmax(0,1.24fr);gap:17px;align-items:stretch}
+.visual-side{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-width:0;border:1px solid #e0e7f8;border-radius:20px;background:#f5f7ff;padding:24px 8px 18px;position:relative;align-self:stretch}
+.illustration{display:block;position:relative;aspect-ratio:1;width:100%;height:auto;min-height:0;max-width:270px;background:transparent;border:0;border-radius:0;padding:0;margin:0;overflow:visible;flex:0 0 auto}
+.illustration>.ayurveda-art{display:block;width:100%;height:100%;max-height:none;object-fit:contain}
+.illustration:after{display:none}
+.visual-side figcaption{font-size:13px;line-height:1.6;color:#607596;display:flex;gap:6px;align-items:center;justify-content:center;margin-top:10px;text-align:center}
+.visual-side figcaption svg{width:16px;height:16px;color:#2454ff;flex-shrink:0}
+.answer-panel{min-width:0;min-height:365px;border:1px dashed #d4dff3;border-radius:20px;background:#fcfdff;position:relative;padding:23px 23px 21px;display:flex;flex-direction:column;justify-content:center;overflow:visible}
+.answer-inner{width:100%;min-width:0}
+.answer-prompt{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:317px}
+.reveal-emblem{display:grid;place-items:center;width:43px;height:43px;background:#fff0a7;color:#2454ff;border-radius:14px;margin-bottom:17px;transform:rotate(-6deg)}
+.reveal-emblem svg{width:25px;height:25px;stroke-width:1.8}
+.answer-eyebrow{font-size:11px;letter-spacing:.12em;font-weight:750;color:#657da4;margin-bottom:9px}
+.teaser-title{font-family:"DigiDr Display",Arial,sans-serif;font-weight:700;font-size:clamp(23px,3.5cqi,30px);line-height:1.22;letter-spacing:-.025em;color:#17243b;max-width:100%;margin-bottom:15px}
+.reveal-description{font-size:16px;line-height:1.6;color:#617594;margin-bottom:23px}
+.answer-prompt .primary{min-height:51px;font-size:15px;padding:12px 16px;gap:9px;max-width:100%;white-space:nowrap}
+.answer-prompt .sparkle-disc{width:25px;height:25px}
+.answer-note{font-size:12px;color:#627694;line-height:1.6;margin-top:16px}
+.answer-panel.is-revealed{border:1px solid #cfddf7;background:#f7faff;justify-content:flex-start}
+.card-is-fact .myth-card{background:#fff;border-color:#c9d8f4}
+.card-is-fact .question{color:#485b7b}
+.answer-revealed .fact-stamp{display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.075em;font-weight:800;background:#e4edff;color:#2454ff;border-radius:8px;padding:5px 8px;margin:0 0 13px;transform:rotate(-2deg)}
+.fact-stamp svg{width:17px;height:17px}
+.fact-title{font-family:"DigiDr Display",Arial,sans-serif;font-weight:760;font-variation-settings:"opsz" 32;font-size:clamp(24px,3.4cqi,29px);line-height:1.2;letter-spacing:-.025em;color:#143ba8;margin-bottom:14px}
+.fact-explanation{font-size:16px;line-height:1.65;color:#4f6383;margin:0 0 16px}
+.answer-details{border-top:1px solid #dbe5f7;border-bottom:1px solid #dbe5f7;padding:10px 0;margin:0 0 13px;font-size:14px;color:#4b638c}
+.answer-details summary{display:flex;gap:7px;align-items:center;cursor:pointer;font-size:13px;font-weight:650;list-style:none;line-height:1.5}
+.answer-details summary::-webkit-details-marker{display:none}
+.answer-details summary>svg{width:17px;height:17px;flex-shrink:0;color:#2454ff}
+.answer-details summary>span{font-size:19px;margin-left:auto;font-weight:400;line-height:1}
+.answer-details[open] summary>span{transform:rotate(45deg)}
+.answer-details>p{font-size:15px;line-height:1.6;margin:12px 0 3px}
+.source-row{font-size:12px;color:#627693;line-height:1.6;gap:5px;margin:0 0 19px;align-items:flex-start}
+.source-row a{font-size:12px;color:#204bdd;overflow-wrap:anywhere}
+.source-row>svg{margin-top:2px;flex-shrink:0;width:15px;height:15px}
+.answer-revealed .card-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:4px}
+.answer-revealed .primary{font-size:14px;min-height:46px;padding:11px 14px;gap:8px;border-radius:13px}
+.answer-revealed .primary svg{width:18px;height:18px}
+.answer-revealed .back-button{font-size:12px;color:#536b91;padding:7px 0;margin:0}
+.emergency-note{font-size:13px;line-height:1.55;margin:0 0 14px;padding:11px 12px}
+.deck-controls{padding-top:16px}
+.rail{padding-top:9px}
+.add-section{margin-top:35px;padding:24px 28px}
+.add-copy h2{font-family:"DigiDr Display",Arial,sans-serif;font-weight:750;font-size:clamp(24px,2.15cqi,32px);letter-spacing:-.04em}
+.add-copy p{font-size:16px}
+.burst-particle{background:var(--particle-color,#2454ff);position:absolute;width:8px;height:8px;border-radius:2px;z-index:12;pointer-events:none;transform-origin:center}
+.party-confetti{width:7px;height:13px;border-radius:2px}
+.party-star{width:17px;height:17px;border-radius:0;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 94%,50% 72%,21% 94%,32% 57%,2% 35%,39% 35%)}
+.party-ribbon{width:12px;height:22px;background:none;border:3px solid var(--particle-color);border-left:0;border-bottom:0;border-radius:0 9px 0 0}
+.tiny-confetti{width:6px;height:9px}
+[data-motion="on"] .reveal-emblem svg{animation:reveal-emblem-glow 4s ease-in-out infinite}
+@keyframes reveal-emblem-glow{0%,100%{transform:scale(1)}50%{transform:scale(1.11)}}
+@container myth-widget (max-width:1150px){.widget{padding:30px 25px 22px}.main-layout{grid-template-columns:minmax(0,.66fr) minmax(0,1.34fr);gap:27px}.identity{gap:12px;margin-bottom:31px}.logo-tile{width:74px;height:88px;border-radius:23px}.logo-tile svg{width:68px;height:81px}.wordmark{font-size:clamp(39px,16.3cqi,76px)}.wordmark-check{width:34px;height:28px;border-radius:10px;right:5px;top:1px}.wordmark-check svg{width:21px;height:21px}.intro h1{font-size:clamp(36px,12.8cqi,63px)}.intro-description{font-size:17px}.intro>.eyebrow{font-size:11px;margin-bottom:24px}.journey{padding:15px 16px;margin-top:27px}.journey-head{font-size:13px}.journey-caption{font-size:12px}.intro-tools{gap:8px 13px}.intro-tools .text-button{font-size:12px}.myth-card{padding:22px 20px}.discovery-stage{grid-template-columns:minmax(145px,.7fr) minmax(0,1.3fr);gap:14px}.answer-panel{padding:20px 17px;min-height:355px}.visual-side{padding:8px 5px 15px}.question{font-size:30px}.teaser-title{font-size:25px}.fact-title{font-size:26px}.answer-prompt .primary{font-size:14px;padding:11px 12px;gap:7px}.answer-note{font-size:12px}.answer-revealed .primary{font-size:14px}.visual-side figcaption{font-size:12px;gap:4px}.add-copy p{font-size:15px}}
+@container myth-widget (max-width:850px){.widget{padding:26px 23px 20px}.main-layout{grid-template-columns:1fr;gap:29px}.intro>.eyebrow{font-size:12px;margin-bottom:23px}.identity{gap:15px;margin-bottom:27px;width:max-content;max-width:100%}.logo-tile{width:83px;height:96px;border-radius:25px}.logo-tile svg{width:77px;height:87px}.wordmark{font-size:clamp(46px,10.5cqi,68px)}.wordmark-check{width:40px;height:32px;right:8px;top:1px}.intro h1{font-size:clamp(40px,8.5cqi,54px);margin-bottom:17px}.intro-description{font-size:18px;line-height:1.65;max-width:610px}.journey{border:0;background:none;padding:0;margin-top:21px;max-width:none}.journey-caption{display:none}.journey-bars{margin:8px 0 0}.intro-tools{margin-top:13px;gap:18px}.intro-tools .text-button{font-size:14px}.intro-tools [data-action=replay]{display:inline-flex}.myth-card{padding:24px}.myth-heading{min-height:0;margin-bottom:23px}.question{font-size:31px}.discovery-stage{grid-template-columns:minmax(175px,.76fr) minmax(0,1.24fr);gap:16px}.answer-panel{min-height:350px;padding:22px}.teaser-title{font-size:26px}.answer-prompt{min-height:295px}.fact-title{font-size:27px}.add-section{margin-top:30px}}
+@container myth-widget (max-width:530px){.widget{padding:24px 17px 20px}.intro>.eyebrow{font-size:11px;letter-spacing:.12em;margin-bottom:23px}.identity{gap:12px;margin-bottom:28px}.logo-tile{width:76px;height:88px;border-radius:24px}.logo-tile svg{width:70px;height:81px}.wordmark{font-size:clamp(42px,12.4cqi,60px)}.wordmark .myth-word{display:block;margin:0}.wordmark-check{width:33px;height:27px;border-radius:10px;right:5px;top:1px;border-width:2px}.wordmark-check svg{width:21px;height:21px}.busters:after{height:11px;bottom:-1px;left:-3px;right:-5px}.intro h1{font-size:clamp(38px,10.8cqi,47px);line-height:1.08;margin-bottom:16px}.intro h1 span{display:block}.intro-description{font-size:16px;line-height:1.65}.journey-head{font-size:14px}.intro-tools{gap:8px 16px;flex-wrap:wrap;margin-top:12px}.intro-tools .text-button{font-size:13px}.intro-tools [data-action=replay]{display:none}.main-layout{gap:26px}.deck-heading .eyebrow{font-size:11px;letter-spacing:.07em;max-width:180px}.browse{font-size:13px}.myth-card{padding:20px 18px;border-radius:24px}.card-top{gap:10px;margin-bottom:23px}.position-box{min-width:31px}.position-box span{font-size:10px}.topic-info{padding-left:11px}.topic{font-size:11px}.vote{padding:9px 11px;min-height:43px}.vote-word{display:none}.question{font-size:27px;line-height:1.2}.claim-label{font-size:12px}.myth-heading{margin-bottom:20px}.discovery-stage{grid-template-columns:1fr;gap:14px}.visual-side{flex-direction:row;justify-content:flex-start;gap:11px;padding:10px 17px;min-height:112px;border-radius:17px}.illustration{max-width:107px;width:107px;flex:0 0 107px;aspect-ratio:1}.visual-side figcaption{font-size:14px;line-height:1.6;text-align:left;justify-content:flex-start;margin:0;max-width:155px}.visual-side figcaption svg{width:19px;height:19px}.answer-panel{padding:23px 21px;min-height:0;border-radius:18px}.answer-prompt{min-height:0}.reveal-emblem{width:36px;height:36px;margin-bottom:15px;border-radius:11px}.reveal-emblem svg{width:23px;height:23px}.answer-eyebrow{font-size:11px}.teaser-title{font-size:25px;line-height:1.23;margin-bottom:13px}.reveal-description{font-size:16px;margin-bottom:19px}.answer-prompt .primary{font-size:15px;min-height:52px;width:100%;padding:12px 14px;gap:11px}.answer-note{font-size:12px;line-height:1.6;margin-top:14px}.fact-title{font-size:26px}.fact-explanation{font-size:16px}.answer-details summary{font-size:13px}.source-row,.source-row a{font-size:12px}.answer-revealed .card-actions{flex-direction:row;align-items:center;justify-content:flex-start}.card-is-fact .answer-revealed .card-actions .primary{width:auto;min-height:47px;font-size:14px}.card-is-fact .answer-revealed .card-actions .back-button{font-size:13px;margin:0}.deck-controls{padding-top:16px}.nav-control{font-size:13px}.rail button{font-size:12px}.swipe-hint{font-size:12px}.add-section{padding:21px 18px;margin-top:28px;gap:15px}.add-copy h2{font-size:25px}.add-copy .eyebrow{font-size:11px}.add-copy p{font-size:15px}.widget-footer{font-size:12px;line-height:1.6}}
+@media(prefers-reduced-motion:reduce){.reveal-emblem svg{animation:none!important}}
+/* V3: a true square, an expressive character and an explicit paused state. */
+.logo-tile{width:96px;height:96px;aspect-ratio:1;border-radius:25px;box-shadow:0 4px 0 #e6bd29;padding:0;cursor:pointer;isolation:isolate}
+.logo-tile>span{display:block;width:100%;height:100%}
+.logo-tile svg{width:100%;height:100%;overflow:hidden}
+.logo-tile:hover{background:#ffdf64}
+.logo-tile:active{box-shadow:0 2px 0 #e6bd29}
+.motion-status{margin:-14px 0 23px;padding:12px 14px;border:1px solid #efdc8c;border-radius:14px;background:#fff9df;color:#715d24;font-size:14px;line-height:1.5;display:flex;align-items:center;flex-wrap:wrap;gap:9px 13px}
+.motion-status button{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:8px 11px;border-radius:10px;background:#2454ff;color:white;font-size:13px;white-space:nowrap}
+.motion-status svg{width:16px;height:16px}
+.visual-side{padding-top:12px}
+.visual-side figcaption{font-size:14px;line-height:1.55;margin-top:2px}
+.visual-side figcaption svg{margin-right:2px}
+.answer-panel{border-style:solid;background:#fafcff}
+@container myth-widget (max-width:1150px){.logo-tile{width:74px;height:74px;border-radius:21px}.logo-tile svg{width:100%;height:100%}.visual-side{padding-top:9px}.visual-side figcaption{font-size:13px}}
+@container myth-widget (max-width:850px){.logo-tile{width:86px;height:86px;border-radius:24px}.logo-tile svg{width:100%;height:100%}}
+@container myth-widget (max-width:530px){.logo-tile{width:76px;height:76px;border-radius:22px}.logo-tile svg{width:100%;height:100%}.motion-status{margin-top:-9px}.visual-side{padding:9px 14px}.visual-side figcaption{font-size:14px;margin:0}.visual-side .illustration{width:113px;max-width:113px;flex-basis:113px}}
+/* V4: illustrations communicate the individual myth and react to the reveal. */
+.visual-side{padding:9px 9px 16px;overflow:hidden}
+.visual-side .illustration{max-width:300px;overflow:visible}
+.visual-side figcaption{display:flex;flex-direction:column;gap:7px;align-items:center;justify-content:flex-start;text-align:center;margin:0;padding:0 9px;width:100%;max-width:none}
+.scene-caption-title{font-size:16px;line-height:1.35;font-weight:750;letter-spacing:-.02em;color:#223857;display:block}
+.scene-caption-detail{font-size:14px;line-height:1.5;color:#627594;display:block}
+.scene-replay{margin-top:3px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13px;min-height:39px;padding:7px 11px;color:#2454ff;border:1px solid #d5dff3;border-radius:12px;background:#fff}
+.scene-replay:hover{background:#edf2ff;border-color:#9eb6ed}
+.scene-replay svg{width:16px;height:16px;margin:0}
+.myth-card,.answer-panel{overflow-anchor:none}
+@container myth-widget (max-width:1150px){.scene-caption-title{font-size:15px}.scene-caption-detail{font-size:13px}.visual-side figcaption{padding:0 5px}}
+@container myth-widget (max-width:530px){.visual-side{flex-direction:column;align-items:center;gap:0;padding:10px 14px 16px}.visual-side .illustration{width:100%;max-width:280px;flex:0 0 auto;margin:0 auto;aspect-ratio:1}.visual-side figcaption{flex-direction:column;max-width:none;text-align:center;align-items:center;gap:6px;padding:0 5px}.scene-caption-title{font-size:16px}.scene-caption-detail{font-size:14px}.scene-replay{min-height:42px}}

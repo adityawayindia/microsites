@@ -16,8 +16,8 @@ microsite and no other document is needed.
 > `{{#images}}` / `{{image}}` gallery mapping. Do not rewrite those dynamic image values.
 > This applies during Step 3; the original non-parameterized site's image paths stay unchanged.
 
-> **JavaScript scope: only three things change during a conversion.** The stat counter (§4),
-> the chatbot widget (§4a) and the booking/appointment code (§4b, §4c). Do not modify any
+> **JavaScript scope during conversion.** Apply the stat counter (§4),
+> chatbot widget (§4a), booking/appointment code (§4b, §4c) and doctor FAQ initializer (§5e). Do not modify any
 > other `script/*.js` code until the backend team's code is available for it (analytics,
 > banner and auto-open-modal, see §5).
 
@@ -111,7 +111,7 @@ Rules that apply to every conversion:
 
 ---
 
-## 1. Placeholder vocabulary (162 total)
+## 1. Placeholder vocabulary
 
 Syntax: `{{var}}` for values, `{{#flag}}…{{/flag}}` for sections that show or hide.
 
@@ -334,6 +334,8 @@ Appendix P.2.
 |---|---|
 | `{{#services}}` | `title`, `description` (no `icon`, see below) |
 | `{{#images}}` | `image` |
+| `{{#researchpaper}}` | `title`, `journal`, `year`, `coauthor`, `link`; gated by `hasresearchpaper` ([§5d](#5d-research-and-articles)) |
+| `{{#doctorfaq}}` | `faqquestion`, `faqanswer`, gated by `hasdoctorfaq` ([§5e](#5e-doctor-faqs)) |
 
 `title`, `description`, `rating`, `stars_html` and `profile_picture` are **loop
 fields only**. They never appear outside their loop.
@@ -420,14 +422,14 @@ but the scripts look for specific hooks. Template markup must keep them:
 | # | Topic | Decision |
 |---|---|---|
 | 1 | Doctor name outside the FAQ | Every hardcoded name becomes `Dr. {{full_name}}`. There is no surname placeholder. |
-| 2 | FAQ section | **Left exactly as it is** in the template, hardcoded names included. The real questions and answers will be provided later. |
+| 2 | FAQ section | Use only complete question and answer pairs supplied for the current doctor. Omit the section when none are available ([§5e](#5e-doctor-faqs)). |
 | 3 | Hero stat tiles | `{{practising_since}}`, `{{languages_count}}`, `{{consultation_modes_count}}` (§1). Older templates whose third tile is a hardcoded figure (e.g. 98%) keep it hardcoded. |
 | 4 | Stat counters | Every template gets the shared text-based counter (§4). |
 | 5 | Made-up social-media sections | A hand-written mock `<section id="social-media">` (static fake posts) is **commented out**, together with any nav or footer link to `#social-media`. The live Facebook-posts widget (an empty `#socialMediaTrack` that the JS fills from the DigiDr social-feed API, reading `<body data-slug>`) is a different thing and stays. |
 | 6 | Section kickers / small labels | Kept **as they are** (no placeholder exists). |
 | 7 | Facebook | Both flags kept: `hasFacebook` → `{{facebook}}` (profile), `hasFacebookPage` → `{{facebookpage}}` (page), each with its `no*` state. |
 | 8 | Extra specialty sections | A section unique to one template (e.g. a technology section) stays hardcoded there. Not added to other microsites. |
-| 9 | JavaScript | Only three JS changes are in scope: the stat counter (§4), `chatbot.js` (§4a) and the booking code in `index.js` (§4b). Analytics, banner and `auto-open-modal.js` wait for the backend team (§5). |
+| 9 | JavaScript | Use the stat counter (§4), `chatbot.js` (§4a), booking code (§4b) and the FAQ initializer (§5e). See §5 for analytics, banner and `auto-open-modal.js`. |
 | 10 | `chatbot.js` `BOT_ICON` | Hardcoded literal, **not** a placeholder: one shared URL for every template (§4a). |
 | 11 | Services `{{icon}}` | Dropped from the `{{#services}}` loop. One fixed Font Awesome icon per specialty, hardcoded in the template. Loop is `title` + `description` only. |
 
@@ -443,9 +445,11 @@ domain" comment in a converted template.
 
 **GA4 and social preview images.** These rules apply to unassigned `-param` templates outside
 `live microsites`. Include the following Google tag once in the `<head>` of `index.html`,
-`privacy-policy.html` and `terms-of-service.html`. Both the loader URL and the configuration
+`privacy-policy.html`, `terms-of-service.html` and `myth-busters.html` when present. Both the loader URL and the configuration
 call use the same backend measurement ID. If a template already initializes GA4 elsewhere,
 move that initialization into the head and preserve its event handlers.
+
+For templates with a guarded loader that reads `meta[name="ga-measurement-id"]`, bind that element’s `content` to `{{googleanalyticsid}}`. Keep the same loader on the home and Myth Busters pages. The home invitation links to `/{{slug}}/myth-busters` and carries `data-ga-event="myth_busters_card_click"` with its placement label. Use the shared P.3 helper on the destination page to track the widget’s events. No additional backend fields are required.
 
 ```html
 <!-- Google tag (gtag.js) -->
@@ -2897,34 +2901,261 @@ Convert the home-page rail from [AGENTS.md §3.3](AGENTS.md#33-profile-quick-act
 | Call | `code` and `phone`, separate digit strings | Dial `tel:+{{code}}{{phone}}` when both fields are valid. Supply the country calling code without `+` (e.g. `91`) and the national number without a prefix, spaces or punctuation. A missing part disables Call. |
 | WhatsApp | `hasWhatsapp`, `noWhatsapp`, `whatsapp` | Follow §5a and the hero social icon. Use `https://wa.me/91{{whatsapp}}` for a bare ten-digit Indian WhatsApp number. `noWhatsapp` is the inverse of `hasWhatsapp`. The practice can use different numbers for calls and chat. |
 
-In the [A.2a reference markup](AGENTS.md#a2a-quick-action-rail), set the Share URL as above. Use the following Call and WhatsApp controls inside the group. Keep the accessible names, compact labels, read-only copy field and live status. Load `<script src="{{path}}/script/profile-share.js"></script>` once after the rail. All placeholders belong in rendered HTML.
+Place this complete group inside the home page’s sticky header immediately after the navbar. Use the CSS and `script/profile-share.js` from [A.2a](AGENTS.md#a2a-quick-action-rail). The example in §3.1 already loads the script at the end of the page via `{{path}}/script/profile-share.js`.
 
 ```html
-<a class="share-action call-action" data-profile-call data-call-code="{{code}}" data-call-phone="{{phone}}"
-   aria-label="Call practice" data-ga-event="phone_number_click">
-  <i class="fa-solid fa-phone" aria-hidden="true"></i>
-  <span class="share-label">Call</span><span class="compact-label">Call</span>
-</a>
-{{#hasWhatsapp}}
-<a class="share-action whatsapp-share" data-profile-whatsapp href="https://wa.me/91{{whatsapp}}"
-   target="_blank" rel="noopener noreferrer" aria-label="Message the practice on WhatsApp"
-   data-ga-event="whatsapp_contact_click">
-  <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-  <span class="share-label">WhatsApp</span><span class="compact-label">WhatsApp</span>
-</a>
-{{/hasWhatsapp}}
-{{#noWhatsapp}}
-<span class="share-action whatsapp-share" role="link" tabindex="0" aria-disabled="true"
-      aria-label="WhatsApp not enabled">
-  <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-  <span class="share-label">Not Enabled</span><span class="compact-label">WhatsApp</span>
-</span>
-{{/noWhatsapp}}
+<div class="profile-side-rail" data-side-rail data-with-whatsapp data-share-scope
+     role="group" aria-label="Profile quick actions">
+  <button type="button" class="share-action" data-profile-share
+          data-profile-url="https://digidr.app/{{slug}}" aria-label="Share profile"
+          data-ga-event="profile_share_click">
+    <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
+    <span class="share-label">Share Profile</span><span class="compact-label">Share</span>
+  </button>
+  <a class="share-action call-action" data-profile-call data-call-code="{{code}}" data-call-phone="{{phone}}"
+     aria-label="Call practice" data-ga-event="phone_number_click">
+    <i class="fa-solid fa-phone" aria-hidden="true"></i>
+    <span class="share-label">Call</span><span class="compact-label">Call</span>
+  </a>
+  {{#hasWhatsapp}}
+  <a class="share-action whatsapp-share" data-profile-whatsapp href="https://wa.me/91{{whatsapp}}"
+     target="_blank" rel="noopener noreferrer" aria-label="Message the practice on WhatsApp"
+     data-ga-event="whatsapp_contact_click">
+    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+    <span class="share-label">WhatsApp</span><span class="compact-label">WhatsApp</span>
+  </a>
+  {{/hasWhatsapp}}
+  {{#noWhatsapp}}
+  <span class="share-action whatsapp-share" role="link" tabindex="0" aria-disabled="true"
+        aria-label="WhatsApp not enabled">
+    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+    <span class="share-label">Not Enabled</span><span class="compact-label">WhatsApp</span>
+  </span>
+  {{/noWhatsapp}}
+  <label data-profile-copy hidden>Copy profile link
+    <input type="text" aria-label="Profile link" readonly>
+  </label>
+  <span data-profile-share-status role="status" aria-live="polite"></span>
+</div>
 ```
+
+Derive `hasWhatsapp` and `noWhatsapp` once per doctor and reuse them for the rail and social icons. When WhatsApp is unconfigured, supply `hasWhatsapp: false` and `noWhatsapp: true` so the disabled control still occupies its place in the strip. Exactly one branch should render.
 
 The A.2a handler validates the two rendered Call fields independently before assigning the dial link. An existing template may render the `tel:` href directly if it checks both inputs. A false WhatsApp flag renders the disabled span even when an old number is present. A true flag with a missing or malformed number also yields an inert control after validation. Neither disabled action carries a destination or click event. Keep other actions usable.
 
 For a smoke test, render `{"slug":"qa-heart","code":"44","phone":"2079460123","hasWhatsapp":true,"noWhatsapp":false,"whatsapp":"9123456789"}`. Expect `https://digidr.app/qa-heart`, `tel:+442079460123` and `https://wa.me/919123456789`. Repeat with each contact absent and with both disabled. Run the [rail verification matrix](verification.md#header-quick-action-rail) on the rendered page.
+
+---
+
+## 5d. Research and articles
+
+Use the [A.7a layout and theme CSS](AGENTS.md#a7a-research-and-articles) in the parameterized site. Keep the public section ID `research-papers`. The backend supplies the following fields for the current doctor.
+
+| Parameter | Binding |
+|---|---|
+| `hasresearchpaper` | Boolean. True when at least one record has a nonblank title. Gate the section and every Research shortcut with this flag. |
+| `researchpaper` | Ordered list of publication objects. Use an empty list when there are none. Filter out null records before rendering. |
+| `title` | Required plain-text title. Use the complete title for the heading, link name and event label. CSS limits the visible heading to two lines. |
+| `journal`, `year`, `coauthor` | Optional plain text. Keep the supplied co-author names together. Omit each missing field along with its icon or label. |
+| `link` | Optional absolute HTTP or HTTPS URL to the publication. A missing or invalid URL removes the View action. |
+
+Use only the outer flag, the list loop and plain escaped field substitutions. The publisher may leave individual field-level sections such as `{{#year}}` visible as text. The initializer below handles missing fields after rendering.
+
+```html
+{{#hasresearchpaper}}
+<section class="research-section" id="research-papers" aria-labelledby="research-title" hidden>
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-kicker">Publications</span>
+      <h2 id="research-title">Research &amp; Articles</h2>
+    </div>
+    <ol class="research-list" role="list">
+      {{#researchpaper}}
+      <li class="research-item">
+        <article class="research-card">
+          <i class="research-marker fa-solid fa-book-open" aria-hidden="true"></i>
+          <div class="research-content">
+            <div class="research-meta">
+              <span class="research-year"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <span data-paper-value>{{year}}</span></span>
+              <p><strong>Journal:</strong> <span data-paper-value>{{journal}}</span></p>
+            </div>
+            <h3>{{title}}</h3>
+            <div class="research-card-bottom">
+              <p><strong>Co-author:</strong> <span data-paper-value>{{coauthor}}</span></p>
+              <a class="research-link" href="{{link}}" target="_blank" rel="noopener noreferrer"
+                 aria-label="View {{title}} (opens in a new tab)"
+                 data-ga-event="research_publication_click" data-ga-label="{{title}}">View <i class="fa-solid fa-book-open" aria-hidden="true"></i></a>
+            </div>
+          </div>
+        </article>
+      </li>
+      {{/researchpaper}}
+    </ol>
+  </div>
+</section>
+{{/hasresearchpaper}}
+```
+
+Place the first shortcut in the home header after Contact and the second in the footer. On secondary pages with header navigation, use the same profile-qualified destination as the footer. Include the title-list attribute on every shortcut so pages without the section can also detect an empty list.
+
+```html
+{{#hasresearchpaper}}
+<a href="#research-papers" data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}"
+   data-ga-event="nav_link_click" data-ga-label="Research" hidden>Research</a>
+{{/hasresearchpaper}}
+
+{{#hasresearchpaper}}
+<a href="/{{slug}}/#research-papers" data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}"
+   data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>
+{{/hasresearchpaper}}
+```
+
+Put this initializer in `script/index.js` and load it after the markup on each page that contains a Research shortcut. It reveals the section only after finding a titled card. If the flag and list disagree, it removes empty output from the DOM. Keep the source demo’s sample records out of the template.
+
+```js
+(function initResearchPapers() {
+  const section = document.getElementById('research-papers');
+  const shortcuts = document.querySelectorAll('[data-paper-titles]');
+  const hasText = value => value.replace(/\{\{[^{}]*\}\}/g, '').trim().length > 0;
+
+  if (section) {
+    for (const item of section.querySelectorAll('.research-item')) {
+      if (!hasText(item.querySelector('h3').textContent)) {
+        item.remove();
+        continue;
+      }
+      for (const value of item.querySelectorAll('[data-paper-value]')) {
+        if (!hasText(value.textContent)) value.parentElement.remove();
+      }
+      const link = item.querySelector('.research-link');
+      if (link) {
+        const raw = link.getAttribute('href') || '';
+        try {
+          const url = new URL(raw);
+          if (!['https:', 'http:'].includes(url.protocol) || /[{}]/.test(raw)) link.remove();
+        } catch {
+          link.remove();
+        }
+      }
+      for (const row of item.querySelectorAll('.research-meta, .research-card-bottom')) {
+        if (!row.childElementCount) row.remove();
+      }
+    }
+    if (!section.querySelector('.research-item')) {
+      section.remove();
+      shortcuts.forEach(link => link.remove());
+      return;
+    }
+    section.hidden = false;
+  }
+  for (const link of shortcuts) {
+    if (hasText(link.dataset.paperTitles)) link.hidden = false;
+    else link.remove();
+  }
+})();
+```
+
+Use this test payload for a complete publication and one with optional fields omitted.
+
+```json
+{
+  "hasresearchpaper": true,
+  "researchpaper": [
+    {"title": "Publication A", "journal": "Journal A", "year": "2022", "coauthor": "Author B", "link": "https://example.org/paper-a"},
+    {"title": "Publication B", "journal": "Journal B"}
+  ]
+}
+```
+
+Repeat with `{"hasresearchpaper":false,"researchpaper":[]}` and with the flag true but the list empty. See [verification.md](verification.md#research-and-articles).
+
+---
+
+## 5e. Doctor FAQs
+
+| Parameter | Description |
+|---|---|
+| `{{#hasdoctorfaq}}` | Start the FAQ section if FAQs are available. |
+| `{{/hasdoctorfaq}}` | End the FAQ section. |
+| `{{#doctorfaq}}` | Start the loop through the doctor's FAQs. |
+| `{{/doctorfaq}}` | End the FAQ loop. |
+| `{{faqquestion}}` | Display the FAQ question as plain text. |
+| `{{faqanswer}}` | Display the FAQ answer as plain text. |
+
+Trim and filter incomplete records before computing the flag. Use the same flag for any existing FAQ navigation shortcuts. Keep the site's FAQ styling and section heading. The template below keeps the section outside the page DOM until the initializer finds a complete pair, including when a true flag arrives with an empty list.
+
+```html
+{{#hasdoctorfaq}}
+<template id="doctor-faq-section">
+  <section class="faq-section" id="faq" aria-labelledby="faq-title">
+    <div class="container faq-layout">
+      <div class="faq-header">
+        <span class="section-kicker">Patient questions</span>
+        <h2 class="faq-title" id="faq-title">Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-list">
+        {{#doctorfaq}}
+        <article class="faq-item">
+          <h3><button type="button" class="faq-question">
+            <span>{{faqquestion}}</span><i class="fa-solid fa-chevron-down faq-icon" aria-hidden="true"></i>
+          </button></h3>
+          <div class="faq-answer" role="region"><div class="faq-answer-inner"><p>{{faqanswer}}</p></div></div>
+        </article>
+        {{/doctorfaq}}
+      </div>
+    </div>
+  </section>
+</template>
+{{/hasdoctorfaq}}
+```
+
+Use this initializer in place of the static demo's FAQ listener in `script/index.js`, after the markup. It opens the first complete pair, links each button to its answer, and removes the template when no valid rows remain.
+
+```js
+(function () {
+  const template = document.getElementById("doctor-faq-section");
+  if (!template) return;
+  const faqList = template.content.querySelector(".faq-list");
+
+  faqList.querySelectorAll(".faq-item").forEach(item => {
+    const question = item.querySelector(".faq-question span").textContent.trim();
+    const answer = item.querySelector(".faq-answer p").textContent.trim();
+    if ([question, answer].some(value => !value || /^\{\{\s*(?:faqquestion|faqanswer)\s*\}\}$/.test(value))) item.remove();
+  });
+  if (!faqList.firstElementChild) {
+    template.remove();
+    return;
+  }
+
+  function setExpanded(item, expanded) {
+    item.classList.toggle("is-active", expanded);
+    item.querySelector(".faq-question").setAttribute("aria-expanded", String(expanded));
+    item.querySelector(".faq-answer").setAttribute("aria-hidden", String(!expanded));
+  }
+
+  faqList.querySelectorAll(".faq-item").forEach((item, index) => {
+    const button = item.querySelector(".faq-question");
+    const answer = item.querySelector(".faq-answer");
+    button.id = "question-" + index;
+    answer.id = "answer-" + index;
+    button.setAttribute("aria-controls", answer.id);
+    answer.setAttribute("aria-labelledby", button.id);
+    setExpanded(item, index === 0);
+  });
+
+  faqList.addEventListener("click", event => {
+    const button = event.target.closest(".faq-question");
+    if (!button) return;
+    const item = button.closest(".faq-item");
+    const openItem = faqList.querySelector(".is-active");
+    if (openItem && openItem !== item) setExpanded(openItem, false);
+    setExpanded(item, item !== openItem);
+  });
+  template.replaceWith(template.content);
+})();
+```
+
+See [verification.md §J](verification.md#j-faq) for empty, partial and populated test cases.
 
 ---
 
@@ -2977,7 +3208,7 @@ For each `<Specialty>/microsite-*/` folder:
 - [ ] Contact: `contact_us_subtitle` pair, `{{clinicname}}`, `{{address}}`,
       `{{district}}, {{state}} - {{pincode}}`, `+{{code}}-{{phone}}`, `{{email}}`.
 - [ ] Gallery: title and subtitle pairs, images become an `{{#images}}` loop.
-- [ ] FAQ: **leave unchanged.**
+- [ ] Render the doctor FAQ loop (§5e) with one complete pair, mixed pairs and no data. Verify the exact supplied text and confirm the empty section is absent from the DOM.
 - [ ] Kickers: leave unchanged.
 - [ ] `<body data-micrositeid="{{micrositeId}}" data-slug="{{slug}}">` and the booking
       form data attributes.
@@ -3486,7 +3717,7 @@ window.trackEvent = function trackEvent(eventName, params) {
 };
 
 document.addEventListener("click", (event) => {
-  const el = event.target.closest("[data-ga-event]");
+  const el = event.composedPath().find(node => node instanceof Element && node.hasAttribute("data-ga-event"));
   if (!el) return;
 
   window.trackEvent(el.getAttribute("data-ga-event"), {
@@ -3496,6 +3727,22 @@ document.addEventListener("click", (event) => {
       el.textContent.trim().slice(0, 60),
   });
 });
+
+const mythPage = document.querySelector(".myths-page");
+if (mythPage) {
+  mythPage.addEventListener("digidr:navigate", ({ detail }) => {
+    window.trackEvent("myth_busters_navigate", { myth_id: detail.id, myth_position: detail.index + 1 });
+  });
+  mythPage.addEventListener("digidr:reveal", ({ detail }) => {
+    window.trackEvent("myth_busters_reveal", { myth_id: detail.id });
+  });
+  mythPage.addEventListener("digidr:vote", ({ detail }) => {
+    window.trackEvent("myth_busters_vote", { myth_id: detail.id, vote_state: detail.voted ? "added" : "removed" });
+  });
+  mythPage.addEventListener("digidr:submission", ({ detail }) => {
+    window.trackEvent("myth_busters_submission", { mode: detail.mode });
+  });
+}
 ```
 
 ### P.4 `styles/chatbot.css` (§4a)

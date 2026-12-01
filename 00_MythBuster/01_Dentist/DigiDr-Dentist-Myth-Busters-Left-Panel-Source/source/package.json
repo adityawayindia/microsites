@@ -1,0 +1,15 @@
+{
+  "name": "digidr-smile-lab-myths",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "python3 build-myths.py",
+    "validate": "node scripts/validate-artifact.mjs",
+    "test:backend": "node --test qa/myths11-backend.test.mjs",
+    "db:generate": "drizzle-kit generate"
+  },
+  "devDependencies": {
+    "drizzle-kit": "0.31.10",
+    "drizzle-orm": "0.45.2"
+  }
+}

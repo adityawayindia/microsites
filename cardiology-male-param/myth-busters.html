@@ -27,8 +27,7 @@
 <link rel="stylesheet" href="{{path}}/styles/style.css">
 <link rel="stylesheet" href="{{path}}/styles/heart-myths.css">
 <link rel="stylesheet" href="{{path}}/styles/chatbot.css" id="chatbot-css">
-<!-- Set the assigned GA4 Measurement ID on this meta element before launch. -->
-<meta name="ga-measurement-id" content="">
+<meta name="ga-measurement-id" content="{{googleanalyticsid}}">
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());var gaId=document.querySelector('meta[name="ga-measurement-id"]').content;if(/^G-[A-Z0-9]+$/.test(gaId)){var gaScript=document.createElement('script');gaScript.async=true;gaScript.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(gaId);document.head.appendChild(gaScript);gtag('config',gaId);}</script>
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","ymqvcvdc4v");if(typeof clarity==='function'){clarity('set','microsite','{{slug}}');clarity('set','specialty','cardiology');}</script>
 </head>
@@ -57,7 +56,7 @@
 </header>
 <main id="main-content" class="myths-page">
   <div class="container">
-    <a class="myths-back" href="/{{slug}}/"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i> Back to profile</a>
+    <a class="myths-back" href="/{{slug}}/" data-ga-event="nav_link_click" data-ga-label="Back to profile"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i> Back to profile</a>
     <digidr-heart-myths data-clarity-mask="true" storage-key="{{slug}}" myth-limit="4" preview-vote-base="107"></digidr-heart-myths>
     <noscript>This interactive myth explorer needs JavaScript. For heart-health education, visit the <a href="https://www.heart.org/">American Heart Association</a>.</noscript>
   </div>

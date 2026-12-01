@@ -1,0 +1,5 @@
+const Transport = (() => {
+  const local={mode:'demo',votes:Object.fromEntries(MYTHS.map(m=>[m.id,0])),voted:[],communityCandidates:[],ownTickets:[],survey:{status:'not_fielded',verifiedResponses:0,target:1000},reviewThreshold:25,admin:{configured:false,allowed:false,reviewer:false}};
+  const clone=v=>JSON.parse(JSON.stringify(v));
+  return {mode:'demo',state:async()=>clone(local),vote:async(id,voted)=>{local.votes[id]=voted?1:0;local.voted=local.voted.filter(i=>i!==id);if(voted)local.voted.push(id);return{id,voted,votes:local.votes[id]};},submit:async data=>{const ticket={...data,id:'preview-'+(local.ownTickets.length+1),status:'not_sent',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),messages:[]};local.ownTickets.unshift(ticket);return{ticket:clone(ticket)};},message:async(id,body)=>{const ticket=local.ownTickets.find(t=>t.id===id);if(!ticket)throw Error('Preview question not found.');ticket.messages.push({id:String(Date.now()),role:'user',body,createdAt:new Date().toISOString()});return{ticket:clone(ticket)};},queue:async()=>({tickets:[]}),admin:async()=>{throw Error('Review tools require the connected site.');}};
+})();

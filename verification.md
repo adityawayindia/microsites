@@ -62,15 +62,14 @@ sequence. The Social Media and Analytics sections use their own labels (E1–E5,
   - For each default design in use, check its layout, classes, icons, element order and counts.
     The photo, badge text, kicker, titles, subtitles, headings and descriptions
     are rewritten for the doctor's specialty, and no wording from another specialty is left over. The kickers stay generic
-    (no doctor names or "20+ years" claims). FAQ questions and answers are rewritten for the specialty.
+    (no doctor names or "20+ years" claims). Check source FAQs against the specialty and parameterized FAQs against the doctor's supplied text.
   - *FAQ* (`section.faq-section#faq`, placed straight after the Gallery on the home page): a header
     with an h2 ("Frequently Asked Questions") and a one-line subtitle, then an accordion
     (`.faq-list`) of questions (`.faq-item`). Each item has a button (`.faq-question`, with the
     question text and a chevron icon, `aria-expanded` set) and a collapsible answer
     (`.faq-answer` > `.faq-answer-inner` > `p`). The first item is open by default
     (`is-active`). Clicking an item opens it and closes the others, and the chevron rotates.
-    The accordion JS is the shared "FAQ accordion" block at the end of `script/index.js` (AGENTS.md
-    Appendix A.13). Copy it and don't rewrite it.
+    Follow AGENTS.md Appendix A.13 for the standalone demo and [the doctor FAQ contract](parameterization.md#5e-doctor-faqs) for the rendered template.
 - Finish with a table: Item | Status | Evidence | Fix applied. List unverified items separately.
 
 ---
@@ -109,6 +108,15 @@ Run HQR1–HQR6 on the source home page and the rendered `-param` home page. Use
 - **HQR4 — Share fallbacks.** With Web Share unavailable, `canShare` false, or the native call rejected for a reason other than cancellation, verify the clipboard contains the expected profile URL and the live status confirms copying. With clipboard access blocked as well, verify a labelled, focused, selected read-only URL on desktop and mobile. Escape returns focus to Share and leaving the field dismisses it. There is no custom share menu. With no valid share URL, verify an unavailable status and no native or clipboard call.
 - **HQR5 — Contact destinations and missing data.** Render the distinct-number fixture in §5c. Inspect the actual `href` values and verify the enabled controls hand off to the dialer and the practice's direct WhatsApp chat (a link inspection or intercepted navigation is sufficient). Test Call-only, WhatsApp-only and neither. Also test an empty country code with a populated phone, an invalid phone, a false WhatsApp flag with a saved number, and a true flag with malformed WhatsApp digits. Expect exactly three controls in every case. Each unavailable action has no `href`, displays “Not Enabled” on hover/focus, and does nothing on click or Enter. The other actions still work.
 - **HQR6 — Analytics.** Use the S4 listener checks. Each Share activation sends one `profile_share_click`. Enabled Call and WhatsApp activations send one `phone_number_click` and one `whatsapp_contact_click`, respectively. Include clicks directly on the glyph. Disabled contacts send zero events. Test both layouts to catch duplicate listeners or duplicate desktop/mobile markup.
+
+For HQR1, HQR3 and HQR5, use two doctor profiles in the same browser tab. Render the [§5c fixture](parameterization.md#5c-profile-quick-action-rail) first, then a second profile with a different slug, calling number and WhatsApp number. Record these values before and after resizing from desktop to mobile:
+
+| Check | Expected result on each profile |
+|---|---|
+| Header controls | One `[data-side-rail]` group with three `.share-action` elements. Resizing keeps the same three DOM nodes and their order. |
+| Share payload | The URL in the system sheet or clipboard belongs to the current doctor, including when the page was opened with a query string or fragment. |
+| Call destination | The rail’s `tel:` link matches the current doctor’s contact-section phone link. |
+| WhatsApp destination | The rail and the current doctor’s WhatsApp social icon have the exact same direct-chat URL. Clearing only WhatsApp disables both WhatsApp controls and preserves Call. |
 
 ## B. HERO
 3. The profile details are four separate lines, each with an icon, in this order: Qualification,
@@ -243,6 +251,18 @@ no dead nav link, no leftover carousel markup or script errors.
     Icons as in AGENTS.md Appendix A.7: `fa-location-dot` for the address, `fa-phone` for the
     contact details.
 
+### Research and articles
+
+Use the [source example](AGENTS.md#a7a-research-and-articles) and the [parameter contract and test payload](parameterization.md#5d-research-and-articles). Check the rendered DOM as well as the visible page.
+
+| Check | Expected result |
+|---|---|
+| No research | With the flag omitted or false, the section and Research shortcuts are absent. With the flag true and a missing or empty list, or only blank titles, confirm the same result after initialization. Check the home header and footer and each secondary-page shortcut. |
+| Data fidelity | Render a full record, a title-only record and a blank-title record. Exactly two cards appear in backend order. Compare their titles and supplied fields against the payload, including punctuation and an ampersand. No raw template markers, empty badges, metadata labels or empty bottom dividers appear. |
+| Publication links | Valid absolute HTTP(S) URLs produce one **View** link with the book icon, a descriptive accessible name, visible keyboard focus, a new tab and `rel="noopener noreferrer"`. Empty, relative, unresolved and non-HTTP(S) URLs produce no link. Clicking a valid link emits one `research_publication_click` with its publication title. |
+| Layout and theme | At 1440px, test one, two, three and five titles, including a long title and journal. Cards have equal heights, at most two columns and a centered final odd card. At 1100px and below, cards stack. At 320px and 390px the title clamps to two lines, the View icon stays visible and content fits without horizontal scrolling. The card text, backgrounds and focus outlines remain legible with the site's chosen theme and with the optional image disabled. |
+| Navigation | Click **Research** on the home page and from a secondary page. Both land on the visible heading after Contact, clear of the sticky header. Repeat with another doctor's slug to catch cross-profile links. |
+
 ## I. GALLERY
 Check that the default standalone gallery and parameterized preview contain exactly
 three images unless a different count was requested. Preserve support for configured
@@ -259,11 +279,16 @@ gallery counts and run the additional grid stress checks below.
     sites at desktop, tablet and phone widths, preserving the 4:3 image ratio.
 
 ## J. FAQ
-14. The FAQ section exists straight after the Gallery, with `id="faq"` and a nav link, and at least
-    5 questions and answers that are specific to this doctor and specialty (what is treated,
-    referral, what to bring, online vs clinic visit, fees/timing only if known). Test the accordion:
-    the first item is open on load, one open at a time, keyboard operable (Enter/Space),
-    `aria-expanded` updates, and long answers wrap without overflow.
+14. Check the standalone demo’s specialty FAQs against AGENTS.md §39. For a parameterized site, render the following fixtures and inspect the DOM after initialization.
+
+    | Supplied data | Expected result |
+    |---|---|
+    | Missing or false `hasdoctorfaq`, including false with a populated list | No `#faq` section or FAQ navigation shortcut. |
+    | True flag with missing or empty `doctorfaq`, or only blank or incomplete pairs | No FAQ section, heading, empty space, or fallback questions. |
+    | One complete pair | Exactly one card showing the supplied question and answer. |
+    | Multiple pairs mixed with incomplete rows | Only complete pairs appear, in backend order. Include an ampersand and literal HTML in a field and confirm they render as text. |
+
+    With cards present, check that the first valid question starts open. Click another question and test Enter and Space. Only one answer can be open at a time, and the button’s `aria-expanded`, its controlled panel and the visible answer agree. Check long answers on mobile. Any FAQ shortcuts must land on the rendered section.
 
 # PART 1 (continued): MODAL, FOOTER, CHATBOT AND LEGAL PAGES
 
@@ -364,8 +389,8 @@ gallery counts and run the additional grid stress checks below.
     layout styles and no inline scripts, apart from the Clarity and GA4 snippets.
 37. The index.html section order is: Header/Nav → Hero → About → Services → Social Media widget
     (only if present, see section E) → static specialty sections (item 10) → Contact → Practice
-    Gallery → FAQ → Booking Modal → Footer (the FAQ comes straight after the Gallery). Every nav
-    link's target id exists, including `#faq`. Section designs may differ from the default designs
+    Gallery → FAQ (when supplied on parameterized sites) → Booking Modal → Footer. Every nav
+    link's target id exists. Section designs may differ from the default designs
     (see the rule above).
 38. robots.txt, sitemap.xml and llms.txt follow AGENTS.md §29 and Appendix A.15. URLs and doctor
     details match this microsite, with no leftover text from the source template or another specialty.
@@ -440,7 +465,7 @@ Reference for analytics: AGENTS.md §40 and Appendix A.14 (`script/analytics.js`
 `data-ga-event` attributes listed in S2, and the consent/booking/upload calls in the booking-modal
 IIFE (AGENTS.md Appendix A.18 (C)).
 
-**S1. Setup (every page: index, privacy-policy, terms-of-service)**
+**S1. Setup on every page, including Myth Busters when present**
 - The GA4 gtag.js snippet is in `<head>` and loads exactly once per page, with a Measurement ID
   that belongs to this microsite. A leftover `G-XXXXXXXXXX` is a FAIL unless the build is still a
   template.
@@ -467,6 +492,8 @@ IIFE (AGENTS.md Appendix A.18 (C)).
 | Rail Share | `profile_share_click` | one Share control |
 | Rail Call | `phone_number_click` | one when enabled, zero when disabled |
 | Rail WhatsApp | `whatsapp_contact_click` | one when enabled, zero when disabled |
+| Home-page Myth Busters invitation | `myth_busters_card_click` | one per CTA activation, labeled `Floating invitation` or `In-page invitation`. Dismissing the card gives zero CTA clicks. |
+| Revealed myth’s evidence link | `myth_busters_source_click` | one per activation, labeled with the curated myth ID, including when the link is inside a shadow root |
 | Contact email link | `email_click` | 1 |
 | Booking tab: Clinic Visit | `clinic_visit_tab_click` | 1 |
 | Booking tab: Online Consultation | `online_consult_tab_click` | 1 |
@@ -484,6 +511,15 @@ IIFE (AGENTS.md Appendix A.18 (C)).
 | `consent_agreed` / `consent_dismissed` | the panel closes via "I Agree" / via close, backdrop or Escape | `method` (`agree_button`, `close_button`, `backdrop`, `escape_key`) and `scrolled_to_bottom` (true/false) |
 | `report_uploaded` | a valid report file is chosen | none |
 | `booking_submitted` | the booking form is submitted successfully | `appointment_type` (clinic/online) |
+
+**Myth Busters.** On a rendered profile, use the same `googleanalyticsid` on the home and Myth Busters pages. Check one configuration and one automatic page view per page load. Open the floating invitation with pointer and keyboard in separate runs. On the destination page, check the following in the event stream.
+
+| Interaction | Expected result |
+|---|---|
+| Move to another myth by button, keyboard or swipe | One `myth_busters_navigate` with the destination `myth_id` and one-based `myth_position`. Selecting the current myth gives zero navigation events. |
+| Reveal the answer and open its source | One `myth_busters_reveal` followed by one `myth_busters_source_click` for that myth. |
+| Add and remove an upvote | Two `myth_busters_vote` events for the same myth, with `vote_state` values `added` then `removed`. |
+| Submit an invalid question, then save a valid one | Only the successful save emits `myth_busters_submission`. Its custom payload includes the delivery mode and excludes question text and submission IDs. |
 
 **S4. How to verify**
 1. Static: grep every `data-ga-event` and `trackEvent`/`trackConsentEvent` call. Diff the list

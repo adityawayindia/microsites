@@ -1,0 +1,243 @@
+{
+  "study_id": "digidr-dental-beliefs-2026-11",
+  "status": "prepared_not_fielded",
+  "actual_respondents": 0,
+  "target_valid_completes": 1000,
+  "population": "Adult India residents recruited through disclosed opt-in channels; not nationally representative",
+  "languages": [
+    "en",
+    "hi",
+    "bn"
+  ],
+  "regional_language_status": "Bengali is a proposed working choice; confirm against launch catchment before fielding",
+  "candidate_file": "candidates-18.json",
+  "candidate_count": 18,
+  "candidates_per_respondent": 6,
+  "assignment_file": "assignments-18.csv",
+  "randomization_seed": 20261128,
+  "required_before_fielding": [
+    "Clinician review of all candidate corrections",
+    "Independent language review",
+    "Recruitment source and budget agreed",
+    "Consent and privacy text approved",
+    "Pilot completed",
+    "Quality rules preregistered"
+  ],
+  "workflow": [
+    "consent",
+    "eligibility_and_quota",
+    "six_candidate_cards_without_verdicts",
+    "select_up_to_two_explanations",
+    "sourced_debrief_for_all_six",
+    "select_most_surprising_answer",
+    "optional_new_statement",
+    "thank_you"
+  ],
+  "consent": {
+    "prompt": "Do you agree to take part in this voluntary content research?",
+    "choices": [
+      {
+        "code": "yes",
+        "label": "I agree"
+      },
+      {
+        "code": "no",
+        "label": "I do not agree"
+      }
+    ],
+    "required": true
+  },
+  "eligibility": [
+    {
+      "id": "adult",
+      "prompt": "Are you aged 18 or older?",
+      "choices": [
+        "yes",
+        "no"
+      ],
+      "eligible": "yes"
+    },
+    {
+      "id": "india_resident",
+      "prompt": "Do you currently live in India?",
+      "choices": [
+        "yes",
+        "no"
+      ],
+      "eligible": "yes"
+    },
+    {
+      "id": "dental_professional_or_project_staff",
+      "prompt": "Do you work or study in dentistry, or work on this DigiDr project?",
+      "choices": [
+        "yes",
+        "no"
+      ],
+      "eligible": "no"
+    }
+  ],
+  "quotas": {
+    "age": {
+      "18-29": 250,
+      "30-44": 350,
+      "45-59": 250,
+      "60+": 150
+    },
+    "language": {
+      "en": 400,
+      "hi": 400,
+      "bn": 200
+    },
+    "cross": {
+      "en": {
+        "18-29": 100,
+        "30-44": 140,
+        "45-59": 100,
+        "60+": 60
+      },
+      "hi": {
+        "18-29": 100,
+        "30-44": 140,
+        "45-59": 100,
+        "60+": 60
+      },
+      "bn": {
+        "18-29": 50,
+        "30-44": 70,
+        "45-59": 50,
+        "60+": 30
+      }
+    }
+  },
+  "candidate_card": {
+    "heading": "Dental statement",
+    "reveal_answer_before_ratings": false,
+    "show_upvotes": false,
+    "items": [
+      {
+        "id": "heard_before",
+        "prompt": "Before today, had you heard this statement?",
+        "choices": [
+          {
+            "code": "yes",
+            "label": "Yes"
+          },
+          {
+            "code": "no",
+            "label": "No"
+          },
+          {
+            "code": "not_sure",
+            "label": "Not sure"
+          },
+          {
+            "code": "prefer_not",
+            "label": "Prefer not to answer"
+          }
+        ]
+      },
+      {
+        "id": "belief",
+        "prompt": "Before reading an explanation, how true or false do you think this statement is?",
+        "choices": [
+          {
+            "code": "definitely_true",
+            "label": "Definitely true"
+          },
+          {
+            "code": "probably_true",
+            "label": "Probably true"
+          },
+          {
+            "code": "not_sure",
+            "label": "Not sure"
+          },
+          {
+            "code": "probably_false",
+            "label": "Probably false"
+          },
+          {
+            "code": "definitely_false",
+            "label": "Definitely false"
+          },
+          {
+            "code": "prefer_not",
+            "label": "Prefer not to answer"
+          }
+        ]
+      },
+      {
+        "id": "interest",
+        "prompt": "How interested would you be in a dentist's explanation of this statement?",
+        "choices": [
+          {
+            "code": "very",
+            "label": "Very interested"
+          },
+          {
+            "code": "somewhat",
+            "label": "Somewhat interested"
+          },
+          {
+            "code": "not_very",
+            "label": "Not very interested"
+          },
+          {
+            "code": "not_at_all",
+            "label": "Not at all interested"
+          },
+          {
+            "code": "prefer_not",
+            "label": "Prefer not to answer"
+          }
+        ]
+      }
+    ]
+  },
+  "relative_demand": {
+    "id": "priority_selected",
+    "prompt": "Which two would you most want a dentist to explain?",
+    "max_selections": 2,
+    "allow_none": true,
+    "choices": "six assigned statements in a fresh random order",
+    "before_debrief": true
+  },
+  "debrief": {
+    "cards": "all six assigned statements with evidence-based correction, qualification and sources",
+    "requires_acknowledgement_to_continue": false
+  },
+  "surprise": {
+    "id": "surprise_selected",
+    "prompt": "Which answer, if any, surprised you most?",
+    "max_selections": 1,
+    "allow_none": true,
+    "choices": "six assigned candidates after their explanations"
+  },
+  "new_statement": {
+    "prompt": "What other dental statement have you heard that you would like explained?",
+    "optional": true,
+    "max_characters": 240,
+    "help": "Please leave out names, contact details and private medical information."
+  },
+  "scoring": {
+    "interest_top_two_weight": 0.5,
+    "requested_explanation_weight": 0.3,
+    "post_reveal_surprise_weight": 0.2,
+    "status": "Proposed product selection rule, not a validated psychometric scale",
+    "medical_truth_from_votes": false,
+    "public_upvotes_seeded_from_survey": false,
+    "missing_interests": "Exclude prefer_not from interest denominator; report n_valid_interest"
+  },
+  "reporting": {
+    "nonprobability_sample": true,
+    "claim_conventional_sampling_margin_error": false,
+    "display_actual_item_denominators": true,
+    "no_rank_at_zero_responses": true
+  },
+  "privacy": {
+    "medical_records_requested": false,
+    "identity_fields_requested": false,
+    "provider_token": "Pseudonymous deduplication token, never public",
+    "private_followup": "Separate optional consent route; not silently linked to survey responses"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "status": "PASS",
+  "method": "Deterministic simulated DOM/event checks using qa/static-dom.cjs and actual src/myths11 sources. API responses are explicitly test fixtures. No browser, local server, network, CSS rendering, pixel or device testing.",
+  "checks": [
+    {
+      "name": "All 11 cards reveal a sourced correction and return to the board",
+      "status": "PASS"
+    },
+    {
+      "name": "Demo upvote and undo update count, pressed state and accessible label",
+      "status": "PASS"
+    },
+    {
+      "name": "Demo submission and private follow-up escape text and stay out of public cards",
+      "status": "PASS"
+    },
+    {
+      "name": "Live upvote uses server count, blocks duplicate in-flight votes and undoes",
+      "status": "PASS"
+    },
+    {
+      "name": "Failed vote leaves count unchanged and communicates failure without a success toast",
+      "status": "PASS"
+    },
+    {
+      "name": "Failed submit retains draft and never shows a saved question or increments inbox",
+      "status": "PASS"
+    },
+    {
+      "name": "Failed follow-up preserves private draft and does not append or claim success",
+      "status": "PASS"
+    },
+    {
+      "name": "Connection failure keeps evidence readable, disables votes and supports reconnect",
+      "status": "PASS"
+    },
+    {
+      "name": "Initial connection completion preserves a draft entered while connecting",
+      "status": "PASS"
+    },
+    {
+      "name": "Inbox refresh preserves drafts, role labels are correct and closed/no-reply conversations cannot send",
+      "status": "PASS"
+    },
+    {
+      "name": "Unanswered community requests are voted as topics rather than approved explanations",
+      "status": "PASS"
+    },
+    {
+      "name": "Shared discoveries retain the correction, sources and pending review status",
+      "status": "PASS"
+    },
+    {
+      "name": "Loading and genuine zero counts remain unranked and never claim established popularity",
+      "status": "PASS"
+    },
+    {
+      "name": "Vote ranks share ties, skip the next occupied positions and exclude unvoted topics",
+      "status": "PASS"
+    },
+    {
+      "name": "Saved votes and undo reorder the voted list while preserving card/button identity and focus",
+      "status": "PASS"
+    },
+    {
+      "name": "Featured order stays editorial after a vote and demo ranking remains explicitly local",
+      "status": "PASS"
+    },
+    {
+      "name": "Motion pauses, stays paused after navigation and resumes only in visible content",
+      "status": "PASS"
+    },
+    {
+      "name": "Reduced-motion preference starts paused and suppresses the upvote particle burst",
+      "status": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+<script>
+(function(){
+  const app=document.getElementById('digidr-smile-ten');
+  try{if(new URL(location.href).searchParams.get('embed')==='1')document.body.classList.add('sl-embedded');}catch(_){}
+  document.addEventListener('DOMContentLoaded',()=>{try{window.lucide?.createIcons({attrs:{width:20,height:20,'stroke-width':1.8}});}catch(_){}});
+  let pending=0;
+  const sendHeight=()=>{cancelAnimationFrame(pending);pending=requestAnimationFrame(()=>{if(window.parent===window)return;const padding=document.body.classList.contains('sl-embedded')?0:(window.innerWidth<=600?20:48);window.parent.postMessage({type:'digidr-smile-lab:height',version:1,height:Math.ceil(app.getBoundingClientRect().height+padding)},'*');});};
+  const observer=typeof ResizeObserver==='function'?new ResizeObserver(sendHeight):null;
+  observer?.observe(app);window.addEventListener('resize',sendHeight);sendHeight();
+})();
+</script>
+</body>
+</html>
