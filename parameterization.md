@@ -17,7 +17,7 @@ microsite and no other document is needed.
 > This applies during Step 3; the original non-parameterized site's image paths stay unchanged.
 
 > **JavaScript scope during conversion.** Apply the stat counter (§4),
-> chatbot widget (§4a), booking/appointment code (§4b, §4c) and doctor FAQ initializer (§5e). Do not modify any
+> chatbot widget (§4a), booking/appointment code (§4b, §4c), doctor FAQ initializer (§5e), video initializer (§5f) and conditional gallery (§5h). Do not modify any
 > other `script/*.js` code until the backend team's code is available for it (analytics,
 > banner and auto-open-modal, see §5).
 
@@ -122,10 +122,7 @@ Syntax: `{{var}}` for values, `{{#flag}}…{{/flag}}` for sections that show or 
 - `experience` and `totalpatient` are **strings**, e.g. `15` or `15+`.
 - Qualification line pattern: `{{awards}},{{education}}`.
 - Registration: `{{#hasmic}}…Medical Regd. No.: {{mci}}…{{/hasmic}}`.
-- **Hero stat tiles** (Practising Since, Languages, Consultation Modes, in that order). The three tiles use `{{practising_since}}` (the year,
-  with `data-practising-since`), `{{languages_count}}` and `{{consultation_modes_count}}`, each
-  with `data-counter` (§4). These three are not in the 162-key count above; confirm with the
-  backend team that it sends them for every doctor.
+- **Hero stat tiles** in order: Practising Since (`{{practising_since}}` with `data-practising-since`), Languages (`{{languages_count}}`) and Consultation Modes. Numeric values use `data-counter` (§4). The third card uses `{{consultation_modes_count}}` until the doctor's booking settings supply the mode names ([§5g](#5g-hero-consultation-modes)).
 - **Fellowships (placeholder `{{fellowship}}`, flag `hasFellowship`).
   Shown ONLY when the backend sends a value:** the line is `<p data-hero-fellowship>` wrapped in
   `<!-- {{#hasFellowship}} -->…<!-- {{/hasFellowship}} -->` (comment-wrapped so an unsupported
@@ -333,9 +330,10 @@ Appendix P.2.
 | Loop | Fields |
 |---|---|
 | `{{#services}}` | `title`, `description` (no `icon`, see below) |
-| `{{#images}}` | `image` |
+| `{{#images}}` | `image`, the doctor-supplied gallery image URL. Omit the gallery when no image is supplied ([§5h](#5h-conditional-gallery)). |
 | `{{#researchpaper}}` | `title`, `journal`, `year`, `coauthor`, `link`; gated by `hasresearchpaper` ([§5d](#5d-research-and-articles)) |
 | `{{#doctorfaq}}` | `faqquestion`, `faqanswer`, gated by `hasdoctorfaq` ([§5e](#5e-doctor-faqs)) |
+| `{{#doctoryoutube}}` | Video ID, URLs, title, description, date, thumbnail and accessible play label, gated by `hasdoctoryoutube` ([§5f](#5f-youtube-videos)) |
 
 `title`, `description`, `rating`, `stars_html` and `profile_picture` are **loop
 fields only**. They never appear outside their loop.
@@ -349,14 +347,6 @@ fields only**. They never appear outside their loop.
     <p>{{description}}</p>
   </article>
   {{/services}}
-</div>
-
-<div class="gallery-grid">
-  {{#images}}
-  <figure class="gallery-item">
-    <img src="{{image}}" alt="Gallery image" loading="lazy" />
-  </figure>
-  {{/images}}
 </div>
 ```
 
@@ -423,13 +413,13 @@ but the scripts look for specific hooks. Template markup must keep them:
 |---|---|---|
 | 1 | Doctor name outside the FAQ | Every hardcoded name becomes `Dr. {{full_name}}`. There is no surname placeholder. |
 | 2 | FAQ section | Use only complete question and answer pairs supplied for the current doctor. Omit the section when none are available ([§5e](#5e-doctor-faqs)). |
-| 3 | Hero stat tiles | `{{practising_since}}`, `{{languages_count}}`, `{{consultation_modes_count}}` (§1). Older templates whose third tile is a hardcoded figure (e.g. 98%) keep it hardcoded. |
+| 3 | Hero stat tiles | Bind the year and language count (§1). For a Consultation Modes card, use the numeric fallback and booking settings in [§5g](#5g-hero-consultation-modes). Older templates with a different third statistic retain that statistic. |
 | 4 | Stat counters | Every template gets the shared text-based counter (§4). |
 | 5 | Made-up social-media sections | A hand-written mock `<section id="social-media">` (static fake posts) is **commented out**, together with any nav or footer link to `#social-media`. The live Facebook-posts widget (an empty `#socialMediaTrack` that the JS fills from the DigiDr social-feed API, reading `<body data-slug>`) is a different thing and stays. |
 | 6 | Section kickers / small labels | Kept **as they are** (no placeholder exists). |
 | 7 | Facebook | Both flags kept: `hasFacebook` → `{{facebook}}` (profile), `hasFacebookPage` → `{{facebookpage}}` (page), each with its `no*` state. |
 | 8 | Extra specialty sections | A section unique to one template (e.g. a technology section) stays hardcoded there. Not added to other microsites. |
-| 9 | JavaScript | Use the stat counter (§4), `chatbot.js` (§4a), booking code (§4b) and the FAQ initializer (§5e). See §5 for analytics, banner and `auto-open-modal.js`. |
+| 9 | JavaScript | Use the stat counter (§4), `chatbot.js` (§4a), booking code (§4b), FAQ initializer (§5e), video initializer (§5f) and gallery initializer (§5h). See §5 for analytics, banner and `auto-open-modal.js`. |
 | 10 | `chatbot.js` `BOT_ICON` | Hardcoded literal, **not** a placeholder: one shared URL for every template (§4a). |
 | 11 | Services `{{icon}}` | Dropped from the `{{#services}}` loop. One fixed Font Awesome icon per specialty, hardcoded in the template. Loop is `title` + `description` only. |
 
@@ -1312,7 +1302,7 @@ the same step. Two booking IIFEs on one page both bind the form and double-submi
    available, auto-selects it via `setActiveTab()` and fires
    `window.__onAppointmentTypeChange?.(appointmentType)`; if neither is available,
    hides every `.cta-btn`. Non-OK response or fetch failure: logs a warning and keeps
-   the default (both shown).
+   the booking defaults (both shown). The hero retains its numeric fallback until this same request confirms both flags (§5g).
 3. **Slots** — on `preferredDateInput` `change`: `POST getslots` with `FormData`
    (`UserId`, `Date`, `Type`), populates `#preferredTime` `<option>`s from the JSON
    array (`slot.id` / `slot.label`), or shows "No Slots Available" if the array is
@@ -1354,6 +1344,7 @@ async function loadAvailableDays(type) {
 (async () => {
         try {
 
+            if (!doctorId) return;
             const response = await fetch(`${API_BASE}/api/Patient_Appointment/getappointment?userid=${doctorId}`);
 
             if (!response.ok) {
@@ -1365,6 +1356,18 @@ async function loadAvailableDays(type) {
 
             isOnlineAvailable = data.online ?? true;
             isOfflineAvailable = data.offline ?? true;
+
+            // The hero uses confirmed settings; the numeric fallback stays visible until then.
+            const card = document.querySelector(".consultation-stat");
+            if (card && typeof data.online === "boolean" && typeof data.offline === "boolean") {
+                const modes = card.querySelector("[data-consultation-modes]");
+                modes.querySelector('[data-consultation-mode="online"]').hidden = !data.online;
+                modes.querySelector('[data-consultation-mode="offline"]').hidden = !data.offline;
+                modes.hidden = !data.online && !data.offline;
+                card.querySelector("[data-consultation-empty]").hidden = data.online || data.offline;
+                const count = card.querySelector("[data-consultation-count]");
+                if (count) count.hidden = true;
+            }
 
             // hide online tab
             if (!isOnlineAvailable && onlineTab) {
@@ -2031,6 +2034,7 @@ with the consent check.
     (async () => {
         try {
 
+            if (!doctorId) return;
             const response = await fetch(`${API_BASE}/api/Patient_Appointment/getappointment?userid=${doctorId}`);
 
             if (!response.ok) {
@@ -2042,6 +2046,18 @@ with the consent check.
 
             isOnlineAvailable = data.online ?? true;
             isOfflineAvailable = data.offline ?? true;
+
+            // The hero uses confirmed settings; the numeric fallback stays visible until then.
+            const card = document.querySelector(".consultation-stat");
+            if (card && typeof data.online === "boolean" && typeof data.offline === "boolean") {
+                const modes = card.querySelector("[data-consultation-modes]");
+                modes.querySelector('[data-consultation-mode="online"]').hidden = !data.online;
+                modes.querySelector('[data-consultation-mode="offline"]').hidden = !data.offline;
+                modes.hidden = !data.online && !data.offline;
+                card.querySelector("[data-consultation-empty]").hidden = data.online || data.offline;
+                const count = card.querySelector("[data-consultation-count]");
+                if (count) count.hidden = true;
+            }
 
             // hide online tab
             if (!isOnlineAvailable && onlineTab) {
@@ -3159,6 +3175,189 @@ See [verification.md §J](verification.md#j-faq) for empty, partial and populate
 
 ---
 
+## 5f. YouTube videos
+
+Use the same cards, stylesheet and initializer as the [source section in AGENTS.md A.7b](AGENTS.md#a7b-youtube-videos). The backend supplies up to six videos for the current doctor in display order. Use the following fields in the home page.
+
+| Parameter | Binding |
+|---|---|
+| `{{#hasdoctoryoutube}}` … `{{/hasdoctoryoutube}}` | Wrap the whole section, including the heading, channel link and toggle. Set the flag to true when the list contains playable entries. |
+| `{{#doctoryoutube}}` … `{{/doctoryoutube}}` | Repeat the list item, once per video in backend order. |
+| `{{youtubevideoid}}` | YouTube video ID. If absent, the initializer can recover the ID from a supported embed or watch URL. |
+| `{{youtubeembedurl}}` | HTTPS YouTube player URL inside the inert iframe template. Preserve player options when the URL matches the video. |
+| `{{youtubelink}}` | YouTube watch URL for the poster and new-tab playback. A valid ID can supply a missing watch or embed URL. |
+| `{{youtubetitle}}` | Plain-text card heading, iframe title and analytics label. The accessible player title defaults to “YouTube video” when empty. |
+| `{{youtubedescription}}` | Optional plain-text caption, clamped to two visible lines. |
+| `{{youtubepublisheddate}}` | Optional display date. Omit the date row when empty. |
+| `{{youtubethumbnail}}` | Optional HTTPS poster image. For a video ID, a missing or failed image falls back to YouTube's thumbnail. |
+| `{{youtubelinkname}}` | Accessible action label, typically “Watch Video”. The poster displays the play icon. |
+| `{{#hasyoutubechannel}}` … `{{/hasyoutubechannel}}`, `{{youtubechannelurl}}` | Gate the optional **Visit YT Channel** link and bind the doctor’s YouTube channel URL. These fields are separate from the profile’s social YouTube icon. |
+
+```html
+{{#hasdoctoryoutube}}
+<section class="heart-videos" id="heart-videos" aria-labelledby="heart-videos-title" hidden>
+  <div class="container">
+    <div class="video-heading">
+      <h2 id="heart-videos-title">Videos</h2>
+      {{#hasyoutubechannel}}<a class="video-channel-link" href="{{youtubechannelurl}}" target="_blank" rel="noopener noreferrer"><img src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/youtube-play.svg" alt="" width="22" height="15">Visit YT Channel</a>{{/hasyoutubechannel}}
+    </div>
+    <ul class="video-list" id="heart-video-list" role="list">
+      {{#doctoryoutube}}
+      <li class="video-widget" data-video-id="{{youtubevideoid}}">
+        <div class="video-screen">
+          <template class="video-embed">
+            <iframe src="{{youtubeembedurl}}"
+                    title="{{youtubetitle}}"
+                    loading="lazy"
+                    style="width:100%; aspect-ratio:16/9; border:0;"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen></iframe>
+          </template>
+          <a class="video-poster" href="{{youtubelink}}" target="_blank" rel="noopener noreferrer" data-play-label="{{youtubelinkname}}" data-ga-event="youtube_video_click">
+            <img class="video-thumbnail" data-src="{{youtubethumbnail}}" alt="" width="320" height="180" loading="lazy">
+            <img class="video-logo" src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/youtube-play.svg" alt="" width="160" height="110">
+          </a>
+        </div>
+        <div class="video-caption">
+          <small class="video-date">{{youtubepublisheddate}}</small>
+          <h3>{{youtubetitle}}</h3>
+          <p class="video-description">{{youtubedescription}}</p>
+        </div>
+      </li>
+      {{/doctoryoutube}}
+    </ul>
+    <button type="button" class="video-toggle" aria-controls="heart-video-list" aria-expanded="false" hidden>View more</button>
+  </div>
+</section>
+{{/hasdoctoryoutube}}
+```
+
+Load the A.7b initializer after rendering. It discards unusable records, keeps the first six playable records, and exposes **View more** only when a fourth playable record exists. With a false or missing section flag, the publisher emits no section. If the flag is true but the list is missing, empty or entirely invalid, the initializer removes `#heart-videos` from the DOM. A channel URL alone does not produce a section. Use the [YouTube verification cases](verification.md#youtube-videos) on rendered HTML.
+
+---
+
+## 5g. Hero consultation modes
+
+Use the same settings as the booking modal. The template supplies the current doctor and an initial count. The existing appointment-availability request supplies the mode names.
+
+| Input | Use |
+|---|---|
+| `{{userid}}` | Render on the existing booking form as `data-userid="{{userid}}"`. Its availability handler reads `form.dataset.userid` and requests `GET /api/Patient_Appointment/getappointment?userid=<userid>` on the existing `API_BASE`. |
+| `{{consultation_modes_count}}` | Initial numeric value in the third stat card while availability is loading. Also used if the doctor ID is missing, the request fails, or the response lacks a complete boolean pair. A count of one cannot identify the enabled mode. |
+| `online`, `offline` | JSON booleans returned by the booking endpoint. `online` corresponds to Online Consultation and `offline` to Clinic Visit. These fields come from the response; no new Mustache flags are needed. |
+
+Use this markup inside the hero stats group with the [A.3a styles](AGENTS.md#a3a-consultation-modes-card).
+
+```html
+<article class="hero-stat-box consultation-stat">
+  <i class="fa-solid fa-laptop-medical" aria-hidden="true"></i>
+  <strong class="stat-card-num" data-counter data-consultation-count>{{consultation_modes_count}}</strong>
+  <ul class="consultation-modes" data-consultation-modes aria-label="Available consultation modes" hidden>
+    <li data-consultation-mode="online"><i class="fa-solid fa-video" aria-hidden="true"></i><strong>Online</strong></li>
+    <li data-consultation-mode="offline"><i class="fa-solid fa-house-medical" aria-hidden="true"></i><strong>Offline</strong></li>
+  </ul>
+  <strong class="stat-card-num consultation-modes-empty" data-consultation-empty hidden>Not Enabled</strong>
+  <span class="consultation-stat-label">Consultation Modes</span>
+</article>
+```
+
+The availability handler in §4b (piece 2) and the full booking implementation in §4c(C) already include the card update. Use the version appropriate to the site, once. A successful response with both boolean fields replaces the count with the enabled rows in Online–Offline order, or with **Not Enabled** when both are false. The booking modal retains its existing tab selection and CTA visibility rules. If the response is incomplete, retain the initial count. Apply `data-counter` only to numeric values.
+
+For example, render `{"userid":"42","consultation_modes_count":1}` and return `{"online":false,"offline":true}` for that doctor. The hero should switch from **1** to **Offline**. See the [consultation modes verification cases](verification.md#consultation-modes-card).
+
+---
+
+## 5h. Conditional gallery
+
+Use the current doctor's `images` list to decide whether the gallery exists. Each record supplies one `{{image}}` URL inside `{{#images}}…{{/images}}`. If the backend list contains null records, discard them before passing it to Mustache. A single supplied image is enough to show the section. The title and subtitle flags control copy only. No separate gallery-visibility flag is required.
+
+Keep the section and its navigation links hidden until the rendered list has been checked. Bind the image URL to `data-gallery-src` so the browser requests only supplied image sources. Preserve their order, the site's gallery styling and its existing [lightbox](AGENTS.md#a8-practice-gallery-and-lightbox).
+
+```html
+<section class="gallery-section" id="gallery" aria-labelledby="gallery-title" hidden>
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-kicker">Practice gallery</span>
+      <h2 id="gallery-title">{{#has_gallery_section_title}}{{gallery_section_title}}{{/has_gallery_section_title}}{{#no_gallery_section_title}}Behind the scenes{{/no_gallery_section_title}}</h2>
+      <p>{{#has_gallery_section_subtitle}}{{gallery_section_subtitle}}{{/has_gallery_section_subtitle}}{{#no_gallery_section_subtitle}}A glimpse into my day-to-day work as a doctor.{{/no_gallery_section_subtitle}}</p>
+    </div>
+    <div class="gallery-grid">
+      {{#images}}
+      <figure class="gallery-item">
+        <img data-gallery-src="{{image}}" alt="Practice gallery image" width="1000" height="750"
+             loading="lazy" tabindex="0" role="button" aria-label="Enlarge practice gallery image">
+      </figure>
+      {{/images}}
+    </div>
+  </div>
+</section>
+```
+
+On the home page, the header and footer can read availability from `#gallery`. On a secondary page, supply the same doctor's list in `data-gallery-images` on **each** Gallery link, with a newline between entries. Use the profile-qualified URL there. The second example also works in a shared footer on the home page. Preserve each link’s existing analytics event.
+
+```html
+<!-- Home header -->
+<a href="#gallery" data-ga-event="nav_link_click" data-ga-label="Gallery" hidden>Gallery</a>
+
+<!-- Shared footer; use nav_link_click for a secondary-page header -->
+<a href="/{{slug}}/#gallery" data-gallery-images="{{#images}}{{image}}&#10;{{/images}}"
+   data-ga-event="footer_nav_link_click" data-ga-label="Gallery" hidden>Gallery</a>
+```
+
+Place this initializer at the start of `script/index.js`, loaded after the markup on the home and secondary pages. Run it before the lightbox collects the thumbnails and binds its controls. With no supplied sources it removes the section, its lightbox and its navigation links from the DOM.
+
+```js
+(function initGallery() {
+  function hasImageSource(value) {
+    const src = (value || '').trim();
+    return src !== '' && !/\{\{|%7b%7b|^(?:null|undefined|n\/?a|-)$/i.test(src);
+  }
+
+  const gallery = document.getElementById('gallery');
+  if (gallery) {
+    for (const img of gallery.querySelectorAll('[data-gallery-src]')) {
+      const src = img.dataset.gallerySrc;
+      if (hasImageSource(src)) {
+        img.src = src.trim();
+        img.removeAttribute('data-gallery-src');
+      } else {
+        img.closest('.gallery-item').remove();
+      }
+    }
+  }
+
+  const hasImages = Boolean(gallery?.querySelector('.gallery-item img[src]'));
+  for (const link of document.querySelectorAll('a[href$="#gallery"]')) {
+    // Legal pages link back to the gallery and receive the same images list.
+    const available = gallery ? hasImages : (link.dataset.galleryImages || '').split('\n').some(hasImageSource);
+    if (available) {
+      link.hidden = false;
+      link.removeAttribute('data-gallery-images');
+    } else {
+      link.remove();
+    }
+  }
+
+  if (gallery && !hasImages) {
+    gallery.remove();
+    document.getElementById('galleryLightbox')?.remove();
+  } else if (gallery) {
+    gallery.hidden = false;
+  }
+})();
+```
+
+**Render checks**
+
+| Input | Expected result after initialization |
+|---|---|
+| Missing `images`, `null`, `[]`, or only blank, sentinel or unresolved image values | No `#gallery`, `#galleryLightbox` or Gallery navigation links. Check the home page, legal pages and Myth Busters page where present. Supplying only the section title or subtitle gives the same result. |
+| One supplied image | One thumbnail, a working lightbox and visible Gallery links for the current doctor. |
+| Valid images mixed with empty rows | Only supplied images get a `src`, in backend order. The lightbox opens the selected thumbnail and navigates the remaining images. |
+
+---
+
 ## 6. Per-template conversion checklist (HTML only)
 
 For each `<Specialty>/microsite-*/` folder:
@@ -3207,8 +3406,10 @@ For each `<Specialty>/microsite-*/` folder:
 - [ ] Process: title, subtitle and 4 step pairs.
 - [ ] Contact: `contact_us_subtitle` pair, `{{clinicname}}`, `{{address}}`,
       `{{district}}, {{state}} - {{pincode}}`, `+{{code}}-{{phone}}`, `{{email}}`.
-- [ ] Gallery: title and subtitle pairs, images become an `{{#images}}` loop.
+- [ ] Gallery (§5h): bind `{{image}}` inside `{{#images}}`. Verify one image, mixed entries and an empty list. For empty data, confirm that the gallery, lightbox and Gallery links are absent from the rendered DOM on every applicable page.
+- [ ] Render the YouTube list (§5f) with zero, one, three, four and six playable videos. Check section removal, the optional channel, first-three display, expansion, collapse and playback.
 - [ ] Render the doctor FAQ loop (§5e) with one complete pair, mixed pairs and no data. Verify the exact supplied text and confirm the empty section is absent from the DOM.
+- [ ] Verify the hero Consultation Modes card (§5g) against all four booking configurations and a failed request, using the current doctor's `userid`.
 - [ ] Kickers: leave unchanged.
 - [ ] `<body data-micrositeid="{{micrositeId}}" data-slug="{{slug}}">` and the booking
       form data attributes.

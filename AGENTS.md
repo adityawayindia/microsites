@@ -1175,6 +1175,7 @@ apply:
 | 6–7 | Static specialty sections | Care Philosophy followed by Consultation Journey by default. Keep both, replace either, or replace both with one or more specialty-specific sections. | §39 (choice and design), §7/A.5 and §8/A.6 (defaults) |
 | 8 | Contact | Dedicated address/phone/email card (mandatory section) | §18.1, §35, A.7 |
 | 8a | Research & Articles | Optional publication cards after Contact, with conditional Research shortcuts | [A.7a](#a7a-research-and-articles) |
+| 8b | YouTube videos | Optional centered video cards with inline YouTube playback and expansion from three to six | [A.7b](#a7b-youtube-videos) |
 | 9 | Practice Gallery | Grid + lightbox, equal-size images with centered incomplete rows | §10, §23, A.8 |
 | 10 | FAQ | Single-column accordion after Gallery (`#faq`). Source demos use specialty FAQs. Parameterized sites show the doctor’s complete pairs when supplied. | §39, A.9 |
 | 11 | Booking Modal | Popup form: date/time, file upload, phone input, consent | §11, §25, §37, A.10 |
@@ -2248,9 +2249,9 @@ spacing reserved for them. Apply the same rule to standalone and parameterized s
 **Statistics cards**: exactly three, in this order:
 1. **Practising Since**: the year only (e.g. `2009`)
 2. **Languages**: a count
-3. **Consultation Modes**: a count
+3. **Consultation Modes**: list the enabled modes on separate lines, or show **Not Enabled** when both are disabled ([A.3a](#a3a-consultation-modes-card)).
 
-All three animate as live counters as specified in §4.
+Numeric values animate as specified in §4. The mode names and **Not Enabled** are text.
 
 **Social icons**: one row, in this order, with each icon linking to a real URL and carrying an
 `aria-label`: Facebook Profile, Facebook Page, Instagram, X, LinkedIn, Website, WhatsApp,
@@ -3299,10 +3300,14 @@ Save the following as `script/profile-share.js`. Load it once at the end of the 
           <strong class="stat-card-num" data-counter>[3]</strong>
           <span>Languages</span>
         </article>
-        <article class="hero-stat-box">
+        <article class="hero-stat-box consultation-stat">
           <i class="fa-solid fa-laptop-medical" aria-hidden="true"></i>
-          <strong class="stat-card-num" data-counter>[2]</strong>
-          <span>Consultation modes</span>
+          <ul class="consultation-modes" data-consultation-modes aria-label="Available consultation modes">
+            <li data-consultation-mode="online"><i class="fa-solid fa-video" aria-hidden="true"></i><strong>Online</strong></li>
+            <li data-consultation-mode="offline"><i class="fa-solid fa-house-medical" aria-hidden="true"></i><strong>Offline</strong></li>
+          </ul>
+          <strong class="stat-card-num consultation-modes-empty" data-consultation-empty hidden>Not Enabled</strong>
+          <span class="consultation-stat-label">Consultation Modes</span>
         </article>
       </div>
 
@@ -3333,8 +3338,40 @@ Save the following as `script/profile-share.js`. Load it once at the end of the 
 ```
 
 The §33 order of profile lines is Qualification, Medical Regd. No., Fellowship, Languages; the
-§33 social order is the one above. Stat tiles count up via `data-counter` (A.13); the year tile
+§33 social order is the one above. Numeric values count up via `data-counter` (A.13); the year tile
 also carries `data-practising-since`. Values: §4.
+
+### A.3a Consultation modes card
+
+Use the third hero stat card for the doctor’s available booking modes. The source markup in A.3 previews both. Keep **Online** first and **Offline** second, one per line, at every viewport width. Use the neighbouring stat’s value style for **Not Enabled** and retain the **Consultation Modes** caption in all states. The card is informational.
+
+```css
+.hero-stat-box.consultation-stat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+.consultation-stat > i { grid-column: 2; grid-row: 1; color: var(--brand); }
+.consultation-stat > strong, .consultation-stat .consultation-modes { grid-column: 1; grid-row: 1; }
+.consultation-stat .consultation-modes {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-width: 0;
+}
+.consultation-stat .consultation-modes li { display: flex; align-items: center; gap: 7px; }
+.consultation-stat .consultation-modes li i { flex: none; width: 20px; font-size: 18px; color: var(--brand); }
+.consultation-stat .consultation-modes strong { font-size: calc(clamp(22px, 2vw, 26px) * var(--type-scale, 1)); }
+.hero-stat-box.consultation-stat > .consultation-stat-label { grid-column: 1 / -1; grid-row: 2; }
+.consultation-stat [hidden] { display: none !important; }
+```
+
+[Appendix A.18(C)](#c-booking-modal-consent-panel-and-form-validation) updates the card from the booking form's existing appointment-availability response. With two boolean flags, show exactly the enabled modes. Two false flags show **Not Enabled**. For a doctor's rendered profile, see [parameterization.md §5g](parameterization.md#5g-hero-consultation-modes) for the initial count and [verification.md](verification.md#consultation-modes-card) for the four-state check.
 
 ### A.4 Social Media widget ("From My Social Media")
 
@@ -4463,6 +4500,301 @@ Add these rules to the site stylesheet. The example inherits the host’s typefa
 ```
 
 Use [parameterization.md §5d](parameterization.md#5d-research-and-articles) for rendered data and conditional navigation. Run the [research checks](verification.md#research-and-articles) on the source and rendered template.
+
+### A.7b YouTube videos
+
+Place **Videos** after Research (or Contact when Research is absent) and before Gallery. Give each video a 16:9 poster with a centered YouTube play mark over a slight dark overlay. Cards inherit the site's fonts, surfaces, borders and button colors. Limit the visible title and description to two lines each. Center incomplete rows at every breakpoint.
+
+Use one list item per video, in display order. With one to three playable videos, show them all. With four to six, show three initially and use **View more** and **View less** to expand and collapse the rest. With zero playable videos, omit the whole section, including its heading and channel link. The source example shows one card. Use the doctor's selected videos and channel in a finished site. The play mark used for the poster and channel link is [youtube-play.svg](cardiology-male/assets/youtube-play.svg). Copy it into the microsite's `assets/` directory.
+
+```html
+<section class="heart-videos" id="heart-videos" aria-labelledby="heart-videos-title" hidden>
+  <div class="container">
+    <div class="video-heading">
+      <h2 id="heart-videos-title">Videos</h2>
+      <a class="video-channel-link" href="https://www.youtube.com/user/BritishHeartFound" target="_blank" rel="noopener noreferrer"><img src="assets/youtube-play.svg" alt="" width="22" height="15">Visit YT Channel</a>
+    </div>
+    <ul class="video-list" id="heart-video-list" role="list">
+      <li class="video-widget" data-video-id="_sd3OiqAAVI">
+        <div class="video-screen">
+          <template class="video-embed">
+            <iframe src="https://www.youtube-nocookie.com/embed/_sd3OiqAAVI?autoplay=1&amp;controls=1&amp;fs=1&amp;playsinline=1"
+                    title="How the heart works"
+                    loading="lazy"
+                    style="width:100%; aspect-ratio:16/9; border:0;"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen></iframe>
+          </template>
+          <a class="video-poster" href="https://www.youtube.com/watch?v=_sd3OiqAAVI" aria-label="Watch Video — How the heart works" data-ga-label="How the heart works" target="_blank" rel="noopener noreferrer" data-ga-event="youtube_video_click">
+            <img class="video-thumbnail" src="https://i.ytimg.com/vi/_sd3OiqAAVI/mqdefault.jpg" alt="" width="320" height="180" loading="lazy">
+            <img class="video-logo" src="assets/youtube-play.svg" alt="" width="160" height="110">
+          </a>
+        </div>
+        <div class="video-caption">
+          <small class="video-date">25 March 2026</small>
+          <h3>How the heart works</h3>
+          <p class="video-description">Follow the path of blood through the heart in this British Heart Foundation animation.</p>
+        </div>
+      </li>
+      <!-- Repeat the video-widget list item for each additional video. -->
+    </ul>
+    <button type="button" class="video-toggle" aria-controls="heart-video-list" aria-expanded="false" hidden>View more</button>
+  </div>
+</section>
+```
+
+Add the following rules to the site stylesheet. The hidden rule also applies to flex cards and the toggle button.
+
+```css
+/* Native YouTube players with compact, on-theme captions. */
+.heart-videos {
+  padding-block: clamp(22px, 3vw, 36px);
+  background: var(--bg);
+  border-block: 1px solid var(--border-light);
+}
+.heart-videos[hidden], .heart-videos [hidden] { display: none !important; }
+.video-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-bottom: 16px;
+}
+.video-heading h2 { font-weight: 600; letter-spacing: -.035em; }
+.video-channel-link, .video-toggle {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--brand-light);
+  color: var(--brand-dark);
+  font-weight: 650;
+  text-decoration: none;
+}
+.video-channel-link { gap: 8px; }
+.video-channel-link:hover, .video-toggle:hover { border-color: var(--brand); }
+.video-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.video-widget {
+  flex: 0 1 calc((100% - 28px) / 3);
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color .18s ease;
+}
+.video-screen { position: relative; aspect-ratio: 16 / 9; background: #151014; }
+.video-screen:has(> iframe) { min-height: 200px; }
+.video-screen iframe, .video-poster, .video-thumbnail { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; }
+.video-thumbnail { object-fit: cover; }
+.video-poster::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 20%);
+  pointer-events: none;
+  transition: background-color .18s ease;
+}
+.video-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  width: clamp(48px, 4.6vw, 64px);
+  height: auto;
+  filter: drop-shadow(0 2px 5px rgb(0 0 0 / 24%));
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .video-widget:hover { border-color: color-mix(in srgb, var(--border) 76%, var(--brand)); }
+  .video-widget:hover .video-poster::after { background-color: rgb(0 0 0 / 16%); }
+}
+.video-widget:focus-within { border-color: var(--brand); }
+.video-poster:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; z-index: 1; }
+.video-caption { padding: 12px 16px; }
+.video-date { display: block; margin-bottom: 4px; color: var(--muted); }
+.video-caption h3, .video-description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+.video-description { margin: 6px 0 0; color: var(--muted); }
+.video-caption h3 { margin: 0; font: 650 clamp(18px, 1.55vw, 22px)/1.25 var(--font-heading); color: var(--brand-dark); }
+.video-toggle {
+  display: flex;
+  gap: 10px;
+  margin: 16px auto 0;
+  font-size: inherit;
+}
+.video-toggle::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.video-toggle[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
+@media (max-width: 1100px) {
+  .video-widget { flex-basis: calc((100% - 14px) / 2); }
+}
+@media (max-width: 640px) {
+  .heart-videos { scroll-margin-top: 35px; }
+  .video-widget { flex-basis: 100%; max-width: 480px; }
+}
+```
+
+Run this initializer once from `script/index.js` after the section markup, in both the source and parameterized sites. It counts playable videos before applying the three-card limit. Activating a poster mounts YouTube’s own player in the card. The watch link also works for a local file preview or when opened in a new tab. The poster’s `youtube_video_click` event uses the existing delegated analytics listener.
+
+```js
+(function initHeartVideos() {
+  const section = document.getElementById('heart-videos');
+  if (!section) return;
+  const list = section.querySelector('.video-list');
+  const channelHosts = ['youtube.com', 'www.youtube.com', 'm.youtube.com'];
+  const embedHosts = [...channelHosts, 'www.youtube-nocookie.com', 'youtube-nocookie.com'];
+  const idPattern = /^[\w-]{11}$/;
+
+  function publicUrl(value) {
+    if (!value || /[{}]|%7[bd]/i.test(value)) return null;
+    try {
+      const url = new URL(value);
+      return url.protocol === 'https:' && !url.username && !url.password ? url : null;
+    } catch { return null; }
+  }
+  function youtubeId(url) {
+    if (!url || url.port) return '';
+    const path = url.pathname.replace(/\/$/, '');
+    let id;
+    if (url.hostname === 'youtu.be' || url.hostname === 'www.youtu.be') id = path.slice(1);
+    else if (embedHosts.includes(url.hostname)) {
+      if (path === '/watch') id = url.searchParams.get('v');
+      else if (path === '/playlist') id = 'videoseries';
+      else id = path.match(/^\/(?:embed|shorts|live)\/([\w-]{11})$/)?.[1];
+    }
+    if (!idPattern.test(id || '') || (id === 'videoseries' && !url.searchParams.get('list'))) return '';
+    return id;
+  }
+
+  const channel = section.querySelector('.video-channel-link');
+  if (channel) {
+    const url = publicUrl(channel.getAttribute('href'));
+    if (!url || url.port || !channelHosts.includes(url.hostname)) channel.remove();
+  }
+
+  let validCount = 0;
+  for (const widget of list.querySelectorAll('.video-widget')) {
+    const frame = widget.querySelector('.video-embed').content.querySelector('iframe');
+    const poster = widget.querySelector('.video-poster');
+    const watch = publicUrl(poster.getAttribute('href'));
+    const embed = publicUrl(frame.getAttribute('src'));
+    const embedId = embed?.pathname.startsWith('/embed/') && embedHosts.includes(embed.hostname) ? youtubeId(embed) : '';
+    const watchId = youtubeId(watch);
+    const suppliedId = (widget.dataset.videoId || '').trim();
+    const id = idPattern.test(suppliedId) && suppliedId !== 'videoseries' ? suppliedId : embedId || watchId;
+    if (!id || validCount === 6) { widget.remove(); continue; }
+    validCount++;
+    widget.dataset.videoId = id;
+
+    // Keep matching publisher URLs verbatim, including their player options.
+    const playlist = (id === embedId && embed.searchParams.get('list')) || (id === watchId && watch.searchParams.get('list'));
+    if (watchId !== id) {
+      const destination = new URL(id === 'videoseries' ? 'https://www.youtube.com/playlist' : 'https://www.youtube.com/watch');
+      if (id !== 'videoseries') destination.searchParams.set('v', id);
+      if (playlist) destination.searchParams.set('list', playlist);
+      poster.href = destination.href;
+    }
+    if (embedId !== id) {
+      const player = new URL('https://www.youtube-nocookie.com/embed/' + id);
+      player.searchParams.set('autoplay', '1');
+      player.searchParams.set('playsinline', '1');
+      if (playlist) player.searchParams.set('list', playlist);
+      if (watchId === id) {
+        const start = watch.searchParams.get('start') || watch.searchParams.get('t');
+        if (/^\d+s?$/.test(start || '')) player.searchParams.set('start', start.replace(/s$/, ''));
+      }
+      frame.src = player.href;
+    }
+
+    const title = frame.title.trim();
+    frame.title = title && !title.includes('{{') ? title : 'YouTube video';
+    widget.querySelector('h3').textContent = frame.title;
+    for (const field of widget.querySelectorAll('.video-date, .video-description')) {
+      if (!field.textContent.trim() || field.textContent.includes('{{')) field.remove();
+    }
+    const action = poster.dataset.playLabel?.trim();
+    const label = action && !action.includes('{{') ? action : 'Play video';
+    poster.setAttribute('aria-label', label + ' — ' + frame.title);
+    poster.dataset.gaLabel = frame.title;
+
+    const thumbnail = poster.querySelector('.video-thumbnail');
+    const supplied = publicUrl(thumbnail.dataset.src || thumbnail.getAttribute('src'));
+    const fallback = id === 'videoseries' ? '' : 'https://i.ytimg.com/vi/' + id + '/mqdefault.jpg';
+    thumbnail.removeAttribute('data-src');
+    thumbnail.addEventListener('error', () => {
+      if (fallback && thumbnail.src !== fallback) thumbnail.src = fallback;
+      else thumbnail.remove();
+    });
+    if (supplied || fallback) thumbnail.src = supplied?.href || fallback;
+    else thumbnail.remove();
+  }
+  if (!list.childElementCount) { section.remove(); return; }
+  let activeVideo;
+  const extraVideos = Array.from(list.children).slice(3);
+  if (extraVideos.length) {
+    const toggle = section.querySelector('.video-toggle');
+    for (const card of extraVideos) card.hidden = true;
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      const expand = toggle.getAttribute('aria-expanded') === 'false';
+      for (const card of extraVideos) card.hidden = !expand;
+      toggle.setAttribute('aria-expanded', String(expand));
+      toggle.textContent = expand ? 'View less' : 'View more';
+      if (expand) {
+        extraVideos[0].querySelector('.video-poster').focus();
+      } else if (activeVideo?.frame.closest('[hidden]')) {
+        activeVideo.frame.replaceWith(activeVideo.poster);
+        activeVideo = null;
+      }
+    });
+  }
+  section.hidden = false;
+
+  // File previews use the thumbnail's watch link because YouTube embeds require an HTTP referrer.
+  if (!['http:', 'https:'].includes(location.protocol)) return;
+  list.addEventListener('click', event => {
+    const poster = event.target.closest('.video-poster');
+    if (!poster || event.defaultPrevented || event.button !== 0 ||
+        event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const template = poster.parentElement.querySelector('.video-embed');
+    const frame = template.content.firstElementChild.cloneNode(true);
+    event.preventDefault();
+    if (activeVideo) activeVideo.frame.replaceWith(activeVideo.poster);
+    poster.replaceWith(frame);
+    frame.focus({ preventScroll: true });
+    activeVideo = { frame, poster };
+  });
+})();
+```
+
+See [the backend fields and template](parameterization.md#5f-youtube-videos) and [the video verification cases](verification.md#youtube-videos).
 
 ### A.8 Practice Gallery and lightbox
 
@@ -7602,6 +7934,7 @@ tooltip, validation (including the required consent check) and the submit (`pati
     (async () => {
         try {
 
+            if (!doctorId) return;
             const response = await fetch(`${API_BASE}/api/Patient_Appointment/getappointment?userid=${doctorId}`);
 
             if (!response.ok) {
@@ -7613,6 +7946,18 @@ tooltip, validation (including the required consent check) and the submit (`pati
 
             isOnlineAvailable = data.online ?? true;
             isOfflineAvailable = data.offline ?? true;
+
+            // The hero uses confirmed settings; the numeric fallback stays visible until then.
+            const card = document.querySelector(".consultation-stat");
+            if (card && typeof data.online === "boolean" && typeof data.offline === "boolean") {
+                const modes = card.querySelector("[data-consultation-modes]");
+                modes.querySelector('[data-consultation-mode="online"]').hidden = !data.online;
+                modes.querySelector('[data-consultation-mode="offline"]').hidden = !data.offline;
+                modes.hidden = !data.online && !data.offline;
+                card.querySelector("[data-consultation-empty]").hidden = data.online || data.offline;
+                const count = card.querySelector("[data-consultation-count]");
+                if (count) count.hidden = true;
+            }
 
             // hide online tab
             if (!isOnlineAvailable && onlineTab) {

@@ -123,7 +123,7 @@ For HQR1, HQR3 and HQR5, use two doctor profiles in the same browser tab. Render
    Medical Regd. No. (label must be "Medical Regd. No.", not "MCI"), Fellowship
    (`<p class="hero-credentials">`, no inner span; skip only if the doctor has none), Languages.
 4. There are exactly three stat cards: Practising Since (year only), Languages (count),
-   Consultation Modes (count). Numbers animate as counters (IntersectionObserver, once only,
+   Consultation Modes (enabled modes, with the states checked below). Numbers animate as counters (IntersectionObserver, once only,
    `prefers-reduced-motion` respected, suffixes preserved).
 5. The social row contains these icons in this order: FB Profile, FB Page, Instagram, X, LinkedIn,
    Website, WhatsApp, YouTube. It has `flex-wrap: wrap`, and every link has a real href and an
@@ -146,6 +146,22 @@ For HQR1, HQR3 and HQR5, use two doctor profiles in the same browser tab. Render
     content-sized badge beside or below the image in normal flow, with `8px 14px`
     padding and an `18–20px` icon. Check standalone and `-param` versions, including
     representative rendered template values; allow wrapping and auto height as needed.
+
+### Consultation modes card
+
+Test the [source hero card](AGENTS.md#a3a-consultation-modes-card) and the [rendered doctor template](parameterization.md#5g-hero-consultation-modes). Use controlled responses for the existing `getappointment` request so all four combinations can be reproduced.
+
+| `online` | `offline` | Visible hero value after the response | Booking check |
+|---|---|---|---|
+| true | true | **Online** on the first line, **Offline** on the next | Both Online Consultation and Clinic Visit tabs are available. |
+| true | false | **Online** | Only Online Consultation is available and selected. |
+| false | true | **Offline** | Only Clinic Visit is available and selected. |
+| false | false | **Not Enabled** | Both booking tabs and the appointment CTAs are hidden. |
+
+- Check the rendered profile with a delayed response. The numeric template value appears initially. Once both booleans arrive, the number disappears, exactly the expected text remains, and the **Consultation Modes** caption stays visible. Use a count of `1` for both single-mode cases to catch code that guesses the mode from the number.
+- Try a missing doctor ID, an HTTP error, and an incomplete response such as `{"online":false}`. The rendered card retains its supplied count. An unavailable response must not announce **Not Enabled**. Confirm the source demo’s initial two rows when it has no doctor ID.
+- Compare two profiles with different settings. In the network log, each home page makes one availability request with its booking form's `userid`. A page with no doctor ID skips that request. The hero and modal consume the same successful result.
+- At 1440px, 768px and 320px, confirm the two modes occupy separate lines, in order, with room for their icons. Hidden rows leave no gap and are absent from the accessibility tree. **Not Enabled** uses the same value styling as neighbouring stats. Only numeric values run through the counter animation.
 
 ## C. ABOUT
 7. The Read More / Read Less toggle follows AGENTS.md §24 verbatim: 7-line clamp, auto-hides when
@@ -262,6 +278,22 @@ Use the [source example](AGENTS.md#a7a-research-and-articles) and the [parameter
 | Publication links | Valid absolute HTTP(S) URLs produce one **View** link with the book icon, a descriptive accessible name, visible keyboard focus, a new tab and `rel="noopener noreferrer"`. Empty, relative, unresolved and non-HTTP(S) URLs produce no link. Clicking a valid link emits one `research_publication_click` with its publication title. |
 | Layout and theme | At 1440px, test one, two, three and five titles, including a long title and journal. Cards have equal heights, at most two columns and a centered final odd card. At 1100px and below, cards stack. At 320px and 390px the title clamps to two lines, the View icon stays visible and content fits without horizontal scrolling. The card text, backgrounds and focus outlines remain legible with the site's chosen theme and with the optional image disabled. |
 | Navigation | Click **Research** on the home page and from a secondary page. Both land on the visible heading after Contact, clear of the sticky header. Repeat with another doctor's slug to catch cross-profile links. |
+
+### YouTube videos
+
+Test the [source example](AGENTS.md#a7b-youtube-videos) and the [rendered doctor video template](parameterization.md#5f-youtube-videos). Count visible cards after initialization, in backend order.
+
+| Playable videos | Expected result |
+|---|---|
+| 0 | `document.querySelector('#heart-videos')` returns `null`. Test a missing or false flag with a populated list, and a true flag with a missing list, an empty list or only unusable records. Repeat with a channel URL present. |
+| 1–3 | All cards are visible. The toggle is hidden and outside the tab order. |
+| 4–6 | Exactly three cards are visible initially. **View more** reveals the remaining one to three cards in order. **View less** restores the first three. Repeat the cycle and check for duplicates. |
+| Mixed or excess input | Place an invalid record among the first three and confirm the next playable card takes its place. The A.7b reference handles an oversized fixture by keeping the first six playable records. |
+
+- **Layout.** At 1440px, 768px and 390px, check three, two and one column respectively. Check centered incomplete rows and no horizontal scrolling at 320px. The poster fills its frame, the dark overlay leaves the thumbnail visible, the play icon stays centered, and long titles and descriptions truncate after two lines.
+- **Controls and accessibility.** Use Tab and Enter on a poster and Enter or Space on the toggle. Check its accessible name, `aria-controls` and `aria-expanded`. Expansion moves focus to the fourth poster. Initially and after collapse, extra cards are absent from the tab order.
+- **Player and analytics.** On HTTP(S), confirm there are no live video iframes before activation. Activate a poster and check that one titled YouTube iframe replaces it. Starting another restores the previous poster. Collapse while an extra card is playing and confirm its iframe is removed. Check that one `youtube_video_click` with the video title fires per poster activation. On a served site with an embeddable video, check playback, sound and fullscreen. In a local-file preview or with a modified click, check the watch-link destination.
+- **Optional fields.** Check the supplied channel, a missing or disabled channel and an invalid channel URL. Only the valid, enabled link displays **Visit YT Channel**. Exercise ID-only, embed-only and watch-only records, missing or broken thumbnails, and empty dates and descriptions. Confirm readable labels and no raw template markers or console exceptions.
 
 ## I. GALLERY
 Check that the default standalone gallery and parameterized preview contain exactly
