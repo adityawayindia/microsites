@@ -28,7 +28,7 @@ Runtime configuration
 - Theme colors, fonts, radii and shadows are CSS custom properties in styles/style.css. No unsupported branding placeholders were invented.
 - Standard social has/no flags, services and gallery loops, banner fields, credentials, contact values and section-text fallbacks are supported. The specialty-specific preparation section remains static.
 - Supply gallery images as records with an image URL in the image field. Omit images or send an empty array for an empty gallery. The gallery, its lightbox and all Gallery navigation links are removed when no populated image fields remain.
-- Set hasdoctorfaq to true and supply doctorfaq as an ordered list of records with plain-text faqquestion and faqanswer fields. Only complete pairs are displayed. The six default cardiology FAQs appear when the flag is off or no complete pairs are available.
+- Set hasdoctorfaq to true and supply doctorfaq as an ordered list of records with plain-text faqquestion and faqanswer fields. The FAQ section appears only when the flag is enabled and at least one complete pair is available.
 - Upload assets for the assigned slug to https://storage.googleapis.com/digidr/microsites/<slug>/assets/. Static template imagery uses the {{slug}} storage path. Doctor portrait and gallery remain dynamic {{profile}} / {{image}} fields. Keep styles/fonts alongside styles/style.css.
 - Banner artwork includes a separate mobile version. The standalone banner is off by default; the parameterized has_banner block and configured dates/source values activate it.
 - SEO files are per-microsite drafts for backend merging at the shared domain root.

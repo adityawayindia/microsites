@@ -1363,18 +1363,18 @@ document.addEventListener("click", (event) => {
 
 /* FAQ accordion — universal .faq-item / .faq-question / .faq-answer */
 (function () {
-  const faqList = document.querySelector("#faq .faq-list");
-  if (!faqList) return;
+  const template = document.getElementById("doctor-faq-section");
+  if (!template) return;
+  const faqList = template.content.querySelector(".faq-list");
 
-  const template = document.getElementById("doctor-faqs");
-  if (template) {
-    const customItems = Array.from(template.content.querySelectorAll(".faq-item")).filter(item => {
-      const question = item.querySelector(".faq-question span").textContent.trim();
-      const answer = item.querySelector(".faq-answer p").textContent.trim();
-      return [question, answer].every(value => value && !/^\{\{\s*(?:faqquestion|faqanswer)\s*\}\}$/.test(value));
-    });
-    if (customItems.length) faqList.replaceChildren(...customItems);
+  faqList.querySelectorAll(".faq-item").forEach(item => {
+    const question = item.querySelector(".faq-question span").textContent.trim();
+    const answer = item.querySelector(".faq-answer p").textContent.trim();
+    if ([question, answer].some(value => !value || /^\{\{\s*(?:faqquestion|faqanswer)\s*\}\}$/.test(value))) item.remove();
+  });
+  if (!faqList.firstElementChild) {
     template.remove();
+    return;
   }
 
   function setExpanded(item, expanded) {
@@ -1401,6 +1401,7 @@ document.addEventListener("click", (event) => {
     if (openItem && openItem !== item) setExpanded(openItem, false);
     setExpanded(item, item !== openItem);
   });
+  template.replaceWith(template.content);
 })();
 
 // Keep the clinic address and both contact rows visible when a value is missing.

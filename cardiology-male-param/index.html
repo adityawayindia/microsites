@@ -223,31 +223,21 @@
     <a href="/{{slug}}/myth-busters" data-ga-event="nav_link_click" data-ga-label="Heart Myth Busters">Explore 4 myths</a>
   </div></div>
 </section>
+{{#hasdoctorfaq}}
+<template id="doctor-faq-section">
 <section class="faq-section" id="faq"><div class="container"><div class="section-heading"><span class="section-kicker">Patient questions</span>
 <h2>Frequently asked questions</h2>
 <p>Answers to common questions about heart health and cardiac care.</p></div>
-<template id="doctor-faqs">
-  {{#hasdoctorfaq}}
+<div class="faq-list">
   {{#doctorfaq}}
   <article class="faq-item">
     <h3><button class="faq-question" type="button"><span>{{faqquestion}}</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button></h3>
     <div class="faq-answer" role="region"><div class="faq-answer-inner"><p>{{faqanswer}}</p></div></div>
   </article>
   {{/doctorfaq}}
-  {{/hasdoctorfaq}}
+</div></div></section>
 </template>
-<div class="faq-list"><article class="faq-item is-active"><h3><button class="faq-question" id="question-0" type="button" aria-controls="answer-0" aria-expanded="true"><span>What is a calcium score scan?</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button></h3>
-<div class="faq-answer" id="answer-0" role="region" aria-labelledby="question-0"><div class="faq-answer-inner"><p>It is a quick CT scan that measures calcium in the heart arteries. A higher score signals more plaque and helps decide how strongly to prevent disease.</p></div></div></article>
-<article class="faq-item"><h3><button class="faq-question" id="question-1" type="button" aria-controls="answer-1" aria-expanded="false"><span>What is a Holter test?</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button></h3>
-<div class="faq-answer" id="answer-1" role="region" aria-labelledby="question-1"><div class="faq-answer-inner"><p>It is a small device worn for 24 to 48 hours that records your heart rhythm continuously. It catches irregular beats that a brief ECG may miss.</p></div></div></article>
-<article class="faq-item"><h3><button class="faq-question" id="question-2" type="button" aria-controls="answer-2" aria-expanded="false"><span>How can I tell gas pain from heart pain?</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button></h3>
-<div class="faq-answer" id="answer-2" role="region" aria-labelledby="question-2"><div class="faq-answer-inner"><p>Gas pain often changes with burping or posture, while heart pain feels like pressure and comes with sweating or breathlessness. When unsure, get an ECG at once.</p></div></div></article>
-<article class="faq-item"><h3><button class="faq-question" id="question-3" type="button" aria-controls="answer-3" aria-expanded="false"><span>Why are people with diabetes at higher heart risk?</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button></h3>
-<div class="faq-answer" id="answer-3" role="region" aria-labelledby="question-3"><div class="faq-answer-inner"><p>High blood sugar slowly damages blood vessels and speeds up plaque build up. Good sugar, pressure and cholesterol control greatly cut this risk.</p></div></div></article>
-<article class="faq-item"><h3><button class="faq-question" id="question-4" type="button" aria-controls="answer-4" aria-expanded="false"><span>Can sleep apnoea affect the heart?</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button></h3>
-<div class="faq-answer" id="answer-4" role="region" aria-labelledby="question-4"><div class="faq-answer-inner"><p>Yes, repeated breathing pauses at night raise blood pressure and strain the heart. Loud snoring with daytime sleepiness should be tested and treated.</p></div></div></article>
-<article class="faq-item"><h3><button class="faq-question" id="question-5" type="button" aria-controls="answer-5" aria-expanded="false"><span>Is coconut oil or desi ghee good for the heart?</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button></h3>
-<div class="faq-answer" id="answer-5" role="region" aria-labelledby="question-5"><div class="faq-answer-inner"><p>Both are high in saturated fat, which can raise LDL cholesterol if used freely. Small amounts are acceptable within a balanced diet.</p></div></div></article></div></div></section>
+{{/hasdoctorfaq}}
 </main>
 <div class="gallery-lightbox" id="galleryLightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Practice gallery">
 <div class="gallery-lightbox-backdrop" id="galleryLightboxBackdrop"></div>
