@@ -1287,6 +1287,10 @@ if (menuToggle && mainNav) {
 document.addEventListener("click", (event) => {
     const link = event.target instanceof Element ? event.target.closest('a[href^="#"]') : null;
     if (!link) return;
+    if (menuToggle && mainNav?.contains(link) && mainNav.classList.contains("open")) {
+        mainNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+    }
     const hash = link.getAttribute("href");
     if (!hash || hash.length < 2) return;
     let section = null;
@@ -1294,10 +1298,6 @@ document.addEventListener("click", (event) => {
     if (!section) return;
 
     event.preventDefault();
-    if (menuToggle && mainNav && mainNav.classList.contains("open")) {
-        mainNav.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-    }
     section.scrollIntoView({ behavior: "smooth", block: "start" });
 });
 
