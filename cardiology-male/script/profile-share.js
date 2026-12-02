@@ -33,17 +33,32 @@
   const input = manualCopy.querySelector('input');
   const status = scope.querySelector('[data-profile-share-status]');
   let resetTimer;
-  input.addEventListener('blur', () => { manualCopy.hidden = true; });
-  input.addEventListener('keydown', event => { if (event.key === 'Escape') button.focus(); });
-  button.addEventListener('click', async () => {
-    if (sharing) return;
+  function resetFeedback() {
     clearTimeout(resetTimer);
+    button.classList.remove('is-copied');
+    status.textContent = '';
+  }
+  function showFeedback(message, duration = 4000) {
+    status.textContent = message;
+    resetTimer = setTimeout(resetFeedback, duration);
+  }
+  function closeManualCopy() {
     manualCopy.hidden = true;
     status.textContent = '';
-    button.dataset.tooltip = 'Share Profile';
+  }
+  input.addEventListener('blur', closeManualCopy);
+  input.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      closeManualCopy();
+      button.focus();
+    }
+  });
+  button.addEventListener('click', async () => {
+    if (sharing) return;
+    resetFeedback();
+    manualCopy.hidden = true;
     if (!url) {
-      status.textContent = 'A public profile link is not configured yet.';
-      button.dataset.tooltip = 'Profile link unavailable';
+      showFeedback('A public profile link is not configured yet.');
       return;
     }
     const data = { title, url };
@@ -59,18 +74,18 @@
         if (error.name === 'AbortError') return;
       } finally { sharing = false; }
     }
+    sharing = true;
     try {
       await navigator.clipboard.writeText(url);
-      status.textContent = 'Profile link copied.';
-      button.dataset.tooltip = 'Link copied';
-      resetTimer = setTimeout(() => { button.dataset.tooltip = 'Share Profile'; }, 2000);
+      button.classList.add('is-copied');
+      showFeedback('Profile link copied.', 2000);
     } catch (_) {
       input.value = url;
       manualCopy.hidden = false;
       status.textContent = 'Select and copy the profile link.';
       input.focus();
       input.select();
-    }
+    } finally { sharing = false; }
   });
   });
 })();

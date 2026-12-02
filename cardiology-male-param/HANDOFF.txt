@@ -1,6 +1,7 @@
 The desktop rail and mobile strip use the same three actions.
 Share opens the system share sheet for https://digidr.app/{{slug}} where supported, with a copy-link fallback.
 Call uses tel:+{{code}}{{phone}}. Supply the country calling code and national phone number as separate digit strings.
+When updating script/profile-share.js, upload the script first, then publish both index.html and myth-busters.html with a new script version in the URL so cached profiles load the matching rail code.
 WhatsApp opens https://wa.me/91{{whatsapp}}. Supply the practice's ten-digit Indian WhatsApp number independently of its phone number. Set hasWhatsapp to true when configured and noWhatsapp to its inverse.
 Unavailable numbers leave the corresponding action disabled.
 

@@ -1527,8 +1527,6 @@ footer .footer-disclaimer :is(p, a, li, span, strong, em, small) {
 .site-footer .footer-bottom-row{background:transparent;border-top-color:#b8879566}
 .site-footer .footer-disclaimer,.site-footer .footer-disclaimer *{background:transparent;color:#f3e4e8!important}
 
-[data-profile-share-status]{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
-
 .hero-section .profile-share{width:auto;min-height:46px;height:auto;padding:10px 16px;gap:9px;border-radius:var(--radius-pill);font-size:calc((18px) * var(--type-scale, .95));line-height:1.3;font-weight:600;white-space:nowrap}.hero-section .profile-share span{color:inherit}
 
 /* A restrained cardiac rhythm, paused whenever a service leaves the viewport. */
@@ -1656,7 +1654,7 @@ footer .footer-disclaimer :is(p, a, li, span, strong, em, small) {
   opacity: 0;
   pointer-events: none;
 }
-.profile-side-rail[data-side-rail] :is(:hover, :focus-visible, .is-copied) > :is(.action-name, .share-label) { opacity: 1; }
+.profile-side-rail[data-side-rail] :is(:hover, :focus-visible) > :is(.action-name, .share-label) { opacity: 1; }
 .profile-side-rail[data-side-rail] label {
   position: absolute;
   top: 0;
@@ -1665,6 +1663,22 @@ footer .footer-disclaimer :is(p, a, li, span, strong, em, small) {
   padding: 10px;
   background: var(--surface, white);
   border-radius: 10px;
+}
+
+.profile-side-rail [data-profile-share-status] {
+  position: absolute;
+  right: 6px;
+  bottom: calc(100% + 8px);
+  width: max-content;
+  max-width: calc(100vw - 16px);
+  pointer-events: none;
+}
+.profile-side-rail [data-profile-share-status]:not(:empty) {
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--brand-dark);
+  color: #fff;
+  box-shadow: var(--shadow-card);
 }
 
 .profile-side-rail .share-label {
@@ -1684,10 +1698,26 @@ footer .footer-disclaimer :is(p, a, li, span, strong, em, small) {
 }
 .profile-side-rail .share-label > .compact-label { display: none; }
 
-/* Both labels size the button. Only the current one is visible or announced. */
-.profile-side-rail button:not(.is-copied) .share-copied,
-.profile-side-rail button.is-copied .share-default {
-  visibility: hidden;
+.profile-side-rail [data-profile-share] i { position: relative; }
+.profile-side-rail .share-copy-check {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 1em;
+  height: 1em;
+  pointer-events: none;
+  opacity: 0;
+}
+.profile-side-rail .is-copied .fa-share-nodes::before { opacity: 0; }
+.profile-side-rail .is-copied .share-copy-check { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .profile-side-rail .fa-share-nodes::before,
+  .profile-side-rail .share-copy-check {
+    transition: opacity 160ms ease, transform 160ms ease;
+  }
+  .profile-side-rail .share-copy-check,
+  .profile-side-rail .is-copied .fa-share-nodes::before { transform: scale(.85); }
+  .profile-side-rail .is-copied .share-copy-check { transform: scale(1); }
 }
 
 .profile-side-rail .share-action:focus-visible {
@@ -1821,6 +1851,9 @@ footer .footer-disclaimer :is(p, a, li, span, strong, em, small) {
     width: auto;
     text-align: start;
     color: var(--text);
+  }
+  .profile-side-rail [data-profile-share-status] {
+    inset: calc(100% + 6px) auto auto 8px;
   }
 }
 
