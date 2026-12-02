@@ -32,6 +32,20 @@ document.addEventListener("click", (event) => {
   });
 });
 
+// The parameterized FAQ and video list are finalized before DOMContentLoaded.
+document.addEventListener("DOMContentLoaded", () => {
+  const targets = document.querySelectorAll("[data-ga-view]");
+  if (!targets.length || !("IntersectionObserver" in window)) return;
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.intersectionRatio < 0.5) continue;
+      observer.unobserve(entry.target);
+      window.trackEvent(entry.target.dataset.gaView);
+    }
+  }, { threshold: 0.5 });
+  targets.forEach(target => observer.observe(target));
+}, { once: true });
+
 const mythPage = document.querySelector(".myths-page");
 if (mythPage) {
   mythPage.addEventListener("digidr:navigate", ({ detail }) => {

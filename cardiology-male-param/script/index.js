@@ -179,6 +179,7 @@
       for (const card of extraVideos) card.hidden = !expand;
       toggle.setAttribute('aria-expanded', String(expand));
       toggle.textContent = expand ? 'View less' : 'View more';
+      window.trackEvent?.(expand ? 'youtube_view_more' : 'youtube_view_less');
       if (expand) {
         extraVideos[0].querySelector('.video-poster').focus();
       } else if (activeVideo?.frame.closest('[hidden]')) {
@@ -1400,6 +1401,9 @@ document.addEventListener("click", (event) => {
     const openItem = faqList.querySelector(".is-active");
     if (openItem && openItem !== item) setExpanded(openItem, false);
     setExpanded(item, item !== openItem);
+    window.trackEvent?.(item !== openItem ? "faq_open" : "faq_close", {
+      question_position: Array.from(faqList.children).indexOf(item) + 1
+    });
   });
   template.replaceWith(template.content);
 })();
