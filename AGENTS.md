@@ -1048,6 +1048,29 @@ specialty (§6; parameterization.md §1 "Loops"):
 | `microsite-plastic-surgery` | Plastic & Cosmetic Surgery | `plastic-surgery` | `fa-wand-magic-sparkles` |
 | `microsite-radiology` | Radiology | `radiology` | `fa-x-ray` |
 | `microsite-urology` | Urology | `urology` | `fa-droplet` |
+| `Pediatric Dentistry` | Pediatric Dentistry | `pediatric-dentistry` | `fa-tooth` |
+| `Oncology - Breast Cancer` | Breast Oncology | `breast-oncology` | `fa-ribbon` |
+| `Endocrinology and Diabetology` | Endocrinology / Diabetology | `endocrinology-diabetology` | `fa-stethoscope` |
+| `Dermatology` | Dermatology | `dermatology` | `fa-hand-dots` |
+| `Ophthalmology` | Ophthalmology | `ophthalmology` | `fa-eye` |
+| `Pulmonology` | Pulmonology | `pulmonology` | `fa-lungs` |
+| `Rheumatology` | Rheumatology | `rheumatology` | `fa-bone` |
+| `Unani` | Unani Medicine | `unani` | `fa-leaf` |
+| `Nephrology` | Nephrology | `nephrology` | `fa-droplet` |
+| `Neuropsychiatry` | Neuropsychiatry | `neuropsychiatry` | `fa-brain` |
+| `Anaesthesiology` | Anaesthesiology | `anaesthesiology` | `fa-stethoscope` |
+| `Cardiothoracic Surgery` | Cardiothoracic Surgery | `cardiothoracic-surgery` | `fa-heart-pulse` |
+| `Clinical Psychology` | Clinical Psychology | `clinical-psychology` | `fa-comments` |
+| `General Surgery` | General Surgery | `general-surgery` | `fa-user-doctor` |
+| `Geriatrics` | Geriatrics | `geriatrics` | `fa-person-cane` |
+| `Haematology` | Haematology | `haematology` | `fa-droplet` |
+| `Neurosurgery` | Neurosurgery | `neurosurgery` | `fa-brain` |
+| `Nuclear Medicine` | Nuclear Medicine | `nuclear-medicine` | `fa-atom` |
+| `Obstetrics` | Obstetrics | `obstetrics` | `fa-person-pregnant` |
+| `Pathology` | Pathology | `pathology` | `fa-microscope` |
+| `Psychiatry` | Psychiatry | `psychiatry` | `fa-brain` |
+| `Surgical Oncology` | Surgical Oncology | `surgical-oncology` | `fa-ribbon` |
+| `Vascular Surgery` | Vascular Surgery | `vascular-surgery` | `fa-heart-pulse` |
 
 When adding a brand-new specialty not listed above: add it to this table first (folder
 name, display name, a lowercase-hyphenated tag slug and a Services icon), in the same commit
