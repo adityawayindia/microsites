@@ -100,14 +100,18 @@ with the full name does not satisfy this requirement.
 
 ### Header quick-action rail
 
-Run HQR1–HQR6 on the source home page and the rendered `-param` home page. Use [AGENTS.md §3.3](AGENTS.md#33-profile-quick-action-rail) for design and [parameterization.md §5c](parameterization.md#5c-profile-quick-action-rail) for inputs. Record viewport, availability data and the observed result for each check.
+Run HQR1–HQR6 on the source and rendered parameterized home pages. Repeat on their Myth Busters pages when present. Run HQR7 on the published rail pages after a release. Use [AGENTS.md §3.3](AGENTS.md#33-profile-quick-action-rail) for design and [parameterization.md §5c](parameterization.md#5c-profile-quick-action-rail) for inputs. Record viewport, browser, availability and observed result.
 
 - **HQR1 — Placement and layout.** At 1440px and just above 640px, find one right-aligned vertical group in Share → Call → WhatsApp order. Scroll and verify it stays vertically centered, with three adjoining 48px targets and rounded outer left corners. At 640px, 390px and 320px, verify the same controls form one translucent row beneath the navbar, even with the menu closed. Test a short landscape touch viewport (e.g. 844 × 390, coarse pointer). Verify the two outer spaces and both spaces between buttons are equal. Check that separators do not shift the labels. Check the 44px minimum mobile targets, matching mobile glyph sizes, readable contrast and no sideways scroll.
 - **HQR2 — Navigation and accessibility.** Tab through Share, Call and WhatsApp in order. Each control has a name, visible focus, and a legible tooltip on desktop hover and focus. On mobile, check that the three action names stay visible and disabled actions expose “Not Enabled” on focus. Verify the usual button colours in enabled and disabled states. At 200% zoom, open the hamburger, booking/consent dialogs, gallery lightbox and chatbot in turn. Check that the rail neither obscures their controls nor receives clicks through a modal backdrop. Check reduced-motion mode.
-- **HQR3 — Native Share.** On a supported secure page, activate Share by pointer and keyboard. Verify one system sheet with the doctor’s title and public profile URL. Repeat rapidly while the sheet is open, cancel, then try again. Cancellation must leave the page usable without copying or opening another sheet. Check the console for unhandled rejections. A file preview, unresolved placeholder, credential-bearing URL or tracking query must never reach the sheet. Record an actual browser/OS sheet check separately from mocked API results.
-- **HQR4 — Share fallbacks.** With Web Share unavailable, `canShare` false, or the native call rejected for a reason other than cancellation, verify the clipboard contains the expected profile URL and the live status confirms copying. With clipboard access blocked as well, verify a labelled, focused, selected read-only URL on desktop and mobile. Escape returns focus to Share and leaving the field dismisses it. There is no custom share menu. With no valid share URL, verify an unavailable status and no native or clipboard call.
+- **HQR3 — Native Share.** In a browser offering native sharing (for example, Safari on HTTPS), activate Share by pointer and keyboard. Verify one system sheet with the doctor’s title and public profile URL. Repeat rapidly while the sheet is open, cancel, then try again. Cancellation must leave the page usable without copying or opening another sheet. Check the console for unhandled rejections. A file preview, unresolved placeholder, credential-bearing URL or tracking query must never reach the sheet. Record an actual browser/OS sheet check separately from mocked API results.
+- **HQR4 — Share fallbacks.** Test a browser without Web Share, such as desktop Firefox with the API unavailable. Also exercise `canShare` returning false and a native failure other than cancellation.
+  - On clipboard success, check the copied URL and the visible **Profile link copied.** live message above the desktop rail or below the mobile strip. The Share glyph crossfades to the copy-and-check icon over 160ms. After two seconds, the message clears and the original glyph returns. A second successful copy restarts the interval. The button size and compact **Share** label stay stable.
+  - With reduced motion, both glyph changes are immediate. Native success, cancellation and failed clipboard writes leave the Share glyph in place.
+  - Block clipboard access. The read-only field should open with the profile URL selected. Escape returns focus to Share. Leaving the field dismisses it. When no valid public profile URL is available, check for the visible unavailable message and zero native or clipboard calls.
 - **HQR5 — Contact destinations and missing data.** Render the distinct-number fixture in §5c. Inspect the actual `href` values and verify the enabled controls hand off to the dialer and the practice's direct WhatsApp chat (a link inspection or intercepted navigation is sufficient). Test Call-only, WhatsApp-only and neither. Also test an empty country code with a populated phone, an invalid phone, a false WhatsApp flag with a saved number, and a true flag with malformed WhatsApp digits. Expect exactly three controls in every case. Each unavailable action has no `href`, displays “Not Enabled” on hover/focus, and does nothing on click or Enter. The other actions still work.
-- **HQR6 — Analytics.** Use the S4 listener checks. Each Share activation sends one `profile_share_click`. Enabled Call and WhatsApp activations send one `phone_number_click` and one `whatsapp_contact_click`, respectively. Include clicks directly on the glyph. Disabled contacts send zero events. Test both layouts to catch duplicate listeners or duplicate desktop/mobile markup.
+- **HQR6 — Analytics.** Use the S4 listener checks. Each Share activation sends one `profile_share_click`. Enabled Call and WhatsApp activations send one `phone_number_click` and one `whatsapp_contact_click`, respectively. The rail Call event label is `Call practice`; inspect its payload for accidental phone digits. Include clicks on the Share glyph during copy confirmation. Disabled contacts and the automatic icon reset send zero events. Test both layouts.
+- **HQR7 — Published script and Call parity.** With the browser cache enabled, revisit the published home and Myth Busters pages. In Network, inspect the exact `profile-share.js?v=…` request used by each page. Check that both load the release version and its response reads `data-call-code` and `data-call-phone`. Inspect the live DOM after initialization. For a valid pair, the home and Myth Busters Call destinations must both equal the home Contact link, digit for digit. Check desktop hover and keyboard focus for **Call Doctor** and the mobile strip for **Call**. If Contact works but the rail shows **Not Enabled**, compare the rendered fields and the loaded script version before changing the doctor's data.
 
 For HQR1, HQR3 and HQR5, use two doctor profiles in the same browser tab. Render the [§5c fixture](parameterization.md#5c-profile-quick-action-rail) first, then a second profile with a different slug, calling number and WhatsApp number. Record these values before and after resizing from desktop to mobile:
 
@@ -115,8 +119,30 @@ For HQR1, HQR3 and HQR5, use two doctor profiles in the same browser tab. Render
 |---|---|
 | Header controls | One `[data-side-rail]` group with three `.share-action` elements. Resizing keeps the same three DOM nodes and their order. |
 | Share payload | The URL in the system sheet or clipboard belongs to the current doctor, including when the page was opened with a query string or fragment. |
-| Call destination | The rail’s `tel:` link matches the current doctor’s contact-section phone link. |
+| Call destination | Both rail pages receive Contact’s `{{code}}` and `{{phone}}` and produce its exact `tel:` link. Removing either field disables the rail even if the other field contains enough digits to resemble a complete number. |
 | WhatsApp destination | The rail and the current doctor’s WhatsApp social icon have the exact same direct-chat URL. Clearing only WhatsApp disables both WhatsApp controls and preserves Call. |
+
+Run this console check on each rendered parameterized rail page with both valid and missing-number fixtures. It inspects the link without placing a call or printing the number.
+
+```js
+(() => {
+  const call = document.querySelector('[data-profile-call]');
+  const { callCode, callPhone } = call.dataset;
+  const valid = /^[1-9]\d{0,2}$/.test(callCode) && /^\d+$/.test(callPhone)
+    && /^\d{6,15}$/.test(callCode + callPhone);
+  const expected = valid ? 'tel:+' + callCode + callPhone : null;
+  console.assert(call.getAttribute('href') === expected, 'Rail dial link');
+  console.assert(call.querySelector('[data-disabled-label]').textContent ===
+    (valid ? 'Call Doctor' : 'Not Enabled'), 'Desktop tooltip');
+  console.assert(call.querySelector('.compact-label').textContent === 'Call', 'Mobile label');
+  console.assert(call.getAttribute('data-ga-event') ===
+    (valid ? 'phone_number_click' : null), 'Call analytics');
+  const contact = document.querySelector('[data-contact-phone]');
+  if (valid && document.querySelector('[data-contact-info]')) {
+    console.assert(contact?.getAttribute('href') === expected, 'Home Contact and rail match');
+  }
+})();
+```
 
 ## B. HERO
 3. The profile details are four separate lines, each with an icon, in this order: Qualification,
@@ -522,7 +548,7 @@ IIFE (AGENTS.md Appendix A.18 (C)).
 | About Read More button | `read_more_click` | 1 |
 | Contact section phone link | `phone_number_click` | one in Contact when linked (count the rail separately) |
 | Rail Share | `profile_share_click` | one Share control |
-| Rail Call | `phone_number_click` | one when enabled, zero when disabled |
+| Rail Call | `phone_number_click` | one when enabled, with the fixed label `Call practice`; zero when disabled |
 | Rail WhatsApp | `whatsapp_contact_click` | one when enabled, zero when disabled |
 | Home-page Myth Busters invitation | `myth_busters_card_click` | one per CTA activation, labeled `Floating invitation` or `In-page invitation`. Dismissing the card gives zero CTA clicks. |
 | Revealed myth’s evidence link | `myth_busters_source_click` | one per activation, labeled with the curated myth ID, including when the link is inside a shadow root |

@@ -459,14 +459,15 @@ a wider CTA label than the example above.
 
 ### 3.3 Profile quick-action rail
 
-Build one **Share / Call / WhatsApp** group on the home page, in that order, for both the source and the `-param` microsite. Place it directly inside the sticky header after the navbar. The **same three controls** become the mobile strip. They remain available while the hamburger menu is closed. Keep the hero social icons separate and retain the legal pages' Back-to-Home layout.
+Build one **Share / Call / WhatsApp** group in the sticky header immediately after the navbar on the home page and on the Myth Busters page when present. Apply this to the source and the `-param` microsite. The same three controls become the mobile strip and remain available when the hamburger menu is closed. Keep the hero social icons separate and retain the legal pages' Back-to-Home layout.
 
 | Detail | Desktop rail | Mobile header strip |
 |---|---|---|
 | Placement | Fixed, flush right, vertically centered with `top:50%` and `translateY(-50%)`. One column, zero gap, 48 × 48px targets. Round the two outer left corners to 15px and add a soft shadow. | At ≤640px, or on a coarse pointer in landscape at ≤480px high, place a full-width row beneath the navbar in normal header flow. Minimum target 44 × 44px. |
 | Spacing and icons | Use Font Awesome share-nodes, phone and WhatsApp. Center each glyph in a 22px box. Nominal glyphs are 20px for Share/Call and 23px for WhatsApp, before any sitewide type scale. | Show **Share**, **Call**, **WhatsApp** beside visually equal 18px glyphs in 20px boxes. Use a 5px icon/label gap and `justify-content:space-evenly` with zero horizontal padding so outer and inner spaces match. |
 | Colour | Share uses the brand fill and contrasting ink. Call uses a light brand tint and dark handset (cardiology uses rose `#efc9d1` with burgundy ink). WhatsApp uses `#25d366` and dark green ink. Disabled controls keep their respective colours. | Use a slightly translucent dark brand background (92% opacity, 10px backdrop blur) with light labels/icons. Keep the space between targets clear. |
-| Labels and layers | On hover or keyboard focus, show **Share Profile**, **Call**, or **WhatsApp** to the left. Show **Not Enabled** for an unavailable contact. Keep the rail within the header's stacking order, below open overlays. | Keep the action names visible. Show disabled tooltips beneath their control on focus or hover. Preserve room for a second row if manual copying is needed. |
+| Labels and layers | On hover or keyboard focus, show **Share Profile**, **Call Doctor**, or **WhatsApp** to the left. An unavailable contact shows **Not Enabled**. Keep the rail below open overlays. | Keep **Share**, **Call**, and **WhatsApp** visible. Show disabled tooltips beneath their control on focus or hover. Preserve room for a second row if manual copying is needed. |
+| Copy confirmation | After the profile URL is copied to the clipboard, show **Profile link copied.** above the rail. Crossfade the Share glyph to a copy-and-check icon over 160ms. Restore the Share glyph and clear the message after two seconds. | Place the same live message below the strip. Keep the button size and **Share** label stable. With reduced motion enabled the glyphs switch instantly at both breakpoints. |
 
 Use [Appendix A.2a](#a2a-quick-action-rail) for the markup, CSS and JavaScript. Share opens the browser/system share sheet from a user click, with clipboard and manual-copy fallbacks. Call opens the dialer. WhatsApp opens the same direct practice chat as the WhatsApp social icon. Missing contacts stay visible, keyboard discoverable and inert. Use the existing analytics listener (§40). See [verification.md, rail checks](verification.md#header-quick-action-rail) and [parameterization.md, rail fields](parameterization.md#5c-profile-quick-action-rail).
 
@@ -1069,7 +1070,7 @@ Each specialty lives in its own folder, one subfolder per microsite variant:
     legal.css         ← legal-page styles (§41, Appendix A.12), loaded only by the legal pages
   script/
     index.js          ← ALL JS lives here (counters, carousel, modal, grid logic, read-more)
-    profile-share.js  ← home-page quick-action rail (§3.3, Appendix A.2a)
+    profile-share.js  ← quick-action rail on home and Myth Busters pages (§3.3, Appendix A.2a)
     chatbot.js
     banner-module.js
     analytics.js      ← GA4 + Clarity event tracking (§40), loaded before index.js
@@ -2472,7 +2473,7 @@ a `data-ga-label` where several elements share an event):
 | About Read More button | `read_more_click` |
 | Contact phone link | `phone_number_click` |
 | Rail Share | `profile_share_click` |
-| Rail Call, when enabled | `phone_number_click` |
+| Rail Call, when enabled | `phone_number_click` with `data-ga-label="Call practice"` |
 | Rail WhatsApp, when enabled | `whatsapp_contact_click` |
 | Home-page Myth Busters invitation link | `myth_busters_card_click` with label `Floating invitation` or `In-page invitation` |
 | Evidence link inside a revealed myth | `myth_busters_source_click` with the curated myth ID as its label |
@@ -2991,7 +2992,7 @@ How to use it:
   <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/js/intlTelInput.min.js"></script>
   <script src="./script/analytics.js"></script>
   <script src="./script/index.js"></script>
-  <script src="./script/profile-share.js"></script>
+  <script src="./script/profile-share.js?v=e3e60bb6"></script>
   <script src="./script/chatbot.js" defer></script>
   <!-- Visitor counter: the §44 inline script, verbatim, goes here, last -->
 </body>
@@ -3046,25 +3047,32 @@ Every element with class `cta-btn` opens the booking modal.
 
 ### A.2a Quick-action rail
 
-Insert this group once in A.2. On a source site, set `data-profile-url` to the public profile URL when known. Call reads the existing `[data-contact-phone]` link. Use the Font Awesome solid and brands icons loaded by A.1.
+Insert this group once per header as described in §3.3. On a source site, set `data-profile-url` to the public home profile URL on both pages. Call reads the existing `[data-contact-phone]` link. On a source page without Contact, give the rail anchor the same valid `tel:` href as the home page when available. Use the Font Awesome solid and brands icons loaded by A.1.
 
 ```html
 <div class="profile-side-rail" data-side-rail data-with-whatsapp data-share-scope
      role="group" aria-label="Profile quick actions">
   <button type="button" class="share-action" data-profile-share data-profile-url=""
           aria-label="Share profile" data-ga-event="profile_share_click">
-    <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
-    <span class="share-label">Share Profile</span><span class="compact-label">Share</span>
+    <i class="fa-solid fa-share-nodes" aria-hidden="true">
+      <svg class="share-copy-check" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+        <path d="M6 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2"/>
+        <rect x="7" y="7" width="15" height="15" rx="3"/>
+        <path d="m10.5 14.5 2.5 2.5 5-5.5"/>
+      </svg>
+    </i>
+    <span class="share-label"><span>Share Profile</span><span class="compact-label">Share</span></span>
   </button>
   <a class="share-action call-action" data-profile-call aria-label="Call practice"
-     data-ga-event="phone_number_click">
+     data-ga-event="phone_number_click" data-ga-label="Call practice">
     <i class="fa-solid fa-phone" aria-hidden="true"></i>
-    <span class="share-label">Call</span><span class="compact-label">Call</span>
+    <span class="share-label"><span data-disabled-label="Not Enabled">Call Doctor</span><span class="compact-label">Call</span></span>
   </a>
   <span class="share-action whatsapp-share" role="link" tabindex="0"
         aria-disabled="true" aria-label="WhatsApp not enabled">
     <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-    <span class="share-label">Not Enabled</span><span class="compact-label">WhatsApp</span>
+    <span class="share-label"><span>Not Enabled</span><span class="compact-label">WhatsApp</span></span>
   </span>
   <label data-profile-copy hidden>Copy profile link
     <input type="text" aria-label="Profile link" readonly>
@@ -3080,7 +3088,7 @@ For a source profile with WhatsApp enabled, replace the third control above with
    href="https://wa.me/91[whatsapp-number]" target="_blank" rel="noopener noreferrer"
    aria-label="Message the practice on WhatsApp" data-ga-event="whatsapp_contact_click">
   <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-  <span class="share-label">WhatsApp</span><span class="compact-label">WhatsApp</span>
+  <span class="share-label"><span data-disabled-label="Not Enabled">WhatsApp</span><span class="compact-label">WhatsApp</span></span>
 </a>
 ```
 
@@ -3123,12 +3131,35 @@ Add these rules to `styles/style.css`. Set `--rail-call-fill` and `--rail-call-i
   color: #083a24;
 }
 .profile-side-rail .share-action i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 22px;
+  height: 22px;
   color: inherit;
   font-size: 20px;
   text-align: center;
 }
 .profile-side-rail .whatsapp-share i { font-size: 23px; }
+.profile-side-rail [data-profile-share] i { position: relative; }
+.profile-side-rail .share-copy-check {
+  position: absolute;
+  inset: 0;
+  width: 1em;
+  height: 1em;
+  margin: auto;
+  opacity: 0;
+  pointer-events: none;
+}
+.profile-side-rail .is-copied .fa-share-nodes::before { opacity: 0; }
+.profile-side-rail .is-copied .share-copy-check { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .profile-side-rail .fa-share-nodes::before,
+  .profile-side-rail .share-copy-check { transition: opacity 160ms ease, transform 160ms ease; }
+  .profile-side-rail .share-copy-check,
+  .profile-side-rail .is-copied .fa-share-nodes::before { transform: scale(.85); }
+  .profile-side-rail .is-copied .share-copy-check { transform: scale(1); }
+}
 .profile-side-rail [aria-disabled="true"] { cursor: default; }
 .profile-side-rail .share-action:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
 .profile-side-rail .share-label {
@@ -3144,6 +3175,7 @@ Add these rules to `styles/style.css`. Set `--rail-call-fill` and `--rail-call-i
   pointer-events: none;
 }
 .profile-side-rail .share-action:is(:hover, :focus-visible) > .share-label { opacity: 1; }
+.profile-side-rail .share-label > span { color: inherit; font: inherit; }
 .profile-side-rail .compact-label, .profile-side-rail [hidden] { display: none; }
 .profile-side-rail [data-profile-copy] {
   position: absolute;
@@ -3156,8 +3188,13 @@ Add these rules to `styles/style.css`. Set `--rail-call-fill` and `--rail-call-i
   color: var(--text);
 }
 .profile-side-rail input { box-sizing: border-box; width: 100%; min-height: 44px; font: inherit; }
-.profile-side-rail [role="status"] {
-  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+.profile-side-rail [data-profile-share-status] {
+  position: absolute; right: 6px; bottom: calc(100% + 8px);
+  width: max-content; max-width: calc(100vw - 16px); pointer-events: none;
+}
+.profile-side-rail [data-profile-share-status]:not(:empty) {
+  padding: 6px 12px; border-radius: 8px; background: var(--brand-dark);
+  color: white; box-shadow: var(--shadow-card);
 }
 @media (min-width: 641px) and (hover: hover) and (pointer: fine) {
   .profile-side-rail [data-profile-share]:hover { background: var(--brand-dark); }
@@ -3177,17 +3214,22 @@ Add these rules to `styles/style.css`. Set `--rail-call-fill` and `--rail-call-i
     min-width: 44px; min-height: 44px; gap: 5px;
     background: transparent; color: white;
   }
-  .profile-side-rail .compact-label { display: inline; color: inherit; }
-  .profile-side-rail .share-action i { width: 20px; font-size: 18px; }
-  .profile-side-rail .share-label { display: none; }
-  .profile-side-rail [aria-disabled="true"]:is(:hover, :focus-visible) > .share-label {
-    display: block; top: 100%; right: 0;
+  .profile-side-rail .share-action i { width: 20px; height: 20px; font-size: 18px; }
+  .profile-side-rail .share-label {
+    position: static; width: auto; padding: 0; opacity: 1; background: transparent; color: inherit;
+  }
+  .profile-side-rail .share-label > :first-child { display: none; }
+  .profile-side-rail .compact-label { display: inline; }
+  .profile-side-rail [aria-disabled="true"]:is(:hover, :focus-visible) .share-label > :first-child {
+    display: block; position: absolute; top: 100%; right: 0; width: max-content;
+    padding: 5px 10px; border-radius: 8px; background: var(--brand-dark); color: white;
   }
   .profile-side-rail [data-profile-copy] { position: static; flex-basis: 100%; margin: 8px; }
+  .profile-side-rail [data-profile-share-status] { inset: calc(100% + 6px) auto auto 8px; }
 }
 ```
 
-Save the following as `script/profile-share.js`. Load it once at the end of the home page as in A.1. Use a real click to invoke Web Share while the browser still has user activation. Clipboard failure exposes a selectable URL. A user cancelling the system sheet simply ends the action. The delegated analytics listener in A.14 already handles clicks.
+Save the following as `script/profile-share.js` and load it once at the end of each page containing the rail. Use the same versioned script URL on both pages. The identifier in A.1 is an example from the cardiology release. Update it whenever the script changes. See [parameterization.md §5c](parameterization.md#5c-profile-quick-action-rail). Invoke Web Share directly from the user’s click when supported. The browser supplies the only share menu. Cancelling it ends the action. Clipboard success confirms the copy visually and through the live region. A blocked clipboard exposes the selected profile URL for manual copying. The A.14 listener handles analytics.
 
 ```js
 (() => {
@@ -3212,7 +3254,8 @@ Save the following as `script/profile-share.js`. Load it once at the end of the 
     link.setAttribute('aria-disabled', 'true');
     link.setAttribute('aria-label', label + ' not enabled');
     link.tabIndex = 0;
-    link.querySelector('.share-label').textContent = 'Not Enabled';
+    const tooltip = link.querySelector('[data-disabled-label]') || link.querySelector('.share-label');
+    if (tooltip) tooltip.textContent = 'Not Enabled';
   }
 
   // Template inputs are separate so a missing country code cannot yield a plausible dial link.
@@ -3240,15 +3283,37 @@ Save the following as `script/profile-share.js`. Load it once at the end of the 
   const configuredUrl = share.dataset.profileUrl;
   const url = configuredUrl ? publicUrl(configuredUrl) :
     publicUrl(document.querySelector('link[rel="canonical"]')?.href) || publicUrl(location.href);
-  const title = document.querySelector('h1')?.textContent.trim() || document.title;
+  const title = document.querySelector('.hero-section h1')?.textContent.trim() || document.title;
   let sharing = false;
-  input.addEventListener('blur', () => { copy.hidden = true; });
-  input.addEventListener('keydown', e => { if (e.key === 'Escape') share.focus(); });
-  share.addEventListener('click', async () => {
-    if (sharing) return;
+  let feedbackTimer;
+  function resetFeedback() {
+    clearTimeout(feedbackTimer);
+    share.classList.remove('is-copied');
+    status.textContent = '';
+  }
+  function showFeedback(message, duration) {
+    status.textContent = message;
+    feedbackTimer = setTimeout(resetFeedback, duration);
+  }
+  function closeManualCopy() {
     copy.hidden = true;
     status.textContent = '';
-    if (!url) { status.textContent = 'A public profile link is not configured yet.'; return; }
+  }
+  input.addEventListener('blur', closeManualCopy);
+  input.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      closeManualCopy();
+      share.focus();
+    }
+  });
+  share.addEventListener('click', async () => {
+    if (sharing) return;
+    resetFeedback();
+    copy.hidden = true;
+    if (!url) {
+      showFeedback('A public profile link is not configured yet.', 4000);
+      return;
+    }
     sharing = true;
     try {
       const data = { title, url };
@@ -3261,7 +3326,8 @@ Save the following as `script/profile-share.js`. Load it once at the end of the 
       } catch (error) { if (error.name === 'AbortError') return; }
       try {
         await navigator.clipboard.writeText(url);
-        status.textContent = 'Profile link copied.';
+        share.classList.add('is-copied');
+        showFeedback('Profile link copied.', 2000);
       } catch {
         input.value = url;
         copy.hidden = false;

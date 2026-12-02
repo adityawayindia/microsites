@@ -523,7 +523,7 @@ And at the end of `<body>`, in this order (the visitor script, §5b, comes last)
 <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/js/intlTelInput.min.js"></script>
 <script src="{{path}}/script/analytics.js"></script>
 <script src="{{path}}/script/index.js"></script>
-<script src="{{path}}/script/profile-share.js"></script>
+<script src="{{path}}/script/profile-share.js?v=e3e60bb6"></script>
 <script src="{{path}}/script/chatbot.js" defer></script>
 ```
 
@@ -2828,7 +2828,7 @@ Reference only (**do not implement yet**):
   |---|---|
   | `analytics.js` | GA4 + Clarity event helper (Appendix P.3). Leave as is during a conversion; add it if missing. |
   | `banner-module.js` | Shared banner script (Appendix P.2). Leave as is; add it if missing. |
-  | `profile-share.js` | Shared home-page rail script (AGENTS.md A.2a). Bind the profile and contact fields in HTML as shown in §5c. |
+  | `profile-share.js` | Shared rail script (AGENTS.md A.2a). Bind the fields and version the script URL on each rail page as shown in §5c. |
   | `chatbot.js` | In scope, §4a |
   | `auto-open-modal.js` | Not loaded by any HTML page. Leave as is; don't add a `<script>` for it. |
 
@@ -2909,15 +2909,15 @@ prefix (that is a broken link).
 
 ## 5c. Profile quick-action rail
 
-Convert the home-page rail from [AGENTS.md §3.3](AGENTS.md#33-profile-quick-action-rail). Use the same rendered controls for the desktop rail and the mobile strip. The source and template can share the A.2a JavaScript unchanged. Bind these existing backend fields in `index.html`.
+Convert the rail from [AGENTS.md §3.3](AGENTS.md#33-profile-quick-action-rail) in `index.html` and in `myth-busters.html` when present. Both pages receive the same doctor context. The desktop rail and mobile strip share one set of controls per page. Use the A.2a script for both source and template markup.
 
 | Action | Inputs | Rendered result |
 |---|---|---|
 | Share | `slug`, the public profile slug | Set `data-profile-url="https://digidr.app/{{slug}}"` on the Share button. Pass this URL and the doctor’s displayed name to the native share sheet. Use the same URL for clipboard/manual copy. `{{path}}` is for loading files. |
-| Call | `code` and `phone`, separate digit strings | Dial `tel:+{{code}}{{phone}}` when both fields are valid. Supply the country calling code without `+` (e.g. `91`) and the national number without a prefix, spaces or punctuation. A missing part disables Call. |
+| Call | `{{code}}` and `{{phone}}`, exactly as used in Contact | Bind each scalar directly to its own data attribute. Supply a 1–3 digit calling code starting with 1–9 and national digits without spaces or punctuation. A valid pair forms the same `tel:+{{code}}{{phone}}` as Contact (6–15 total digits). The desktop tooltip reads **Call Doctor** and the mobile label reads **Call**. A missing or invalid part disables Call. |
 | WhatsApp | `hasWhatsapp`, `noWhatsapp`, `whatsapp` | Follow §5a and the hero social icon. Use `https://wa.me/91{{whatsapp}}` for a bare ten-digit Indian WhatsApp number. `noWhatsapp` is the inverse of `hasWhatsapp`. The practice can use different numbers for calls and chat. |
 
-Place this complete group inside the home page’s sticky header immediately after the navbar. Use the CSS and `script/profile-share.js` from [A.2a](AGENTS.md#a2a-quick-action-rail). The example in §3.1 already loads the script at the end of the page via `{{path}}/script/profile-share.js`.
+Place this group immediately after the navbar inside the sticky header. Use the CSS and JavaScript from [A.2a](AGENTS.md#a2a-quick-action-rail), including the visible copy confirmation and two-second icon transition. They require no doctor-specific fields.
 
 ```html
 <div class="profile-side-rail" data-side-rail data-with-whatsapp data-share-scope
@@ -2925,27 +2925,34 @@ Place this complete group inside the home page’s sticky header immediately aft
   <button type="button" class="share-action" data-profile-share
           data-profile-url="https://digidr.app/{{slug}}" aria-label="Share profile"
           data-ga-event="profile_share_click">
-    <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
-    <span class="share-label">Share Profile</span><span class="compact-label">Share</span>
+    <i class="fa-solid fa-share-nodes" aria-hidden="true">
+      <svg class="share-copy-check" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+        <path d="M6 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2"/>
+        <rect x="7" y="7" width="15" height="15" rx="3"/>
+        <path d="m10.5 14.5 2.5 2.5 5-5.5"/>
+      </svg>
+    </i>
+    <span class="share-label"><span>Share Profile</span><span class="compact-label">Share</span></span>
   </button>
   <a class="share-action call-action" data-profile-call data-call-code="{{code}}" data-call-phone="{{phone}}"
-     aria-label="Call practice" data-ga-event="phone_number_click">
+     aria-label="Call practice at +{{code}}-{{phone}}" data-ga-event="phone_number_click" data-ga-label="Call practice">
     <i class="fa-solid fa-phone" aria-hidden="true"></i>
-    <span class="share-label">Call</span><span class="compact-label">Call</span>
+    <span class="share-label"><span data-disabled-label="Not Enabled">Call Doctor</span><span class="compact-label">Call</span></span>
   </a>
   {{#hasWhatsapp}}
   <a class="share-action whatsapp-share" data-profile-whatsapp href="https://wa.me/91{{whatsapp}}"
      target="_blank" rel="noopener noreferrer" aria-label="Message the practice on WhatsApp"
      data-ga-event="whatsapp_contact_click">
     <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-    <span class="share-label">WhatsApp</span><span class="compact-label">WhatsApp</span>
+    <span class="share-label"><span data-disabled-label="Not Enabled">WhatsApp</span><span class="compact-label">WhatsApp</span></span>
   </a>
   {{/hasWhatsapp}}
   {{#noWhatsapp}}
   <span class="share-action whatsapp-share" role="link" tabindex="0" aria-disabled="true"
         aria-label="WhatsApp not enabled">
     <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-    <span class="share-label">Not Enabled</span><span class="compact-label">WhatsApp</span>
+    <span class="share-label"><span>Not Enabled</span><span class="compact-label">WhatsApp</span></span>
   </span>
   {{/noWhatsapp}}
   <label data-profile-copy hidden>Copy profile link
@@ -2957,7 +2964,15 @@ Place this complete group inside the home page’s sticky header immediately aft
 
 Derive `hasWhatsapp` and `noWhatsapp` once per doctor and reuse them for the rail and social icons. When WhatsApp is unconfigured, supply `hasWhatsapp: false` and `noWhatsapp: true` so the disabled control still occupies its place in the strip. Exactly one branch should render.
 
-The A.2a handler validates the two rendered Call fields independently before assigning the dial link. An existing template may render the `tel:` href directly if it checks both inputs. A false WhatsApp flag renders the disabled span even when an old number is present. A true flag with a missing or malformed number also yields an inert control after validation. Neither disabled action carries a destination or click event. Keep other actions usable.
+Let A.2a read `data-call-code` and `data-call-phone` and build the Call href after both values pass validation. The publisher substitutes these scalar values directly. Wrapping the href in `{{#code}}{{#phone}}` can leave literal section markers in the published HTML. The explicit pair also works on Myth Busters, which has no Contact section. Use the fixed analytics label `Call practice` so the accessible name containing the number does not become an event label. Invalid contacts keep their colour and compact action name, show **Not Enabled** on hover or focus, and have neither a destination nor a click event.
+
+**Publishing the rail script.** Upload the updated stylesheet and `script/profile-share.js` before publishing the two HTML pages. Both pages must reference the same version of the script shown in §3.1.
+
+```html
+<script src="{{path}}/script/profile-share.js?v=e3e60bb6"></script>
+```
+
+The example uses the cardiology script’s release identifier. Set `v` to a fresh literal release identifier or content hash whenever the script changes. It belongs to the asset URL and does not require a backend parameter. A cached older script can show **Not Enabled** even when both phone fields rendered correctly. Verify the exact versioned request from each published page against the [rail checks](verification.md#header-quick-action-rail).
 
 For a smoke test, render `{"slug":"qa-heart","code":"44","phone":"2079460123","hasWhatsapp":true,"noWhatsapp":false,"whatsapp":"9123456789"}`. Expect `https://digidr.app/qa-heart`, `tel:+442079460123` and `https://wa.me/919123456789`. Repeat with each contact absent and with both disabled. Run the [rail verification matrix](verification.md#header-quick-action-rail) on the rendered page.
 
