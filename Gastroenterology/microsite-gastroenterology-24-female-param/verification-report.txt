@@ -1,0 +1,163 @@
+Dr. Mira Kapoor | Gastroenterology | Rendered parameterized template
+Browser verification, 3 December 2026
+
+Environment and data
+Google Chrome on Windows, controlled by Playwright. Browser zoom was 100%. Each full-page image, legal document and home composition was inspected from the first header through the footer. See verification/ for machine-readable assertions and the original viewport captures.
+Mustache rendered the template with sample doctor details, independent phone and WhatsApp numbers, and variable-length services, FAQs, articles, videos and campaign fields. Media keys resolved against the sibling assets.
+Appointment availability, dates, slots, POST responses, Chat, Facebook SDK/feed, visitor statistics and measurement providers used isolated network fixtures. The telephone input loaded the shipped intl-tel-input module and number utilities. Dates and patient details in these tests are synthetic.
+
+
+Design comparison
+The Montagu Slab doctor name and clinical details sit against a pale blush surface. An oval portrait overlaps a lilac and apricot ceramic still life. A full-width plum band groups the statistics, and a row-based service index aligns names with descriptions.
+Aesop, design reference consulted 3 December 2026. The team used its object-led product presentation as an idea for the ceramic still life. The site served a challenge to the visual browser, so only its public text was accessible during verification. https://www.aesop.com/
+Aman, viewed 3 December 2026. Its visually inspected desktop and mobile composition and consistently visible reservation action informed the photograph and the placement of the appointment button on wide and narrow screens. https://www.aman.com/
+Existing comparison, Gastroenterology/microsite-gastroenterology-22-female. The reference desktop and phone views show a dark violet photographic hero with an irregular white portrait frame, a white statistics slab and six raised white service cards.
+Asset provenance is documented in assets/IMAGE-SOURCES.txt in the source microsite.
+
+Visual evidence by page and viewport
+Page | CSS viewport | Capture | Finding
+index | 320 x 820 | verification/index-320.jpg | Name and appointment action precede the portrait. Service descriptions and image groups stack cleanly. Portrait 154 x 168 px. Document width 320 px.
+privacy-policy | 320 x 820 | verification/privacy-policy-320.jpg | Back link is reachable. Headings, lists and legal contact information wrap into a single reading column before the common footer. Document width 320 px.
+terms-of-service | 320 x 820 | verification/terms-of-service-320.jpg | Back link is reachable. Headings, lists and legal contact information wrap into a single reading column before the common footer. Document width 320 px.
+index | 375 x 820 | verification/index-375.jpg | Name and appointment action precede the portrait. Service descriptions and image groups stack cleanly. Portrait 185 x 202 px. Document width 375 px.
+privacy-policy | 375 x 820 | verification/privacy-policy-375.jpg | Back link is reachable. Headings, lists and legal contact information wrap into a single reading column before the common footer. Document width 375 px.
+terms-of-service | 375 x 820 | verification/terms-of-service-375.jpg | Back link is reachable. Headings, lists and legal contact information wrap into a single reading column before the common footer. Document width 375 px.
+index | 768 x 950 | verification/index-768.jpg | Portrait and profile reflow into adjacent areas. Listed services and photos remain inside their columns. Portrait 213 x 261 px. Document width 768 px.
+privacy-policy | 768 x 950 | verification/privacy-policy-768.jpg | The legal article retains a bounded reading column with consistent subheadings, followed by the common footer. Document width 768 px.
+terms-of-service | 768 x 950 | verification/terms-of-service-768.jpg | The legal article retains a bounded reading column with consistent subheadings, followed by the common footer. Document width 768 px.
+index | 1024 x 950 | verification/index-1024.jpg | Portrait and profile reflow into adjacent areas. Listed services and photos remain inside their columns. Portrait 289 x 354 px. Document width 1024 px.
+privacy-policy | 1024 x 950 | verification/privacy-policy-1024.jpg | The legal article retains a bounded reading column with consistent subheadings, followed by the common footer. Document width 1024 px.
+terms-of-service | 1024 x 950 | verification/terms-of-service-1024.jpg | The legal article retains a bounded reading column with consistent subheadings, followed by the common footer. Document width 1024 px.
+index | 1440 x 950 | verification/index-1440.jpg | The portrait, heading and booking action retain their visual hierarchy. The service collection and footer use the available width. Portrait 370 x 453 px. Document width 1440 px.
+privacy-policy | 1440 x 950 | verification/privacy-policy-1440.jpg | The legal article retains a bounded reading column with consistent subheadings, followed by the common footer. Document width 1440 px.
+terms-of-service | 1440 x 950 | verification/terms-of-service-1440.jpg | The legal article retains a bounded reading column with consistent subheadings, followed by the common footer. Document width 1440 px.
+index | 1900 x 950 | verification/index-1900.jpg | The portrait, heading and booking action retain their visual hierarchy. The service collection and footer use the available width. Portrait 370 x 453 px. Document width 1900 px.
+privacy-policy | 1900 x 950 | verification/privacy-policy-1900.jpg | The legal article retains a bounded reading column with consistent subheadings, followed by the common footer. Document width 1900 px.
+terms-of-service | 1900 x 950 | verification/terms-of-service-1900.jpg | The legal article retains a bounded reading column with consistent subheadings, followed by the common footer. Document width 1900 px.
+
+
+Interaction and accessibility results
+Item | Status | Evidence | Change or check
+axe WCAG 2A and AA homepage | PASS | verification/browser-layout.json, result 19 | See recorded evidence.
+No browser errors, missing files or failed requests | PASS | verification/browser-layout.json, result 20 | See recorded evidence.
+offline validation, consent, submit and confirmation | PASS | verification/browser-interactions.json, result 1 | An invalid form produced inline errors. A valid form submitted exactly once to the matching mode and displayed its returned confirmation.
+online validation, consent, submit and confirmation | PASS | verification/browser-interactions.json, result 2 | An invalid form produced inline errors. A valid form submitted exactly once to the matching mode and displayed its returned confirmation.
+FAQ, Gallery, social, navigation and profile rail | PASS | verification/browser-interactions.json, result 3 | See recorded evidence.
+Chat panel, phone landscape and chat reply | PASS | verification/browser-interactions.json, result 4 | See recorded evidence.
+GA4 and Clarity callbacks on booking and consent | PASS | verification/browser-interactions.json, result 5 | See individual tracked event names below.
+Footer consistency, contacts, legal Back | PASS | verification/browser-interactions.json, result 6 | See recorded evidence.
+Articles, video lists, escaped FAQs and optional titles | PASS | verification/browser-interactions.json, result 7 | See recorded evidence.
+Disabled flag, active, expired and future banner | PASS | verification/browser-interactions.json, result 8 | A disabled campaign remains absent even when its image and date fields are populated.
+Inactive, populated Facebook feed and responsive controls | PASS | verification/browser-interactions.json, result 9 | See recorded evidence.
+Mode combinations and missing sections | PASS | verification/browser-interactions.json, result 10 | See recorded evidence.
+Long doctor profile reflows | PASS | verification/browser-interactions.json, result 11 | See recorded evidence.
+No browser errors, missing files or failed requests | PASS | verification/browser-interactions.json, result 12 | See recorded evidence.
+Delayed appearance, visual evidence for action states | PASS | verification/browser-extras.json, result 1 | See recorded evidence.
+Contact and rail destinations sync; share clipboard fallback | PASS | verification/browser-extras.json, result 2 | See recorded evidence.
+Upload handling, consent dismissal, desktop info and reduced viewport | PASS | verification/browser-extras.json, result 3 | See recorded evidence.
+Missing social numbers and fellowship remove only missing content | PASS | verification/browser-extras.json, result 4 | See recorded evidence.
+No browser errors, missing files or failed requests | PASS | verification/browser-extras.json, result 5 | See recorded evidence.
+Service records in order at four counts and three widths | PASS | verification/browser-config.json, result 1 | Exercised four through seven entries with a long description.
+Enabled and disabled rail contacts remain independent | PASS | verification/browser-config.json, result 2 | See recorded evidence.
+Gallery opens every image in supplied order with pointer and keyboard | PASS | verification/browser-config.json, result 3 | See recorded evidence.
+home mobile WCAG 2.1 A/AA accessibility scan | PASS | verification/browser-config.json, result 4 | Accessible labels include the visible words on the brand link, chat launcher and video action.
+privacy mobile WCAG 2.1 A/AA accessibility scan | PASS | verification/browser-config.json, result 5 | Accessible labels include the visible words on the brand link, chat launcher and video action.
+terms mobile WCAG 2.1 A/AA accessibility scan | PASS | verification/browser-config.json, result 6 | Accessible labels include the visible words on the brand link, chat launcher and video action.
+Quarter turn and reduced-motion page remain operable | PASS | verification/browser-config.json, result 7 | See recorded evidence.
+No browser errors, missing files or failed requests | PASS | verification/browser-config.json, result 8 | See recorded evidence.
+Standard computed font sizes at audit widths and breakpoint neighbors | PASS | verification/browser-typography.json, result 1 | See recorded evidence.
+No browser errors, missing files or failed requests | PASS | verification/browser-typography.json, result 2 | See recorded evidence.
+offline validation, consent, submit and confirmation | PASS | verification/browser-events.json, result 1 | An invalid form produced inline errors. A valid form submitted exactly once to the matching mode and displayed its returned confirmation.
+online validation, consent, submit and confirmation | PASS | verification/browser-events.json, result 2 | An invalid form produced inline errors. A valid form submitted exactly once to the matching mode and displayed its returned confirmation.
+Interaction event names, payloads and delivery to both analytics callbacks | PASS | verification/browser-events.json, result 3 | See individual tracked event names below.
+No browser errors, missing files or failed requests | PASS | verification/browser-events.json, result 4 | See recorded evidence.
+Eight hero social controls fit in two rows of four on phones | PASS | verification/browser-polish.json, result 1 | See recorded evidence.
+No browser errors, missing files or failed requests | PASS | verification/browser-polish.json, result 2 | See recorded evidence.
+Two digest-specific articles and two labeled YouTube videos resolve for this doctor | PASS | verification/browser-media.json, result 1 | See recorded evidence.
+YouTube controls for 0 playable records | PASS | verification/browser-media.json, result 2 | See recorded evidence.
+YouTube controls for 1 playable records | PASS | verification/browser-media.json, result 3 | See recorded evidence.
+YouTube controls for 3 playable records | PASS | verification/browser-media.json, result 4 | See recorded evidence.
+YouTube controls for 4 playable records | PASS | verification/browser-media.json, result 5 | See recorded evidence.
+YouTube controls for 6 playable records | PASS | verification/browser-media.json, result 6 | See recorded evidence.
+No browser errors, missing files or failed requests | PASS | verification/browser-media.json, result 7 | See recorded evidence.
+
+
+Computed text size, item 47
+Role | 375 expected / actual CSS px | 768 expected / actual CSS px | 1440 expected / actual CSS px
+hero name | 37.62 / 37.62 | 47.0592 / 47.0592 | 61.56 / 61.56
+doctor specialty | 25.65 / 25.65 | 25.65 / 25.65 | 30.78 / 30.78
+nav link | 15.39 / 15.39 | 15.39 / 15.39 | 15.39 / 15.39
+body text | 15.39 / 15.39 | 15.39 / 15.39 | 15.39 / 15.39
+section title | 26.505 / 26.505 | 32.49 / 32.49 | 32.49 / 32.49
+service name | 19.665 / 19.665 | 20.52 / 20.52 | 20.52 / 20.52
+FAQ question | 17.955 / 17.955 | 19.665 / 19.665 | 19.665 / 19.665
+publication title | 17.955 / 17.955 | 18.81 / 18.81 | 18.81 / 18.81
+video title | 18 / 18 | 18 / 18 | 22 / 22
+booking field | 13.68 / 13.68 | 13.68 / 13.68 | 13.68 / 13.68
+chat input | 13.68 / 13.68 | 13.68 / 13.68 | 13.68 / 13.68
+legal subheading | 16.245 / 16.245 | 16.245 / 16.245 | 18.81 / 18.81
+footer disclaimer | 11.97 / 11.97 | 11.97 / 11.97 | 11.97 / 11.97
+All sampled standard role values, selectors and breakpoint-neighbor comparisons are in verification/font-sizes.json. Computed measurements are in CSS pixels, with browser rounding permitted to 0.01 px. The sandbox submissions exposed the inserted confirmation controls. browser-events.json records their measured heading, body and OK button sizes for online and clinic confirmations.
+
+
+Events observed by GA4 and Clarity callbacks
+Event | GA4 count | Clarity count | Evidence
+nav_link_click | 1 | 1 | verification/browser-events.json
+book_appointment_click | 4 | 4 | verification/browser-events.json
+profile_share_click | 1 | 1 | verification/browser-events.json
+phone_number_click | 1 | 1 | verification/browser-events.json
+whatsapp_contact_click | 1 | 1 | verification/browser-events.json
+hero_social_link_click | 1 | 1 | verification/browser-events.json
+read_more_click | 1 | 1 | verification/browser-events.json
+email_click | 1 | 1 | verification/browser-events.json
+clinic_visit_tab_click | 1 | 1 | verification/browser-events.json
+online_consult_tab_click | 2 | 2 | verification/browser-events.json
+upload_report_click | 1 | 1 | verification/browser-events.json
+footer_social_link_click | 1 | 1 | verification/browser-events.json
+footer_nav_link_click | 1 | 1 | verification/browser-events.json
+consent_checkbox_click | 1 | 1 | verification/browser-events.json
+consent_modal_open | 4 | 4 | verification/browser-events.json
+consent_scrolled_to_bottom | 3 | 3 | verification/browser-events.json
+consent_agreed | 3 | 3 | verification/browser-events.json
+consent_dismissed | 1 | 1 | verification/browser-events.json
+report_uploaded | 1 | 1 | verification/browser-events.json
+booking_submitted | 2 | 2 | verification/browser-events.json
+
+
+Overlay and state evidence
+The filenames below are relative to this microsite and record actual rendered states.
+verification/banner-active.jpg
+verification/booking-offline.jpg
+verification/booking-online.jpg
+verification/booking-phone-landscape.jpg
+verification/booking-reduced-viewport.jpg
+verification/chat-reduced-viewport.jpg
+verification/chatbot-landscape.jpg
+verification/chatbot-mobile.jpg
+verification/confirmation-offline.jpg
+verification/confirmation-online.jpg
+verification/consent-offline.jpg
+verification/consent-online.jpg
+verification/facebook-populated.jpg
+verification/gallery-lightbox.jpg
+verification/home-phone-landscape.jpg
+verification/mobile-menu.jpg
+verification/research-articles-1440.jpg
+verification/research-articles-375.jpg
+verification/research-articles-768.jpg
+verification/share-copied-mobile.jpg
+verification/socials-320.jpg
+verification/socials-375.jpg
+verification/youtube-videos-1440.jpg
+verification/youtube-videos-375.jpg
+verification/youtube-videos-768.jpg
+
+
+Coverage limits
+Production appointment creation, patient email delivery, native sharing and device-specific keyboard behavior require a configured production profile or physical device. Facebook delivery and analytics ingestion were represented by local provider fixtures. The reduced-height phone views exercised the booking and chat controls with focus and available-height changes. Automated accessibility evidence uses axe WCAG 2 A/AA at desktop and WCAG 2.1 A/AA on phone. Public article destinations and video links were confirmed. The iframe handoff used simulated media delivery; authenticated playback, native Safari and Firefox were outside the browser run.
+
+Header navigation and cardiology card comparison
+Chrome compared the computed publication and video card styles with cardiology-male at 12 widths from 320 to 1900 CSS pixels. Research and video screenshots were refreshed at 375, 768 and 1440px. The tests checked the order of the five navigation entries and the primary Book Appointment button, the Blog placeholder (#), the Doc Login destination, scrolling to each section, and opening the appointment dialog. The Research entry becomes unavailable when no titled publication is supplied. The video list was tested with zero, one, three, four and six playable records. Video clicks handed off to the expected embed with one active player. See verification/browser-cards-nav.json, verification/mobile-menu.jpg and the research-articles and youtube-videos captures.
+
+Digestive Health Myth Busters
+The dedicated page uses the eleven-card catalogue from 00_MythBuster/12_Gastroenterology. Chrome checked the home invitations, matching footers, profile navigation, card browsing, all eleven answers and their source URLs, voting, saved questions after reload, booking and chat dialogs. The local tests checked analytics events and the doctor-specific storage key. External providers were represented by fixtures. Responsive screenshots cover 320, 375, 768, 1024, 1440 and 1900 CSS pixels. Evidence is in verification/browser-myths.json, verification/myths-page-*.jpg and verification/myths-invitation.jpg.

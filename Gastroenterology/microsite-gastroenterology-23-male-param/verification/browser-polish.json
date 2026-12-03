@@ -1,0 +1,146 @@
+{
+  "date": "2026-12-03",
+  "variant": "param",
+  "browser": "Google Chrome headless via Playwright",
+  "fixture": "Synthetic Mustache fields and a source-only synthetic doctor ID in the interaction run; API reads/writes, chat and Facebook SDK intercepted. No bookings sent to a practice. Third-party font/style libraries loaded normally.",
+  "screenshots": [
+    "index-320.jpg",
+    "hero-320.jpg",
+    "socials-320.jpg",
+    "index-375.jpg",
+    "hero-375.jpg",
+    "socials-375.jpg",
+    "hero-320.jpg",
+    "hero-375.jpg",
+    "hero-768.jpg",
+    "index-768.jpg",
+    "hero-1024.jpg",
+    "index-1024.jpg",
+    "hero-1440.jpg",
+    "index-1440.jpg",
+    "hero-1900.jpg",
+    "index-1900.jpg"
+  ],
+  "results": [
+    {
+      "check": "Eight hero social controls fit in two rows of four on phones",
+      "status": "PASS",
+      "evidence": [
+        {
+          "width": 320,
+          "rows": [
+            4,
+            4
+          ]
+        },
+        {
+          "width": 375,
+          "rows": [
+            4,
+            4
+          ]
+        },
+        {
+          "width": 450,
+          "rows": [
+            4,
+            4
+          ]
+        },
+        {
+          "width": 320,
+          "onlineY": 696.609375,
+          "offlineY": 720.296875
+        },
+        {
+          "width": 375,
+          "onlineY": 733.078125,
+          "offlineY": 756.765625
+        },
+        {
+          "width": 768,
+          "onlineY": 384.546875,
+          "offlineY": 405.234375
+        },
+        {
+          "width": 1024,
+          "onlineY": 401.0625,
+          "offlineY": 421.75
+        },
+        {
+          "width": 1440,
+          "onlineY": 449.6875,
+          "offlineY": 474.140625
+        },
+        {
+          "width": 1900,
+          "onlineY": 458.46875,
+          "offlineY": 482.921875
+        }
+      ]
+    },
+    {
+      "check": "No browser errors, missing files or failed requests",
+      "status": "PASS",
+      "evidence": {
+        "errors": 0,
+        "failed": 0,
+        "badResponses": 0
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "badResponses": [],
+  "apiRequests": [
+    {
+      "method": "POST",
+      "path": "/api/Microsite/qa-gastro-23/visit"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getavailabledays"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getappointment"
+    },
+    {
+      "method": "GET",
+      "path": "/api/MicrositeSocialFeed/qa-gastro-23"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getavailabledays"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getappointment"
+    },
+    {
+      "method": "GET",
+      "path": "/api/MicrositeSocialFeed/qa-gastro-23"
+    },
+    {
+      "method": "POST",
+      "path": "/api/Microsite/qa-gastro-23/visit"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getavailabledays"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getappointment"
+    },
+    {
+      "method": "GET",
+      "path": "/api/MicrositeSocialFeed/qa-gastro-23"
+    },
+    {
+      "method": "POST",
+      "path": "/api/Microsite/qa-gastro-23/visit"
+    }
+  ],
+  "submittedPayloads": []
+}

@@ -1,0 +1,47 @@
+{
+  "status": "DRAFT_REQUIRES_BILINGUAL_REVIEW",
+  "provider": "google:general/nmt:plain-text",
+  "languages": [
+    "hi",
+    "or",
+    "bn"
+  ],
+  "files": [
+    "drafts/locales/hi.json",
+    "drafts/content/doctor.hi.json",
+    "drafts/locales/or.json",
+    "drafts/content/doctor.or.json",
+    "drafts/locales/bn.json",
+    "drafts/content/doctor.bn.json"
+  ],
+  "warnings": [
+    {
+      "language": "hi",
+      "field": "locales.terms_of_service.to_the_extent_permitted_by_law_doctor",
+      "issue": "The English liability clause contains the undefined word 'incimedical'. Confirm the intended term before approving its translation."
+    },
+    {
+      "language": "or",
+      "field": "locales.terms_of_service.to_the_extent_permitted_by_law_doctor",
+      "issue": "The English liability clause contains the undefined word 'incimedical'. Confirm the intended term before approving its translation."
+    },
+    {
+      "language": "bn",
+      "field": "locales.terms_of_service.to_the_extent_permitted_by_law_doctor",
+      "issue": "The English liability clause contains the undefined word 'incimedical'. Confirm the intended term before approving its translation."
+    }
+  ],
+  "api_chunks": 1014,
+  "input_characters": 54633,
+  "cache_hits": 87,
+  "local_wording_fields": {
+    "hi": 163,
+    "or": 101,
+    "bn": 101
+  },
+  "wording_review": {
+    "buttons_and_headings": "Use short, familiar wording that clearly names the action or topic.",
+    "body_text": "Use everyday patient-facing language. Preserve every fact, condition, negation, number and instruction from the English."
+  },
+  "note": "Seed catalogs copied from the non-parameterized Google NMT preview. Doctor content is matched against rendered English before use; supply a doctor package for custom text. Bilingual review is still required."
+}

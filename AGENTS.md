@@ -1,31 +1,14 @@
-# DigiDr Microsites — AGENTS.md (Pixel-Level Design Spec)
+# DigiDr Microsites — Design and Implementation Guide
 
-> **Single source of truth for this workspace.** This file states the rules (why, and the
-> non-negotiables), the exact numbers, and, in **Appendix A**, the reference markup, CSS and
-> JavaScript for every standard component. It is self-contained: a microsite can be built and
-> checked from this file alone (with [verification.md](verification.md) for the audit), without
-> opening any other microsite. [parameterization.md](parameterization.md) is only needed to turn a
-> finished site into a backend template. New and edited microsites should match these numbers
-> unless a specialty's content genuinely requires a deviation.
->
-> Values are desktop-first unless a breakpoint is named. "Same as body" means 18px,
-> matching the sitewide `p, li, a` rule.
+**Aim for a beautiful, distinctive, ultra-premium site for each practice.** Give each microsite its own composition and contemporary palette, including variants in the same specialty. Draw colour from the portrait or specialty imagery where it suits the practice. A richer combination of brand hues can bring a section to life or guide the eye to the appointment action. Carry the chosen colours through the site and check contrast on every surface (§1.1). A colour swap on an existing layout is insufficient. The layouts, CSS dimensions, decorative details and breakpoints below illustrate possible designs. Accessibility, the responsive font sizes in §0.1–§0.2, content, data and interaction requirements apply to every design.
 
-> **Design may vary slightly; required elements may not.** A microsite's visual design (layout
-> details, spacing, imagery, section styling, wording) can differ a little from the Appendix A
-> reference code and from the pixel values below. What must always remain is the required content and behaviour: the
-> sections and elements in §21 and §31–§43 (including the FAQ, contact, gallery, footer, booking
-> modal with its info tooltip and consent panel, chatbot, legal pages with the Back button, and
-> the GA4 and Clarity events), mobile responsiveness (§31), and the global rules (colour contrast,
-> 18px body text, no overflow). Where a design choice would remove or break a required element,
-> keep the element. Care Philosophy and Consultation Journey are replaceable static content.
-> Either or both may give way to one or more sections tailored to the specialty (§21, §39).
+**Research before designing.** Review current, live examples of exceptional websites for each new design. A curated collection such as [Siteinspire](https://www.siteinspire.com/) can help find recent work. Look at the actual sites, including how the design adapts on a phone. For example, study the relationship between imagery and booking at [Aman](https://www.aman.com/) or between titles and metadata at [Stripe Press](https://stripe.press/). Record the URLs, date viewed and specific ideas adapted in the build’s verification report. Translate those ideas into an original composition suited to this doctor. A supplied screenshot can illustrate portrait prominence, colour or visual hierarchy without determining the next site's layout or copy.
 
-> **Building a new microsite from scratch? Don't read top to bottom.** Sections 0–17
-> below are per-component pixel specs (header, hero, about, etc.) — useful once you're
-> mid-build, but not the place to start cold. Read **§20 (folder structure) → §21 (full
-> page-section list) → §27 (build checklist)** first; §27 then points you back into the
-> rest of the document in the actual order you'll need it.
+**Keep parameterized elements in the sections that own them.** The source and its rendered `-param` counterpart share the same design and section ownership. Preserve the fields, loops, flags, documented fallbacks, counts and data order in [parameterization.md](parameterization.md). Keep working anchor IDs, keyboard behaviour, booking and consent, legal wording, analytics and selectors used by scripts. Within each section, group and position the elements to suit the site. The large doctor portrait appears once in its designated Hero or About section. Header and footer avatars are separate.
+
+Use the publication and YouTube card components in [A.7a](#a7a-research-and-articles) and [A.7b](#a7b-youtube-videos) for both static examples and rendered doctor records. Keep their card structure and responsive behaviour as you adapt the surrounding sections to each practice.
+
+Start with §20 (folders), §21 (section inventory) and §28 (build checklist). Use [verification.md](verification.md) to review the rendered pages visually on desktop, tablet and phone.
 
 **Contents:** [0. Breakpoints](#0-canonical-breakpoint-scale) · [0.1 Global Body
 Text](#01-global-body-text-rule) · [0.2 Typography Size Reference](#02-typography-size-reference-all-font-sizes-in-one-place)
@@ -41,7 +24,7 @@ Text](#01-global-body-text-rule) · [0.2 Typography Size Reference](#02-typograp
 Additions](#18-two-structural-additions-beyond-the-original-10-section-list-contact--lightbox)
 · [18.1 Contact Spec](#181-contact-section--full-spec) · [19. Section Padding](#19-section-vertical-rhythm-summary) · [20. Folder Structure](#20-project-folder-structure--file-conventions)
 · [20.1 Text Rule Rationale](#201-why-the-responsive-text-rules-exist-and-their-exceptions)
-· [21. Section Build Order](#21-standard-page-section-order-full-build-list) · [22. Global
+· [21. Section Inventory](#21-section-inventory) · [22. Global
 CSS Block](#22-mandatory-global-css-block-copy-paste) · [23. Grid Centering
 Code](#23-grid-centering-copy-paste-code-services--gallery) · [24. Read More
 Code](#24-read-more-toggle-copy-paste-code) · [25. Phone Input](#25-phone-input-standard-intl-tel-input-copy-paste)
@@ -53,20 +36,7 @@ Code](#24-read-more-toggle-copy-paste-code) · [25. Phone Input](#25-phone-input
 
 ## 0. Canonical Breakpoint Scale
 
-Don't accumulate an ad hoc set of breakpoints a few dozen px apart (e.g. 1030, 980, 900,
-768, 760, 640, 620…). New/edited work should snap to this reduced scale wherever possible:
-
-| Breakpoint | Purpose |
-|---|---|
-| `1400px` (min-width) | Large-screen type scaling ceiling (body/subtitle → 18px max) |
-| `1200px` (max-width) | Header switches to hamburger menu (see §3.2 — this must be verified per site, not assumed) |
-| `1100px` (max-width) | Two-column layouts collapse to one column; 3-col grids → 2-col |
-| `640px` (max-width) | Single-column mobile layout; grids → 1 col; carousels → 1 visible |
-| `480px` (max-width) | Small-phone type/spacing reduction pass |
-
-Component-specific in-between values (e.g. hero collapsing at 980px, stats grid at
-560px) are acceptable when a specific element genuinely needs its own cutoff, but
-default to the five values above before inventing a new one.
+Choose breakpoints where this site's content stops fitting or becomes hard to read. The widths used in §31 and verification.md are test viewports. A change of column count, alignment or menu state can happen at a different width on each site.
 
 **The header/hamburger breakpoint is content-dependent, not a fixed constant** — see
 §3.2 for why. `1200px` is what a typical header (5–6 nav links + the full "Book
@@ -76,155 +46,59 @@ than copying `1200px` blindly.
 
 ### 0.1 Global Body Text Rule
 
-Every `<p>`, `<a>`, and `<li>` on every page is **18px**, except for the scoped exemptions below — this
-includes header nav links, footer quick links, footer legal links, and inline body
-links, not just paragraph and list text. `<ul>`/`<ol>` carry no text themselves, so
-this applies to the `<li>` items inside them. Dark color (`--text`, never pure black).
+Use the `cardiology-male` responsive font sizes for every new or edited microsite, including the source and rendered `-param` pages. Each practice chooses its own typefaces, weights, colours and layouts. Apply the scale to text sizes throughout the home page, legal pages, optional sections, booking and consent dialogs, confirmation states and chatbot. Preserve readable line heights, natural wrapping, AA contrast and the existing touch-target dimensions. In component examples, nominal icon-font glyph sizes also use the multiplier. The icon boxes retain their stated dimensions. [Cardiology reference stylesheet](cardiology-male/styles/style.css)
 
-Exemptions: CTA buttons styled as `<a>` tags (e.g. "Book Appointment") follow
-button sizing (§15), not this rule. The **bottom footer disclaimer** (`.footer-disclaimer`,
-including any nested text or links) is **14px on every page and at every breakpoint** (§12,
-Appendix A.11). Do not enlarge it to 18px through global text rules. The chatbot retains its
-own text scale (§13). Metadata/badges/pills/kickers are **18px** too —
-this overrides the older 16px convention for that category; keep every badge/pill/kicker
-at the same 18px scale as body text rather than a separate smaller size.
+Set `--type-scale: .855` once on `:root` (§1). Multiply each base font size by it once, including the whole expression for fluid sizes and the size slot of a `font` shorthand. An inherited size or a token that already includes the multiplier is ready to use. Leave layout dimensions, spacing, browser zoom and image sizes independent of this multiplier.
 
-**Section kicker appearance (mandatory).** Section kickers must look like distinct
-labels above their headings, not plain body text. Use a brand-tinted pill background,
-a subtle 1px border, bold 18px text (weight 700), and a small decorative dot or an
-existing relevant icon. Match each microsite's palette. Default styling: `inline-flex`,
-`align-items:center`, `gap:10px`, `padding:7px 14px`, `margin-bottom:16px`,
-`border-radius:var(--radius-pill)`, `line-height:1.4`, and `letter-spacing:.02em`.
-Use `--brand-light` for the background, `--border` for the border and `--brand-dark`
-for text; verify at least 4.5:1 text contrast. A decorative dot may be a 7px circle
-using `currentColor`. On dark sections, use light text with a subtle light tint and
-visible border; light sections retain the normal tinted treatment. Keep labels
-within their container (`max-width:100%`) and allow long text to wrap on phones.
-These labels are noninteractive: do not give them button semantics or hover effects.
+Body paragraphs, ordinary links and list items use an 18px base and **render at 15.39px**. This includes profile facts, section kickers, badge text, normal navigation, and footer links and copyright. The bottom footer disclaimer and its nested text and links render at **11.97px** at every width. Buttons, headings, form controls and widgets use their own roles below. Give kickers a visual treatment suited to the practice and let long labels wrap.
 
 ### 0.2 Typography Size Reference (all font-sizes, in one place)
 
-Every text size used anywhere on the site, grouped by area. Full context for each
-(padding, color, weight, etc.) lives in that area's own numbered section — this table
-is a lookup index, not a replacement for those sections.
+The middle column gives **base CSS sizes before multiplication by .855**. Use the stated width thresholds for typography even when the site's navigation or columns reflow elsewhere. The last column shows representative computed font sizes in CSS pixels. For example, `font-size: calc(clamp(44px, 32px + 3vw, 72px) * var(--type-scale))` gives the doctor's name its responsive size.
 
-**Headings**
+| Text role | Base CSS size | Rendered size |
+|---|---|---|
+| Body, metadata, badges, kickers, stat labels, navigation, Read More, footer links | 18px | 15.39px |
+| Doctor name in the hero | `clamp(44px, 32px + 3vw, 72px)` | 37.62px at 375px, 47.0592px at 768px, 61.56px at 1440px |
+| Hero specialty heading | `clamp(30px, 2.5vw, 40px)` | 25.65px at 375px, 30.78px at 1440px |
+| Hero stat numbers | 36px, 30px at ≤640px | 30.78px, 25.65px |
+| Online and Offline mode names | `clamp(22px, 2vw, 26px)` | 18.81–22.23px |
+| Main section headings, including About, Services, Contact, Research, Gallery and FAQ | 38px, 31px at ≤640px | 32.49px, 26.505px |
+| Videos and Facebook feed section headings | `clamp(30px, 3.3vw, 38px)` | 25.65–32.49px |
+| About lede and service card headings | 24px, 22px for the lede and 23px for service headings at ≤640px | 20.52px desktop, 18.81px and 19.665px on phones |
+| Specialty feature, journey and contact item headings | 23px, 22px at ≤640px | 19.665px, 18.81px |
+| FAQ questions | 23px, 21px at ≤640px | 19.665px, 17.955px |
+| Publication titles | 22px, 21px at ≤640px | 18.81px, 17.955px |
+| YouTube publication date | 15px | 12.825px |
+| YouTube video card titles | Use `clamp(18px, 1.55vw, 22px)` directly, as in the reference | 18–22px |
+| Header and footer brand name / role | 18px / 18px, 17px / 15px at ≤1200px, 16px / 14px at ≤480px | 15.39 / 15.39px, 14.535 / 12.825px, 13.68 / 11.97px |
+| Header booking CTA | 18px, 15px at ≤1200px, 13px at ≤480px | 15.39px, 12.825px, 11.115px |
+| Other primary CTAs, upload, submit and consent agreement | 18px | 15.39px |
+| Booking labels, tabs, inputs, errors, calendar, tooltip and confirmation body/OK | 16px | 13.68px |
+| Confirmation heading | 22px | 18.81px |
+| Consent title / subheading | 26px / 20px, 22px / 19px at ≤640px | 22.23 / 17.1px, 18.81 / 16.245px |
+| Consent body / scroll hint | 18px / 16px, hint 15px at ≤640px | 15.39 / 13.68px, hint 12.825px on phones |
+| Footer group headings / bottom disclaimer | 20px / 14px | 17.1px / 11.97px |
+| Chat launcher, name, bubbles, timestamps and input | 16px | 13.68px |
+| Chat footer | 16px, 14px at ≥769px | 13.68px, 11.97px |
+| Legal page title / content subheadings | 36px / 22px, subheadings 19px at ≤768px | 30.78 / 18.81px, subheadings 16.245px on phones and tablets |
 
-| Element | Size |
-|---|---|
-| `h1` (hero doctor name) | `clamp(36px, 5.2vw, 58px)` |
-| `h2` section titles (About/Services/etc.) | `32–38px` (About's is `34px` → `30px` at `≤480px`) |
-| `h3` card/step headings | `20–22px` desktop, `20px` at `≤480px` |
-
-**Global body text (§0.1)**
-
-| Element | Size |
-|---|---|
-| `p`, `a`, `li` — except the scoped exemptions in §0.1 | **18px** |
-| Badges / pills / metadata / kickers | **18px** |
-
-**Header (§3)**
-
-| Element | Desktop | `≤1200px` | `≤480px` |
-|---|---|---|---|
-| `.brand-name` | 18px | 17px | 16px |
-| `.brand-role` | 18px | 15px | 14px |
-| `.nav-links a` | 18px | — | — |
-| Header CTA (`.cta-btn`) | 18px | 15px | 13px |
-
-**Hero (§4)**
-
-| Element | Size |
-|---|---|
-| Credentials / reg-id / languages | 18px |
-| Expert/specialty badge | 18px |
-| Stat number | 26px |
-| Stat label | 18px |
-| Hero secondary button | 18px |
-
-**About (§5)**
-
-| Element | Size |
-|---|---|
-| Lede/intro paragraph | 22px |
-| Bio paragraphs | 18px |
-| Read More toggle button | 18px |
-
-**Services (§6)**
-
-| Element | Size |
-|---|---|
-| Card `h3` | 22px → 20px at `≤480px` |
-| Card `p` | 18px |
-
-**Care Philosophy (§7)**
-
-| Element | Size |
-|---|---|
-| Floating badge `strong` / `span` | 18px / 18px |
-| Pillar `h3` / `p` | 18px / 18px |
-
-**Consultation Journey (§8)**
-
-| Element | Size |
-|---|---|
-| Step-number chip | 13px |
-| Step `h3` | 20px |
-| Step `p` | 18px |
-
-**Booking Modal (§11)**
-
-| Element | Size |
-|---|---|
-| Tabs (Clinic Visit / Online) | 16px |
-| Inputs / select / textarea | 16px |
-| Error text | 16px |
-| Calendar day cells | 16px |
-| Upload button | **18px** (button scale, not form-control scale) |
-| Submit button | **18px** (button scale, not form-control scale) |
-| Confirmation popup heading | 22px |
-| Confirmation popup body / OK button | 16px |
-
-**Footer (§12)**
-
-| Element | Size |
-|---|---|
-| Tagline / social label | 18px |
-| Links heading (`h4`) | 18px |
-| Footer nav links | 18px |
-| Copyright row | 18px |
-| Bottom footer disclaimer, including nested text/links | **14px at every breakpoint** |
-
-**Chatbot (§13)**
-
-| Element | Size |
-|---|---|
-| FAB label text | 16px |
-| Bot/agent name | 16px |
-| Message bubble text | 16px |
-| Timestamp | 16px |
-| Input textarea | 16px |
-| Footer/disclaimer | 16px → 14px on desktop |
-
-**Buttons (§15 — the unified scale)**
-
-| Role | Size |
-|---|---|
-| Every CTA-weight button (primary, header, modal, small/inline) | 18px |
-| Compact secondary-dialog button only (e.g. confirmation popup OK) | 16px |
+For a role outside the table, use the corresponding component in the cardiology reference at the same viewport. Verify the computed size and inspect the result with the site's own font and content. [Legal styles](cardiology-male/styles/legal.css) · [Chatbot styles](cardiology-male/styles/chatbot.css)
 
 ---
 
 ## 1. Global Tokens
 
-> **Colors are placeholders.** Every color below is a *role*, not a fixed value — each
-> specialty/microsite picks its own hue(s) to fill these roles. What must carry over
-> unchanged is the **token structure**: the same variable names, the same 60/30/10 role
-> split, the same radius scale, and the same shadow scale shape. Only the actual
-> hue/saturation/lightness numbers vary per site.
+Use the token names below so shared components inherit the site's palette. Set the hues, surfaces, radii and shadows to suit this design. Apply §1.1 for colour roles and contrast.
 
 ```css
 :root {
+  --type-scale: .855;
+  --type-body: calc(18px * var(--type-scale));
+  --type-section-title: calc(38px * var(--type-scale));
+  --type-item-title: calc(23px * var(--type-scale));
+  --type-faq-question: calc(23px * var(--type-scale));
+
   /* Neutral base (60%) — placeholder values, pick per specialty */
   --bg: hsl(<brand-hue>, <low-sat>%, <96-98>%);
   --bg-2: hsl(<brand-hue>, <low-sat>%, <93-95>%);
@@ -254,14 +128,14 @@ is a lookup index, not a replacement for those sections.
   --button: var(--accent);
   --button-hover: var(--accent-dark);
 
-  /* Radius scale — fixed structurally, not a color, applies to every microsite as-is */
+  /* Example radius values for one visual treatment */
   --radius-xl: 28px;   /* cards: service, philosophy image frame, popups */
   --radius-lg: 20px;   /* hero-stat-box, gallery items, philosophy badge */
   --radius-md: 16px;
   --radius-sm: 12px;
   --radius-pill: 999px; /* all buttons/pills/badges */
 
-  /* Shadows — same shape/opacity structure every site, tinted with that site's own hues */
+  /* Example shadows, tinted with this site's hues */
   --shadow-card: 0 4px 18px hsla(<brand-hue>, 40%, 18%, .10);
   --shadow-hover: 0 12px 30px hsla(<brand-hue>, 40%, 18%, .16);
   --shadow-brand: 0 16px 36px hsla(<brand-hue>, 55%, 16%, .24);
@@ -270,6 +144,13 @@ is a lookup index, not a replacement for those sections.
 
   --font-heading: 'Outfit', 'Inter', sans-serif;   /* Google Fonts only — Inter, Roboto, or Outfit preferred */
   --font-body: 'Inter', sans-serif;
+}
+@media (max-width: 640px) {
+  :root {
+    --type-section-title: calc(31px * var(--type-scale));
+    --type-item-title: calc(22px * var(--type-scale));
+    --type-faq-question: calc(21px * var(--type-scale));
+  }
 }
 ```
 
@@ -299,8 +180,7 @@ error, blue = clickable link (unless already styled as a CTA button per §15).
 **Text & readability:**
 - Dark charcoal (`--text`, e.g. `#333`/`#222`-range) instead of pure black, on light
   backgrounds.
-- Body text at least 16px (18px per §0.1), except the **14px bottom footer disclaimer**
-  and the explicitly specified widget metadata in §13; these still require AA contrast.
+- Use the rendered sizes in §0.2 for body text, widget text and the bottom disclaimer. Check AA contrast for each role.
 - Line-height 1.5–1.6× for body copy.
 - Every text/background pairing must meet **WCAG AA — 4.5:1 minimum** contrast for
   normal text. Verify with the WebAIM contrast-checker logic (or equivalent) before
@@ -332,37 +212,37 @@ primary actions there; tabs, upload, and close use neutral or outline styling.)
 
 ## 2. Container & Page Grid
 
-```css
-.container {
-  max-width: 1480px;
-  margin: 0 auto;
-  padding: 0 24px;
-}
-@media (min-width: 768px) {
-  .container { width: min(1480px, 92%); }
-}
-```
-
-- One `.container` width for every page and every footer variant. A narrower legal-page
-  footer container (e.g. `width: min(1240px, 92%)`) is a bug to fix, not a second
-  standard; there is only one container width sitewide.
-- Inner text blocks (bio copy, subtitles, form labels) still constrain to ~65–75ch via
-  their own `max-width`, independent of the container.
+Choose content widths and gutters that support the composition at each viewport. Full-width imagery and narrower reading columns can coexist. Give long text a comfortable line length and use consistent alignment where sections belong together.
 
 ---
 
 ## 3. Header / Navigation
 
+The main header shows **Services → Contact → Research → Mythbuster → Blog → Dr Login → Book Appointment** in that order on the home page and any secondary page with the full navigation. Book Appointment is the primary action and opens the existing booking dialog. Keep the same labels in the mobile menu and header CTA. Legal pages retain their Back-to-Home header.
+
+| Label | Destination or action |
+|---|---|
+| Services | `#services` |
+| Contact | `#contact-us` |
+| Research | `#research-papers` when publications exist. Otherwise show a disabled Research label in the same position. |
+| Mythbuster | Link to the current practice’s Myth Busters page when provided. Use `myth-busters.html` in static sites and `/{{slug}}/myth-busters` in templates. Mark the link `aria-current="page"` on the destination. Omit this entry on sites without that page. |
+| Blog | Plain `href="#"` placeholder with the single visible and accessible label **Blog**. |
+| Dr Login | `https://web.digidr.app/`. Give this link a heavier weight than the neighbouring links in both desktop and mobile navigation. |
+| Book Appointment | Primary `#openBookingBtn` booking trigger. Follow the existing appointment-availability rules. |
+
+On a secondary page, qualify the three section URLs with the home page of the same doctor. Footer shortcuts have their own inventory. See [A.2 for the header markup](#a2-header).
+
+The measurements below illustrate one header. Fit the doctor's complete name, navigation and actions to the site's own composition.
 | Element | Value |
 |---|---|
 | Header position | `sticky; top:0; z-index:500` |
 | Header shadow | `0 2px 20px hsla(<brand-hue>,45%,25%,.08)` — tint with the site's own brand hue, static (not scroll-triggered) |
 | `.navbar` padding | `10px` top/bottom, `20px` gap between brand/nav/actions (rendered header height ≈78px, governed by the two-line brand-text block, not the 46px avatar) |
 | `.avatar` (logo circle) | `46px × 46px`, `2px solid var(--brand-dark)` border |
-| `.brand-name` | `18px`, weight 700; full name always visible, wrapping onto additional lines when needed |
-| `.brand-role` | `18px` |
-| `.nav-links a` | `18px`, padding `8px 14px`, pill hover background, gap `6px` between links |
-| Header CTA (`.cta-btn`) | padding `9px 18px`, font `18px`, pill radius, `--shadow-accent` |
+| `.brand-name` | §0.2 responsive brand-name size, weight 700; full name always visible, wrapping onto additional lines when needed |
+| `.brand-role` | §0.2 responsive brand-role size |
+| `.nav-links a` | Body size, padding `8px 14px`, pill hover background, gap `6px` between links |
+| Header CTA (`.cta-btn`) | padding `9px 18px`, §0.2 header CTA size, pill radius, `--shadow-accent` |
 | Hamburger icon | `24px × 2px` bars, `5px` gap, `6px` padding |
 
 **The doctor's header name must never be truncated.** Do not apply ellipsis, line
@@ -373,21 +253,11 @@ header grow in height to show the complete name; keep the portrait, navigation,
 appointment button and menu usable without overlap. A tooltip or `title` attribute
 does not replace displaying the full name. Apply this to source and `-param` sites.
 
-**Responsive collapse — snap to the §0 scale:**
-- `≤1200px` (verify per site, see §3.2): hamburger menu appears; `.nav-links` becomes
-  an absolute dropdown; navbar compresses to `min-height:60px`, `padding:8px 16px`;
-  hamburger button `38px × 38px`; CTA padding `9px 16px` / font `15px` /
-  `min-height:38px`; `.brand-name` `17px`, `.brand-role` `15px`.
-- `≤480px`: `.brand-name` `16px`, `.brand-role` `14px`, CTA text `13px`, CTA padding
-  `8px 12px`.
-- `≤360px`: `.brand-role` hidden entirely; CTA padding `8px 10px`.
+Switch to compact navigation before the full name, links and booking action compete for space (§3.2). Choose a reflow that suits the header and preserves the minimum 44px tap targets.
 
-Keep all header sizing for the collapsed state in this one `≤1200px`-family block. A
-second, conflicting block (e.g. a separate `≤640px` brand-role/avatar rule that the later
-block overrides in the cascade) is dead weight: collapse it into one block when editing a
-site's CSS, and don't carry it into new sites.
+<a id="31-nav-links-auto-shift-when-the-cta-is-hidden-mandatory"></a>
 
-### 3.1 Nav-links auto-shift when the CTA is hidden (mandatory)
+### 3.1 Navigation when the booking CTA is hidden
 
 `.nav-links` carries `margin-left: auto` on desktop. In a flex `.navbar` (brand →
 nav-links → nav-actions), an auto left-margin on `nav-links` absorbs all free space
@@ -409,9 +279,7 @@ or whatever value §3.2's measurement gives) — once
 `.nav-links` becomes `position: absolute; left:0; right:0`, the auto margin is
 irrelevant to layout but should be neutralized for clarity.
 
-Apply this same auto-margin pattern to every microsite's header, whether or not that
-specific site currently plans to hide its CTA — it costs nothing when the CTA is
-present and makes "sometimes no booking CTA" a supported, zero-JS configuration.
+If using another header composition, verify that navigation still uses the available space when the booking CTA is hidden.
 
 ### 3.2 The desktop-nav crush zone (bug class — verify on every microsite)
 
@@ -461,10 +329,12 @@ a wider CTA label than the example above.
 
 Build one **Share / Call / WhatsApp** group in the sticky header immediately after the navbar on the home page and on the Myth Busters page when present. Apply this to the source and the `-param` microsite. The same three controls become the mobile strip and remain available when the hamburger menu is closed. Keep the hero social icons separate and retain the legal pages' Back-to-Home layout.
 
-| Detail | Desktop rail | Mobile header strip |
+The table shows one way to present the shared controls. Keep the section ownership, action order, contact states, live feedback and overlay behaviour when adapting the appearance.
+
+| Detail | Desktop rail example | Mobile header example |
 |---|---|---|
 | Placement | Fixed, flush right, vertically centered with `top:50%` and `translateY(-50%)`. One column, zero gap, 48 × 48px targets. Round the two outer left corners to 15px and add a soft shadow. | At ≤640px, or on a coarse pointer in landscape at ≤480px high, place a full-width row beneath the navbar in normal header flow. Minimum target 44 × 44px. |
-| Spacing and icons | Use Font Awesome share-nodes, phone and WhatsApp. Center each glyph in a 22px box. Nominal glyphs are 20px for Share/Call and 23px for WhatsApp, before any sitewide type scale. | Show **Share**, **Call**, **WhatsApp** beside visually equal 18px glyphs in 20px boxes. Use a 5px icon/label gap and `justify-content:space-evenly` with zero horizontal padding so outer and inner spaces match. |
+| Spacing and icons | Use Font Awesome share-nodes, phone and WhatsApp. Center each glyph in a 22px box. Nominal glyphs are 20px for Share/Call and 23px for WhatsApp, before applying the §0.1 type scale. | Show **Share**, **Call**, **WhatsApp** beside visually equal 18px glyphs in 20px boxes. Use a 5px icon/label gap and `justify-content:space-evenly` with zero horizontal padding so outer and inner spaces match. |
 | Colour | Share uses the brand fill and contrasting ink. Call uses a light brand tint and dark handset (cardiology uses rose `#efc9d1` with burgundy ink). WhatsApp uses `#25d366` and dark green ink. Disabled controls keep their respective colours. | Use a slightly translucent dark brand background (92% opacity, 10px backdrop blur) with light labels/icons. Keep the space between targets clear. |
 | Labels and layers | On hover or keyboard focus, show **Share Profile**, **Call Doctor**, or **WhatsApp** to the left. An unavailable contact shows **Not Enabled**. Keep the rail below open overlays. | Keep **Share**, **Call**, and **WhatsApp** visible. Show disabled tooltips beneath their control on focus or hover. Preserve room for a second row if manual copying is needed. |
 | Copy confirmation | After the profile URL is copied to the clipboard, show **Profile link copied.** above the rail. Crossfade the Share glyph to a copy-and-check icon over 160ms. Restore the Share glyph and clear the message after two seconds. | Place the same live message below the strip. Keep the button size and **Share** label stable. With reduced motion enabled the glyphs switch instantly at both breakpoints. |
@@ -476,40 +346,20 @@ Use [Appendix A.2a](#a2a-quick-action-rail) for the markup, CSS and JavaScript. 
 **No extra promotional heading or descriptive paragraph.** Do not add a slogan heading
 such as “Growing up, together.” or a supporting marketing paragraph such as “From first
 smiles to new school days…”. These are not required hero elements and must be omitted,
-including from custom hero designs and `-param` versions. Keep the doctor's name,
-specialty/profile details, portrait, statistics, social links and appointment action (§33).
+including from custom hero designs and `-param` versions. Keep the doctor's name, specialty/profile details, statistics, social links and appointment action (§33). Preserve the large portrait in its designated section.
 
 **Keep profile-image badges short and compact.** Use at most one brief, factual label
 (2–3 words, e.g. “Pediatric care”) with an optional small icon. Do not use long slogans,
 stacked heading-and-description text, or wide banner-like badges around the portrait.
-Keep badge text at **18px**; reduce wording, padding and icon size instead of shrinking
-the text. Prefer content-sized badges with `8px 14px` padding and an `18–20px` icon,
+Use the **15.39px** badge size. Shorten the wording or adjust the padding to fit. Prefer content-sized badges with `8px 14px` padding and an `18–20px` icon,
 placed beside or below the image in normal flow. A badge must not cover the doctor's
 face or body, obscure the profile image, or overflow at any breakpoint. Allow wrapping
 and auto height when needed; never clip or truncate a label to make it fit. Apply this
 to custom heroes and `-param` versions too. The wording restrictions in §42 also apply.
 
-| Element | Value |
-|---|---|
-| Section padding | `0` (all vertical rhythm lives in `.hero-layout`, not the section itself) |
-| `.hero-layout` | grid `1.05fr 0.95fr`, `gap:56px`, `padding-top:36px`, `padding-bottom:40px` |
-| `h1` (doctor name) | `clamp(36px, 5.2vw, 58px)`, weight 800, line-height `1.05` |
-| Credentials / reg-id / languages lines | `18px` each |
-| Fellowship line (optional) | Same `hero-credentials` style as the qualifications line, directly beneath it: `fa-award` icon + `Fellowship: <value>`. One plain text node (no inner `<span>` — the global `span { color }` reset turns it black). Multiple fellowships come as one string, separated by `;`; the line wraps, never clamps. |
-| Glass/translucent hero tiles | Stat boxes and social buttons must have an **opaque** fill (tint layered over the solid hero colour) when a decorative scan line/sweep animates behind the hero — a semi-transparent tile lets the animation show through and looks like it is on top of the content. |
-| Expert/specialty badge | padding `9px 18px 9px 14px`, font `18px` |
-| Stats grid | 3 columns, `gap:14px`, `margin-bottom:22px` |
-| Stat box | padding `18px 14px`, `--radius-lg` (20px); icon `30px`; number `26px` weight 800; label `18px` |
-| Hero portrait | `max-width:380px`, `aspect-ratio:3/4`, `8px solid #fff` border, `2px` outline offset `7px` |
-| Hero secondary action button | padding `13px 28px`, font `18px`, solid `var(--accent)` background, white text, pill — see §15, no outline/ghost buttons |
-| Social icon row | `gap:10px`; each icon `46px × 46px` circle, `19px` glyph |
-| Floating decorative icons | `62px × 62px` circle, inner glyph `30px` (throat variant `26px`) |
+**Make the doctor portrait a major visual element.** Give it enough space and source resolution for the patient to recognise the doctor's face immediately on desktop, tablet and phone. Choose the crop, aspect ratio, placement and loading priority for the rendered composition. Keep the face clear of text, controls and decorative layers. At narrow widths, recompose the surrounding content so the photograph stays prominent and the appointment action remains easy to find. A compact header avatar cannot fulfil this requirement.
 
-**Breakpoints:**
-- `≥901px`: hero-visual right-aligns.
-- `≤980px`: hero collapses to a single column; `padding-top:28px` / `padding-bottom:32px`;
-  gap `40px`; portrait shrinks to `max-width:260px`; float icons shrink to `50px`.
-- `≤560px`: stats grid drops from 3 to 2 columns.
+Design the hero around the name, profile facts, three statistics, social actions and appointment action (§33). An editorial layout could place the portrait beside an oversized name and run the statistics beneath both. Another could group the profile details beside a broad portrait. Choose a treatment for this site and preserve the template's portrait owner.
 
 Stat numbers **must** animate as live counters (IntersectionObserver threshold `0.4`,
 `1400ms` cubic-ease-out, triggers once, respects `prefers-reduced-motion`, preserves
@@ -524,53 +374,16 @@ Hero markup: Appendix A.3.
 
 ## 5. About Section
 
-| Element | Value |
-|---|---|
-| Section padding | `20px 0` (same at all breakpoints) |
-| `.about-layout` | grid `0.58fr 1.42fr`, `gap:48px` → collapses to 1 column at `≤1100px` |
-| `h2` (`.about-title`) | `34px`, weight 800 → `30px` at `≤480px` |
-| Lede/intro paragraph | `22px`, weight 700, line-height `1.5`, left border `4px solid var(--accent)`, `padding-left:18px` |
-| Bio paragraphs | `18px`, line-height `1.6`, `text-align:justify` |
-| Photo frame | `aspect-ratio:4/5`, `5px solid var(--surface)` border, capped `max-width:340px` and centered at `≤1100px` |
-
-**Rays Medical layout.** For every source site and `-param` template in `rays-medical/`,
-use `grid-template-columns: minmax(0, 1fr) 340px` with a `48px` gap above `1100px`.
-Place the biography in the flexible left column and align the image to the container’s
-right edge. Cap biography paragraphs at `75ch`. At `1100px` and below, stack the
-biography first and center the image beneath it.
+Keep the doctor's biography in About and provide an appropriate line length for reading. If this section owns the large profile portrait, apply §4's portrait guidance here. A site, including a Rays Medical site, may place the text and image in any arrangement that preserves their reading order and reflows well.
 
 **Read More toggle** — copy the code in §24 verbatim. Clamp value: `7` lines via
-`-webkit-line-clamp`. Toggle button font-size `18px` (matching body text, per §0.1).
+`-webkit-line-clamp`. The toggle uses the §0.1 body size.
 
 ---
 
 ## 6. Services Section
 
-| Element | Value |
-|---|---|
-| Section padding | `20px 0` |
-| Header block | `max-width:700px`, `margin-bottom:48px` |
-| Grid | `repeat(12, minmax(0,1fr))`, `gap:26px` |
-| Card span (desktop) | `span 4` → **3 per row** |
-| Card | `--radius-xl` (28px), padding `30px 28px 26px`, `--shadow-card` |
-| Icon | `54px × 54px` circle, `20px` glyph |
-| Card `h3` | `22px` → `20px` at `≤480px` |
-| Card `p` | `18px` |
-
-**Card headings vs. body (applies to every card on the site).** A card's heading (`h3`/`h4`)
-must be visibly **bolder and larger** than the body text inside the same card: weight 600–700+
-and a bigger size than its 18px paragraph (e.g. 20–22px), on services, philosophy pillars,
-journey steps, contact items, FAQ questions and any other card. A heading the same size and weight
-as its text is a FAIL. Never nest a card inside a bigger card: sub-items inside a card get a
-divider (`border-top`/spacing/icon row), not their own bordered or shadowed mini-card.
-
-**Leftover-row centering** (copy verbatim from §23 — this is mandatory):
-- 1 leftover card → `grid-column: 3 / span 8` (widened to 2 card-widths, centered).
-- 2 leftover cards → `grid-column: 3 / span 4` and `7 / span 4` (both normal width,
-  shifted inward as a centered pair).
-- **Breakpoints**: `≤1100px` → 2 per row (`span 6`, leftover centered at `4 / span 6`).
-  `≤640px` → 1 per row (`grid-column: 1 / -1` for every card, leftover or not).
-- Verify against 4/5/6/7-card totals before shipping — regressions are invisible at 6.
+Keep each service's heading, description and specialty icon together within Services. Choose the presentation for the practice. A typographic list, illustrated groups or a grid can all work. Make each heading clear and check uneven totals and long descriptions on wide and narrow screens. §23 includes one optional grid implementation.
 
 ---
 
@@ -583,10 +396,10 @@ These dimensions apply to the default Care Philosophy design. See §39 for custo
 | Section padding | `20px 0` |
 | Layout | grid `0.9fr 1.1fr`, `gap:56px` → 1 column at `≤1100px` |
 | Image frame | `max-width:460px`, fixed `height:440px`, `5px solid var(--brand-dark)` border, `--radius-xl` |
-| Floating credential badge | padding `14px 18px`, `--radius-lg`; icon `40px × 40px` (`16px` glyph); label `strong` `18px` / `span` `18px` |
+| Floating credential badge | padding `14px 18px`, `--radius-lg`; icon `40px × 40px` (`16px` glyph); both labels use the §0.1 body size |
 | Pillars list | `gap:26px`, `margin-top:30px`; connecting rail `2px` dashed via `repeating-linear-gradient` |
-| Pillar icon | `52px × 52px` circle, `19px` glyph; index badge `20px × 20px`, `10px` numeral |
-| Pillar `h3` / `p` | `18px` / `18px` |
+| Pillar icon | `52px × 52px` circle, `19px` glyph; index badge `20px × 20px`, 8.55px numeral |
+| Pillar heading and copy | §0.2 specialty item heading and body sizes |
 
 ---
 
@@ -599,10 +412,10 @@ These dimensions apply to the default Consultation Journey design. See §39 for 
 | Section padding | `20px 0`; header `margin-bottom:56px` |
 | Timeline container | `max-width:900px`; connecting line `2px` |
 | Step grid | `1fr 84px 1fr`, `column-gap:32px`; steps stack with `margin-top:44px` between them |
-| Step-number chip | `26px × 26px` circle, `13px` numeral |
+| Step-number chip | `26px × 26px` circle, 11.115px numeral |
 | Step circle (main icon) | `64px × 64px`, `3px` border, `24px` glyph |
 | Hover animation | `transform: scale(1.06)` on the step circle — **no rotation/glow**, despite earlier design notes describing "rotate and glow on hover." Treat scale-only as the accepted implementation unless a specific microsite wants to add a rotating dotted ring instead. |
-| Step `h3` / `p` | `20px` / `18px` |
+| Step heading and copy | §0.2 journey item heading and body sizes |
 
 **Breakpoint `≤900px`** (one cutoff, per §0 — not a separate 760px one): rail
 moves to `left:27px`; grid becomes `56px 1fr`, `column-gap:20px`; step gap tightens to
@@ -632,21 +445,7 @@ selected gallery images unless another count is explicitly requested. Use three
 images in parameterized preview/sample data too; retain the backend `images` loop
 so configured galleries can support other counts. Do not add a fourth default image.
 
-| Element | Value |
-|---|---|
-| Section padding | `20px 0` |
-| Grid | 12-track system (`repeat(12, minmax(0,1fr))`, `gap:18px`), same mechanism as Services §6 — 3 per row desktop (`span 4`), 2 per row at `≤1100px` (`span 6`), stays 2-column down to smallest widths (no forced single-column gallery) |
-| Item | `aspect-ratio:4/3`, `--radius-lg`, `--shadow-card`; hover: image `scale(1.08)` |
-
-**Gallery images must remain the same size, including incomplete rows.** Use the
-gallery-specific code in §23: 1 leftover item stays `span 4`, centered at
-`5 / span 4`; 2 leftover items stay `span 4` each, shifted to columns 3 and 7.
-Never widen a lone gallery item to `span 8` or stretch it across the row. At
-`≤1100px`, every item uses `span 6`; center a lone leftover at `4 / span 6`.
-A gallery with 6 items will never visibly exercise this —
-verify with 4/5/7 test images before shipping, same caveat as the services grid.
-| **Lightbox** | overlay `z-index:600`; content `max-width:min(1100px,92vw)`, `max-height:82dvh`, `radius:18px`; close button `40px × 40px` (`26px` glyph); nav arrows `50px × 50px` (`36px` glyph) → `44px × 44px` (`28px` glyph) relocated below image at `≤768px`; supports keyboard arrows + Escape |
-| Lightbox backdrop | see §16 for the unified overlay-color ruling — use `--overlay-backdrop`, not a one-off value |
+Choose a gallery composition that works with the supplied images, including uneven totals and different crops. Preserve the image order, meaningful alt text, lazy loading and the keyboard-accessible lightbox. Visitors must be able to open each image, move in either direction and close with Escape or the visible close control. Keep the image and controls within the visible viewport and use the shared overlay token (§16).
 
 `dvh` above means **dynamic viewport height** — like `vh`, but it recalculates when a
 mobile browser's address bar/toolbar shows or hides, so a modal sized with `dvh` won't
@@ -658,35 +457,29 @@ be clipped or leave a gap as the browser chrome appears/disappears. Prefer `dvh`
 
 ## 11. Booking Modal
 
-| Element | Value |
+The following measurements describe the reference dialog. Choose dimensions that keep all fields, validation messages and actions usable on this site's screens.
+
+| Element | Reference value |
 |---|---|
 | Overlay z-index | `700`; padding around dialog `20px` |
 | Dialog | `width:min(600px,96vw)`, `max-height:90dvh`, `radius:20px` |
 | Header | sticky, padding `20px 32px 0`, `2px solid var(--border)` bottom border |
 | Close (×) | `28px` glyph, icon-only hit area |
-| Tabs (Clinic Visit / Online) | padding `10px 20px`, font `16px` — form-control scale, see the font-size ruling below |
+| Tabs (Clinic Visit / Online) | padding `10px 20px`, 13.68px type |
 | Form body | `gap:12px`, padding `0 32px 32px` |
-| Inputs/selects/textarea | padding `11px 14px`, `1.5px` border, `10px` radius, font `16px` — form-control scale |
-| Error text | `16px`, fixed semantic error red (e.g. `#dc2626`) — semantic colors don't vary by brand palette, per §1.1 |
-| Calendar popover | `radius:14px`, padding `14px`, `min-width:280px`; day cells `aspect-ratio:1/1`, `16px`; nav buttons `30px × 30px` |
-| Upload button | padding `9px 18px`, pill, font `18px` — button scale, see ruling below |
+| Inputs/selects/textarea | padding `11px 14px`, `1.5px` border, `10px` radius, 13.68px type |
+| Error text | 13.68px, fixed semantic error red (e.g. `#dc2626`) — semantic colors don't vary by brand palette, per §1.1 |
+| Calendar popover | `radius:14px`, padding `14px`, `min-width:280px`; day cells `aspect-ratio:1/1`, 13.68px type; nav buttons `30px × 30px` |
+| Upload button | padding `9px 18px`, pill, 15.39px type |
 | Upload preview thumb/icon | `42px × 42px`; remove button `30px × 30px` |
 | Consent checkbox | `18px × 18px` |
-| **Submit button** | full width, padding `14px`, pill, font `18px` — button scale, see ruling below, weight 700 |
+| **Submit button** | full width, padding `14px`, pill, 15.39px type, weight 700 |
 | Loader spinner | `46px × 46px`, `4px` border |
-| Confirmation popup | width `380px`, padding `34px 30px`, `--radius-xl`; icon `52px`; heading `22px`; body `16px`; OK button padding `11px 34px`, font `16px` |
+| Confirmation popup | width `380px`, padding `34px 30px`, `--radius-xl`; icon `52px`; 18.81px heading, 13.68px body and OK label, OK button padding `11px 34px` |
 
-**Font-size ruling (resolved, stated once):** this modal has two distinct type scales.
-**Form controls** (inputs/selects/textareas, tabs, calendar, labels, confirmation-popup
-body/OK button) stay at **16px** — an accepted distinct "form-field" scale, smaller
-than body copy by design, matching typical dense-form conventions. **Buttons that read
-as the modal's primary action** (submit, upload) instead follow the sitewide **18px**
-button standard (§15); a 16px submit or upload button is a bug to fix. The confirmation-popup
-OK button stays at 16px since it's a
-compact secondary dialog, not a primary CTA context — see §15's own table for the same
-exception stated from the button side.
+Use the booking and consent roles in §0.2, including dynamically inserted confirmation messages.
 
-At `≤640px`: form fields go single-column; header/footer padding reduces to `18px`/`24px`.
+Reflow the form before labels or controls become crowded. Test the date picker, consent panel and action buttons with the phone keyboard open.
 
 **Font must match the site, not the browser's default UI font (mandatory).** `input`,
 `select`, `textarea`, and `button` do **not** inherit `font-family` from `body` by
@@ -721,28 +514,7 @@ design mock and only shows up once real text is typed into a live input.
 
 ## 12. Footer
 
-One footer spec for every page (marketing pages and legal pages alike — two divergent
-`.site-footer` rule blocks are a bug). Markup and CSS: Appendix A.11.
-
-| Element | Value |
-|---|---|
-| `.site-footer` | padding `32px 0 0`, `4px solid var(--accent)` top border |
-| `.footer-inner` | `max-width:760px`, two-column `grid-template-columns:minmax(0, max-content) minmax(0, max-content)` (plain `max-content` tracks can't shrink, so a long doctor name overflows the page), `gap:36px` → 1 column at `≤640px` |
-| Logo/avatar | reuses header `.avatar`, `46px` |
-| Tagline / social label | `18px` |
-| **Social icons** | **`36px × 36px`** circle, everywhere — this is the single standard, legal-page footers included (a `42px` legal-page variant is a bug) |
-| Links group heading (`h4`) | `18px`, weight 800, uppercase |
-| Footer nav links | `18px` |
-| Copyright row | `18px`, padding `14px 24px`, `1px solid` faint light divider (e.g. `hsla(0,0%,100%,.14)` on a dark footer background — invert to a dark-on-light divider if the footer background is light) |
-| Visitor badge | padding `10px 18px`, the same on every page (§44) |
-| Bottom footer disclaimer (`.footer-disclaimer`) | **`14px` on desktop, tablet and mobile**, including nested text/links; line-height `1.5`; AA contrast at least `4.5:1` |
-
-The bottom disclaimer is deliberately smaller than body copy. This is an explicit
-exception to §0.1, not a reason to shrink footer navigation, contact links or copyright.
-Use the same small disclaimer on the homepage and both legal pages; keep its wording intact.
-
-Breakpoints: `≤1100px` → 2-column grid; `≤640px` → 1-column, social icons become a
-4-per-row grid.
+Design one footer for the microsite and reuse it across its home and legal pages (§36). Keep the brand identity and small portrait, tagline, social links, quick and legal links, visitor count, copyright and bottom disclaimer together here. Choose the grouping, alignment and responsive treatment for the site. Preserve the footer disclaimer wording and its 11.97px type with AA contrast on every page. Footer navigation and copyright use the §0.1 body size.
 
 ---
 
@@ -769,14 +541,16 @@ variables in the shared backend script are not permission to build suggestion UI
 | Expanded-label state | `min-width:100px`, `height:50px`, padding `7px 16px 7px 10px`, pill radius |
 | Icon-only collapsed state | `54px × 54px`, padding `5px` |
 | FAB image | `32px × 32px` (expanded) / `36px × 36px` (collapsed icon-only) |
-| Label text | `16px` |
-| Notification badge | `18px × 18px` circle, `9px` numeral, fixed alert-red background (not brand-tinted — a notification dot should read as "new/urgent" consistently across every microsite) |
+| Label text | 13.68px |
+| Notification badge | `18px × 18px` circle, 7.695px numeral, fixed alert-red background (not brand-tinted — a notification dot should read as "new/urgent" consistently across every microsite) |
 
 Desktop (`≥769px`): nudge right edge to `right:44px`.
 Mobile (`≤480px`): wrap positioned `left/right:16px; bottom:28px`; expanded-label state
 `min-width:98px`, `height:52px`; collapsed icon-only `56px × 56px`.
 
 ### 13.2 Expanded chat window
+
+Example dimensions for a compact window:
 
 | Breakpoint | Width | Height |
 |---|---|---|
@@ -785,13 +559,7 @@ Mobile (`≤480px`): wrap positioned `left/right:16px; bottom:28px`; expanded-la
 | `≤480px` | `100%` of the inset wrapper | `min(580px, calc(100dvh - 96px))`, radius `20px 20px 8px 8px` |
 | Landscape phone (`max-height:500px and max-width:480px`) | — | `calc(100dvh - 84px)` |
 
-**Keep the chatbot compact like the existing microsites.** The desktop baseline is
-**340 × 420px**, not a large panel. Do not add later overrides that enlarge it beyond
-the desktop limits. Tablet and phone windows are capped at **580px** and must shrink
-further to fit the available viewport; do not make them fill a tall phone screen.
-When the on-screen keyboard opens, keep the same 580px cap and fit within the visible
-viewport. Scroll the messages area rather than growing the window. Keep `dvh` sizing
-and a matching `vh` fallback, and verify the computed dimensions at every breakpoint.
+Keep the chat window compact and within the visible viewport, including in landscape and with the keyboard open. Let the message list scroll while the input, send and close controls stay reachable. Use dynamic viewport sizing with an appropriate fallback.
 
 ### 13.3 Chat window internals
 
@@ -800,17 +568,17 @@ and a matching `vh` fallback, and verify the computed dimensions at every breakp
 | Header padding | `16px 18px` (base) → `10px 14px` (desktop) → `10px 16px` (landscape mobile) |
 | Header accent underline | `3px` |
 | Header avatar | `44px × 44px` (base) → `40px × 40px` (landscape mobile) |
-| Bot/agent name | `16px` |
+| Bot/agent name | 13.68px |
 | Close button | `36px × 36px`, `22px` glyph |
 | Message area padding | `20px 18px 12px`, `gap:14px` |
 | Message avatar | `32px × 32px` |
-| Message bubble | padding `12px 16px`, `20px` radius (near corner `6px`), font `16px`, line-height `1.5` |
-| Timestamp | `16px` |
+| Message bubble | padding `12px 16px`, `20px` radius (near corner `6px`), 13.68px type, line-height `1.5` |
+| Timestamp | 13.68px |
 | Typing indicator dots | `6px × 6px` |
 | Input wrap | padding `10px 16px`, `16px` radius, `min-height:48px` |
-| Textarea | font `16px`, `max-height:100px` |
+| Textarea | 13.68px type, `max-height:100px` |
 | Send button | `44px × 44px`, `14px` radius, `18px × 18px` icon |
-| Footer/disclaimer | `16px`, padding `4px 16px 12px` (base) → `2px 14px 8px` (desktop) |
+| Footer/disclaimer | 13.68px through 768px, 11.97px from 769px, padding `4px 16px 12px` (base) → `2px 14px 8px` (desktop) |
 
 **Contrast note:** bot and user message bubbles both use a white `#ffffff` fill,
 distinguished only by text color (`var(--text)` bot vs `var(--accent-dark)` user) and a
@@ -886,15 +654,13 @@ scale — **every row below is a solid `--button`-background fill**:
 
 | Button role | Padding | Font-size | Radius | Example |
 |---|---|---|---|---|
-| Primary CTA (large) | `14px 30px` | `18px` | pill | Hero CTA, contact CTA |
-| Header/nav CTA | `9px 18px` | `18px` | pill | "Book Appointment" in header |
-| Modal/dialog primary button | `14px` (full width) | `18px` | pill | Booking submit |
-| Small/inline button | `9px 18px` | `18px` | pill | Upload button |
-| Compact dialog button | `11px 34px` | `16px` | pill | Confirmation-popup OK (small secondary dialog only) |
+| Primary CTA (large) | `14px 30px` | 15.39px | pill | Hero CTA, contact CTA |
+| Header/nav CTA | `9px 18px` | §0.2 header CTA size | pill | "Book Appointment" in header |
+| Modal/dialog primary button | `14px` (full width) | 15.39px | pill | Booking submit |
+| Small/inline button | `9px 18px` | 15.39px | pill | Upload button |
+| Compact dialog button | `11px 34px` | 13.68px | pill | Confirmation-popup OK (small secondary dialog only) |
 
-Rule of thumb: **any button whose label is meant to be read as a call-to-action uses
-18px**, matching body/link text. Only genuinely secondary, low-emphasis controls inside
-a compact confirmation dialog (not the main booking flow) may use 16px.
+Use the responsive header CTA size for navigation and the primary or compact dialog size for the corresponding action (§0.2).
 
 All buttons share the same fill/hover pattern: `--button`/`--button-hover` solid
 background, white text, with `--shadow-accent`-family shadow, `3px` lift + shadow
@@ -973,51 +739,19 @@ Apply to every microsite:
 
 ## 18. Two Structural Additions Beyond the Original 10-Section List (Contact & Lightbox)
 
-The full page order is in §21. Two additions to the original list are required:
-
-- **Contact section** (id `#contact-us`) sits between the specialty sections chosen in §39 and
-  Practice Gallery — a dedicated address/phone/email card, separate from the footer and
-  separate from the booking modal. Treat this as a mandatory standard section
-  going forward, positioned exactly there in the sequence. Section padding: `20px 0`,
-  same as every other section per §19.
-- **Gallery lightbox** is part of the standard Gallery section, not optional — every
-  gallery grid should be click-to-enlarge with keyboard nav support, matching §10 above.
+Keep the clinic's address, phone, email and appointment action in Contact (`#contact-us`). Every displayed Gallery has click-to-enlarge images with keyboard navigation (§10).
 
 ### 18.1 Contact Section — Full Spec
 
-| Element | Value |
-|---|---|
-| Section padding | `20px 0` |
-| Card | `--radius-xl`, `1px solid var(--border)` (no top border — sits flush under the section header), `--shadow-card`, padding `36px 56px` (→ `32px 20px` at `≤640px`) |
-| Header block | centered, `max-width:640px`, `margin: 0 auto 28px` |
-| Header `h2` | `34px` |
-| Header `p` | `18px` |
-| Grid | flex, `flex-wrap:wrap`, centered, `gap:24px`, `max-width:900px` centered in the card |
-| Each contact item | `flex:1 1 380px`, `max-width:420px`, centered text → `flex-basis:100%` (stacks) at `≤1100px` |
-| Item icon | `52px × 52px` circle, `20px` glyph, solid `var(--accent)` fill |
-| Item `h3` | `18px` |
-| Item `p` / `a` | `18px` / `18px` (link weight 700) |
-| Divider between items | `1px` wide, full-height, `var(--border-light)` — **only rendered when there are 2+ items** (`:has(.contact-item + .contact-item)`), hidden with a single item |
-
-Breakpoints: `≤1100px` — items stack full-width (divider becomes irrelevant since items
-are no longer side-by-side); `≤640px` — card padding tightens to `32px 20px`.
+Group the clinic address, contact details and booking action so patients can locate and use them quickly. Choose the composition and alignment for the site. Test long addresses, email addresses and the missing-value states in §35 without losing the association between labels and values.
 
 ---
 
 ## 19. Section Vertical Rhythm Summary
 
-Every top-level section uses **`20px 0`** padding, desktop and mobile alike (no
-separate mobile override needed for this value).
+Keep related elements close enough to read as a group. A label should sit closer to its value than to the next field, and a heading should visibly introduce the content beneath it. Use more space where a new topic begins or where the portrait needs breathing room. At section boundaries, judge the *combined* gap from the last visible element to the next heading. Bottom and top padding can each look reasonable in isolation and still leave an oversized empty band.
 
-| Section | Padding |
-|---|---|
-| About | **20px 0** |
-| Services | **20px 0** |
-| Each static specialty section (§39) | **20px 0** |
-| Contact | **20px 0** |
-| Gallery | **20px 0** |
-
-Any section shipping a different value is a bug to fix, not a valid variant.
+Check those relationships again when columns stack on a phone and when optional content disappears. Collapse empty wrappers and adjust margins or padding where gaps interrupt reading. Preserve comfortable line spacing and room to tap controls. Choose the spacing that works for the composition at each width.
 
 ---
 
@@ -1185,23 +919,25 @@ apply:
 
 ---
 
-## 21. Standard Page Section Order (Full Build List)
+<a id="21-standard-page-section-order-full-build-list"></a>
 
-`index.html`'s sections, in order, each with its own numbered spec above:
+## 21. Section Inventory
+
+Use the following inventory to keep content in its named section. The numbering illustrates a reading sequence. Choose the composition and flow for the site while preserving navigation, conditional sections and any documented dependencies between features.
 
 | # | Section | Purpose | Spec |
 |---|---|---|---|
 | 1 | Header / Nav | Sticky header, doctor identity, nav links, booking CTA and profile quick-action rail | §3, §3.3, §32, A.2–A.2a |
-| 2 | Hero | Portrait, credentials, key stats (animated counters), languages, social links, CTAs | §4, §33, A.3 |
-| 3 | About | Executive bio — no icons, premium typography, Read More toggle if long | §5, §24 |
-| 4 | Services | Responsive 12-track grid of core clinical services | §6, §23 |
-| 5 | Social Media widget | "From My Social Media" Facebook-posts carousel, straight after Services; hidden entirely when there are no posts (optional section) | §30, §30.1, A.4 |
+| 2 | Hero | Doctor identity, credentials, statistics, languages, social links and appointment action. Large portrait when Hero owns it. | §4, §33, A.3 |
+| 3 | About | Doctor biography, Read More toggle if long and large portrait when About owns it. | §5, §24 |
+| 4 | Services | Core clinical services with their titles, descriptions and specialty icons | §6, §23 |
+| 5 | Social Media widget | Optional Facebook-posts carousel, hidden when there are no qualifying posts | §30, §30.1, A.4 |
 | 6–7 | Static specialty sections | Care Philosophy followed by Consultation Journey by default. Keep both, replace either, or replace both with one or more specialty-specific sections. | §39 (choice and design), §7/A.5 and §8/A.6 (defaults) |
 | 8 | Contact | Dedicated address/phone/email card (mandatory section) | §18.1, §35, A.7 |
 | 8a | Research & Articles | Optional publication cards after Contact, with conditional Research shortcuts | [A.7a](#a7a-research-and-articles) |
-| 8b | YouTube videos | Optional centered video cards with inline YouTube playback and expansion from three to six | [A.7b](#a7b-youtube-videos) |
-| 9 | Practice Gallery | Grid + lightbox, equal-size images with centered incomplete rows | §10, §23, A.8 |
-| 10 | FAQ | Single-column accordion after Gallery (`#faq`). Source demos use specialty FAQs. Parameterized sites show the doctor’s complete pairs when supplied. | §39, A.9 |
+| 8b | YouTube videos | Optional videos with inline playback and expansion from three to six | [A.7b](#a7b-youtube-videos) |
+| 9 | Practice Gallery | Practice images and accessible lightbox | §10, §23, A.8 |
+| 10 | FAQ | Accessible accordion in `#faq`. Source demos use specialty FAQs. Parameterized sites show the doctor's complete pairs when supplied. | §39, A.9 |
 | 11 | Booking Modal | Popup form: date/time, file upload, phone input, consent | §11, §25, §37, A.10 |
 | 12 | Footer | Branding, social links, quick/legal links, visitor badge, copyright | §12, §36, §44, A.11 |
 
@@ -1238,6 +974,14 @@ h1, h2, h3, h4, h5, h6, p, span, a, li, button, label, div, strong, cite {
   overflow-wrap: break-word;
   word-break: break-word;
   max-width: 100%;
+}
+
+/* Default body role. Component selectors apply their own §0.2 size. */
+body, p, li, a { font-size: var(--type-body); }
+.hero-section h1 { font-size: calc(clamp(44px, 32px + 3vw, 72px) * var(--type-scale)); }
+.section-heading h2, .about-title { font-size: var(--type-section-title); }
+#heart-videos-title, .social-media-section .social-media-title {
+  font-size: calc(clamp(30px, 3.3vw, 38px) * var(--type-scale));
 }
 
 /* Rule 1.5: Line Height & Body Text Readability */
@@ -1297,10 +1041,7 @@ social row, hero social row, header social row) must include:
 
 ## 23. Grid Centering — Copy-Paste Code (Services & Gallery)
 
-Use the separate Services and Gallery blocks below. **Do not replace Services class
-names with Gallery class names:** Services may widen a lone card, but gallery images
-must keep equal dimensions. Do not reorder the reset and centering rules; they
-depend on source order.
+These optional examples centre incomplete rows in a particular grid design. Their resets depend on CSS source order. Other designs may organise the same services and gallery images differently.
 
 **Services (§6):**
 
@@ -1469,7 +1210,7 @@ for `DigiDrReadMore` — skip if already present.
   color: var(--button, #0f766e);
   font-family: inherit;
   font-weight: 600;
-  font-size: 18px; /* matches body text, per §0.1 — not 16px */
+  font-size: calc(18px * var(--type-scale)); /* same computed size as body text (§0.1) */
 }
 .read-more-btn span { color: var(--button, #0f766e); }
 .read-more-btn i { transition: transform 0.3s ease; }
@@ -1576,7 +1317,7 @@ iti.promise.then(() => { phoneUtilsReady = true; });
 ```css
 .iti { display: block; width: 100%; --iti-border-color: var(--border); --iti-country-selector-bg: var(--surface); }
 .iti__country-selector { border-radius: 12px; max-width: none; }        /* see §26 gotcha #1 */
-.iti__dial-code { font-size: 15px; }
+.iti__dial-code { font-size: calc(15px * var(--type-scale)); }
 .booking-field .iti__search-input { padding-left: calc(1em + 24px); padding-right: 14px; padding-top: 8px; padding-bottom: 8px; } /* see §26 gotcha #3 */
 .booking-field .iti__tel-input.is-invalid { border-color: #dc2626; box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15); }
 ```
@@ -1693,20 +1434,15 @@ every microsite loads the same project ID and self-identifies via two custom tag
 
 ## 28. New Microsite Build Checklist
 
-Working order for building a new microsite from this file alone:
+Begin with current web references and the design direction described at the start of this guide.
 
 1. Create the folder structure (§20) and the page shell (Appendix A.1), including the shared
    Clarity snippet + `microsite`/`specialty` tags on every page (§27).
-2. Pick real HSL values for every `:root` token (§1), verify AA 4.5:1 contrast before
-   finalizing.
+2. Set the §1 type tokens and the §0.2 responsive font sizes. Choose colours for the palette tokens and verify AA 4.5:1 contrast.
 3. Add the mandatory global CSS block (§22) right after the `:root` block.
-4. Set up `.container` (§2) and the header (§3), including the nav-links auto-shift
-   pattern (§3.1), a measured hamburger breakpoint (§3.2) and the desktop/mobile quick-action rail (§3.3, A.2a).
-5. Build each page section in order (§21), pulling exact values from that section's
-   spec (§4–§10, §18.1) and the reference markup/CSS in Appendix A (A.2–A.11) as you go.
-   Put the shared page JavaScript (Appendix A.13) into `script/index.js`.
-6. Wire up the Services and Gallery grids using the copy-paste centering code (§23);
-   test with 4/5/6/7 items each.
+4. Design the container and header (§2–§3). Check navigation with the CTA hidden (§3.1), measure the menu breakpoint (§3.2) and include the responsive quick actions (§3.3, A.2a).
+5. Build the chosen layout with the sections and data described in §21. Use the shared page JavaScript (Appendix A.13) in `script/index.js` and preserve the hooks it reads.
+6. Exercise Services and Gallery with 4, 5, 6 and 7 entries. Check sparse and full layouts at each viewport.
 7. Add the Read More toggle to the About bio if it's long enough (§24).
 8. Build the Booking Modal (§11, Appendix A.10) with the phone input standard (§25). Its
    JavaScript is Appendix A.18 (A)–(C), copied verbatim.
@@ -1726,12 +1462,10 @@ Working order for building a new microsite from this file alone:
     Appendix A.15).
 14. Apply the mobile-responsiveness mandate (§31) while building every section, and the
     header, hero, about, contact, and gallery content rules (§32–§35).
-15. Build the footer once (Appendix A.11) and reuse it identically on all three pages,
-    compact (§36), with the live visitor counter (§44).
+15. Reuse the site's footer across its home and legal pages (§36), with the live visitor counter (§44).
 16. Add the booking-modal info tooltip, consent panel, and button-colour rules (§37, Appendix
     A.10), and the chatbot layout and two-line footer note (§38).
-17. Review the chosen static specialty sections in context (§39). Add the required FAQ after
-    the Gallery, following the FAQ content and layout rules in §39 and Appendix A.9.
+17. Review the static specialty sections in context and implement the FAQ content, keyboard controls and conditional rendering in §39.
 18. Add GA4 + `analytics.js` (Appendix A.14) and every event in §40 (on top of Clarity, §27).
 19. Copy the exact Privacy Policy and Terms of Service text, with the Back button (§41,
     page markup and `legal.css` in Appendix A.12).
@@ -2058,24 +1792,7 @@ accounts, if they have more than one).
     }
     ```
 
-14. **Card look is fixed — identical on every microsite.**
-    The section header (kicker, `h2`, subtitle), the prev/next buttons and the
-    section band colour follow each microsite's own palette, but the **cards
-    themselves are identical everywhere**. Never remap these values to the local
-    theme:
-
-    | Property | Value |
-    |---|---|
-    | Card size (desktop, >1100px) | `--post-card-width: 300px; --post-card-height: 400px` |
-    | Card size (tablet, 641–1100px) | `300px × 400px` |
-    | Card size (mobile, ≤640px) | `280px × 375px` (Facebook's embed floor is ~250px) |
-    | Gap between cards | `30px` |
-    | Corner radius | `24px` |
-    | Surface | `#ffffff` |
-    | Border | `1px solid hsl(155, 18%, 85%)` |
-    | Shadow | `0 4px 18px hsla(168, 40%, 18%, 0.10)` |
-    | Overflow | `hidden` on the card **and** on `.fb-post` — the post is **clipped, never scrolled** |
-    | Bottom fade | `44px` linear-gradient, transparent → `#ffffff` (skipped on fallback cards) |
+14. **Theme the post frames for this site.** Choose the size, spacing, border and surface in context. Match the SDK width to the rendered frame and respect the embed's minimum width. Bound tall embeds, preserve swipe navigation, and keep the fallback link usable when an embed fails.
 
     The card height is deliberately fixed (`height: var(--post-card-height)
     !important`), overriding the global auto-height rule: Facebook sizes its iframe to
@@ -2188,8 +1905,7 @@ accounts, if they have more than one).
       late reply must not bring it back (rule 11).
 - [ ] Fetch the feed at page load; keep only the SDK behind `IntersectionObserver`.
 - [ ] Slug read from `<body data-slug="{{slug}}">`, not hardcoded in the JS.
-- [ ] Cards match the fixed rule 14 spec — 300×400 / 280×375, 24px
-      radius, clipped with the 44px fade, no inner scroll.
+- [ ] Post frames use the site's theme and fit the rendered embeds. Check long posts and touch swiping.
 - [ ] Skeleton loading in both phases (rule 15); test with a slow network.
 - [ ] Track has `max-width: none` (rule 16); test with 5 posts, not just 2 — the
       clipping bug is invisible when the posts fit.
@@ -2228,31 +1944,13 @@ hero, every section, booking modal, consent panel, chatbot, and footer.
   section, then `history.replaceState(null, "", location.pathname + location.search)` to strip the
   hash. Apply the same behaviour to the logo link, the mobile-menu links, and the footer
   quick links. Keep each link's `href="#section"` so it still works without JavaScript.
-- **Short CTA label on phones.** The header "Book Appointment" button reads **"Appointment"** in
-  phone view. Use two spans (full header markup: Appendix A.2):
-  ```html
-  <a href="#" class="cta-btn" id="openBookingBtn" data-ga-event="book_appointment_click" data-ga-label="Navbar">
-    <span class="cta-text-desktop">Book Appointment</span>
-    <span class="cta-text-mobile">Appointment</span>
-  </a>
-  ```
-  ```css
-  .cta-text-mobile { display: none; }
-  @media (max-width: <the mobile-menu breakpoint from §3.2>) {
-    .cta-text-desktop { display: none; }
-    .cta-text-mobile { display: inline; }
-  }
-  ```
-  Both spans need the explicit white text colour override from §26 (the global `span { color }`
-  reset), and the button must still fit the header without wrapping or overflow at 320px.
+- **Booking label on phones.** Keep the complete **Book Appointment** label on the primary action at every width. Fit the header at 320px by adjusting spacing or wrapping the doctor name. Keep the button and menu usable. See [A.2](#a2-header).
 
 ---
 
 ## 33. Hero Content Rules
 
-Keep the hero lean: no redundant text, extra taglines, or secondary descriptions. The design
-elements specified in §4 (specialty badge, floating decorative icons, stat tiles, portrait
-frame) stay as they are. Build this content:
+Keep the hero focused on the doctor and the appointment action. Follow §4 for the portrait and preserve the following content and accessible reading order in the site's chosen composition.
 
 **Omit promotional headline-and-paragraph blocks.** In particular, do not introduce a
 second heading such as “Growing up, together.” or its explanatory marketing paragraph
@@ -2261,7 +1959,7 @@ it is not an allowed custom-design addition. Do not render `.hero-message`,
 `.hero-description` or equivalent elements for this purpose, and do not leave empty
 spacing reserved for them. Apply the same rule to standalone and parameterized sites.
 
-**Profile details**: four separate lines, each with its own icon, in this order:
+**Profile details.** Keep each value identifiable with its icon and label. Use this reading order and preserve the template's availability conditions.
 
 | # | Line | Notes |
 |---|---|---|
@@ -2270,16 +1968,14 @@ spacing reserved for them. Apply the same rule to standalone and parameterized s
 | 3 | Fellowship | optional, see the fellowship rule in §4; skip the line entirely if the doctor has none |
 | 4 | Languages | language icon |
 
-**Statistics cards**: exactly three, in this order:
+**Hero statistics.** Keep these three labelled values in this reading order. The grouping, size and visual treatment are chosen per site.
 1. **Practising Since**: the year only (e.g. `2009`)
 2. **Languages**: a count
 3. **Consultation Modes**: list the enabled modes on separate lines, or show **Not Enabled** when both are disabled ([A.3a](#a3a-consultation-modes-card)).
 
 Numeric values animate as specified in §4. The mode names and **Not Enabled** are text.
 
-**Social icons**: one row, in this order, with each icon linking to a real URL and carrying an
-`aria-label`: Facebook Profile, Facebook Page, Instagram, X, LinkedIn, Website, WhatsApp,
-YouTube. The row must have `flex-wrap: wrap` (see §22).
+**Social icons.** Keep Facebook Profile, Facebook Page, Instagram, X, LinkedIn, Website, WhatsApp and YouTube in that reading order. Give each an accessible name, preserve its enabled or disabled state and allow the group to wrap.
 
 **Content cleanup**: no redundant text. Do not add extra taglines, secondary descriptions, or
 duplicate paragraphs. The hero contains the doctor name (h1), the profile lines, the stats, the
@@ -2300,15 +1996,14 @@ look like a primary button. Auto-hide behaviour stays as in §24.
 
 ## 35. Contact & Gallery Content Rules
 
-**Contact section** (`#contact-us`, layout per §18.1) contains exactly:
+**Contact section** (`#contact-us`) contains exactly:
 - **Address**: the clinic's full address, shown in whatever form the doctor supplies it.
 - **Contact details**: phone number (`tel:` link) and email address (`mailto:` link).
 - **Action**: a "Book Appointment" button that opens the booking modal.
 
 No WhatsApp number or other extra contact items in this section.
 
-**Gallery section** (grid per §10): an **image grid only**. No captions, titles, or
-descriptive text overlays on any item. Keep meaningful `alt` text on every image, use real
+**Gallery section** (§10) presents the practice images. Omit captions, titles and descriptive overlays on the items. Keep meaningful `alt` text on every image, use real
 images (no placeholders), and keep the lightbox from §10. Free, copyright-free images need no
 image credits anywhere on the page.
 
@@ -2316,18 +2011,11 @@ image credits anywhere on the page.
 
 ## 36. Footer Consistency & Compactness
 
-- The footer follows §12 and uses the **Appendix A.11** markup and CSS exactly in layout and
-  hierarchy (column structure, order, classes).
-- **Identical on all three pages.** The footer on `index.html`, `privacy-policy.html`, and
-  `terms-of-service.html` uses the same markup, content, links, and styling. The only allowed
-  difference is link targets that must resolve to `index.html#…` on the legal pages.
-- **Compact.** The padding, spacing and font sizes of §12, and only the rows and columns in
-  Appendix A.11 (brand column with tagline and social icons; Quick Links, Legal and the visitor
-  badge; copyright row; disclaimer). Do not add extra rows, large blocks, or tall padding. It stays
-  compact on mobile too (stacked columns, tight spacing, no oversized gaps).
+- Compose the footer for the individual site. Appendix A.11 supplies a working example.
+- Use the site's footer consistently on the home, privacy and terms pages, including the groups listed in §12, legal wording, social states and live count. Resolve each link to the correct destination from its page.
+- Keep the groups easy to scan and all links reachable as the footer reflows. Choose the number of columns, order of visual groups and spacing for this design.
 - **Small bottom disclaimer.** `.footer-disclaimer` and any nested text/links compute to
-  **14px**, line-height `1.5`, on all three pages and every breakpoint. Preserve the wording
-  and AA contrast; do not let the global 18px rule override this exception.
+  **11.97px**, with line-height `1.5`, on every page and at every breakpoint. Preserve the wording and AA contrast.
 - No image credits line.
 
 ---
@@ -2376,7 +2064,7 @@ The chatbot follows §13 with these additions:
 - **Layout and size must be fully visible at every width** (1440, 768, and 375px). Nothing
   clipped: header, avatar, message bubbles, input, and
   send button. The panel stays inside the viewport (`max-height` with `overflow-y: auto` on the
-  messages area) and keeps the compact dimensions in §13.2.
+  messages area) and adapts to the available space (§13.2).
 - **No suggestions.** No `chatbot.suggestions`, `.chatbot-suggestions`, quick-reply chips,
   suggestion arrows or empty suggestion area, on standalone or parameterized sites.
 - **Footer note.** The text at the bottom of the chat window is exactly two lines:
@@ -2412,16 +2100,7 @@ also flags commented-out sections, but does not verify rendered accordion behavi
 
 **Doctor FAQs in parameterized sites.** Gate the entire section with `{{#hasdoctorfaq}}` and render one accordion item per complete `{{#doctorfaq}}` record, in backend order. Display `{{faqquestion}}` and `{{faqanswer}}` as escaped plain text. A single complete pair is sufficient. When the flag is false or missing, or there are zero complete pairs, omit the section and any links to it. The source demo’s FAQs are for that demo only. See the [template and accordion initializer](parameterization.md#5e-doctor-faqs).
 
-**Section order.** Place the static specialty sections after Social Media (after Services when
-Social Media is absent) and before Contact. The FAQ (`#faq`) comes straight after the Gallery
-and any FAQ navigation link targets that section when it is present (§21).
-
-**Required FAQ layout for every source and `-param` microsite, including custom designs.**
-Place the section kicker, heading and subtitle together at the top, left-aligned with the cards
-below. On desktop, tablet and mobile, stack the questions in a single column, one full-width
-card per row. Give each card its own surface, border and rounded corners, with a consistent
-vertical gap between cards. Keep the question on the left and its chevron on the right.
-Expand the answer directly beneath its question, inside the same card.
+**Section placement and FAQ design.** Keep each specialty topic in its own section and each FAQ pair in `#faq`. Link to the rendered section whenever it is available. Design the FAQ heading, groups, widths and surfaces to fit the site. Each question must operate its own accessible answer panel, with a clear expanded state and a sensible reading order on phones.
 
 **Choosing static specialty sections.** Care Philosophy and Consultation Journey are defaults.
 Keep or redesign either one, or replace either or both with one or more static sections. A
@@ -2432,7 +2111,7 @@ instrument photograph to explain a first examination. Use accurate content speci
 practice (§42) and carry the chosen sections through to its `-param` template. Give replacements
 descriptive headings and IDs, and update any header, mobile menu or footer links to them.
 
-**Designing a premium section.** Give the reader a clear focal point and use the site's type
+**Designing a premium section.** Give the reader a clear focal point and use the §0.2 type
 scale to lead from the heading to the supporting details. Align text and visuals to the same
 container as the neighbouring sections. Reuse the site's palette, spacing and surface treatments.
 Choose a composition that suits the content, such as a compact checklist beside an annotated
@@ -2440,9 +2119,7 @@ image. Follow §17 for imagery. At narrow widths, preserve the reading order, ke
 legible and close any gaps left by stacked columns. Check the rendered result using items 10–11
 in `verification.md`.
 
-**Default designs.** When retaining a section with its default design, use Appendix A.5
-(Care Philosophy), A.6 (Consultation Journey) or A.9 (FAQ) as applicable. Use the reference
-layout, classes, icons, element order and counts for that design and adapt the content to the specialty.
+**Optional examples.** Appendix A.5, A.6 and A.9 illustrate the following treatments. Their compositions, decoration and item arrangements can change. Preserve the content rules, FAQ behaviour and hooks used by the implementation.
 Kickers stay generic (no doctor names or "20+ years" claims).
 
 - **Care Philosophy**: `section.philosophy-section#philosophy`. Split-screen layout inside
@@ -2461,8 +2138,7 @@ Kickers stay generic (no doctor names or "20+ years" claims).
   has a round marker with an icon and a card with a large step number (01–04), an h3 heading,
   and a one-sentence description. The steps are: 1) Appointment Booking, 2) a diagnostic or
   evaluation step, 3) a personalised treatment plan, 4) recovery and follow-up.
-- **FAQ**: `section.faq-section#faq`. A header with an h2 ("Frequently Asked Questions") and a
-  one-line subtitle, then an accordion (`.faq-list`) of at least **five** questions in a source demo or one or more complete doctor FAQs in a rendered template
+- **FAQ**: within `#faq`, group the section title and the required question/answer pairs. The reference accordion renders one item per complete pair
   (`.faq-item`). Each item has a button (`.faq-question`: question text plus a chevron icon,
   `aria-expanded` set) and a collapsible answer (`.faq-answer` > `.faq-answer-inner` > `p`). The
   first item is open by default (`is-active`). Opening an item closes the others and rotates the
@@ -2490,7 +2166,7 @@ a `data-ga-label` where several elements share an event):
 
 | Element | `data-ga-event` |
 |---|---|
-| Header nav links (About, Services, Contact, Gallery, FAQ) | `nav_link_click` |
+| Header nav links (Services, Contact, Research, Mythbuster, Blog, Dr Login) | `nav_link_click` |
 | Header "Book Appointment" CTA, and every other Book CTA | `book_appointment_click` |
 | Hero social icons | `hero_social_link_click` |
 | About Read More button | `read_more_click` |
@@ -2785,8 +2461,8 @@ Contact card:
 - When building from an existing microsite, remove all of its leftover wording: its doctor
   name(s) and specialty terms, plus "Lorem", "TODO", "example.com" and every unreplaced `[…]`
   placeholder from Appendix A (the legal-page `[Insert …]` fields excepted until the doctor
-  supplies them). Every nav link target id must exist.
-- No blog pages, links, or files (blog was removed project-wide).
+  supplies them). Each section link must resolve to an existing ID. Blog uses the literal `#` placeholder.
+- The header includes the **Blog** placeholder from §3. A Blog page and route are unnecessary.
 - Accessibility: every image has alt text (decorative ones `alt=""`), every icon-only
   link/button has an `aria-label`, form fields have labels, the booking and consent modals have
   `role="dialog"` and `aria-modal`, and the page is fully keyboard navigable. External links use
@@ -2798,11 +2474,7 @@ Contact card:
 
 ## 43. Post-Build Verification
 
-After building or editing a microsite, run the audit in [verification.md](verification.md). It
-turns the rules in this file into a PASS/FAIL checklist: header, hero, about,
-contact, gallery, footer, booking modal, chatbot, legal pages, global CSS, structure,
-responsiveness, booking logic, analytics events, and SEO/accessibility. Fix every FAIL before
-calling the microsite done. It is written for microsites **before** parameterization.
+After building or editing a microsite, run [verification.md](verification.md). Review the rendered pages and interactive states across the viewport matrix, including the rendered template when available. Record visual evidence and recheck fixes before marking the build verified.
 
 ---
 
@@ -2890,10 +2562,7 @@ legal-page Back arrow, and the chatbot (FAB logo, avatar, close ×, send icon).
 
 ## Appendix A. Reference Code (Copy-Paste)
 
-Everything a new microsite needs that the numbered sections above describe but don't spell out
-in full: page markup, component CSS, shared JavaScript and the shared module files. With this
-appendix and §24, §25 and §44, a microsite can be built without opening any other microsite or
-document.
+These examples provide working markup, CSS, JavaScript and shared modules. Adapt their visual structure to the site's design. Preserve the section that owns each field, IDs and selectors consumed by integrations, exact required text and accessible behaviour.
 
 How to use it:
 - **Markup** uses bracketed placeholders: `[Doctor Name]`, `[Specialty]`, `[Qualifications]`,
@@ -2904,10 +2573,7 @@ How to use it:
   specialty-specific copy there.
 - **CSS** uses only the §1 token names (`--brand`, `--brand-dark`, `--brand-2`, `--accent`,
   `--accent-rgb`, `--bg`, `--bg-2`, `--bg-3`, `--surface`, `--border`, `--text`, `--muted`, the
-  radius and shadow scales, `--overlay-backdrop` from §16). Set those tokens per site and the blocks
-  pick up the palette. A site may restyle a component (the design may vary, see the top of this
-  file). Preserve the class names, IDs and `data-*` hooks used by its JavaScript. A static
-  replacement in §39 can use its own markup.
+  radius and shadow scales, `--overlay-backdrop` from §16). Set the tokens per site. Preserve the class names, IDs and `data-*` hooks used by JavaScript. A static replacement in §39 can use its own markup.
 - **JavaScript** goes into `script/index.js` in this order: the booking helpers and the phone/date
   picker (A.18 (A) and (B)), the A.13 page blocks, the gallery lightbox (A.8),
   the booking-modal IIFE (A.18 (C), which also runs the consent panel and the
@@ -3044,17 +2710,17 @@ JSON-LD and no banner/intl-tel-input files, plus `./styles/legal.css` after `sty
     </a>
 
     <nav class="nav-links" id="mainNav" aria-label="Main Navigation">
-      <a href="#about" data-ga-event="nav_link_click" data-ga-label="About">About</a>
       <a href="#services" data-ga-event="nav_link_click" data-ga-label="Services">Services</a>
       <a href="#contact-us" data-ga-event="nav_link_click" data-ga-label="Contact">Contact</a>
-      <a href="#gallery" data-ga-event="nav_link_click" data-ga-label="Gallery">Gallery</a>
-      <a href="#faq" data-ga-event="nav_link_click" data-ga-label="FAQ">FAQ</a>
+      <a href="#research-papers" data-ga-event="nav_link_click" data-ga-label="Research">Research</a>
+      <a href="myth-busters.html" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a>
+      <a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a>
+      <a class="doc-login" href="https://web.digidr.app/" target="_blank" rel="noopener noreferrer" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
     </nav>
 
     <div class="nav-actions">
       <a href="#" class="cta-btn" id="openBookingBtn" data-ga-event="book_appointment_click" data-ga-label="Navbar">
-        <span class="cta-text-desktop">Book Appointment</span>
-        <span class="cta-text-mobile">Appointment</span>
+        Book Appointment
       </a>
       <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mainNav">
         <span></span><span></span><span></span>
@@ -3064,6 +2730,14 @@ JSON-LD and no banner/intl-tel-input files, plus `./styles/legal.css` after `sty
   <!-- Insert the profile quick-action group from A.2a here. -->
 </header>
 ```
+
+Use this rule for Dr Login in both menu states.
+
+```css
+.nav-links a.doc-login { font-weight: 700; }
+```
+
+The static example includes publications. If there are none, replace its Research anchor with `<span class="nav-research-unavailable" role="link" aria-disabled="true">Research</span>`. Style it with the link’s typography and spacing. For dynamic records, use the [conditional shortcut in §5d](parameterization.md#5d-research-and-articles).
 
 Insert the A.2a group between the closing navbar `</div>` and `</header>`. Sizes and breakpoints: §3, §3.1–§3.3, §32. The mobile menu adds `.open` to `#mainNav` (A.13).
 Every element with class `cta-btn` opens the booking modal.
@@ -3139,7 +2813,7 @@ Add these rules to `styles/style.css`. Set `--rail-call-fill` and `--rail-call-i
   border-radius: 0;
   background: var(--brand);
   color: white;
-  font: 600 18px/1.2 var(--font-body);
+  font: 600 calc(18px * var(--type-scale))/1.2 var(--font-body);
   text-decoration: none;
   cursor: pointer;
 }
@@ -3160,10 +2834,10 @@ Add these rules to `styles/style.css`. Set `--rail-call-fill` and `--rail-call-i
   width: 22px;
   height: 22px;
   color: inherit;
-  font-size: 20px;
+  font-size: calc(20px * var(--type-scale));
   text-align: center;
 }
-.profile-side-rail .whatsapp-share i { font-size: 23px; }
+.profile-side-rail .whatsapp-share i { font-size: calc(23px * var(--type-scale)); }
 .profile-side-rail [data-profile-share] i { position: relative; }
 .profile-side-rail .share-copy-check {
   position: absolute;
@@ -3237,7 +2911,7 @@ Add these rules to `styles/style.css`. Set `--rail-call-fill` and `--rail-call-i
     min-width: 44px; min-height: 44px; gap: 5px;
     background: transparent; color: white;
   }
-  .profile-side-rail .share-action i { width: 20px; height: 20px; font-size: 18px; }
+  .profile-side-rail .share-action i { width: 20px; height: 20px; font-size: calc(18px * var(--type-scale)); }
   .profile-side-rail .share-label {
     position: static; width: auto; padding: 0; opacity: 1; background: transparent; color: inherit;
   }
@@ -3365,6 +3039,8 @@ Save the following as `script/profile-share.js` and load it once at the end of e
 
 ### A.3 Hero content
 
+This example uses a portrait on the right. Choose the composition for the individual site and use the large portrait only in its designated Hero or About section. When motion runs behind the profile, give text, controls and statistics a surface that stays legible throughout the animation.
+
 ```html
 <section class="hero-section" id="home">
   <!-- Optional promotional banner module (§14, A.17) goes first, inside the section -->
@@ -3454,8 +3130,8 @@ Use the third hero stat card for the doctor’s available booking modes. The sou
   min-width: 0;
 }
 .consultation-stat .consultation-modes li { display: flex; align-items: center; gap: 7px; }
-.consultation-stat .consultation-modes li i { flex: none; width: 20px; font-size: 18px; color: var(--brand); }
-.consultation-stat .consultation-modes strong { font-size: calc(clamp(22px, 2vw, 26px) * var(--type-scale, 1)); }
+.consultation-stat .consultation-modes li i { flex: none; width: 20px; font-size: calc(18px * var(--type-scale)); color: var(--brand); }
+.consultation-stat .consultation-modes strong { font-size: calc(clamp(22px, 2vw, 26px) * var(--type-scale)); }
 .hero-stat-box.consultation-stat > .consultation-stat-label { grid-column: 1 / -1; grid-row: 2; }
 .consultation-stat [hidden] { display: none !important; }
 ```
@@ -3464,7 +3140,7 @@ Use the third hero stat card for the doctor’s available booking modes. The sou
 
 ### A.4 Social Media widget ("From My Social Media")
 
-Rules: §30 and §30.1. Markup, straight after Services:
+Rules for the optional Social Media section appear in §30 and §30.1. Example markup:
 
 ```html
 <section class="social-media-section" id="social-media">
@@ -3495,9 +3171,7 @@ Rules: §30 and §30.1. Markup, straight after Services:
 </section>
 ```
 
-CSS (append at the **end** of `style.css`, §30.1 rule 16). The card values are the fixed §30.1
-rule 14 spec and are written as literals on purpose: never remap them to the site palette. Only
-the section band, kicker/title and the prev/next buttons use site tokens.
+Example CSS for the end of `style.css` (§30.1 rule 16). Adapt the post frames, heading and controls to this site's palette and spacing. Keep the frame width available to the embed script.
 
 ```css
 /* Social media — live Facebook post embeds (AGENTS.md §30, §30.1) */
@@ -3631,9 +3305,9 @@ the section band, kicker/title and the prev/next buttons use site tokens.
   text-align: center;
   background: var(--bg-2);
 }
-.social-post-fallback i { font-size: 34px; color: var(--brand); }
+.social-post-fallback i { font-size: calc(34px * var(--type-scale)); color: var(--brand); }
 .social-post-fallback span {
-  font-size: 18px;
+  font-size: calc(18px * var(--type-scale));
   font-weight: 600;
   color: var(--brand-dark);
   overflow-wrap: break-word;
@@ -3643,7 +3317,7 @@ the section band, kicker/title and the prev/next buttons use site tokens.
 .social-post-fallback:hover span { color: var(--accent-dark); }
 .social-post-card .fb-xfbml-parse-ignore { margin: 0; padding: 20px; }
 .social-post-card .fb-xfbml-parse-ignore a {
-  font-size: 18px;
+  font-size: calc(18px * var(--type-scale));
   font-weight: 600;
   color: var(--brand-dark);
   overflow-wrap: break-word;
@@ -3666,7 +3340,7 @@ the section band, kicker/title and the prev/next buttons use site tokens.
   background: var(--surface);
   border: 2px solid var(--brand);
   color: var(--brand);
-  font-size: 16px;
+  font-size: calc(16px * var(--type-scale));
   cursor: pointer;
   transition: border-color 0.2s ease, color 0.2s ease;
 }
@@ -4138,12 +3812,12 @@ JavaScript (a self-contained IIFE, append to `script/index.js`; it reads the slu
   border-radius: 50%;
   background: var(--brand-dark);
   color: #ffffff;
-  font-size: 16px;
+  font-size: calc(16px * var(--type-scale));
 }
 .philosophy-badge-icon i { color: #ffffff; }
 .philosophy-badge-text { min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
-.philosophy-badge-text strong { font-family: var(--font-heading); font-size: 18px; font-weight: 700; color: var(--brand-dark); }
-.philosophy-badge-text span { font-size: 18px; color: var(--muted); }
+.philosophy-badge-text strong { font-family: var(--font-heading); font-size: calc(18px * var(--type-scale)); font-weight: 700; color: var(--brand-dark); }
+.philosophy-badge-text span { font-size: calc(18px * var(--type-scale)); color: var(--muted); }
 
 .philosophy-pillars {
   position: relative;
@@ -4182,7 +3856,7 @@ JavaScript (a self-contained IIFE, append to `script/index.js`; it reads the slu
   border-radius: 50%;
   background: var(--pillar-color, var(--brand));
   color: #ffffff;
-  font-size: 19px;
+  font-size: calc(19px * var(--type-scale));
 }
 .pillar-icon i { color: #ffffff; }
 .pillar-index {
@@ -4195,13 +3869,13 @@ JavaScript (a self-contained IIFE, append to `script/index.js`; it reads the slu
   background: var(--surface);
   border: 1px solid var(--pillar-color, var(--brand));
   color: var(--pillar-color, var(--brand));
-  font-size: 10px;
+  font-size: calc(10px * var(--type-scale));
   font-weight: 700;
   line-height: 1;
 }
 .pillar-body { min-width: 0; padding-top: 4px; }
-.philosophy-pillar h3 { font-size: 20px; font-weight: 700; color: var(--brand-dark); margin: 0 0 6px; }
-.philosophy-pillar p { font-size: 18px; color: var(--muted); margin: 0; }
+.philosophy-pillar h3 { font-size: var(--type-item-title); font-weight: 700; color: var(--brand-dark); margin: 0 0 6px; }
+.philosophy-pillar p { font-size: calc(18px * var(--type-scale)); color: var(--muted); margin: 0; }
 
 @media (max-width: 1100px) {
   .philosophy-layout { grid-template-columns: 1fr; }
@@ -4210,10 +3884,7 @@ JavaScript (a self-contained IIFE, append to `script/index.js`; it reads the slu
 }
 ```
 
-The pillar `h3` is 20px here so it reads clearly bolder and larger than the 18px pillar text
-(card-heading rule, §6); §7's table lists 18px/18px, and either is acceptable as long as the
-heading is visibly heavier. Check the `.pillar-index` contrast (10px numeral) against its
-background once the palette is chosen.
+Use the §0.2 specialty item heading and body sizes. Check the index numeral for contrast on its background.
 
 ### A.6 Consultation Journey (default design, §8, §39)
 
@@ -4340,7 +4011,7 @@ background once the palette is chosen.
   border-radius: 50%;
   background: var(--accent);
   color: #ffffff;
-  font-size: 13px;
+  font-size: calc(13px * var(--type-scale));
   font-weight: 700;
   line-height: 1;
 }
@@ -4353,14 +4024,14 @@ background once the palette is chosen.
   background: var(--accent);
   border: 3px solid #ffffff;
   color: #ffffff;
-  font-size: 24px;
+  font-size: calc(24px * var(--type-scale));
   transition: transform 0.2s ease;
 }
 .step-circle i { color: #ffffff; }
 .process-step:hover .step-circle { transform: scale(1.06); }
 
-.process-step h3 { font-size: 20px; font-weight: 700; margin: 0 0 8px; color: #ffffff; }
-.process-step p { font-size: 18px; color: rgba(255, 255, 255, 0.92); margin: 0; }
+.process-step h3 { font-size: var(--type-item-title); font-weight: 700; margin: 0 0 8px; color: #ffffff; }
+.process-step p { font-size: calc(18px * var(--type-scale)); color: rgba(255, 255, 255, 0.92); margin: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   .step-circle { transition: none; }
@@ -4376,7 +4047,7 @@ background once the palette is chosen.
   .process-step-card,
   .process-step:nth-child(even) .process-step-card { grid-column: 2; text-align: left; }
   .process-step:nth-child(even) .step-number { margin-left: 0; margin-right: auto; }
-  .step-circle { width: 56px; height: 56px; font-size: 20px; }
+  .step-circle { width: 56px; height: 56px; font-size: calc(20px * var(--type-scale)); }
 }
 ```
 
@@ -4435,8 +4106,8 @@ or darken these two fills to `--accent-dark`.
   padding: 36px 56px;
 }
 .contact-header { text-align: center; max-width: 640px; margin: 0 auto 28px; }
-.contact-header h2 { font-size: 34px; font-weight: 700; color: var(--brand-dark); margin: 0 0 12px; }
-.contact-header p { color: var(--muted); font-size: 18px; margin: 0; }
+.contact-header h2 { font-size: var(--type-section-title); font-weight: 700; color: var(--brand-dark); margin: 0 0 12px; }
+.contact-header p { color: var(--muted); font-size: calc(18px * var(--type-scale)); margin: 0; }
 .contact-grid {
   display: flex;
   flex-wrap: wrap;
@@ -4457,12 +4128,12 @@ or darken these two fills to `--accent-dark`.
   border-radius: 50%;
   background: var(--accent);
   color: #ffffff;
-  font-size: 20px;
+  font-size: calc(20px * var(--type-scale));
 }
 .contact-item-icon i { color: #ffffff; }
-.contact-item h3 { font-size: 18px; font-weight: 700; margin: 0 0 8px; color: var(--brand-dark); }
-.contact-item p { font-size: 18px; color: var(--muted); margin: 0; }
-.contact-item a { font-size: 18px; color: var(--brand-dark); font-weight: 700; }
+.contact-item h3 { font-size: var(--type-item-title); font-weight: 700; margin: 0 0 8px; color: var(--brand-dark); }
+.contact-item p { font-size: calc(18px * var(--type-scale)); color: var(--muted); margin: 0; }
+.contact-item a { font-size: calc(18px * var(--type-scale)); color: var(--brand-dark); font-weight: 700; }
 .contact-actions { display: flex; justify-content: center; margin-top: 28px; }
 
 @media (max-width: 1100px) {
@@ -4473,12 +4144,12 @@ or darken these two fills to `--accent-dark`.
 }
 ```
 
-`.contact-cta-btn` uses the §15 primary CTA size (`14px 30px`, 18px). The contact cleanup in A.13
+`.contact-cta-btn` uses the §15 primary CTA size (`14px 30px` padding, 15.39px type). The contact cleanup in A.13
 keeps both rows visible. A missing phone displays `Phone number: NA` and a missing email displays `Email: NA`.
 
 ### A.7a Research and articles
 
-Place this optional section after Contact on the home page. Use **Research** as the header and footer link label. The example below uses one cardiology publication to show the markup. Use the doctor’s own publication records in their supplied order. Omit an unavailable metadata field with its label. A titled publication can appear without a link. With zero titled publications, omit the section and its navigation links.
+Place this optional section after Contact on the home page. Use **Research** as the header and footer link label. Include sample cards in the standalone site so this section is visible during review. The example below shows one complete publication. Repeat the list item for additional records. Use the doctor’s own publication records in their supplied order. Omit an unavailable metadata field with its label. A titled publication can appear without a link. With zero titled publications, omit the section and footer shortcut. Keep the header’s Research label in the unavailable state described in §3.
 
 ```html
 <section class="research-section" id="research-papers" aria-labelledby="research-title">
@@ -4490,15 +4161,15 @@ Place this optional section after Contact on the home page. Use **Research** as 
     <ol class="research-list" role="list">
       <li class="research-item">
         <article class="research-card">
-          <i class="research-marker fa-solid fa-book-open" aria-hidden="true"></i>
+          <div class="research-marker" aria-hidden="true"><i class="fa-solid fa-book-open"></i></div>
           <div class="research-content">
             <div class="research-meta">
               <span class="research-year"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <span data-paper-value>2022</span></span>
-              <p><strong>Journal:</strong> <span data-paper-value>European Heart Journal – Case Reports</span></p>
+              <p class="research-journal"><strong>Journal:</strong> <span data-paper-value>European Heart Journal – Case Reports</span></p>
             </div>
             <h3>A Case Report of Pseudoaneurysm of Coronary Artery Within a Month of Percutaneous Coronary Intervention</h3>
             <div class="research-card-bottom">
-              <p><strong>Co-author:</strong> <span data-paper-value>Raghav Sharma</span></p>
+              <p class="research-coauthor"><strong>Co-author:</strong> <span data-paper-value>Raghav Sharma</span></p>
               <a class="research-link" href="https://pubmed.ncbi.nlm.nih.gov/35528126/" target="_blank" rel="noopener noreferrer"
                  aria-label="View A Case Report of Pseudoaneurysm of Coronary Artery Within a Month of Percutaneous Coronary Intervention (opens in a new tab)"
                  data-ga-event="research_publication_click" data-ga-label="A Case Report of Pseudoaneurysm of Coronary Artery Within a Month of Percutaneous Coronary Intervention">View <i class="fa-solid fa-book-open" aria-hidden="true"></i></a>
@@ -4513,78 +4184,90 @@ Place this optional section after Contact on the home page. Use **Research** as 
 
 Use `href="#research-papers"` on the home page and `href="index.html#research-papers"` from another static page. Apply the site’s existing sticky-header scroll offset to this anchor, including the mobile contact strip where present. Use the existing `nav_link_click` or `footer_nav_link_click` event for these shortcuts and the shared delegated listener for the publication link.
 
-Add these rules to the site stylesheet. The example inherits the host’s typefaces, surfaces, shadows and radii. For a faded research image, optionally set `--research-bg-image` on the section to a licensed or generated image appropriate to that specialty. The tinted background also works on its own.
+The CSS below gives publications the same card layout in every specialty. It uses the practice’s colour and type tokens from §1. For a specialty backdrop, save the practice’s own image in `assets/` and set `--research-bg-image: url("../assets/research-backdrop.webp")` on `.research-section` in `styles/style.css`, using the actual filename. The gradient also works without a photo. Load Font Awesome as in A.1 for the book and calendar icons.
 
 ```css
 .research-section {
-  padding-block: 32px;
+  padding-block: 36px;
   background-color: var(--bg-2);
-  background-image: linear-gradient(color-mix(in srgb, var(--bg) 84%, transparent),
-                                    color-mix(in srgb, var(--bg) 92%, transparent)),
-                    var(--research-bg-image, none);
-  background-position: center;
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--bg) 62%, transparent), color-mix(in srgb, var(--bg) 81%, transparent) 52%, color-mix(in srgb, var(--bg) 72%, transparent)), var(--research-bg-image, none);
+  background-position: center, right top;
   background-size: cover;
+  background-repeat: no-repeat;
 }
-.research-section .section-heading { margin-bottom: 24px; }
+.research-section .section-heading { max-width: 760px; margin-bottom: 30px; }
+.research-section[hidden] { display: none; }
+.research-section .section-heading h2 { margin: 0 0 12px; font-size: calc(38px * var(--type-scale, .855)); }
 .research-list {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-auto-rows: 1fr;
-  gap: 20px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 1fr;
+  align-items: stretch; gap: 20px; margin: 0; padding: 0; list-style: none;
 }
-.research-item { display: grid; grid-column: span 2; min-width: 0; }
+.research-item { display: flex; grid-column: span 2; min-width: 0; margin: 0; padding: 0; }
 .research-item:last-child:nth-child(odd) { grid-column: 2 / span 2; }
 .research-card {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 16px;
-  padding: 20px 24px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-card);
-  font-family: var(--font-body);
+  flex: 1; display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 18px;
+  min-width: 0; padding: 22px 26px; border: 1px solid var(--border);
+  border-radius: 28px; background: #fff; box-shadow: 0 6px 24px rgb(30 35 40 / 3%);
+  transition: border-color .2s ease, box-shadow .2s ease;
 }
 .research-marker {
-  display: grid; place-items: center; align-self: start;
-  width: 44px; height: 44px;
-  background: var(--brand-light); color: var(--brand-dark);
-  border-radius: var(--radius-md);
+  display: grid; place-items: center; align-self: start; width: 46px; height: 46px;
+  border-radius: 16px 16px 16px 5px; background: var(--brand-dark); color: var(--brand-light);
+  font-size: calc(20px * var(--type-scale, .855));
 }
-.research-content { display: flex; flex-direction: column; min-width: 0; gap: 10px; }
-.research-meta, .research-card-bottom {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px;
-}
-.research-card p { min-width: 0; margin: 0; color: var(--muted); overflow-wrap: anywhere; }
+.research-marker i, .research-year i { color: inherit; }
+.research-content { min-width: 0; display: flex; flex-direction: column; }
+.research-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-bottom: 10px; }
 .research-year {
-  padding: 3px 10px; border-radius: var(--radius-pill);
-  background: var(--brand-light); color: var(--brand-dark); font-weight: 600;
+  display: inline-flex; align-items: center; gap: 8px; padding: 3px 10px; border: 1px solid var(--border);
+  border-radius: var(--radius-pill); background: var(--brand-light); color: var(--brand-dark);
+  font-weight: 600; line-height: 1.4;
 }
+.research-year, .research-journal, .research-coauthor, .research-link { font-size: calc(18px * var(--type-scale, .855)); }
+.research-year i { font-size: calc(16px * var(--type-scale, .855)); }
+.research-year [data-paper-value] { color: inherit; line-height: inherit; }
+.research-card :is(.research-journal, .research-coauthor) { min-width: 0; margin: 0; color: var(--muted); line-height: 1.55; overflow-wrap: anywhere; }
+.research-journal { flex: 1 1 280px; }
+.research-journal strong, .research-coauthor strong { font-weight: 600; color: var(--brand-dark); }
 .research-card h3 {
-  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
-  margin: 0; color: var(--brand-dark); font: 700 22px/1.35 var(--font-heading);
-  overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2;
+  overflow: hidden; overflow-wrap: anywhere; margin: 0 0 14px; color: var(--brand-dark);
+  font: 650 calc(22px * var(--type-scale, .855))/1.35 var(--font-heading); letter-spacing: -.02em;
 }
-.research-card-bottom { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--border-light); }
+.research-card-bottom {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 20px;
+  margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border-light);
+}
 .research-link {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-left: auto;
-  color: var(--link, #165788); font-weight: 600;
+  display: inline-flex; align-items: center; gap: 10px; margin-left: auto; min-height: 44px; padding-block: 6px;
+  color: #165788; font-weight: 600; line-height: 1.5; text-decoration: none;
 }
-.research-link, .research-link:hover { text-decoration: none; }
-.research-link i { flex: none; color: inherit; }
-.research-link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.research-link i { flex: none; font-size: calc(17px * var(--type-scale, .855)); color: inherit; }
+.research-link:hover { text-decoration: none; color: #123e65; }
+.research-link:focus-visible { outline: 3px solid #146bb3; outline-offset: 5px; border-radius: 4px; }
+@media (hover: hover) {
+  .research-card:hover { border-color: var(--brand); box-shadow: 0 12px 30px rgb(30 35 40 / 6%); }
+}
 @media (max-width: 1100px) {
   .research-list { grid-template-columns: minmax(0, 1fr); }
   .research-item, .research-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 @media (max-width: 640px) {
+  .research-section {
+    padding-block: 28px;
+    background-image: linear-gradient(180deg, color-mix(in srgb, var(--bg) 68%, transparent), var(--bg) max(250px, 57vw)), var(--research-bg-image, none);
+    background-size: 100% 100%, auto max(250px, 57vw);
+  }
+  .research-section .section-heading h2 { font-size: calc(31px * var(--type-scale, .855)); }
+  .research-section .section-heading { margin-bottom: 24px; }
   .research-list { gap: 14px; }
-  .research-card { grid-template-columns: minmax(0, 1fr); padding: 18px; }
+  .research-card { grid-template-columns: minmax(0, 1fr); padding: 20px; gap: 0; border-radius: 24px; }
   .research-marker { display: none; }
-  .research-card h3 { font-size: 20px; }
+  .research-meta { gap: 8px; }
+  .research-journal { flex-basis: 100%; }
+  .research-card h3 { font-size: calc(21px * var(--type-scale, .855)); line-height: 1.4; }
+  .research-card-bottom { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .research-link { margin-left: 0; }
 }
 ```
 
@@ -4592,9 +4275,18 @@ Use [parameterization.md §5d](parameterization.md#5d-research-and-articles) for
 
 ### A.7b YouTube videos
 
-Place **Videos** after Research (or Contact when Research is absent) and before Gallery. Give each video a 16:9 poster with a centered YouTube play mark over a slight dark overlay. Cards inherit the site's fonts, surfaces, borders and button colors. Limit the visible title and description to two lines each. Center incomplete rows at every breakpoint.
+Place **Videos** after Research (or Contact when Research is absent) and before Gallery. Use the bordered poster-and-caption cards below. Desktop fits three per row, tablet two and phone one. Incomplete rows stay centred. Apply the practice’s palette and fonts. Test both collapsed and expanded views with long titles.
 
-Use one list item per video, in display order. With one to three playable videos, show them all. With four to six, show three initially and use **View more** and **View less** to expand and collapse the rest. With zero playable videos, omit the whole section, including its heading and channel link. The source example shows one card. Use the doctor's selected videos and channel in a finished site. The play mark used for the poster and channel link is [youtube-play.svg](cardiology-male/assets/youtube-play.svg). Copy it into the microsite's `assets/` directory.
+Use one list item per video, in display order. With one to three playable videos, show them all. With four to six, show three initially and use **View more** and **View less** to expand and collapse the rest. With zero playable videos, omit the whole section, including its heading and channel link. The source example shows one card. Use the doctor's selected videos and channel in a finished site. Include playable sample cards in the standalone site. Save the following as `assets/youtube-play.svg` for both the poster and channel link.
+
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 110">
+  <path fill="#FF0000" d="M154.3,17.5c-1.8-6.7-7.1-12-13.8-13.8c-12.1-3.3-60.8-3.3-60.8-3.3S31,0.5,18.9,3.8 c-6.7,1.8-12,7.1-13.8,13.8C1.9,29.7,1.9,55,1.9,55s0,25.3,3.3,37.5c1.8,6.7,7.1,12,13.8,13.8c12.1,3.3,60.8,3.3,60.8,3.3 s48.7,0,60.8-3.3c6.7-1.8,12-7.1,13.8-13.8c3.3-12.1,3.3-37.5,3.3-37.5S157.6,29.7,154.3,17.5z"/>
+  <polygon fill="#FFFFFF" points="64.2,78.4 104.6,55 64.2,31.6"/>
+</svg>
+```
+
+Place the section markup in the home page.
 
 ```html
 <section class="heart-videos" id="heart-videos" aria-labelledby="heart-videos-title" hidden>
@@ -4651,7 +4343,7 @@ Add the following rules to the site stylesheet. The hidden rule also applies to 
   gap: 8px 14px;
   margin-bottom: 16px;
 }
-.video-heading h2 { font-weight: 600; letter-spacing: -.035em; }
+.video-heading h2 { margin: 0; font-size: calc(clamp(30px, 3.3vw, 38px) * var(--type-scale, .855)); font-weight: 600; letter-spacing: -.035em; }
 .video-channel-link, .video-toggle {
   display: inline-flex;
   align-items: center;
@@ -4676,6 +4368,7 @@ Add the following rules to the site stylesheet. The hidden rule also applies to 
   list-style: none;
 }
 .video-widget {
+  box-sizing: border-box;
   flex: 0 1 calc((100% - 28px) / 3);
   min-width: 0;
   border: 1px solid var(--border);
@@ -4716,8 +4409,9 @@ Add the following rules to the site stylesheet. The hidden rule also applies to 
 .video-widget:focus-within { border-color: var(--brand); }
 .video-poster:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; z-index: 1; }
 .video-caption { padding: 12px 16px; }
-.video-date { display: block; margin-bottom: 4px; color: var(--muted); }
+.video-date { display: block; margin-bottom: 4px; font-size: calc(15px * var(--type-scale, .855)); color: var(--muted); }
 .video-caption h3, .video-description {
+  overflow-wrap: anywhere;
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -4952,7 +4646,7 @@ lightbox CSS:
   position: absolute; top: 16px; right: 20px; z-index: 2;
   width: 40px; height: 40px; border-radius: 999px; border: none;
   background: rgba(255, 255, 255, 0.9); color: var(--brand-dark);
-  font-size: 26px; line-height: 1; cursor: pointer;
+  font-size: calc(26px * var(--type-scale)); line-height: 1; cursor: pointer;
   display: flex; align-items: center; justify-content: center;
 }
 .gallery-lightbox-nav {
@@ -4965,7 +4659,7 @@ lightbox CSS:
   border: none;
   background: rgba(15, 23, 42, 0.75);
   color: #f9fafb;
-  font-size: 36px;
+  font-size: calc(36px * var(--type-scale));
   cursor: pointer;
   display: flex; align-items: center; justify-content: center;
   user-select: none;
@@ -4982,7 +4676,7 @@ lightbox CSS:
     bottom: max(24px, env(safe-area-inset-bottom));
     transform: none;
     width: 44px; height: 44px;
-    font-size: 28px;
+    font-size: calc(28px * var(--type-scale));
     left: 50%;
   }
   .gallery-lightbox-prev { transform: translateX(calc(-100% - 10px)); }
@@ -5185,7 +4879,7 @@ Lightbox JS (creates the prev/next buttons itself; Escape and arrow keys work):
 }
 
 .faq-title {
-  font-size: 34px;
+  font-size: var(--type-section-title);
   font-weight: 800;
   color: var(--brand-dark);
   margin: 10px 0 12px;
@@ -5193,7 +4887,7 @@ Lightbox JS (creates the prev/next buttons itself; Escape and arrow keys work):
 }
 
 .faq-subtitle {
-  font-size: 18px;
+  font-size: calc(18px * var(--type-scale));
   color: var(--muted);
   max-width: 640px;
   margin: 0;
@@ -5234,7 +4928,7 @@ Lightbox JS (creates the prev/next buttons itself; Escape and arrow keys work):
   cursor: pointer;
   text-align: left;
   font-family: inherit;
-  font-size: 18px;
+  font-size: var(--type-faq-question);
   font-weight: 700;
   color: var(--text);
   overflow-wrap: break-word;
@@ -5257,7 +4951,7 @@ Lightbox JS (creates the prev/next buttons itself; Escape and arrow keys work):
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 14px;
+  font-size: calc(14px * var(--type-scale));
   transition: transform 0.25s ease, background 0.2s ease, color 0.2s ease;
 }
 
@@ -5286,7 +4980,7 @@ Lightbox JS (creates the prev/next buttons itself; Escape and arrow keys work):
   min-width: 0;
   margin: 0;
   padding: 0 22px 20px;
-  font-size: 18px;
+  font-size: calc(18px * var(--type-scale));
   line-height: 1.6;
   color: var(--muted);
   overflow-wrap: break-word;
@@ -5295,18 +4989,14 @@ Lightbox JS (creates the prev/next buttons itself; Escape and arrow keys work):
 }
 
 @media (max-width: 900px) {
-  .faq-title {
-    font-size: 30px;
-  }
-
   .faq-question {
     padding: 16px 18px;
-    font-size: 18px;
+    font-size: var(--type-faq-question);
   }
 
   .faq-answer-inner > p {
     padding: 0 18px 18px;
-    font-size: 18px;
+    font-size: calc(18px * var(--type-scale));
   }
 }
 
@@ -5319,7 +5009,7 @@ Lightbox JS (creates the prev/next buttons itself; Escape and arrow keys work):
   .faq-icon {
     width: 28px;
     height: 28px;
-    font-size: 12px;
+    font-size: calc(12px * var(--type-scale));
   }
 
   .faq-answer-inner > p {
@@ -5327,11 +5017,6 @@ Lightbox JS (creates the prev/next buttons itself; Escape and arrow keys work):
   }
 }
 
-@media (min-width: 1400px) {
-  .faq-title {
-    font-size: 38px;
-  }
-}
 ```
 
 The JS is the FAQ accordion block in A.13.
@@ -5487,8 +5172,8 @@ This markup matches the ids and hooks the booking JavaScript reads (Appendix A.1
 ```
 
 Booking modal CSS. Primary actions (Submit, I Agree) use the solid `--button` fill; tabs, the
-upload button and the close button are neutral or outline (§37). Form controls are 16px; Submit
-and Upload are 18px (§11). The §25 intl-tel-input overrides are included.
+upload button and the close button are neutral or outline (§37). Form controls render at 13.68px. Submit
+and Upload render at 15.39px (§11). The §25 intl-tel-input overrides are included.
 
 ```css
 /* Booking modal shell (also used by the consent panel) */
@@ -5522,7 +5207,7 @@ and Upload are 18px (§11). The §25 intl-tel-input overrides are included.
 .booking-modal-close {
   position: absolute; top: 12px; right: 20px;
   min-width: 44px; min-height: 44px;
-  background: none; border: none; font-size: 28px; line-height: 1;
+  background: none; border: none; font-size: calc(28px * var(--type-scale)); line-height: 1;
   cursor: pointer; color: var(--muted);
 }
 .booking-modal-close:hover { color: var(--text); }
@@ -5531,7 +5216,7 @@ and Upload are 18px (§11). The §25 intl-tel-input overrides are included.
 .booking-tab {
   position: relative;
   background: none; border: none; padding: 10px 20px;
-  font-family: inherit; font-size: 16px; font-weight: 600; color: var(--muted); cursor: pointer;
+  font-family: inherit; font-size: calc(16px * var(--type-scale)); font-weight: 600; color: var(--muted); cursor: pointer;
   border-bottom: 3px solid transparent; margin-bottom: -2px;
 }
 .booking-tab.is-active { color: var(--brand-dark); border-bottom-color: var(--brand-dark); }
@@ -5540,13 +5225,13 @@ and Upload are 18px (§11). The §25 intl-tel-input overrides are included.
 .booking-tab-info {
   display: inline-flex; align-items: center; justify-content: center;
   width: 24px; height: 24px; margin-left: 4px; vertical-align: middle;
-  font-size: 16px; color: inherit; opacity: 0.75; cursor: help; border-radius: 50%;
+  font-size: calc(16px * var(--type-scale)); color: inherit; opacity: 0.75; cursor: help; border-radius: 50%;
 }
 .booking-tab-info:hover, .booking-tab-info.is-open { opacity: 1; }
 .booking-tab-tip {
   position: absolute; top: calc(100% + 8px); left: 16px; right: 16px; z-index: 6;
   padding: 12px 14px; border-radius: 10px;
-  background: #0f172a; color: #fff; font-size: 16px; line-height: 1.5; text-align: left;
+  background: #0f172a; color: #fff; font-size: calc(16px * var(--type-scale)); line-height: 1.5; text-align: left;
   box-shadow: 0 8px 24px rgba(10, 25, 45, 0.25);
   overflow-wrap: break-word; word-break: break-word; white-space: normal; min-width: 0; max-width: 100%;
 }
@@ -5555,28 +5240,28 @@ and Upload are 18px (§11). The §25 intl-tel-input overrides are included.
 .booking-form { display: flex; flex-direction: column; gap: 12px; padding: 0 32px 32px; }
 .booking-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .booking-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.booking-field label { font-size: 16px; font-weight: 600; color: var(--brand-dark); }
+.booking-field label { font-size: calc(16px * var(--type-scale)); font-weight: 600; color: var(--brand-dark); }
 .booking-field input, .booking-field select, .booking-field textarea {
   width: 100%; padding: 11px 14px; border: 1.5px solid var(--border);
-  border-radius: 10px; font-size: 16px; font-family: inherit; color: var(--text); background: var(--surface);
+  border-radius: 10px; font-size: calc(16px * var(--type-scale)); font-family: inherit; color: var(--text); background: var(--surface);
   outline: none;
 }
 .booking-field input:focus, .booking-field select:focus, .booking-field textarea:focus {
   border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-light);
 }
 .booking-field textarea { resize: vertical; }
-.booking-error { margin: 0; font-size: 16px; color: #dc2626; }
+.booking-error { margin: 0; font-size: calc(16px * var(--type-scale)); color: #dc2626; }
 .booking-error:empty { display: none; }
 
 .booking-select-wrap { position: relative; }
 .booking-select-wrap select { appearance: none; padding-right: 36px; }
-.booking-select-icon { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; font-size: 16px; }
+.booking-select-icon { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; font-size: calc(16px * var(--type-scale)); }
 
 /* Phone field — intl-tel-input (§25, §26 gotchas 1 and 3) */
 .iti { display: block; width: 100%; --iti-border-color: var(--border); --iti-country-selector-bg: var(--surface); }
 .iti__country-selector { border-radius: 10px; max-width: none; }
-.iti__selected-dial-code { font-size: 16px; color: var(--text); }
-.iti__dial-code { font-size: 15px; }
+.iti__selected-dial-code { font-size: calc(16px * var(--type-scale)); color: var(--text); }
+.iti__dial-code { font-size: calc(15px * var(--type-scale)); }
 .booking-field .iti__search-input { padding-left: calc(1em + 24px); padding-right: 14px; padding-top: 8px; padding-bottom: 8px; }
 .booking-field .iti__tel-input.is-invalid { border-color: #dc2626; box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15); }
 
@@ -5585,7 +5270,7 @@ and Upload are 18px (§11). The §25 intl-tel-input overrides are included.
 .booking-input-with-icon { position: relative; }
 .booking-date-display { cursor: pointer; }
 .booking-field input.booking-date-display { padding-right: 40px; }
-.booking-date-icon { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; font-size: 16px; }
+.booking-date-icon { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; font-size: calc(16px * var(--type-scale)); }
 .booking-calendar {
   position: absolute; top: calc(100% + 8px); left: 0; right: 0; z-index: 50;
   background: var(--surface);
@@ -5597,20 +5282,20 @@ and Upload are 18px (§11). The §25 intl-tel-input overrides are included.
 }
 .booking-calendar[hidden] { display: none; }
 .booking-calendar-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-.booking-calendar-title { font-size: 16px; font-weight: 600; color: var(--text); }
+.booking-calendar-title { font-size: calc(16px * var(--type-scale)); font-weight: 600; color: var(--text); }
 .booking-calendar-nav {
   width: 30px; height: 30px; border-radius: 50%; border: none;
   background: var(--bg-2); color: var(--brand-dark);
   display: inline-flex; align-items: center; justify-content: center;
-  font-family: inherit; font-size: 16px; cursor: pointer;
+  font-family: inherit; font-size: calc(16px * var(--type-scale)); cursor: pointer;
 }
-.booking-calendar-weekdays { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); text-align: center; font-size: 16px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+.booking-calendar-weekdays { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); text-align: center; font-size: calc(16px * var(--type-scale)); font-weight: 600; color: var(--muted); margin-bottom: 4px; }
 .booking-calendar-weekdays span { padding: 4px 0; }
 .booking-calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
 .booking-calendar-day {
   width: 100%; min-width: 0; aspect-ratio: 1 / 1;
   border: none; background: transparent; border-radius: 50%;
-  font-family: inherit; font-size: 16px; color: var(--text); cursor: pointer;
+  font-family: inherit; font-size: calc(16px * var(--type-scale)); color: var(--text); cursor: pointer;
   display: inline-flex; align-items: center; justify-content: center;
 }
 .booking-calendar-day--empty { cursor: default; }
@@ -5622,16 +5307,16 @@ and Upload are 18px (§11). The §25 intl-tel-input overrides are included.
 /* Upload: outline button (secondary control, §37), preview filled in by the booking JS */
 .booking-field--file .booking-upload-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 /* The upload button is a <label>, so it needs .booking-field in its selector to beat
-   `.booking-field label { font-size: 16px }` above (specificity, §26). */
+   `.booking-field label { font-size: calc(16px * var(--type-scale)) }` above (specificity, §26). */
 .booking-field .booking-upload-btn {
   flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
   padding: 9px 18px; border-radius: var(--radius-pill);
   background: var(--surface); border: 1.5px solid var(--brand-dark); color: var(--brand-dark) !important;
-  font-family: inherit; font-size: 18px; font-weight: 600; cursor: pointer;
+  font-family: inherit; font-size: calc(18px * var(--type-scale)); font-weight: 600; cursor: pointer;
 }
 .booking-field .booking-upload-btn:hover { background: var(--brand-light); }
 .booking-field--file input[type="file"] { display: none; }
-.booking-upload-help { font-size: 16px; color: var(--muted); }
+.booking-upload-help { font-size: calc(16px * var(--type-scale)); color: var(--muted); }
 .booking-file-preview { display: block; width: 100%; margin-top: 8px; }
 .booking-file-preview .preview-container {
   display: flex; align-items: flex-start; gap: 12px;
@@ -5642,21 +5327,21 @@ and Upload are 18px (§11). The §25 intl-tel-input overrides are included.
 .booking-file-preview .preview-pdf {
   width: 70px; height: 70px; flex-shrink: 0;
   display: flex; align-items: center; justify-content: center;
-  background: #fee2e2; border-radius: 6px; color: #dc2626; font-size: 28px;
+  background: #fee2e2; border-radius: 6px; color: #dc2626; font-size: calc(28px * var(--type-scale));
 }
 .booking-file-preview .preview-info { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
-.booking-file-preview .preview-name { margin: 0; font-size: 16px; font-weight: 500; color: var(--text); word-break: break-word; line-height: 1.3; }
-.booking-file-preview .preview-size { margin: 0; font-size: 16px; color: var(--muted); }
+.booking-file-preview .preview-name { margin: 0; font-size: calc(16px * var(--type-scale)); font-weight: 500; color: var(--text); word-break: break-word; line-height: 1.3; }
+.booking-file-preview .preview-size { margin: 0; font-size: calc(16px * var(--type-scale)); color: var(--muted); }
 
 .booking-consent-field { display: flex !important; flex-direction: row !important; align-items: center; gap: 10px; }
 .booking-consent-field input[type="checkbox"] { width: 18px; height: 18px; flex-shrink: 0; accent-color: var(--brand-dark); cursor: pointer; }
-.booking-consent-field label { font-size: 16px; font-weight: 500; color: var(--text); cursor: pointer; max-width: none; }
+.booking-consent-field label { font-size: calc(16px * var(--type-scale)); font-weight: 500; color: var(--text); cursor: pointer; max-width: none; }
 
-/* Primary action: solid fill, 18px (§11, §15) */
+/* The primary action uses the body-size label (§11, §15). */
 .booking-submit-btn {
   width: 100%; padding: 14px; border: none; border-radius: var(--radius-pill);
   background: var(--button);
-  font-family: inherit; color: #ffffff; font-size: 18px; font-weight: 700;
+  font-family: inherit; color: #ffffff; font-size: calc(18px * var(--type-scale)); font-weight: 700;
   cursor: pointer; transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 .booking-submit-btn:hover:not([disabled]) { background: var(--button-hover); transform: translateY(-2px); box-shadow: var(--shadow-accent); }
@@ -5668,7 +5353,7 @@ and Upload are 18px (§11). The §25 intl-tel-input overrides are included.
   flex-direction: column; align-items: center; justify-content: center; gap: 16px;
 }
 .booking-loader[aria-hidden="false"] { display: flex; }
-.booking-loader p { margin: 0; font-size: 16px; color: var(--brand-dark); font-weight: 600; }
+.booking-loader p { margin: 0; font-size: calc(16px * var(--type-scale)); color: var(--brand-dark); font-weight: 600; }
 .loader-spinner {
   width: 46px; height: 46px; border-radius: 50%;
   border: 4px solid var(--border); border-top: 4px solid var(--accent);
@@ -5698,7 +5383,7 @@ Consent panel CSS (it reuses the `.booking-modal` shell above):
    ============================================================ */
 .consent-modal-header { padding: 20px 32px 16px; margin-bottom: 0; }
 .consent-modal-title {
-  font-family: inherit; font-size: 26px; font-weight: 700; line-height: 1.3;
+  font-family: inherit; font-size: calc(26px * var(--type-scale)); font-weight: 700; line-height: 1.3;
   color: var(--brand-dark); margin: 0; padding-right: 44px;
   overflow-wrap: break-word; word-break: break-word; white-space: normal;
 }
@@ -5706,11 +5391,11 @@ Consent panel CSS (it reuses the `.booking-modal` shell above):
 .consent-modal-body { padding: 20px 32px 8px; min-width: 0; }
 .consent-modal-body p,
 .consent-modal-body li {
-  font-size: 18px; line-height: 1.6; margin: 0 0 14px;
+  font-size: calc(18px * var(--type-scale)); line-height: 1.6; margin: 0 0 14px;
   overflow-wrap: break-word; word-break: break-word; white-space: normal;
 }
 .consent-modal-body h3 {
-  font-family: inherit; font-size: 20px; font-weight: 700; line-height: 1.35;
+  font-family: inherit; font-size: calc(20px * var(--type-scale)); font-weight: 700; line-height: 1.35;
   color: var(--brand-dark); margin: 22px 0 10px;
   overflow-wrap: break-word; word-break: break-word; white-space: normal;
 }
@@ -5722,7 +5407,7 @@ Consent panel CSS (it reuses the `.booking-modal` shell above):
 }
 .consent-modal-links { font-style: italic; }
 .consent-modal-links a {
-  font-size: 18px; color: var(--accent);
+  font-size: calc(18px * var(--type-scale)); color: var(--accent);
   text-decoration: underline; text-underline-offset: 2px;
 }
 
@@ -5745,7 +5430,7 @@ Consent panel CSS (it reuses the `.booking-modal` shell above):
 
 .consent-scroll-hint {
   display: flex; align-items: center; justify-content: center; gap: 8px;
-  margin: 0 0 10px; font-size: 16px; font-weight: 600; line-height: 1.4;
+  margin: 0 0 10px; font-size: calc(16px * var(--type-scale)); font-weight: 600; line-height: 1.4;
   color: var(--accent); text-align: center; min-width: 0;
   overflow-wrap: break-word; word-break: break-word; white-space: normal;
 }
@@ -5762,13 +5447,13 @@ Consent panel CSS (it reuses the `.booking-modal` shell above):
 
 @media (max-width: 640px) {
   .consent-modal-header { padding: 16px 18px 12px; }
-  .consent-modal-title { font-size: 22px; padding-right: 40px; }
+  .consent-modal-title { font-size: calc(22px * var(--type-scale)); padding-right: 40px; }
   .consent-modal-body { padding: 16px 18px 8px; }
-  .consent-modal-body p, .consent-modal-body li { font-size: 18px; }
-  .consent-modal-body h3 { font-size: 19px; }
+  .consent-modal-body p, .consent-modal-body li { font-size: calc(18px * var(--type-scale)); }
+  .consent-modal-body h3 { font-size: calc(19px * var(--type-scale)); }
   .consent-modal-body ul { padding-left: 20px; }
   .consent-modal-footer { padding: 14px 18px 20px; }
-  .consent-scroll-hint { font-size: 15px; }
+  .consent-scroll-hint { font-size: calc(15px * var(--type-scale)); }
 }
 ```
 
@@ -5778,8 +5463,7 @@ confirmation popup is built by that code's `showPopup()` with inline styles, so 
 
 ### A.11 Footer (§12, §36, §44)
 
-Use this markup on **all three pages**. On the legal pages, the Quick Links point to
-`index.html#about` etc. and the brand link to `index.html`; nothing else changes.
+Adapt this example to the site's footer design, then reuse that footer across its pages. On source legal pages the Quick Links point to `index.html#about` etc. and the brand link to `index.html`.
 
 ```html
 <footer class="site-footer">
@@ -5867,10 +5551,10 @@ light-on-dark colours if the footer background is light):
 .site-footer .brand .brand-name { color: #ffffff; }
 .site-footer .brand .brand-role { color: rgba(255, 255, 255, 0.82); }
 .site-footer .brand .avatar { border-color: var(--accent); }
-.footer-tagline { font-size: 18px; color: rgba(255, 255, 255, 0.85); margin: 0; max-width: 340px; line-height: 1.4; }
+.footer-tagline { font-size: calc(18px * var(--type-scale)); color: rgba(255, 255, 255, 0.85); margin: 0; max-width: 340px; line-height: 1.4; }
 
 .footer-social-wrap { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; }
-.footer-social-label { font-size: 18px; font-weight: 600; color: rgba(255, 255, 255, 0.85); }
+.footer-social-label { font-size: calc(18px * var(--type-scale)); font-weight: 600; color: rgba(255, 255, 255, 0.85); }
 .footer-social { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 8px; max-width: 344px; min-width: 0; }
 .footer-social a {
   width: 36px; height: 36px;
@@ -5887,7 +5571,7 @@ light-on-dark colours if the footer background is light):
 .footer-right-col { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; width: 100%; min-width: 0; }
 .footer-links-group { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; width: 100%; min-width: 0; }
 .footer-links-group h4 {
-  font-size: 18px;
+  font-size: calc(20px * var(--type-scale));
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -5895,7 +5579,7 @@ light-on-dark colours if the footer background is light):
   margin: 0;
 }
 .footer-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; max-width: 100%; min-width: 0; }
-.footer-nav a { text-decoration: none; font-size: 18px; color: rgba(255, 255, 255, 0.85); }
+.footer-nav a { text-decoration: none; font-size: calc(18px * var(--type-scale)); color: rgba(255, 255, 255, 0.85); }
 .footer-nav a:hover { color: #ffffff; text-decoration: underline; }
 
 /* Visitor badge (§44) — static markup, the count comes from the API */
@@ -5910,23 +5594,23 @@ light-on-dark colours if the footer background is light):
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.10);
   border: 1px solid rgba(255, 255, 255, 0.28);
-  font-size: 18px;
+  font-size: calc(18px * var(--type-scale));
   line-height: 1.4;
   max-width: 100%;
   color: #ffffff !important;
 }
 .footer-visitor-badge i,
-.footer-visitor-badge .footer-visitor-badge-icon { font-size: 16px; color: #ffffff !important; }
+.footer-visitor-badge .footer-visitor-badge-icon { font-size: calc(16px * var(--type-scale)); color: #ffffff !important; }
 .footer-visitor-badge span,
 .footer-visitor-badge .footer-visitor-badge-label { color: #f1f5f9 !important; font-weight: 500; }
 .footer-visitor-badge .footer-visitor-badge-count { font-weight: 700; color: #ffffff !important; font-variant-numeric: tabular-nums; }
 
 .footer-bottom-row { border-top: 1px solid hsla(0, 0%, 100%, 0.14); text-align: center; padding: 14px 24px; }
-.footer-bottom-row p { font-size: 18px; color: rgba(255, 255, 255, 0.8); margin: 0; }
+.footer-bottom-row p { font-size: calc(18px * var(--type-scale)); color: rgba(255, 255, 255, 0.8); margin: 0; }
 /* The global reset's span { color } rule beats inherited colour (§26 gotcha 2). */
 .footer-bottom-row p .footer-rights { color: inherit; }
 
-/* Small bottom disclaimer: explicit exception to the global 18px text rule. */
+/* Keep the disclaimer at 11.97px, including nested links. */
 footer .footer-disclaimer {
   position: relative;
   display: block;
@@ -5937,7 +5621,7 @@ footer .footer-disclaimer {
   padding: 12px 24px 16px;
   box-sizing: border-box;
   text-align: center;
-  font-size: 14px !important;
+  font-size: calc(14px * var(--type-scale)) !important;
   line-height: 1.5;
   color: inherit;
   overflow-wrap: break-word;
@@ -5946,7 +5630,7 @@ footer .footer-disclaimer {
 }
 
 footer .footer-disclaimer :is(p, a, li, span, strong, em, small) {
-  font-size: 14px !important;
+  font-size: calc(14px * var(--type-scale)) !important;
   line-height: 1.5;
 }
 
@@ -6016,6 +5700,7 @@ missing (the A.13 and §4c blocks already do). `styles/legal.css`:
 
 ```css
 /* Legal Pages */
+.legal-page .legal-title { font-size: calc(36px * var(--type-scale)); }
 .legal-page {
   background: var(--bg);
 }
@@ -6042,14 +5727,14 @@ missing (the A.13 and §4c blocks already do). `styles/legal.css`:
   border: 1px solid var(--button);
   background: #ffffff;
   color: var(--button);
-  font-size: 18px;
+  font-size: calc(18px * var(--type-scale));
   font-weight: 700;
   letter-spacing: 0.01em;
   transition: all 0.2s ease;
 }
 
 .legal-page .blog-detail-back-link i {
-  font-size: 12px;
+  font-size: calc(12px * var(--type-scale));
 }
 
 .legal-page .blog-detail-back-link:hover {
@@ -6071,7 +5756,7 @@ missing (the A.13 and §4c blocks already do). `styles/legal.css`:
 .legal-lead {
   margin: 0 0 14px;
   color: #374151;
-  font-size: 18px;
+  font-size: calc(18px * var(--type-scale));
   line-height: 1.75;
   max-width: 74ch;
 }
@@ -6086,7 +5771,7 @@ missing (the A.13 and §4c blocks already do). `styles/legal.css`:
   border: 1px solid var(--button);
   background: #ffffff;
   color: var(--button);
-  font-size: 18px;
+  font-size: calc(18px * var(--type-scale));
   font-weight: 600;
 }
 
@@ -6100,7 +5785,7 @@ missing (the A.13 and §4c blocks already do). `styles/legal.css`:
   margin-bottom: 0;
   padding-top: 14px;
   border-top: 1px solid #edf1f7;
-  font-size: 22px;
+  font-size: calc(22px * var(--type-scale));
   color: var(--button);
 }
 
@@ -6111,7 +5796,7 @@ missing (the A.13 and §4c blocks already do). `styles/legal.css`:
 .legal-page .blog-detail-content p {
   margin: 0;
   color: #475569;
-  font-size: 18px;
+  font-size: calc(18px * var(--type-scale));
   line-height: 1.85;
 }
 
@@ -6149,7 +5834,7 @@ missing (the A.13 and §4c blocks already do). `styles/legal.css`:
   .legal-page .blog-detail-back-link {
     margin-bottom: 18px;
     padding: 8px 12px;
-    font-size: 18px;
+    font-size: calc(18px * var(--type-scale));
   }
 
   .legal-section {
@@ -6157,19 +5842,19 @@ missing (the A.13 and §4c blocks already do). `styles/legal.css`:
   }
 
   .legal-lead {
-    font-size: 18px;
+    font-size: calc(18px * var(--type-scale));
     line-height: 1.72;
   }
 
   .legal-effective-date {
-    font-size: 18px;
+    font-size: calc(18px * var(--type-scale));
     padding: 7px 11px;
   }
 
   .legal-page .blog-detail-content h2 {
     margin-top: 18px;
     padding-top: 12px;
-    font-size: 19px;
+    font-size: calc(19px * var(--type-scale));
   }
 }
 ```
@@ -6179,17 +5864,21 @@ missing (the A.13 and §4c blocks already do). `styles/legal.css`:
 Load-time reset, smooth in-page scrolling without a `#hash` in the URL (§32), and the mobile menu:
 
 ```javascript
-// Always start fresh on load/refresh: reset scroll position and strip any
-// URL hash left over from in-page nav so a reload never resumes mid-page.
-if ("scrollRestoration" in history) {
-  history.scrollRestoration = "manual";
+// Honour cross-page section links once all conditional sections have initialized.
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+const initialSectionId = location.hash.slice(1);
+if (initialSectionId) {
+  const scrollToSection = () => {
+    const section = document.getElementById(initialSectionId);
+    if (section) section.scrollIntoView({ block: "start" });
+    else window.scrollTo(0, 0);
+    history.replaceState(null, "", location.pathname + location.search);
+  };
+  if (document.readyState === "complete") scrollToSection();
+  else window.addEventListener("load", scrollToSection, { once: true });
+} else {
+  window.scrollTo(0, 0);
 }
-
-if (window.location.hash) {
-  history.replaceState(null, "", window.location.pathname + window.location.search);
-}
-
-window.scrollTo(0, 0);
 
 const menuToggle = document.getElementById("menuToggle");
 const mainNav = document.getElementById("mainNav");
@@ -6220,6 +5909,15 @@ document.addEventListener("click", (event) => {
     const link = event.target instanceof Element ? event.target.closest('a[href^="#"]') : null;
     if (!link) return;
     const hash = link.getAttribute("href");
+    if (hash === "#" && link.matches('#mainNav [data-ga-label="Blog"]')) {
+      event.preventDefault();
+      if (mainNav?.classList.contains("open")) {
+        mainNav.classList.remove("open");
+        menuToggle?.setAttribute("aria-expanded", "false");
+        menuToggle?.focus();
+      }
+      return;
+    }
     if (!hash || hash.length < 2) return;
     let section = null;
     try { section = document.querySelector(hash); } catch (e) { return; }
@@ -6234,8 +5932,7 @@ document.addEventListener("click", (event) => {
 });
 ```
 
-Because the click is intercepted, no hash is ever written; the load-time `replaceState` strips one
-that arrives from another page (e.g. `index.html#about` from a legal page).
+The handler keeps same-page section navigation out of the address bar. On arrival from another page, it scrolls to the destination and clears the hash. Blog closes an open mobile menu and keeps the current scroll position.
 
 Stat counter (§4, §33). It reads the target from the element's own text (`15`, `15+`, `20k+`,
 `20,000+`), so it works unchanged after parameterization:
@@ -6631,7 +6328,7 @@ white send icon and this stylesheet draws a white button.
     /* Brand colour on white pill. Set explicitly — the global
        reset's `span { color }` otherwise beats inherited button colour. */
     color: var(--chatbot-primary-hover);
-    font-size: 16px;
+    font-size: calc(16px * var(--type-scale));
     font-weight: 700;
     line-height: 1;
     letter-spacing: 0.01em;
@@ -6665,7 +6362,7 @@ white send icon and this stylesheet draws a white button.
     border-radius: 50%;
     background: #FF4757;
     border: 2px solid #fff;
-    font-size: 9px;
+    font-size: calc(9px * var(--type-scale));
     font-weight: 700;
     color: #fff;
     display: flex;
@@ -6808,7 +6505,7 @@ white send icon and this stylesheet draws a white button.
 }
 
 .chatbot-header-name {
-    font-size: 16px;
+    font-size: calc(16px * var(--type-scale));
     font-weight: 600;
     color: #111827;
     margin: 0;
@@ -6843,7 +6540,7 @@ white send icon and this stylesheet draws a white button.
 }
 
 .chatbot-header-close i {
-    font-size: 22px;
+    font-size: calc(22px * var(--type-scale));
 }
 
 /* ── Messages Area ── */
@@ -6921,7 +6618,7 @@ white send icon and this stylesheet draws a white button.
 .chatbot-msg-bubble {
     padding: 12px 16px;
     border-radius: 20px;
-    font-size: 16px;
+    font-size: calc(16px * var(--type-scale));
     line-height: 1.5;
     font-family: var(--font-body, 'Inter', sans-serif);
     word-break: break-word;
@@ -6945,7 +6642,7 @@ white send icon and this stylesheet draws a white button.
 }
 
 .chatbot-msg-time {
-    font-size: 16px;
+    font-size: calc(16px * var(--type-scale));
     color: #52606d;
     margin-top: 5px;
     text-align: right;
@@ -6998,7 +6695,7 @@ white send icon and this stylesheet draws a white button.
 /* ── Divider ── */
 .chatbot-divider {
     align-self: center;
-    font-size: 16px;
+    font-size: calc(16px * var(--type-scale));
     color: #334155;
     font-weight: 600;
     margin: 2px 0 6px;
@@ -7043,7 +6740,7 @@ white send icon and this stylesheet draws a white button.
     border: none;
     background: transparent;
     outline: none;
-    font-size: 16px;
+    font-size: calc(16px * var(--type-scale));
     color: #0f172a;
     font-family: var(--font-body, 'Inter', sans-serif);
     resize: none;
@@ -7117,7 +6814,7 @@ white send icon and this stylesheet draws a white button.
 /* ── Footer ── */
 .chatbot-footer {
     text-align: center;
-    font-size: 16px;
+    font-size: calc(16px * var(--type-scale));
     color: #52606d;
     padding: 4px 16px 12px;
     background: #ffffff;
@@ -7153,7 +6850,7 @@ white send icon and this stylesheet draws a white button.
     }
 
     .chatbot-window .chatbot-footer {
-        font-size: 14px;
+        font-size: calc(14px * var(--type-scale));
         padding: 2px 14px 8px;
     }
 }
@@ -7200,7 +6897,7 @@ white send icon and this stylesheet draws a white button.
     }
 
     .chatbot-fab-text {
-        font-size: 16px;
+        font-size: calc(16px * var(--type-scale));
     }
 
     .chatbot-window {
@@ -8705,7 +8402,7 @@ tooltip, validation (including the required consent check) and the submit (`pati
         ">
 
             <div style="
-                font-size:65px;
+                font-size:calc(65px * var(--type-scale));
                 margin-bottom:15px;
                 color:${success ? "#28a745" : "#dc3545"};
             ">
@@ -8713,6 +8410,7 @@ tooltip, validation (including the required consent check) and the submit (`pati
             </div>
 
             <h2 style="
+                font-size:calc(22px * var(--type-scale));
                 margin:0 0 15px;
                 color:#333;
             ">
@@ -8720,6 +8418,7 @@ tooltip, validation (including the required consent check) and the submit (`pati
             </h2>
 
             <p style="
+                font-size:calc(16px * var(--type-scale));
                 margin:0 0 25px;
                 color:#666;
                 line-height:1.5;
@@ -8735,7 +8434,7 @@ tooltip, validation (including the required consent check) and the submit (`pati
                     padding:10px 35px;
                     border-radius:6px;
                     cursor:pointer;
-                    font-size:15px;
+                    font-size:calc(16px * var(--type-scale));
                 ">
                 OK
             </button>

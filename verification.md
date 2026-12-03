@@ -5,15 +5,13 @@ the agent and replace `<PATH>` with the new microsite folder.
 
 ---
 
-You have just generated the microsite at `<PATH>`. Audit it against the checklist below,
-using AGENTS.md (the rules, plus the reference markup, CSS, JS and text in its Appendix A,
-including the booking and consent JavaScript in A.18). No other microsite or document
-is needed as a reference: where this checklist says "the reference", it means those sections.
+Audit the microsite at `<PATH>` against the content and behaviour in [AGENTS.md](AGENTS.md) and the field contracts in [parameterization.md](parameterization.md). Verify the rendered design of this site on its own terms. Columns, visual order and decorative shapes can vary. The responsive font sizes in AGENTS.md §0.1–§0.2 are acceptance criteria alongside content, ownership, accessibility, interactions and analytics.
 
-**The design may differ slightly from the reference code, but the required elements must remain.** Do not fail
-a microsite for small visual differences (layout details, spacing, imagery, section styling,
-wording). Fail it when a required element, section, behaviour or event is missing or broken: any
-item in this checklist that isn't marked as allowed to vary.
+**Originality and design research.** In the report, link the live premium websites consulted for this design, record the date viewed and explain which specific ideas informed it. Compare the rendered hero and at least one subsequent section with the closest existing microsite variant, when one exists. Identify visible differences in composition, hierarchy, portrait treatment and use of colour. A reused arrangement with only new colours, copy or photos fails the originality check. The source and its own `-param` template should share the design.
+
+**Required visual evidence.** Open every delivered page in a browser, including the source and rendered `-param` version when available. Scroll through every section at 320, 375, 768, 1024, 1440 and 1900 CSS pixels. Inspect the screenshots at readable scale. Record the browser, page, viewport, fixture, screenshot path and an observation for each width. Capture full-page views and detailed views of the portrait, navigation and open overlays. Include a short landscape phone viewport, the on-screen keyboard for forms/chat, and widths immediately around layout transitions. Fix visual failures and inspect the affected views again. An uninspected view is **UNVERIFIED (needs browser)**.
+
+**Section ownership.** Compare each rendered field with its source section and the template contract. Exercise long names and qualifications, a missing fellowship, missing social/contact data and populated, empty and uneven lists. Check the doctor facts, statistics and actions in Hero, biography in About, services in Services, contact details in Contact, images in Gallery, publications, videos and FAQs in their respective sections, and footer and booking values in theirs. Check the expected fallbacks and conditional visibility. Record a field that moved, disappeared, duplicated unexpectedly or rendered as a raw placeholder as a failure.
 
 **The site must be fully mobile-responsive.** Every page (index, privacy-policy, terms-of-service)
 and every element (header and menu, hero, all sections, booking modal, consent panel, chatbot,
@@ -21,11 +19,7 @@ footer) must work from 320px to 1440px+ on phones, tablets and desktops. There m
 horizontal scroll, clipped or overlapping content, or unreadable text, and tap targets must be at
 least 44px. Check this throughout the audit, not only in section R.
 
-**The checklist follows the page, top to bottom.** Sections A to N are in the order they appear
-on the home page (Header → Hero → About → Services → optional Social Media → static specialty
-sections → Contact → Gallery → FAQ), followed by the Booking Modal, Footer, Chatbot
-and the legal pages. Sections O to U are the site-wide checks. Items are numbered in one running
-sequence. The Social Media and Analytics sections use their own labels (E1–E5, S1–S5).
+Sections A–N organise this audit by component. Visit the sections in the reading order chosen for the site. Check optional modules when present and verify that absent modules leave no orphaned shortcuts or gaps.
 
 ## RULES FOR THE AUDIT
 
@@ -42,34 +36,7 @@ sequence. The Social Media and Analytics sections use their own labels (E1–E5,
   or more replacements for both. Either retained section can also have a custom design. Apply
   the visual review in item 11 to each section actually shown. Other custom designs still follow
   their section's content, behaviour and accessibility requirements.
-- **Default designs.** Apply the corresponding reference below only when the site uses that
-  default design (AGENTS.md §39 and Appendix A.5, A.6 and A.9). Item 14 and the FAQ requirements
-  in §39 apply to every microsite.
-  - *Care Philosophy* (`section.philosophy-section#philosophy`): a split-screen layout inside
-    `.container.philosophy-layout`. The left side (`.philosophy-visual`) has a framed photo
-    (`.philosophy-img-frame`, lazy-loaded, descriptive alt text) with a small badge on it
-    (`.philosophy-badge`: round icon, bold line, short second line). The right side
-    (`.philosophy-content`) has a kicker with an icon and the text "Care Philosophy", an h2 title, a
-    one-line subtitle, and three pillars (`.philosophy-pillar`). Each pillar has a round icon with a
-    small index number (01, 02, 03), an h3 heading and a one-sentence description.
-  - *Consultation Journey* (`section.process-section#process`): a background layer
-    (`.process-bg`, decorative, `aria-hidden`), then a centred header with a kicker (route icon and
-    the text "Consultation Journey"), an h2 title ("What to Expect") and a one-line subtitle. Below
-    it is a vertical, alternating (zig-zag) timeline of exactly 4 steps (`.process-step`). Each
-    step has a round marker with an icon and a card with a large step number (01–04), an h3 heading
-    and a one-sentence description. The four steps are: 1) Appointment Booking, 2) a diagnostic or
-    evaluation step, 3) a personalised treatment plan, 4) recovery and follow-up.
-  - For each default design in use, check its layout, classes, icons, element order and counts.
-    The photo, badge text, kicker, titles, subtitles, headings and descriptions
-    are rewritten for the doctor's specialty, and no wording from another specialty is left over. The kickers stay generic
-    (no doctor names or "20+ years" claims). Check source FAQs against the specialty and parameterized FAQs against the doctor's supplied text.
-  - *FAQ* (`section.faq-section#faq`, placed straight after the Gallery on the home page): a header
-    with an h2 ("Frequently Asked Questions") and a one-line subtitle, then an accordion
-    (`.faq-list`) of questions (`.faq-item`). Each item has a button (`.faq-question`, with the
-    question text and a chevron icon, `aria-expanded` set) and a collapsible answer
-    (`.faq-answer` > `.faq-answer-inner` > `p`). The first item is open by default
-    (`is-active`). Clicking an item opens it and closes the others, and the chevron rotates.
-    Follow AGENTS.md Appendix A.13 for the standalone demo and [the doctor FAQ contract](parameterization.md#5e-doctor-faqs) for the rendered template.
+- Assess the chosen visual design of each section. Keep required text, field bindings, interactive hooks and accessible behaviour. For FAQ, run item 14 with actual rendered data.
 - Finish with a table: Item | Status | Evidence | Fix applied. List unverified items separately.
 
 ---
@@ -88,21 +55,25 @@ with the full name does not satisfy this requirement.
 
 1. The header shows a circular frame with the doctor's professional portrait
    (`border-radius: 50%`, `object-fit: cover`, a real image that exists in assets/).
-2. Clicking nav links must not leave `#home`, `#about`, `#gallery` etc. in the URL. Check the JS:
-   `preventDefault`, smooth `scrollIntoView`, and `history.replaceState` to strip the hash. The
-   logo link and footer links must behave the same way. The header (portrait + nav + CTA) collapses
-   properly on mobile: the menu opens and closes, traps nothing, and closes on link click.
-   In phone view the header Book Appointment button reads "Appointment" (two spans, AGENTS.md §32:
-   `.cta-text-desktop` "Book Appointment" and `.cta-text-mobile` "Appointment", swapped at the
-   mobile-menu breakpoint). Check at 375px and 320px: the label is "Appointment", it is white on the
-   button (the span colour gotcha), and it does not wrap or overflow the header. On desktop it still
-   reads "Book Appointment".
+2. On the source and rendered template, check the complete header in desktop view and with the mobile menu open. Read the controls in order, including the separate primary action.
+
+   | Position | Visible label | Expected behaviour |
+   |---|---|---|
+   | 1 | Services | Lands on the current doctor’s `#services` section. |
+   | 2 | Contact | Lands on `#contact-us`. |
+   | 3 | Research | Lands on `#research-papers` when publications exist. With empty data, exactly one disabled Research label remains in third position. |
+   | 4 | Mythbuster | Opens this doctor’s Myth Busters page. Check `myth-busters.html` on the static site, `/{{slug}}/myth-busters` after slug substitution on the rendered site, and `aria-current="page"` on the destination. Sites without the page omit this entry and retain the remaining order. |
+   | 5 | Blog | Its literal `href` is `#`. Both the visible and accessible name are exactly **Blog**. Activation keeps the page in place. |
+   | 6 | Dr Login | Opens `https://web.digidr.app/`. Verify the visible label and a computed font weight of at least 700, heavier than its neighbours, in the desktop header and open mobile menu. |
+   | 7 | Book Appointment | Primary action opens the existing booking dialog when enabled. Check this full label at 320px and 375px too. Exercise the existing booking-availability rule. |
+
+   Open the mobile menu with the keyboard, choose a section and verify it closes. Repeat with Blog. Confirm section navigation lands below the sticky header, clears the hash, and works from secondary pages for the same doctor. Check footer destinations separately and preserve Back to Home on legal pages.
 
 ### Header quick-action rail
 
 Run HQR1–HQR6 on the source and rendered parameterized home pages. Repeat on their Myth Busters pages when present. Run HQR7 on the published rail pages after a release. Use [AGENTS.md §3.3](AGENTS.md#33-profile-quick-action-rail) for design and [parameterization.md §5c](parameterization.md#5c-profile-quick-action-rail) for inputs. Record viewport, browser, availability and observed result.
 
-- **HQR1 — Placement and layout.** At 1440px and just above 640px, find one right-aligned vertical group in Share → Call → WhatsApp order. Scroll and verify it stays vertically centered, with three adjoining 48px targets and rounded outer left corners. At 640px, 390px and 320px, verify the same controls form one translucent row beneath the navbar, even with the menu closed. Test a short landscape touch viewport (e.g. 844 × 390, coarse pointer). Verify the two outer spaces and both spaces between buttons are equal. Check that separators do not shift the labels. Check the 44px minimum mobile targets, matching mobile glyph sizes, readable contrast and no sideways scroll.
+- **HQR1 — Placement and layout.** On desktop, phone and short touch-landscape screens, verify the same Share, Call and WhatsApp controls remain discoverable when the menu is closed. Check readable mobile labels, adequate spacing, minimum 44px targets, unobscured controls and no sideways scroll. Inspect placement while scrolling and with an overlay open.
 - **HQR2 — Navigation and accessibility.** Tab through Share, Call and WhatsApp in order. Each control has a name, visible focus, and a legible tooltip on desktop hover and focus. On mobile, check that the three action names stay visible and disabled actions expose “Not Enabled” on focus. Verify the usual button colours in enabled and disabled states. At 200% zoom, open the hamburger, booking/consent dialogs, gallery lightbox and chatbot in turn. Check that the rail neither obscures their controls nor receives clicks through a modal backdrop. Check reduced-motion mode.
 - **HQR3 — Native Share.** In a browser offering native sharing (for example, Safari on HTTPS), activate Share by pointer and keyboard. Verify one system sheet with the doctor’s title and public profile URL. Repeat rapidly while the sheet is open, cancel, then try again. Cancellation must leave the page usable without copying or opening another sheet. Check the console for unhandled rejections. A file preview, unresolved placeholder, credential-bearing URL or tracking query must never reach the sheet. Record an actual browser/OS sheet check separately from mocked API results.
 - **HQR4 — Share fallbacks.** Test a browser without Web Share, such as desktop Firefox with the API unavailable. Also exercise `canShare` returning false and a native failure other than cancellation.
@@ -145,15 +116,9 @@ Run this console check on each rendered parameterized rail page with both valid 
 ```
 
 ## B. HERO
-3. The profile details are four separate lines, each with an icon, in this order: Qualification,
-   Medical Regd. No. (label must be "Medical Regd. No.", not "MCI"), Fellowship
-   (`<p class="hero-credentials">`, no inner span; skip only if the doctor has none), Languages.
-4. There are exactly three stat cards: Practising Since (year only), Languages (count),
-   Consultation Modes (enabled modes, with the states checked below). Numbers animate as counters (IntersectionObserver, once only,
-   `prefers-reduced-motion` respected, suffixes preserved).
-5. The social row contains these icons in this order: FB Profile, FB Page, Instagram, X, LinkedIn,
-   Website, WhatsApp, YouTube. It has `flex-wrap: wrap`, and every link has a real href and an
-   aria-label.
+3. In Hero, identify Qualification, Medical Regd. No., optional Fellowship and Languages in the documented reading order. Check icons, field labels, long values and the correct behaviour when data is absent.
+4. Find three labelled statistics in Hero in the specified reading order. Check Practising Since, Languages and Consultation Modes against the supplied data. Numeric values animate once and respect reduced motion. Run the mode-state tests below.
+5. Check the eight Hero social actions in the documented reading order. Available actions have the correct destination and accessible name. Unavailable actions stay discoverable and inert. The group adapts to the available width.
 6. No redundant text or secondary descriptions. Remove extra taglines and duplicate paragraphs;
    keep the h1, the profile lines, the stats, the socials and the CTA. The hero image is eager-loaded
    and is a real image.
@@ -162,10 +127,10 @@ Run this console check on each rendered parameterized rail page with both valid 
    rendered hero and its markup for `.hero-message`, `.hero-description` or equivalent
    marketing blocks. They must be omitted, with no empty space reserved for them, on both
    standalone and `-param` sites. Unique specialty wording or a custom hero design does not
-   exempt these blocks. Preserve the doctor's name, specialty, profile details, portrait,
-   statistics, social links and appointment action.
+   exempt these blocks. Preserve the doctor's name, specialty, profile details, statistics, social links and appointment action.
+   **Inspect the large portrait in its designated Hero or About section.** At each viewport check that the doctor's face is immediately recognisable, in focus and free of cropping through the face, distortion, badges or overlapping controls. It must have real visual prominence on phones as well as desktops. Fail an avatar-sized main portrait, a portrait hidden on mobile or a duplicate large profile in both sections. Record the section, displayed dimensions and screenshot. Header and footer avatars are separate.
 6a. **Profile-image badges stay short and compact (AGENTS.md §4).** If present, use one
-    brief factual label (2–3 words) with an optional small icon, at **18px**. FAIL long
+    brief factual label (2–3 words) with an optional small icon, at **15.39px**. FAIL long
     slogans, stacked heading-and-description blocks, or wide text banners. Inspect the
     rendered portrait at 1440px, 768px, 375px and 320px: the badge must not cover the
     doctor's face or body, obscure the image, clip its text, or overflow. Prefer a
@@ -195,21 +160,18 @@ Test the [source hero card](AGENTS.md#a3a-consultation-modes-card) and the [rend
    no filled button, not the primary CTA style), with a chevron.
 
 ## D. SERVICES
-8. The Services grid uses the 12-track system (AGENTS.md §23): 3 per row on desktop, 2 per row at
-   1200px and below, 1 per row at 640px and below. Test with 4, 5, 6 and 7 cards: an incomplete
-   last row must be centred.
+8. Test Services with 4, 5, 6 and 7 entries and long descriptions. Inspect reading order, heading/description pairing and how uneven totals use the available space across viewports.
 9. The services count and card content are real and specific to the doctor's specialty. Card
    headings (h3) are bolder and larger than the card text, and no card is nested inside another card.
 
 ## E. SOCIAL MEDIA WIDGET ("From My Social Media")
 
-Comes straight after Services. Reference: AGENTS.md §30, §30.1 and Appendix A.4
-(`section.social-media-section#social-media`: markup, CSS and JS). Include this section if the
+See AGENTS.md §30, §30.1 and Appendix A.4 for the optional Social Media widget. Include this section if the
 microsite has the Facebook-posts carousel. If it doesn't, it must be absent cleanly: no empty band,
 no dead nav link, no leftover carousel markup or script errors.
 
 **E1. Placement and markup**
-- The section sits between Services and the first static specialty section, with `id="social-media"`.
+- The posts belong to the Social Media section with `id="social-media"`.
 - Header: a kicker with a share icon ("Latest Updates"), an h2 ("From My Social Media") and a
   one-line subtitle. The wording is generic and fits the specialty.
 - Structure: `.social-media-carousel-wrap` containing the prev and next buttons
@@ -231,14 +193,8 @@ no dead nav link, no leftover carousel markup or script errors.
   fallback link inside (`fb-xfbml-parse-ignore`). Cards are never cloned or re-parented.
 - Test over `http(s)`, not `file://`.
 
-**E3. Card look (identical on every microsite, never remapped to the local theme)**
-- Card size: 300 × 400px on desktop and tablet, 280 × 375px at 640px and below. Gap 30px.
-- Radius 24px, white surface, `1px solid hsl(155, 18%, 85%)` border,
-  `0 4px 18px hsla(168, 40%, 18%, 0.10)` shadow.
-- The post is clipped, never scrolled: `overflow: hidden` on the card and on `.fb-post`, a 44px fade
-  at the bottom, and a fixed card height (`height: var(--post-card-height) !important`). No inner
-  scrollbar and no "View on Facebook" button over the card.
-- The section header, buttons and background band follow the microsite's own palette.
+**E3. Embedded posts**
+- Inspect rendered posts on desktop and phone. The frame suits the site's palette, the embedded width fits, and long posts stay contained without an inner scrollbar that traps touch gestures. Verify the fallback link when an embed is unavailable.
 
 **E4. Alignment and button visibility (AGENTS.md §30)**
 - The track uses `justify-content: safe center` (never plain `center`), with
@@ -258,8 +214,7 @@ no dead nav link, no leftover carousel markup or script errors.
 
 ## F. STATIC SPECIALTY SECTIONS
 
-10. Record the headings of the sections between Social Media (or Services when Social Media is
-    absent) and Contact. For each replacement, name the patient question it answers and check
+10. Record the headings of the chosen static specialty sections. For each replacement, name the patient question it answers and check
     that the copy adds information beyond Services and FAQ. Check that any navigation links
     match the visible headings and land on the intended sections, including from the mobile
     menu and footer. Original IDs, pillar counts and timeline steps apply only to their default
@@ -267,8 +222,7 @@ no dead nav link, no leftover carousel markup or script errors.
 
 ## G. VISUAL REVIEW OF THE STATIC SPECIALTY SECTIONS
 
-11. At **1440px, 768px and 375px**, scroll from the preceding section through each chosen
-    section and into Contact on the rendered page. For each width, record the section heading
+11. At **1440px, 768px and 375px**, scroll into and out of each chosen static section. For each width, record the section heading
     and a concrete visual observation in the audit evidence. Check each of the following.
 
     - The section has a clear focal point, the heading stands out from the supporting details,
@@ -277,7 +231,7 @@ no dead nav link, no leftover carousel markup or script errors.
       Contact. Look for aligned margins and consistent styling at the transition into and out of
       the section. Flag a mismatched typeface, an unexplained gap or a panel that repeats the
       Services grid without adding information.
-    - At tablet and phone widths, the reading order is clear, 18px body text wraps naturally, and meaningful
+    - At tablet and phone widths, the reading order is clear, 15.39px body text wraps naturally, and meaningful
       image details remain visible. Check for stranded columns, excessive gaps, overlap and
       clipping. Confirm the text/background contrast in item 44.
 
@@ -295,19 +249,75 @@ no dead nav link, no leftover carousel markup or script errors.
 
 ### Research and articles
 
-Use the [source example](AGENTS.md#a7a-research-and-articles) and the [parameter contract and test payload](parameterization.md#5d-research-and-articles). Check the rendered DOM as well as the visible page.
+Use the [source example](AGENTS.md#a7a-research-and-articles) and the [parameter contract and test payload](parameterization.md#5d-research-and-articles). Check the rendered DOM as well as the visible page. In the standalone demo, review populated cards. In the template, test the doctor’s data and the empty state.
+
+<details>
+<summary>Expected HTML of one populated publication card</summary>
+
+```html
+<li class="research-item">
+  <article class="research-card">
+    <div class="research-marker" aria-hidden="true"><i class="fa-solid fa-book-open"></i></div>
+    <div class="research-content">
+      <div class="research-meta">
+        <span class="research-year"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <span data-paper-value>2022</span></span>
+        <p class="research-journal"><strong>Journal:</strong> <span data-paper-value>European Heart Journal – Case Reports</span></p>
+      </div>
+      <h3>A Case Report of Pseudoaneurysm of Coronary Artery Within a Month of Percutaneous Coronary Intervention</h3>
+      <div class="research-card-bottom">
+        <p class="research-coauthor"><strong>Co-author:</strong> <span data-paper-value>Raghav Sharma</span></p>
+        <a class="research-link" href="https://pubmed.ncbi.nlm.nih.gov/35528126/" target="_blank" rel="noopener noreferrer"
+           aria-label="View A Case Report of Pseudoaneurysm of Coronary Artery Within a Month of Percutaneous Coronary Intervention (opens in a new tab)"
+           data-ga-event="research_publication_click" data-ga-label="A Case Report of Pseudoaneurysm of Coronary Artery Within a Month of Percutaneous Coronary Intervention">View <i class="fa-solid fa-book-open" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </article>
+</li>
+```
+
+</details>
 
 | Check | Expected result |
 |---|---|
-| No research | With the flag omitted or false, the section and Research shortcuts are absent. With the flag true and a missing or empty list, or only blank titles, confirm the same result after initialization. Check the home header and footer and each secondary-page shortcut. |
+| No research | With the flag omitted or false, the section and active shortcuts are absent. The header shows exactly one disabled Research label. Repeat with a true flag and a missing list, an empty list or only blank titles. Check the home and secondary pages. |
 | Data fidelity | Render a full record, a title-only record and a blank-title record. Exactly two cards appear in backend order. Compare their titles and supplied fields against the payload, including punctuation and an ampersand. No raw template markers, empty badges, metadata labels or empty bottom dividers appear. |
 | Publication links | Valid absolute HTTP(S) URLs produce one **View** link with the book icon, a descriptive accessible name, visible keyboard focus, a new tab and `rel="noopener noreferrer"`. Empty, relative, unresolved and non-HTTP(S) URLs produce no link. Clicking a valid link emits one `research_publication_click` with its publication title. |
-| Layout and theme | At 1440px, test one, two, three and five titles, including a long title and journal. Cards have equal heights, at most two columns and a centered final odd card. At 1100px and below, cards stack. At 320px and 390px the title clamps to two lines, the View icon stays visible and content fits without horizontal scrolling. The card text, backgrounds and focus outlines remain legible with the site's chosen theme and with the optional image disabled. |
+| Layout and theme | Test one, two, three and five publications, including a long title and journal. Above 1100px expect two equal-height cards per row with an unpaired card centred. From 1100px down expect one per row. Inspect the opaque surface, 46px dark book marker, year pill, journal, two-line title and divided footer with the View action aligned right. At 640px and below the marker disappears, the padding is 20px and the footer stacks left. Use the browser check below. Check contrast and focus with optional imagery disabled. |
 | Navigation | Click **Research** on the home page and from a secondary page. Both land on the visible heading after Contact, clear of the sticky header. Repeat with another doctor's slug to catch cross-profile links. |
 
 ### YouTube videos
 
-Test the [source example](AGENTS.md#a7b-youtube-videos) and the [rendered doctor video template](parameterization.md#5f-youtube-videos). Count visible cards after initialization, in backend order.
+Test the [source example](AGENTS.md#a7b-youtube-videos) and the [rendered doctor video template](parameterization.md#5f-youtube-videos). Count visible cards after initialization, in backend order. An inert `<template>` in each card holds its iframe until the user activates the poster. Compare the caption, poster and control with this rendered card example.
+
+<details>
+<summary>Expected HTML of one playable YouTube card before activation</summary>
+
+```html
+<li class="video-widget" data-video-id="_sd3OiqAAVI">
+  <div class="video-screen">
+    <template class="video-embed">
+      <iframe src="https://www.youtube-nocookie.com/embed/_sd3OiqAAVI?autoplay=1&amp;controls=1&amp;fs=1&amp;playsinline=1"
+              title="How the heart works"
+              loading="lazy"
+              style="width:100%; aspect-ratio:16/9; border:0;"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen></iframe>
+    </template>
+    <a class="video-poster" href="https://www.youtube.com/watch?v=_sd3OiqAAVI" aria-label="Watch Video — How the heart works" data-ga-label="How the heart works" target="_blank" rel="noopener noreferrer" data-ga-event="youtube_video_click">
+      <img class="video-thumbnail" src="https://i.ytimg.com/vi/_sd3OiqAAVI/mqdefault.jpg" alt="" width="320" height="180" loading="lazy">
+      <img class="video-logo" src="assets/youtube-play.svg" alt="" width="160" height="110">
+    </a>
+  </div>
+  <div class="video-caption">
+    <small class="video-date">25 March 2026</small>
+    <h3>How the heart works</h3>
+    <p class="video-description">Follow the path of blood through the heart in this British Heart Foundation animation.</p>
+  </div>
+</li>
+```
+
+</details>
 
 | Playable videos | Expected result |
 |---|---|
@@ -316,25 +326,65 @@ Test the [source example](AGENTS.md#a7b-youtube-videos) and the [rendered doctor
 | 4–6 | Exactly three cards are visible initially. **View more** reveals the remaining one to three cards in order. **View less** restores the first three. Repeat the cycle and check for duplicates. |
 | Mixed or excess input | Place an invalid record among the first three and confirm the next playable card takes its place. The A.7b reference handles an oversized fixture by keeping the first six playable records. |
 
-- **Layout.** At 1440px, 768px and 390px, check three, two and one column respectively. Check centered incomplete rows and no horizontal scrolling at 320px. The poster fills its frame, the dark overlay leaves the thumbnail visible, the play icon stays centered, and long titles and descriptions truncate after two lines.
+- **Layout.** Inspect the section at 1440px, 768px, 390px and 320px with uneven video counts. Expect three, two and one card per row at desktop (>1100px), tablet (641–1100px) and phone (≤640px). Incomplete rows stay centred. Check the 16:9 full-bleed poster, centred red play mark (48–64px), 12px × 16px caption padding, date when supplied and two-line title and description. Expand and collapse with the keyboard and check for horizontal page scrolling.
 - **Controls and accessibility.** Use Tab and Enter on a poster and Enter or Space on the toggle. Check its accessible name, `aria-controls` and `aria-expanded`. Expansion moves focus to the fourth poster. Initially and after collapse, extra cards are absent from the tab order.
 - **Player and analytics.** On HTTP(S), confirm there are no live video iframes before activation. Activate a poster and check that one titled YouTube iframe replaces it. Starting another restores the previous poster. Collapse while an extra card is playing and confirm its iframe is removed. Check that one `youtube_video_click` with the video title fires per poster activation. On a served site with an embeddable video, check playback, sound and fullscreen. In a local-file preview or with a modified click, check the watch-link destination.
 - **Optional fields.** Check the supplied channel, a missing or disabled channel and an invalid channel URL. Only the valid, enabled link displays **Visit YT Channel**. Exercise ID-only, embed-only and watch-only records, missing or broken thumbnails, and empty dates and descriptions. Confirm readable labels and no raw template markers or console exceptions.
+
+#### Browser check for both card layouts
+
+Use a source fixture and a rendered template with three titled publications and five playable videos. Include a long title in each section. After fonts and images load, paste this into the browser console at 1440px, 768px, 390px and 320px. Run it with the videos collapsed and again after **View more**. Capture each section for visual review. Then test playback and keyboard behaviour using the checks above.
+
+```js
+(() => {
+  // Use three titled publications and five playable videos. Run before starting a player.
+  const papers = [...document.querySelectorAll('#research-papers .research-card')];
+  const videos = [...document.querySelectorAll('#heart-videos .video-widget')];
+  const visible = videos.filter(card => card.getClientRects().length);
+  const expanded = document.querySelector('.video-toggle')?.getAttribute('aria-expanded') === 'true';
+  const rect = el => el.getBoundingClientRect();
+  const same = (a, b) => Math.abs(a - b) < 2;
+  const rowCount = cards => cards.filter(el => same(rect(el).top, rect(cards[0]).top)).length;
+  const centeredLastRow = (cards, list) => {
+    const last = rect(cards.at(-1));
+    const first = rect(cards.find(el => same(rect(el).top, last.top)));
+    return same(first.left + last.right, rect(list).left + rect(list).right);
+  };
+  const check = (ok, message) => { if (!ok) throw new Error(message); };
+  const phone = matchMedia('(max-width: 640px)').matches;
+  const desktop = !matchMedia('(max-width: 1100px)').matches;
+  check(papers.length === 3 && videos.length === 5, 'Load the three-publication, five-video fixture');
+  check(visible.length === (expanded ? 5 : 3), 'Visible video count');
+  check(rowCount(papers) === (desktop ? 2 : 1), 'Publication columns');
+  check(papers.every(el => same(rect(el).height, rect(papers[0]).height)), 'Publication card heights');
+  check(centeredLastRow(papers, papers[0].closest('ol')), 'Last publication row alignment');
+  for (const card of papers) {
+    const marker = card.querySelector('.research-marker');
+    check(phone ? !marker.getClientRects().length : same(rect(marker).width, 46), 'Publication marker');
+    check(getComputedStyle(card.querySelector('h3')).webkitLineClamp === '2', 'Publication title clamp');
+  }
+  check(rowCount(visible) === (phone ? 1 : desktop ? 3 : 2), 'Video columns');
+  check(centeredLastRow(visible, visible[0].closest('ul')), 'Last video row alignment');
+  check(!document.querySelector('#heart-videos iframe'), 'Player mounted before activation');
+  for (const card of visible) {
+    const screen = rect(card.querySelector('.video-screen'));
+    const play = rect(card.querySelector('.video-logo'));
+    check(same(screen.height, screen.width * 9 / 16), 'Poster aspect ratio');
+    check(same(play.left + play.width / 2, screen.left + screen.width / 2) &&
+          same(play.top + play.height / 2, screen.top + screen.height / 2), 'Play mark alignment');
+    check(play.width >= 48 && play.width <= 64, 'Play mark width');
+  }
+  check(document.documentElement.scrollWidth <= document.documentElement.clientWidth, 'Page overflows');
+  return 'Publication and video card layout passed';
+})();
+```
 
 ## I. GALLERY
 Check that the default standalone gallery and parameterized preview contain exactly
 three images unless a different count was requested. Preserve support for configured
 gallery counts and run the additional grid stress checks below.
 
-13. The gallery is an image grid only. There are no captions, titles, overlays or descriptive text
-    on the items. Keep meaningful alt text. Images are real, not placeholders, and below-the-fold
-    images use `loading="lazy"`. The grid is centred for 4/5/7 images, and the lightbox works.
-    **Every gallery item must have the same width and height at the current breakpoint.**
-    Test 4, 5, 6 and 7 images: a lone fourth/seventh image stays the normal card size and
-    is centered, never widened to fill the row or span two cards. On desktop, use
-    `5 / span 4` for a lone leftover; at `≤1100px`, keep all items `span 6` and center
-    an odd leftover at `4 / span 6`. Verify equal dimensions on source and `-param`
-    sites at desktop, tablet and phone widths, preserving the 4:3 image ratio.
+13. The Gallery displays real images with meaningful alt text and accessible lightbox triggers. Check for unwanted captions or overlays. Test 4, 5, 6 and 7 images on desktop, tablet and phone. Inspect the crops and reading order, open the first and last images, navigate with the arrow keys and close with Escape. Below-the-fold images use lazy loading. In a rendered template verify the images belong to the current doctor.
 
 ## J. FAQ
 14. Check the standalone demo’s specialty FAQs against AGENTS.md §39. For a parameterized site, render the following fixtures and inspect the DOM after initialization.
@@ -381,21 +431,12 @@ gallery counts and run the additional grid stress checks below.
     by `.booking-field input` padding. Widget dropdowns aren't collapsed by `max-width: 100%`.
 
 ## L. FOOTER
-26. The footer layout and hierarchy match AGENTS.md §12, §36 and Appendix A.11 exactly (column
-    structure, order, classes).
+26. Check the site's footer contains the required identity, social actions, navigation, legal links, live visitor count, copyright and disclaimer.
 27. The footer is the same on all three pages (index, privacy-policy, terms-of-service): identical
     markup, content, links and styling, differing only in link targets (in-page anchors resolve to
     `index.html#...` on the legal pages). Diff the footer block across the three files.
-28. The footer is compact, per AGENTS.md §36: the padding, spacing and font sizes of §12 and
-    Appendix A.11, and only the rows in Appendix A.11 (brand column with tagline and social icons,
-    Quick Links, Legal, visitor badge, copyright row, disclaimer). It adds no extra rows, large
-    blocks or tall padding. Measure the rendered footer at 1440px, 768px and 375px. It must also
-    stay compact on mobile (stacked columns with tight spacing, no oversized gaps).
-28a. The bottom footer disclaimer is **small: 14px**, line-height `1.5`, on the homepage and
-     both legal pages, at desktop, tablet and mobile widths. Inspect `getComputedStyle` on
-     `.footer-disclaimer` and any nested text/links at 1440px, 768px and 375px. FAIL if global
-     18px typography enlarges it. Preserve its wording and at least 4.5:1 contrast; footer
-     navigation and copyright retain their normal sizes. This is the explicit §0.1 exception.
+28. Inspect all footer groups at desktop, tablet and phone widths. Links stay reachable and distinct, long labels wrap, and the footer reflows without clipping or unintentional gaps.
+28a. At each audit width check that `.footer-disclaimer` and its nested text and links compute to **11.97px** with line-height `1.5` on the home and legal pages. Footer navigation and copyright compute to **15.39px**. Verify the wording and at least 4.5:1 contrast.
 29. There are no image credits for free or copyright-free images.
 29a. The footer visitor counter is live (AGENTS.md §44): on **all three pages** (index,
     privacy-policy, terms-of-service) the `.footer-visitor-badge` count element has
@@ -408,14 +449,7 @@ gallery counts and run the additional grid stress checks below.
     the `.footer-visitor-badge` rules.
 
 ## M. CHATBOT
-30. The chat panel stays **compact like the existing microsites**, per AGENTS.md §13.2.
-    Measure its computed width/height at 1440px, 768px, 375px and 320px: desktop uses **340px
-    width and 420px height** (shrinks for short viewports, maximum height 440px); tablet uses
-    up to 400px width and 580px height; phones fit the inset wrapper and cap height at 580px
-    or the available viewport height, whichever is smaller. FAIL oversized later CSS
-    overrides or a window stretched to fill a tall phone screen. Test landscape and the
-    visible viewport with the keyboard open. Header, avatar, messages, input, send button and
-    disclaimer remain visible; only the messages area scrolls as the conversation grows.
+30. Open the chat panel on desktop, tablet and phone. Test landscape and the visible viewport with the keyboard open. Header, avatar, messages, input, send button and disclaimer stay usable. Only the messages area scrolls as the conversation grows.
 30a. **No chatbot suggestions**, on standalone or `-param` sites. Inspect the source and live
      DOM for `chatbot.suggestions`, `.chatbot-suggestions`, `#chatbotSuggestions`, suggestion
      wrappers, quick-reply chips and their arrows. FAIL any created/injected suggestion UI
@@ -445,15 +479,10 @@ gallery counts and run the additional grid stress checks below.
     robots.txt, sitemap.xml, llms.txt, styles/style.css, script/index.js and assets/. All CSS is in
     style.css and all JS in index.js (plus chatbot.js, banner-module.js, analytics.js and profile-share.js). No inline
     layout styles and no inline scripts, apart from the Clarity and GA4 snippets.
-37. The index.html section order is: Header/Nav → Hero → About → Services → Social Media widget
-    (only if present, see section E) → static specialty sections (item 10) → Contact → Practice
-    Gallery → FAQ (when supplied on parameterized sites) → Booking Modal → Footer. Every nav
-    link's target id exists. Section designs may differ from the default designs
-    (see the rule above).
+37. Check the page against the §21 inventory and the site's chosen reading order. Each required section is present and each data field renders in its owning section. Check optional modules against their flags, all anchor destinations and keyboard reading order.
 38. robots.txt, sitemap.xml and llms.txt follow AGENTS.md §29 and Appendix A.15. URLs and doctor
     details match this microsite, with no leftover text from the source template or another specialty.
-39. No blog pages, links or files exist (blog was removed project-wide). grep for "blog" in the
-    HTML and nav.
+39. Verify the header Blog placeholder against item 2, including its accessible name and literal `href="#"`.
 40. No leftover strings from the source template. grep for its doctor name(s) and specialty wording
     (for example "ENT" when the source was an ENT site), "Lorem", "TODO", "example.com", "[Doctor",
     "[Insert" (outside the legal-page placeholders the doctor will fill) and any `{{ }}` template tags.
@@ -482,25 +511,34 @@ gallery counts and run the additional grid stress checks below.
     Source scan: `rg -n -i '(trusted|verified)[\s-]+doctors?\b' <PATH> -g '*.html' -g '*.js' -g '*.txt'`.
 
 ## Q. BRANDING, COLOUR & LAYOUT (AGENTS.md §1.1, §2, §6, §11, §15)
-43. The colour split follows 60% neutral / 30% brand / 10% accent. The accent is used only on CTAs
-    and key links.
+43. Review the full page for a distinctive, cohesive, ultra-premium appearance. Identify where the site's colour choices complement the imagery, distinguish a section or draw attention to a patient action. A colourful treatment is welcome where it serves that purpose. Check the neutral, brand and accent roles in §1.1–§1.2, including the 60/30/10 balance and small icon accents.
 44. Every text/background pair meets WCAG AA 4.5:1, including text on coloured surfaces, buttons,
     badges, the footer and the chatbot. Compute the ratios and list the lowest three.
-45. Top-level sections alternate backgrounds (white/off-white ↔ brand tint). Section padding is
-    `20px 0` with no separate mobile override.
-46. The container is 1440–1600px wide, not 1280px, and text blocks keep a 65–75ch measure.
-47. Typography: h2 is 32–38px and bold (600+); h3 is 22px (20px at ≤480px); p, li and a are 18px
-    with dark text; badges are 18px; line-height 1.5–1.6; the 1400px media query caps at 18px.
-    Fonts are Google Fonts (Inter, Roboto or Outfit). The bottom footer disclaimer is the
-    **14px exception** (item 28a); chatbot text keeps the scale in AGENTS.md §13.
+45. Inspect spacing **within and between sections** at every audit width. In the screenshots, follow a heading to its content, a label to its value and the last visible item of one section to the next heading. Flag excessive gaps that detach related elements or leave an unexplained empty band. Pay particular attention where adjacent sections both add padding, columns stack on mobile or an optional section is hidden. Keep intentional breathing room around focal points and enough space to tap controls. For each failure, record the two elements or sections, the viewport and the screenshot, then visually recheck the fix.
+46. Check long text at small and large widths for comfortable reading length, natural wrapping and unobscured links.
+47. **Verify the standard responsive font sizes.** Compare each text role with [AGENTS.md §0.2](AGENTS.md#02-typography-size-reference-all-font-sizes-in-one-place) at the six audit widths. Check both source and rendered `-param` pages. For a fluid role, evaluate the formula at that viewport width. At a type breakpoint, also check the widths immediately to either side. The reference is [cardiology-male](cardiology-male/index.html).
+
+    Read `getComputedStyle(element).fontSize` at 100% browser zoom. Record the page, component, viewport, expected and actual CSS pixels, and pass/fail in the verification report. Compare unrounded values with a 0.01px tolerance for browser rounding. Pair the measurements with a visual inspection of the same state.
+
+    | Representative role | At 375px | At 768px | At 1440px |
+    |---|---:|---:|---:|
+    | Hero doctor name | 37.62 | 47.0592 | 61.56 |
+    | Main section heading | 26.505 | 32.49 | 32.49 |
+    | Body, navigation links, badges | 15.39 | 15.39 | 15.39 |
+    | Publication title | 17.955 | 18.81 | 18.81 |
+    | YouTube card title | 18 | 18 | 22 |
+    | Booking input and chatbot input | 13.68 | 13.68 | 13.68 |
+    | Legal content subheading | 16.245 | 16.245 | 18.81 |
+    | Bottom footer disclaimer | 11.97 | 11.97 | 11.97 |
+
+    Cover the header and footer, hero specialty and stats, CTA labels, cards and FAQs, populated optional sections, booking validation, consent, confirmation, open chatbot and legal pages. Inspect wrapping, clipping, legibility and tap targets with the practice's own fonts. Flag an unscaled or double-scaled role even if the root declares the correct multiplier.
 48. Card h3/h4 headings are visibly bolder and larger than the card body text everywhere (services,
     static specialty sections, contact). No card is nested inside another card.
 49. Cards, hover states and focus states are consistent. Focus rings are visible, and animations
     respect `prefers-reduced-motion`.
 
 ## R. RESPONSIVENESS & STRESS TESTS
-50. No horizontal scroll and nothing clipped at 320, 375, 768, 1024, 1440 and 1900px. Take
-    screenshots or measure `scrollWidth`.
+50. Visually inspect the pages at all six widths in the visual evidence requirement above. Use screenshots to check portrait prominence, reading order, wrapping, cropping, overlap and clipping. Also measure horizontal overflow. A `scrollWidth` check alone cannot establish a visual pass.
 51. Stress test: set a very long doctor name (50+ characters), a long specialty/qualification
     string, a long address and a long email. Nothing overflows, nothing is cut off, cards grow.
 52. The mobile menu, modals (booking and consent), chatbot, carousel and footer all work and look
@@ -542,7 +580,7 @@ IIFE (AGENTS.md Appendix A.18 (C)).
 
 | Element | `data-ga-event` | Expected count / label |
 |---|---|---|
-| Header nav links (About, Services, Contact, Gallery, FAQ) | `nav_link_click` | one per link, label = link name |
+| Header nav links (Services, Contact, Research, Mythbuster, Blog, Dr Login) | `nav_link_click` | one per link, label = link name |
 | Header "Book Appointment" CTA | `book_appointment_click` | label "Navbar"; every other Book CTA on the page also carries it with its own label |
 | Hero social icons | `hero_social_link_click` | one per social icon (8) |
 | About Read More button | `read_more_click` | 1 |
@@ -615,8 +653,7 @@ events in S2/S3 that are missing here, and events here that aren't in S2/S3.
 ## T. SEO, ACCESSIBILITY & GLOBAL REGRESSION
 54. The §22 global CSS block is present once. There is no `nowrap` on dynamic text, no fixed
     heights on cards, `min-width: 0` on flex/grid children, and `flex-wrap` on all social rows.
-    p/li/a are 18px, with AA contrast, except the 14px bottom footer disclaimer and the
-    explicitly specified chatbot text scale (AGENTS.md §0.1, §12, §13).
+    Verify AA contrast and the body, disclaimer and widget sizes against item 47 on the delivered pages.
 55. Each page has a unique title and meta description, a canonical URL, Open Graph/Twitter tags, a
     single h1 and a logical heading order. JSON-LD (`Physician`, AGENTS.md Appendix A.1) is present
     on index.html with correct data.
@@ -665,8 +702,7 @@ events in S2/S3 that are missing here, and events here that aren't in S2/S3.
 
 ## OUTPUT
 
-Give the results table (Item | Status | Evidence | Fix applied), then a short list of the fixes you
-made. List any item you couldn't verify separately.
+Give the results table (Item | Status | Evidence | Fix applied), the item 47 computed font-size comparison, the design reference links and the screenshot evidence by page, viewport and state. Identify the fixes that were visually rechecked. List missing evidence and unverified views separately.
 
 ---
 

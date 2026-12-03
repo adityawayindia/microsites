@@ -190,14 +190,19 @@ def run_cli(identity: str, default_limit: int, maximum_limit: int,
             factory: Callable[[], Callable[[str, str], str]]) -> None:
     site = Path(__file__).resolve().parent / 'microsite-testing-male'
     parser = argparse.ArgumentParser(description="Generate the Hindi, Odia and Bengali Google NMT test drafts.")
-    parser.add_argument('--template', type=Path, default=site / 'locales/en.json')
-    parser.add_argument('--doctor', type=Path, default=site / 'content/doctor.en.json')
-    parser.add_argument('--output', type=Path, default=site / 'drafts')
+    parser.add_argument('--site', type=Path, default=site,
+                        help='Microsite or prepared doctor package containing locales/ and content/.')
+    parser.add_argument('--template', type=Path, help='Override the English UI catalog.')
+    parser.add_argument('--doctor', type=Path, help='Override the English doctor catalog.')
+    parser.add_argument('--output', type=Path, help='Draft destination; defaults to SITE/drafts.')
     parser.add_argument('--language', choices=('hi', 'or', 'bn'), action='append',
                         help="Translate only this language. Repeat to select more than one.")
     parser.add_argument('--chunk-size', type=int, default=default_limit)
     parser.add_argument('--dry-run', action='store_true', help="Check inputs; no API calls or output files.")
     args = parser.parse_args()
+    args.template = args.template or args.site / 'locales/en.json'
+    args.doctor = args.doctor or args.site / 'content/doctor.en.json'
+    args.output = args.output or args.site / 'drafts'
     try:
         if not 20 <= args.chunk_size <= maximum_limit:
             raise ValueError(f"Chunk size must be between 20 and {maximum_limit}.")

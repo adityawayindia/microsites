@@ -17,7 +17,7 @@ microsite and no other document is needed.
 > This applies during Step 3; the original non-parameterized site's image paths stay unchanged.
 
 > **JavaScript scope during conversion.** Apply the stat counter (§4),
-> chatbot widget (§4a), booking/appointment code (§4b, §4c), doctor FAQ initializer (§5e), video initializer (§5f) and conditional gallery (§5h). Do not modify any
+> chatbot widget (§4a), booking/appointment code (§4b, §4c), research initializer (§5d), doctor FAQ initializer (§5e), video initializer (§5f) and conditional gallery (§5h). Do not modify any
 > other `script/*.js` code until the backend team's code is available for it (analytics,
 > banner and auto-open-modal, see §5).
 
@@ -80,7 +80,7 @@ Rules that apply to every conversion:
   footer, legal-page back button, consent modal) is `/{{slug}}/<page-name>`, e.g. `/{{slug}}`,
   `/{{slug}}/#services`, `/{{slug}}/privacy-policy`, `/{{slug}}/terms-of-service`. See §6.
 - **Hero registration line:** `Medical Regd. No.: {{mci}}` inside `{{#hasmic}}`.
-- **Blog pages:** removed from every microsite; there is no Blog nav link and no `{{#hasBlog}}`.
+- **Blog:** keep the header placeholder `<a href="#">Blog</a>` with its navigation analytics. It needs no page, route or `{{#hasBlog}}` flag.
 - **Verify each template** by rendering it with sample data (long name, `15+`, `20,000+`, some
   `has*`/`no*` flags each way, some `has_`/`no_` section texts each way) and checking no `{{…}}`
   is left and every section opens/closes in balance.
@@ -2980,11 +2980,11 @@ For a smoke test, render `{"slug":"qa-heart","code":"44","phone":"2079460123","h
 
 ## 5d. Research and articles
 
-Use the [A.7a layout and theme CSS](AGENTS.md#a7a-research-and-articles) in the parameterized site. Keep the public section ID `research-papers`. The backend supplies the following fields for the current doctor.
+Keep the public section ID `research-papers` and repeat the entire article for each publication. Use the same CSS as the source site. The complete rules are included below for templates missing this section. The backend supplies the following fields for the current doctor.
 
 | Parameter | Binding |
 |---|---|
-| `hasresearchpaper` | Boolean. True when at least one record has a nonblank title. Gate the section and every Research shortcut with this flag. |
+| `hasresearchpaper` | Boolean. True when at least one record has a nonblank title. Gate the section and active Research links with this flag. The disabled header label below covers the empty state. |
 | `researchpaper` | Ordered list of publication objects. Use an empty list when there are none. Filter out null records before rendering. |
 | `title` | Required plain-text title. Use the complete title for the heading, link name and event label. CSS limits the visible heading to two lines. |
 | `journal`, `year`, `coauthor` | Optional plain text. Keep the supplied co-author names together. Omit each missing field along with its icon or label. |
@@ -3004,15 +3004,15 @@ Use only the outer flag, the list loop and plain escaped field substitutions. Th
       {{#researchpaper}}
       <li class="research-item">
         <article class="research-card">
-          <i class="research-marker fa-solid fa-book-open" aria-hidden="true"></i>
+          <div class="research-marker" aria-hidden="true"><i class="fa-solid fa-book-open"></i></div>
           <div class="research-content">
             <div class="research-meta">
               <span class="research-year"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <span data-paper-value>{{year}}</span></span>
-              <p><strong>Journal:</strong> <span data-paper-value>{{journal}}</span></p>
+              <p class="research-journal"><strong>Journal:</strong> <span data-paper-value>{{journal}}</span></p>
             </div>
             <h3>{{title}}</h3>
             <div class="research-card-bottom">
-              <p><strong>Co-author:</strong> <span data-paper-value>{{coauthor}}</span></p>
+              <p class="research-coauthor"><strong>Co-author:</strong> <span data-paper-value>{{coauthor}}</span></p>
               <a class="research-link" href="{{link}}" target="_blank" rel="noopener noreferrer"
                  aria-label="View {{title}} (opens in a new tab)"
                  data-ga-event="research_publication_click" data-ga-label="{{title}}">View <i class="fa-solid fa-book-open" aria-hidden="true"></i></a>
@@ -3027,18 +3027,124 @@ Use only the outer flag, the list loop and plain escaped field substitutions. Th
 {{/hasresearchpaper}}
 ```
 
-Place the first shortcut in the home header after Contact and the second in the footer. On secondary pages with header navigation, use the same profile-qualified destination as the footer. Include the title-list attribute on every shortcut so pages without the section can also detect an empty list.
+<details>
+<summary>Publication card stylesheet for styles/style.css</summary>
+
+```css
+.research-section {
+  padding-block: 36px;
+  background-color: var(--bg-2);
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--bg) 62%, transparent), color-mix(in srgb, var(--bg) 81%, transparent) 52%, color-mix(in srgb, var(--bg) 72%, transparent)), var(--research-bg-image, none);
+  background-position: center, right top;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+.research-section .section-heading { max-width: 760px; margin-bottom: 30px; }
+.research-section[hidden] { display: none; }
+.research-section .section-heading h2 { margin: 0 0 12px; font-size: calc(38px * var(--type-scale, .855)); }
+.research-list {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 1fr;
+  align-items: stretch; gap: 20px; margin: 0; padding: 0; list-style: none;
+}
+.research-item { display: flex; grid-column: span 2; min-width: 0; margin: 0; padding: 0; }
+.research-item:last-child:nth-child(odd) { grid-column: 2 / span 2; }
+.research-card {
+  flex: 1; display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 18px;
+  min-width: 0; padding: 22px 26px; border: 1px solid var(--border);
+  border-radius: 28px; background: #fff; box-shadow: 0 6px 24px rgb(30 35 40 / 3%);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.research-marker {
+  display: grid; place-items: center; align-self: start; width: 46px; height: 46px;
+  border-radius: 16px 16px 16px 5px; background: var(--brand-dark); color: var(--brand-light);
+  font-size: calc(20px * var(--type-scale, .855));
+}
+.research-marker i, .research-year i { color: inherit; }
+.research-content { min-width: 0; display: flex; flex-direction: column; }
+.research-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-bottom: 10px; }
+.research-year {
+  display: inline-flex; align-items: center; gap: 8px; padding: 3px 10px; border: 1px solid var(--border);
+  border-radius: var(--radius-pill); background: var(--brand-light); color: var(--brand-dark);
+  font-weight: 600; line-height: 1.4;
+}
+.research-year, .research-journal, .research-coauthor, .research-link { font-size: calc(18px * var(--type-scale, .855)); }
+.research-year i { font-size: calc(16px * var(--type-scale, .855)); }
+.research-year [data-paper-value] { color: inherit; line-height: inherit; }
+.research-card :is(.research-journal, .research-coauthor) { min-width: 0; margin: 0; color: var(--muted); line-height: 1.55; overflow-wrap: anywhere; }
+.research-journal { flex: 1 1 280px; }
+.research-journal strong, .research-coauthor strong { font-weight: 600; color: var(--brand-dark); }
+.research-card h3 {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2;
+  overflow: hidden; overflow-wrap: anywhere; margin: 0 0 14px; color: var(--brand-dark);
+  font: 650 calc(22px * var(--type-scale, .855))/1.35 var(--font-heading); letter-spacing: -.02em;
+}
+.research-card-bottom {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 20px;
+  margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border-light);
+}
+.research-link {
+  display: inline-flex; align-items: center; gap: 10px; margin-left: auto; min-height: 44px; padding-block: 6px;
+  color: #165788; font-weight: 600; line-height: 1.5; text-decoration: none;
+}
+.research-link i { flex: none; font-size: calc(17px * var(--type-scale, .855)); color: inherit; }
+.research-link:hover { text-decoration: none; color: #123e65; }
+.research-link:focus-visible { outline: 3px solid #146bb3; outline-offset: 5px; border-radius: 4px; }
+@media (hover: hover) {
+  .research-card:hover { border-color: var(--brand); box-shadow: 0 12px 30px rgb(30 35 40 / 6%); }
+}
+@media (max-width: 1100px) {
+  .research-list { grid-template-columns: minmax(0, 1fr); }
+  .research-item, .research-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .research-section {
+    padding-block: 28px;
+    background-image: linear-gradient(180deg, color-mix(in srgb, var(--bg) 68%, transparent), var(--bg) max(250px, 57vw)), var(--research-bg-image, none);
+    background-size: 100% 100%, auto max(250px, 57vw);
+  }
+  .research-section .section-heading h2 { font-size: calc(31px * var(--type-scale, .855)); }
+  .research-section .section-heading { margin-bottom: 24px; }
+  .research-list { gap: 14px; }
+  .research-card { grid-template-columns: minmax(0, 1fr); padding: 20px; gap: 0; border-radius: 24px; }
+  .research-marker { display: none; }
+  .research-meta { gap: 8px; }
+  .research-journal { flex-basis: 100%; }
+  .research-card h3 { font-size: calc(21px * var(--type-scale, .855)); line-height: 1.4; }
+  .research-card-bottom { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .research-link { margin-left: 0; }
+}
+```
+
+</details>
+
+For a template-owned research backdrop, set the custom property on the section in the HTML so the publisher expands the slug. Use the uploaded asset’s actual name. Omit the declaration when there is no backdrop.
+
+```html
+<section class="research-section" id="research-papers" aria-labelledby="research-title" hidden
+         style="--research-bg-image: url('https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/research-backdrop.webp')">
+```
+
+Place the first anchor and its adjacent fallback together after Contact in the home header. The fallback sits outside the flag, keeping Research in third position when no titled publications render. Use the last anchor in the footer. On secondary pages with header navigation, use the same profile-qualified destination as the footer. Include the title-list attribute on every shortcut so pages without the section can also detect an empty list.
 
 ```html
 {{#hasresearchpaper}}
 <a href="#research-papers" data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}"
    data-ga-event="nav_link_click" data-ga-label="Research" hidden>Research</a>
 {{/hasresearchpaper}}
+<span class="nav-research-unavailable" role="link" aria-disabled="true">Research</span>
 
 {{#hasresearchpaper}}
 <a href="/{{slug}}/#research-papers" data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}"
    data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>
 {{/hasresearchpaper}}
+```
+
+Include the fallback in the header link typography and spacing rules. The CSS below keeps exactly one Research label visible as the initializer reveals or removes the active link.
+
+```css
+[data-paper-titles][hidden],
+#mainNav [data-paper-titles]:not([hidden]) + .nav-research-unavailable { display: none; }
+.nav-research-unavailable { color: var(--muted); }
 ```
 
 Put this initializer in `script/index.js` and load it after the markup on each page that contains a Research shortcut. It reveals the section only after finding a titled card. If the flag and list disagree, it removes empty output from the DOM. Keep the source demo’s sample records out of the template.
@@ -3192,7 +3298,7 @@ See [verification.md §J](verification.md#j-faq) for empty, partial and populate
 
 ## 5f. YouTube videos
 
-Use the same cards, stylesheet and initializer as the [source section in AGENTS.md A.7b](AGENTS.md#a7b-youtube-videos). The backend supplies up to six videos for the current doctor in display order. Use the following fields in the home page.
+Preserve the source site’s poster, inert player template, caption and toggle. If adding the section during conversion, the markup, stylesheet, play asset and initializer below reproduce the [source cards](AGENTS.md#a7b-youtube-videos). The backend supplies up to six videos for the current doctor in display order. Use the following fields in the home page.
 
 | Parameter | Binding |
 |---|---|
@@ -3248,7 +3354,296 @@ Use the same cards, stylesheet and initializer as the [source section in AGENTS.
 {{/hasdoctoryoutube}}
 ```
 
-Load the A.7b initializer after rendering. It discards unusable records, keeps the first six playable records, and exposes **View more** only when a fourth playable record exists. With a false or missing section flag, the publisher emits no section. If the flag is true but the list is missing, empty or entirely invalid, the initializer removes `#heart-videos` from the DOM. A channel URL alone does not produce a section. Use the [YouTube verification cases](verification.md#youtube-videos) on rendered HTML.
+<details>
+<summary>YouTube card stylesheet for styles/style.css</summary>
+
+```css
+/* Native YouTube players with compact, on-theme captions. */
+.heart-videos {
+  padding-block: clamp(22px, 3vw, 36px);
+  background: var(--bg);
+  border-block: 1px solid var(--border-light);
+}
+.heart-videos[hidden], .heart-videos [hidden] { display: none !important; }
+.video-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-bottom: 16px;
+}
+.video-heading h2 { margin: 0; font-size: calc(clamp(30px, 3.3vw, 38px) * var(--type-scale, .855)); font-weight: 600; letter-spacing: -.035em; }
+.video-channel-link, .video-toggle {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--brand-light);
+  color: var(--brand-dark);
+  font-weight: 650;
+  text-decoration: none;
+}
+.video-channel-link { gap: 8px; }
+.video-channel-link:hover, .video-toggle:hover { border-color: var(--brand); }
+.video-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.video-widget {
+  box-sizing: border-box;
+  flex: 0 1 calc((100% - 28px) / 3);
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color .18s ease;
+}
+.video-screen { position: relative; aspect-ratio: 16 / 9; background: #151014; }
+.video-screen:has(> iframe) { min-height: 200px; }
+.video-screen iframe, .video-poster, .video-thumbnail { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; }
+.video-thumbnail { object-fit: cover; }
+.video-poster::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 20%);
+  pointer-events: none;
+  transition: background-color .18s ease;
+}
+.video-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  width: clamp(48px, 4.6vw, 64px);
+  height: auto;
+  filter: drop-shadow(0 2px 5px rgb(0 0 0 / 24%));
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .video-widget:hover { border-color: color-mix(in srgb, var(--border) 76%, var(--brand)); }
+  .video-widget:hover .video-poster::after { background-color: rgb(0 0 0 / 16%); }
+}
+.video-widget:focus-within { border-color: var(--brand); }
+.video-poster:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; z-index: 1; }
+.video-caption { padding: 12px 16px; }
+.video-date { display: block; margin-bottom: 4px; font-size: calc(15px * var(--type-scale, .855)); color: var(--muted); }
+.video-caption h3, .video-description {
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+.video-description { margin: 6px 0 0; color: var(--muted); }
+.video-caption h3 { margin: 0; font: 650 clamp(18px, 1.55vw, 22px)/1.25 var(--font-heading); color: var(--brand-dark); }
+.video-toggle {
+  display: flex;
+  gap: 10px;
+  margin: 16px auto 0;
+  font-size: inherit;
+}
+.video-toggle::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.video-toggle[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
+@media (max-width: 1100px) {
+  .video-widget { flex-basis: calc((100% - 14px) / 2); }
+}
+@media (max-width: 640px) {
+  .heart-videos { scroll-margin-top: 35px; }
+  .video-widget { flex-basis: 100%; max-width: 480px; }
+}
+```
+
+</details>
+
+<details>
+<summary>Shared play mark for assets/youtube-play.svg</summary>
+
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 110">
+  <path fill="#FF0000" d="M154.3,17.5c-1.8-6.7-7.1-12-13.8-13.8c-12.1-3.3-60.8-3.3-60.8-3.3S31,0.5,18.9,3.8 c-6.7,1.8-12,7.1-13.8,13.8C1.9,29.7,1.9,55,1.9,55s0,25.3,3.3,37.5c1.8,6.7,7.1,12,13.8,13.8c12.1,3.3,60.8,3.3,60.8,3.3 s48.7,0,60.8-3.3c6.7-1.8,12-7.1,13.8-13.8c3.3-12.1,3.3-37.5,3.3-37.5S157.6,29.7,154.3,17.5z"/>
+  <polygon fill="#FFFFFF" points="64.2,78.4 104.6,55 64.2,31.6"/>
+</svg>
+```
+
+</details>
+
+<details>
+<summary>YouTube player and card toggle for script/index.js</summary>
+
+```js
+(function initHeartVideos() {
+  const section = document.getElementById('heart-videos');
+  if (!section) return;
+  const list = section.querySelector('.video-list');
+  const channelHosts = ['youtube.com', 'www.youtube.com', 'm.youtube.com'];
+  const embedHosts = [...channelHosts, 'www.youtube-nocookie.com', 'youtube-nocookie.com'];
+  const idPattern = /^[\w-]{11}$/;
+
+  function publicUrl(value) {
+    if (!value || /[{}]|%7[bd]/i.test(value)) return null;
+    try {
+      const url = new URL(value);
+      return url.protocol === 'https:' && !url.username && !url.password ? url : null;
+    } catch { return null; }
+  }
+  function youtubeId(url) {
+    if (!url || url.port) return '';
+    const path = url.pathname.replace(/\/$/, '');
+    let id;
+    if (url.hostname === 'youtu.be' || url.hostname === 'www.youtu.be') id = path.slice(1);
+    else if (embedHosts.includes(url.hostname)) {
+      if (path === '/watch') id = url.searchParams.get('v');
+      else if (path === '/playlist') id = 'videoseries';
+      else id = path.match(/^\/(?:embed|shorts|live)\/([\w-]{11})$/)?.[1];
+    }
+    if (!idPattern.test(id || '') || (id === 'videoseries' && !url.searchParams.get('list'))) return '';
+    return id;
+  }
+
+  const channel = section.querySelector('.video-channel-link');
+  if (channel) {
+    const url = publicUrl(channel.getAttribute('href'));
+    if (!url || url.port || !channelHosts.includes(url.hostname)) channel.remove();
+  }
+
+  let validCount = 0;
+  for (const widget of list.querySelectorAll('.video-widget')) {
+    const frame = widget.querySelector('.video-embed').content.querySelector('iframe');
+    const poster = widget.querySelector('.video-poster');
+    const watch = publicUrl(poster.getAttribute('href'));
+    const embed = publicUrl(frame.getAttribute('src'));
+    const embedId = embed?.pathname.startsWith('/embed/') && embedHosts.includes(embed.hostname) ? youtubeId(embed) : '';
+    const watchId = youtubeId(watch);
+    const suppliedId = (widget.dataset.videoId || '').trim();
+    const id = idPattern.test(suppliedId) && suppliedId !== 'videoseries' ? suppliedId : embedId || watchId;
+    if (!id || validCount === 6) { widget.remove(); continue; }
+    validCount++;
+    widget.dataset.videoId = id;
+
+    // Keep matching publisher URLs verbatim, including their player options.
+    const playlist = (id === embedId && embed.searchParams.get('list')) || (id === watchId && watch.searchParams.get('list'));
+    if (watchId !== id) {
+      const destination = new URL(id === 'videoseries' ? 'https://www.youtube.com/playlist' : 'https://www.youtube.com/watch');
+      if (id !== 'videoseries') destination.searchParams.set('v', id);
+      if (playlist) destination.searchParams.set('list', playlist);
+      poster.href = destination.href;
+    }
+    if (embedId !== id) {
+      const player = new URL('https://www.youtube-nocookie.com/embed/' + id);
+      player.searchParams.set('autoplay', '1');
+      player.searchParams.set('playsinline', '1');
+      if (playlist) player.searchParams.set('list', playlist);
+      if (watchId === id) {
+        const start = watch.searchParams.get('start') || watch.searchParams.get('t');
+        if (/^\d+s?$/.test(start || '')) player.searchParams.set('start', start.replace(/s$/, ''));
+      }
+      frame.src = player.href;
+    }
+
+    const title = frame.title.trim();
+    frame.title = title && !title.includes('{{') ? title : 'YouTube video';
+    widget.querySelector('h3').textContent = frame.title;
+    for (const field of widget.querySelectorAll('.video-date, .video-description')) {
+      if (!field.textContent.trim() || field.textContent.includes('{{')) field.remove();
+    }
+    const action = poster.dataset.playLabel?.trim();
+    const label = action && !action.includes('{{') ? action : 'Play video';
+    poster.setAttribute('aria-label', label + ' — ' + frame.title);
+    poster.dataset.gaLabel = frame.title;
+
+    const thumbnail = poster.querySelector('.video-thumbnail');
+    const supplied = publicUrl(thumbnail.dataset.src || thumbnail.getAttribute('src'));
+    const fallback = id === 'videoseries' ? '' : 'https://i.ytimg.com/vi/' + id + '/mqdefault.jpg';
+    thumbnail.removeAttribute('data-src');
+    thumbnail.addEventListener('error', () => {
+      if (fallback && thumbnail.src !== fallback) thumbnail.src = fallback;
+      else thumbnail.remove();
+    });
+    if (supplied || fallback) thumbnail.src = supplied?.href || fallback;
+    else thumbnail.remove();
+  }
+  if (!list.childElementCount) { section.remove(); return; }
+  let activeVideo;
+  const extraVideos = Array.from(list.children).slice(3);
+  if (extraVideos.length) {
+    const toggle = section.querySelector('.video-toggle');
+    for (const card of extraVideos) card.hidden = true;
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      const expand = toggle.getAttribute('aria-expanded') === 'false';
+      for (const card of extraVideos) card.hidden = !expand;
+      toggle.setAttribute('aria-expanded', String(expand));
+      toggle.textContent = expand ? 'View less' : 'View more';
+      if (expand) {
+        extraVideos[0].querySelector('.video-poster').focus();
+      } else if (activeVideo?.frame.closest('[hidden]')) {
+        activeVideo.frame.replaceWith(activeVideo.poster);
+        activeVideo = null;
+      }
+    });
+  }
+  section.hidden = false;
+
+  // File previews use the thumbnail's watch link because YouTube embeds require an HTTP referrer.
+  if (!['http:', 'https:'].includes(location.protocol)) return;
+  list.addEventListener('click', event => {
+    const poster = event.target.closest('.video-poster');
+    if (!poster || event.defaultPrevented || event.button !== 0 ||
+        event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const template = poster.parentElement.querySelector('.video-embed');
+    const frame = template.content.firstElementChild.cloneNode(true);
+    event.preventDefault();
+    if (activeVideo) activeVideo.frame.replaceWith(activeVideo.poster);
+    poster.replaceWith(frame);
+    frame.focus({ preventScroll: true });
+    activeVideo = { frame, poster };
+  });
+})();
+```
+
+</details>
+
+Load the initializer once after rendering. It discards unusable records, keeps the first six playable records, and exposes **View more** only when a fourth playable record exists. With a false or missing section flag, the publisher emits no section. If the flag is true but the list is missing, empty or entirely invalid, the initializer removes `#heart-videos` from the DOM. A channel URL alone does not produce a section. Use this ID-only fixture to exercise the generated watch URL, player URL and poster. Repeat with four playable records to exercise the toggle and with an empty list to exercise removal.
+
+```json
+{
+  "hasdoctoryoutube": true,
+  "hasyoutubechannel": true,
+  "youtubechannelurl": "https://www.youtube.com/user/BritishHeartFound",
+  "doctoryoutube": [
+    {
+      "youtubevideoid": "_sd3OiqAAVI",
+      "youtubetitle": "How the heart works",
+      "youtubepublisheddate": "25 March 2026",
+      "youtubedescription": "Follow the path of blood through the heart.",
+      "youtubelinkname": "Watch video"
+    }
+  ]
+}
+```
+
+Run the [YouTube verification cases](verification.md#youtube-videos) on rendered HTML.
 
 ---
 
@@ -3309,13 +3704,13 @@ Keep the section and its navigation links hidden until the rendered list has bee
 </section>
 ```
 
-On the home page, the header and footer can read availability from `#gallery`. On a secondary page, supply the same doctor's list in `data-gallery-images` on **each** Gallery link, with a newline between entries. Use the profile-qualified URL there. The second example also works in a shared footer on the home page. Preserve each link’s existing analytics event.
+A home-page footer can read availability from `#gallery`. A shared footer also carries the doctor’s image list in `data-gallery-images`, with a newline between entries, so the same shortcut works on secondary pages. Choose the appropriate footer example below. The main header follows AGENTS.md §3.
 
 ```html
-<!-- Home header -->
-<a href="#gallery" data-ga-event="nav_link_click" data-ga-label="Gallery" hidden>Gallery</a>
+<!-- Home-page footer -->
+<a href="#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery" hidden>Gallery</a>
 
-<!-- Shared footer; use nav_link_click for a secondary-page header -->
+<!-- Shared footer -->
 <a href="/{{slug}}/#gallery" data-gallery-images="{{#images}}{{image}}&#10;{{/images}}"
    data-ga-event="footer_nav_link_click" data-ga-label="Gallery" hidden>Gallery</a>
 ```

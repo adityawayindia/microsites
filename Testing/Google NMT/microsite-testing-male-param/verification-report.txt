@@ -1,0 +1,59 @@
+Google NMT parameterized translation integration
+Verified: 3 December 2026 (Asia/Calcutta)
+
+Scope
+- Added the non-param translation runtime, English/Hindi/Odia/Bengali catalogs,
+  language controls and dynamic booking/chat localization to the backend template.
+- Preserved all original backend fields and the order of conditional sections and
+  loops on the home, privacy-policy and terms-of-service pages.
+- Shared catalog URLs resolve against the script location; doctor packages resolve
+  against the slug-specific data-content-base on all three pages.
+- Doctor-specific source text must match the rendered English. Display spellings
+  must match the current English facts. Unknown text falls back to English.
+- Added prepare_content.py for rendered doctor content and --site to translate.py.
+- Header reflow now measures the name, translated navigation, language control and
+  booking action. This fixes the long-name Bengali overlap found at 1440px.
+
+Automated verification: PASS
+- node qa/run.cjs: real headless Chromium with three rendered doctor fixtures.
+- English -> Hindi/Odia/Bengali -> English on home and both legal pages.
+- English text restoration, retained portraits, unchanged link destinations,
+  translated attributes and no unresolved backend placeholders.
+- Reload and extensionless legal-page language persistence.
+- Different doctor names and custom services do not receive unrelated seed text.
+- Custom doctor-package export, translation binding and identity spellings.
+  Custom translations in this check were synthetic QA strings, not clinical copy.
+- Layout/overlap checks at 320, 375, 768, 1200, 1280, 1440 and 1900 CSS pixels,
+  in all three translated languages, with a long doctor name.
+- Booking validation, calendar, consent, confirmation and retained SlotId payload.
+- Chat interface, initial greeting and fallback messages.
+- Keyboard language selection in the compact header.
+- Failed catalog fetch preserves the active language; retry succeeds.
+- Rapid language switching preserves the most recent selection.
+- No page JavaScript exceptions; zero Google Translation requests.
+- Translation generator dry runs pass for the template and an exported doctor.
+- Catalog keys and placeholder tokens match English for all three languages.
+- Unicode corruption checks pass.
+- Exporter rejects unresolved Mustache and mixed-doctor input without writing output.
+- JavaScript syntax checks and git diff --check pass.
+
+Visual review
+- Reviewed phone, tablet and desktop captures, plus the booking confirmation.
+- Confirmed the final desktop header no longer overlaps the language control/CTA.
+- Captures and machine-readable results: ../qa/artifacts/ (ignored local QA output).
+- Existing composition retained; this change did not create a new site design.
+
+Verification limits and deployment requirements
+- Booking, chat, availability, social-feed and visitor APIs were mocked. No real
+  appointment was created and no message was sent.
+- The browser environment denied the existing external Google Fonts, Font Awesome
+  and intl-tel-input stylesheet requests (net::ERR_NETWORK_ACCESS_DENIED). Visual
+  checks therefore used fallback fonts; external icon rendering remains unverified.
+  Their existing resource references were retained.
+- Shared translations retain the source's DRAFT_REQUIRES_BILINGUAL_REVIEW status,
+  including its warning about the existing undefined legal word "incimedical".
+  Additional parameterized registration/date/title labels also require review.
+- Each doctor's new/custom public text needs its own generated and reviewed catalog.
+  README.md documents export, generation, hosting paths and optional display spellings.
+- Live API replies retain the language supplied by their API.
+- No paid translation calls, production deployment, commit or push performed.
