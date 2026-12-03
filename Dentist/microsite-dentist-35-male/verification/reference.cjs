@@ -1,0 +1,4 @@
+const {chromium}=require('C:/Users/Lenovo/AppData/Local/npm-cache/_npx/e41f203b7505f1fb/node_modules/playwright-core');
+const path=require('node:path');
+const [folder,site,label]=process.argv.slice(2);
+(async()=>{const b=await chromium.launch({channel:'chrome',headless:true});try{const p=await b.newPage();await p.goto(site,{waitUntil:'domcontentloaded',timeout:45000});await p.waitForTimeout(5000);const cookies=p.getByText('Accept All Cookies',{exact:true});if(await cookies.count())await cookies.first().click();for(const width of [1440,375]){await p.setViewportSize({width,height:950});await p.waitForTimeout(4500);await p.screenshot({path:path.join(folder,'verification','reference-'+label+'-'+width+'.jpg'),type:'jpeg',quality:65});}console.log(await p.title());}finally{await b.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

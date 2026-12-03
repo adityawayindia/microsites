@@ -1,0 +1,283 @@
+{
+  "date": "2026-12-03",
+  "variant": "param",
+  "browser": "Google Chrome headless via Playwright",
+  "fixture": "Synthetic Mustache fields and a source-only synthetic doctor ID in the interaction run; API reads/writes, chat and Facebook SDK intercepted. No bookings sent to a practice. Third-party font/style libraries loaded normally.",
+  "screenshots": [
+    "myths-invitation-desktop.jpg",
+    "myths-invitation-mobile.jpg",
+    "myths-page-320.jpg",
+    "myths-page-375.jpg",
+    "myths-page-768.jpg",
+    "myths-page-1024.jpg",
+    "myths-page-1440.jpg",
+    "myths-page-1900.jpg"
+  ],
+  "results": [
+    {
+      "check": "Bottom invitation reveal, attached hover edge and dismissal",
+      "status": "PASS",
+      "evidence": "Rest and hover stay attached; dismissal survives header resize; mobile CTA opens page"
+    },
+    {
+      "check": "Myth Busters layout 320",
+      "status": "PASS",
+      "evidence": {
+        "width": 320
+      }
+    },
+    {
+      "check": "Myth Busters layout 375",
+      "status": "PASS",
+      "evidence": {
+        "width": 375
+      }
+    },
+    {
+      "check": "Myth Busters layout 768",
+      "status": "PASS",
+      "evidence": {
+        "width": 768
+      }
+    },
+    {
+      "check": "Myth Busters layout 1024",
+      "status": "PASS",
+      "evidence": {
+        "width": 1024
+      }
+    },
+    {
+      "check": "Myth Busters layout 1440",
+      "status": "PASS",
+      "evidence": {
+        "width": 1440
+      }
+    },
+    {
+      "check": "Myth Busters layout 1900",
+      "status": "PASS",
+      "evidence": {
+        "width": 1900
+      }
+    },
+    {
+      "check": "All eleven myth answers, evidence, voting and saved questions",
+      "status": "PASS",
+      "evidence": {
+        "answers": 11,
+        "evidence": [
+          [
+            "https://www.mouthhealthy.org/all-topics-a-z/scaling-and-root-planing",
+            "https://www.mouthhealthy.org/all-topics-a-z/scaling-and-root-planing",
+            "https://www.nidcr.nih.gov/health-info/gum-disease"
+          ],
+          [
+            "https://www.aae.org/patients/root-canal-treatment/myths-root-canals/root-canal-cancer/",
+            "https://www.aae.org/patients/root-canal-treatment/myths-root-canals/root-canal-cancer/",
+            "https://www.aae.org/patients/root-canal-treatment/myths-root-canals/"
+          ],
+          [
+            "https://www.ada.org/resources/ada-library/oral-health-topics/pregnancy",
+            "https://www.ada.org/resources/ada-library/oral-health-topics/pregnancy",
+            "https://www.mouthhealthy.org/life-stages/pregnancy/pregnancy-dental-concerns"
+          ],
+          [
+            "https://www.nidcr.nih.gov/health-info/tooth-decay",
+            "https://www.nidcr.nih.gov/health-info/tooth-decay"
+          ],
+          [
+            "https://www.nidcr.nih.gov/health-info/tooth-decay/more-info/tooth-decay-process",
+            "https://www.nidcr.nih.gov/health-info/tooth-decay/more-info/tooth-decay-process"
+          ],
+          [
+            "https://www.mouthhealthy.org/all-topics-a-z/natural-teeth-whitening/",
+            "https://www.mouthhealthy.org/all-topics-a-z/natural-teeth-whitening/",
+            "https://www.ada.org/resources/ada-library/oral-health-topics/whitening"
+          ],
+          [
+            "https://www.ada.org/resources/ada-library/oral-health-topics/whitening",
+            "https://www.ada.org/resources/ada-library/oral-health-topics/whitening",
+            "https://www.mouthhealthy.org/all-topics-a-z/teeth-whitening"
+          ],
+          [
+            "https://www.mouthhealthy.org/all-topics-a-z/dietary-acids-and-your-teeth/",
+            "https://www.mouthhealthy.org/all-topics-a-z/dietary-acids-and-your-teeth/",
+            "https://www.ada.org/resources/ada-library/oral-health-topics/dental-erosion"
+          ],
+          [
+            "https://www.mouthhealthy.org/all-topics-a-z/bleeding-gums",
+            "https://www.mouthhealthy.org/all-topics-a-z/bleeding-gums",
+            "https://www.mouthhealthy.org/all-topics-a-z/flossing"
+          ],
+          [
+            "https://www.perio.org/for-patients/periodontal-treatments-and-procedures/dental-implant-procedures/peri-implant-diseases/",
+            "https://www.perio.org/for-patients/periodontal-treatments-and-procedures/dental-implant-procedures/peri-implant-diseases/",
+            "https://www.perio.org/for-patients/periodontal-treatments-and-procedures/dental-implant-procedures/",
+            "https://www.gotoapro.org/dental-implants-faq/"
+          ],
+          [
+            "https://www.mouthhealthy.org/dental-care/dental-emergencies/",
+            "https://www.mouthhealthy.org/dental-care/dental-emergencies/",
+            "https://www.mayoclinic.org/first-aid/first-aid-toothache/basics/art-20056628"
+          ]
+        ]
+      }
+    },
+    {
+      "check": "No browser errors, missing files or failed requests",
+      "status": "PASS",
+      "evidence": {
+        "errors": 0,
+        "failed": 0,
+        "badResponses": 0
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "badResponses": [],
+  "apiRequests": [
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getavailabledays"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getappointment"
+    },
+    {
+      "method": "GET",
+      "path": "/api/MicrositeSocialFeed/qa-dentist-36"
+    },
+    {
+      "method": "POST",
+      "path": "/api/Microsite/qa-dentist-36/visit"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getavailabledays"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getappointment"
+    },
+    {
+      "method": "GET",
+      "path": "/api/MicrositeSocialFeed/qa-dentist-36"
+    },
+    {
+      "method": "POST",
+      "path": "/api/Microsite/qa-dentist-36/visit"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getavailabledays"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getappointment"
+    },
+    {
+      "method": "POST",
+      "path": "/api/Microsite/qa-dentist-36/visit"
+    },
+    {
+      "method": "POST",
+      "path": "/api/Microsite/qa-dentist-36/visit"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getavailabledays"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getappointment"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getavailabledays"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getappointment"
+    },
+    {
+      "method": "POST",
+      "path": "/api/Microsite/qa-dentist-36/visit"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getavailabledays"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getappointment"
+    },
+    {
+      "method": "POST",
+      "path": "/api/Microsite/qa-dentist-36/visit"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getavailabledays"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getappointment"
+    },
+    {
+      "method": "POST",
+      "path": "/api/Microsite/qa-dentist-36/visit"
+    },
+    {
+      "method": "POST",
+      "path": "/api/Microsite/qa-dentist-36/visit"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getavailabledays"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getappointment"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getavailabledays"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getappointment"
+    },
+    {
+      "method": "POST",
+      "path": "/api/Microsite/qa-dentist-36/visit"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getavailabledays"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getappointment"
+    },
+    {
+      "method": "POST",
+      "path": "/api/Microsite/qa-dentist-36/visit"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getavailabledays"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getappointment"
+    },
+    {
+      "method": "POST",
+      "path": "/api/Microsite/qa-dentist-36/visit"
+    }
+  ],
+  "submittedPayloads": []
+}

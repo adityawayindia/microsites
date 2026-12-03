@@ -54,7 +54,7 @@
 {{#hasresearchpaper}}<a href="#research-papers" data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}" data-ga-event="nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}
 <span class="nav-unavailable nav-research-unavailable" role="link" aria-disabled="true" aria-label="Research, no publications available" title="No publications available" tabindex="0">Research</span>
 <a href="/{{slug}}/myth-busters" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a>
-<a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a>
+<!-- <a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a> -->
 <a class="doc-login" href="https://web.digidr.app/" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
 </nav>
 <div class="nav-actions">
@@ -144,9 +144,9 @@
 </i> {{speciality}}</span><h1>Dr. {{full_name}}</h1></div><div class="profile-detail"><div class="profile-lines">
 <p class="hero-credentials">
 <i class="fa-solid fa-graduation-cap" aria-hidden="true">
-</i> {{awards}}, {{education}}</p>{{#hasmic}}<p class="hero-reg">
+</i> <span data-hero-education><span>{{awards}}</span>, <span>{{education}}</span></span></p>{{#hasmic}}<p class="hero-reg">
 <i class="fa-solid fa-id-card" aria-hidden="true">
-</i> Medical Regd. No.: {{mci}}</p>{{/hasmic}}<!-- {{#hasFellowship}} -->
+</i> <span>Medical Regd. No.: <span data-hero-registration>{{mci}}</span></span></p>{{/hasmic}}<!-- {{#hasFellowship}} -->
 <p class="hero-credentials" data-hero-fellowship>
 <i class="fa-solid fa-award" aria-hidden="true">
 </i> Fellowship: {{fellowship}}</p>
@@ -368,16 +368,16 @@
 <p>{{#has_contact_us_subtitle}}{{contact_us_subtitle}}{{/has_contact_us_subtitle}}{{#no_contact_us_subtitle}}Find the practice, get in touch or select an available appointment.{{/no_contact_us_subtitle}}</p>
 </div>
 <div class="contact-card" data-contact-card>
-<div class="contact-item" data-contact-keep>
+<div class="contact-item" data-clinic-card>
 <span class="contact-item-icon">
 <i class="fa-solid fa-location-dot" aria-hidden="true">
 </i>
 </span>
 <div>
 <h3>Clinic address</h3>
-<p>
+<p data-city="{{city}}">
 <strong>{{clinicname}}</strong>
-<br>{{address}}<br>{{district}}, {{state}} – {{pincode}}</p>
+<br><span data-clinic-street>{{address}}</span><br><span data-clinic-district>{{district}}</span>, <span data-clinic-state>{{state}}</span> – <span data-clinic-pin>{{pincode}}</span></p>
 </div>
 </div>
 <div class="contact-item" data-contact-info>
