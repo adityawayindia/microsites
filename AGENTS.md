@@ -1,6 +1,10 @@
 # DigiDr Microsites — Design and Implementation Guide
 
-**Aim for a beautiful, distinctive, ultra-premium site for each practice.** Give each microsite its own composition and contemporary palette, including variants in the same specialty. Draw colour from the portrait or specialty imagery where it suits the practice. A richer combination of brand hues can bring a section to life or guide the eye to the appointment action. Carry the chosen colours through the site and check contrast on every surface (§1.1). A colour swap on an existing layout is insufficient. The layouts, CSS dimensions, decorative details and breakpoints below illustrate possible designs. Accessibility, the responsive font sizes in §0.1–§0.2, content, data and interaction requirements apply to every design.
+**Every microsite must have a unique, luxurious, ultra-premium design that is somewhat unorthodox yet unmistakably professional.** Give each practice its own visual identity and composition, including variants in the same specialty. Use confident, unexpected arrangements with the clarity and restraint appropriate to a medical practice. Draw colour from the portrait or specialty imagery where it suits the practice. A richer combination of brand hues can bring a section to life or guide the eye to the appointment action. Carry the chosen colours through the site and check contrast on every surface (§1.1). A colour, font or image swap on an existing layout is insufficient. The layouts, CSS dimensions, decorative details and breakpoints below illustrate possible designs. Accessibility, the responsive font sizes in §0.1–§0.2, content, data and interaction requirements apply to every design.
+
+**Redesign bland sections.** Treat any bland-looking part within the site being built or redesigned as unfinished work. Improve its composition, visual hierarchy, surfaces, imagery or details until it feels distinctive, modern and consistent with the practice's premium identity. Review every section, including contact areas and supporting content. Preserve readability, accessibility, required shared component structures and working interactions; keep source and `-param` versions aligned.
+
+**Always use CDNs for fonts and icon libraries.** Load Google Fonts through the official Google Fonts CDN and Font Awesome through a reputable, version-pinned CDN such as cdnjs or jsDelivr. Apply this to every page and to source and `-param` variants. Do not bundle or serve font binaries or icon-font libraries from the microsite folder or its storage bucket. This includes specialty widgets and secondary pages. Keep system font fallbacks, and verify that the actual font files load successfully from the deployed page origin; a loaded stylesheet alone does not prove icons work.
 
 **Research before designing.** Review current, live examples of exceptional websites for each new design. A curated collection such as [Siteinspire](https://www.siteinspire.com/) can help find recent work. Look at the actual sites, including how the design adapts on a phone. For example, study the relationship between imagery and booking at [Aman](https://www.aman.com/) or between titles and metadata at [Stripe Press](https://stripe.press/). Record the URLs, date viewed and specific ideas adapted in the build’s verification report. Translate those ideas into an original composition suited to this doctor. A supplied screenshot can illustrate portrait prominence, colour or visual hierarchy without determining the next site's layout or copy.
 
@@ -10,7 +14,47 @@ Use the publication and YouTube card components in [A.7a](#a7a-research-and-arti
 
 Start with §20 (folders), §21 (section inventory) and §28 (build checklist). Use [verification.md](verification.md) to review the rendered pages visually on desktop, tablet and phone.
 
-**Contents:** [0. Breakpoints](#0-canonical-breakpoint-scale) · [0.1 Global Body
+## Design Standard
+
+Apply this standard to every new microsite and every requested redesign. A narrow
+maintenance task preserves the site's established composition unless a redesign
+is requested. Each practice's home page, legal pages and surrounding secondary-page
+shells must feel like one coherent identity; its source and rendered `-param` site
+must share that identity.
+
+**Choose a design direction before implementation.** Record a short brief in the
+build's verification report: the practice and audience, the intended mood, the
+composition, palette roles, portrait treatment, one or two distinctive visual
+decisions, and how those decisions adapt on a phone. Base the brief on the live
+research above and comparison with the closest existing microsite. Explain how
+each decision serves this practice; adjectives alone do not constitute a design.
+
+| Quality | Required design treatment |
+|---|---|
+| Unique composition | Make at least three visible structural departures from the closest existing variant: one in the hero and one in each of two later sections. Vary the relationships between portrait, profile facts and statistics; the arrangement of service or biography content; and the rhythm between sections. Preserve section ownership and any mandated component structures. Recolouring, changing corner radii, swapping photographs or simply mirroring a hero does not establish a new design. |
+| Luxurious finish | Use deliberate proportions, high-quality imagery, precise alignment, purposeful breathing room, carefully composed text and restrained details. Balance quiet surfaces with confident brand areas. Every border, shadow, crop and transition should have a clear role. Keep the prescribed font sizes; create hierarchy through composition, weight and contrast. |
+| Professional originality | Include one or two considered departures from a conventional template, such as an offset editorial grid, an asymmetric portrait frame, a numbered service index or an unexpected section boundary. These are possibilities, not a recipe to repeat. Keep medical information easy to scan, the doctor recognisable and booking easy to find. |
+| Practice-specific identity | Choose a palette and visual language suited to the doctor, imagery and specialty. Develop them across several sections and all page states. Avoid applying one black-and-gold palette, repeated gradient treatment or identical rounded-card grid to every practice. Colour roles and contrast still follow §1.1–§1.2. |
+| Intentional mobile design | Recompose the chosen visual idea for narrow screens. Preserve its character through alignment, image crop, rhythm and detail while keeping a natural reading order, prominent portrait and usable actions. Review tablet and phone compositions as carefully as desktop. |
+| Professional usability | Keep familiar navigation, visible labels, readable text, keyboard access, minimum touch targets and reduced-motion support. Unusual composition must not obscure content, hide booking, introduce scroll hijacking or require decorative animation to access information. |
+
+**Review the whole page, not only the hero.** The About, Services, static specialty
+sections, Contact and footer must carry the same design decisions with enough
+variation to avoid a repeated stack of interchangeable cards. Check populated,
+empty, long-content and open-dialog states for the same level of finish.
+
+**Preserve shared component contracts.** The Myth Busters page retains its supplied
+layout and receives the practice's colours (§46); publication and YouTube cards
+retain their required structures (A.7a–A.7b). Keep booking, consent, legal wording,
+analytics and parameterization behaviour intact. Achieve originality in the
+surrounding composition and sections that permit it. These shared components and
+the source/`-param` pair are not separate designs that must differ from one another.
+
+Use the [design acceptance checks in verification.md](verification.md#design-originality-and-finish)
+to record the brief, reference comparison and visual evidence. A functioning site
+with a reused composition or unfinished visual details does not pass this standard.
+
+**Contents:** [Design Standard](#design-standard) · [0. Breakpoints](#0-canonical-breakpoint-scale) · [0.1 Global Body
 Text](#01-global-body-text-rule) · [0.2 Typography Size Reference](#02-typography-size-reference-all-font-sizes-in-one-place)
 · [1. Global Tokens](#1-global-tokens) · [1.1 Colour & Contrast](#11-colour-proportion--contrast-rule-hard-bound-mandatory)
 · [2. Container](#2-container--page-grid) ·
@@ -30,7 +74,7 @@ Code](#23-grid-centering-copy-paste-code-services--gallery) · [24. Read More
 Code](#24-read-more-toggle-copy-paste-code) · [25. Phone Input](#25-phone-input-standard-intl-tel-input-copy-paste)
 · [26. CSS Gotchas](#26-known-css-gotchas) · [27. Clarity](#27-microsoft-clarity-analytics-standard-shared-project-mandatory)
 · [28. New Microsite Checklist](#28-new-microsite-build-checklist) · [29–45](#29-robotstxt-sitemapxml--llmstxt-per-microsite-draft-mandatory)
-· [Appendix A. Reference Code](#appendix-a-reference-code-copy-paste)
+· [46. Myth Busters](#46-myth-busters-page-and-bottom-attached-home-invitation) · [Appendix A. Reference Code](#appendix-a-reference-code-copy-paste)
 
 ---
 
@@ -225,7 +269,7 @@ The main header shows **Services → Contact → Research → Mythbuster → Blo
 | Services | `#services` |
 | Contact | `#contact-us` |
 | Research | `#research-papers` when publications exist. Otherwise show a disabled Research label in the same position. |
-| Mythbuster | Link to the current practice’s Myth Busters page when provided. Use `myth-busters.html` in static sites and `/{{slug}}/myth-busters` in templates. Mark the link `aria-current="page"` on the destination. Omit this entry on sites without that page. |
+| Mythbuster | Create the current practice’s Myth Busters page and link it here (§46). Use `myth-busters.html` in static sites and `/{{slug}}/myth-busters` in templates. Mark the link `aria-current="page"` on the destination. |
 | Blog | Plain `href="#"` placeholder with the single visible and accessible label **Blog**. |
 | Dr Login | `https://web.digidr.app/`. Give this link a heavier weight than the neighbouring links in both desktop and mobile navigation. |
 | Book Appointment | Primary `#openBookingBtn` booking trigger. Follow the existing appointment-availability rules. |
@@ -815,18 +859,22 @@ Each specialty lives in its own folder, one subfolder per microsite variant:
 ```
 <Specialty>/microsite-<specialty>-<n>-<gender>/
   index.html
+  myth-busters.html    ← dedicated Myth Busters page (§46, Appendix A.20)
   privacy-policy.html
   terms-of-service.html
   robots.txt           ← SEO draft, see §29
   sitemap.xml           ← SEO draft, see §29
   llms.txt              ← LLM-discovery draft, see §29
   styles/
-    style.css        ← ALL CSS lives here, no inline layout styles
+    style.css        ← main site CSS, no inline layout styles
+    gastro-myths.css  ← reference Myth Busters integration styles (§46, Appendix A.20)
     chatbot.css       ← chatbot widget styles (§13, Appendix A.16), separate file
     banner-module.css ← promotional banner styles (§14, Appendix A.17), separate file
     legal.css         ← legal-page styles (§41, Appendix A.12), loaded only by the legal pages
   script/
-    index.js          ← ALL JS lives here (counters, carousel, modal, grid logic, read-more)
+    index.js          ← main site JS (counters, carousel, modal, grid logic, read-more)
+    myths-invitation.js ← home-page bottom-attached invitation (§46, Appendix A.20)
+    digidr-<specialty>-myths.js ← approved specialty deck, loaded on myth-busters.html
     profile-share.js  ← quick-action rail on home and Myth Busters pages (§3.3, Appendix A.2a)
     chatbot.js
     banner-module.js
@@ -943,9 +991,13 @@ Use the following inventory to keep content in its named section. The numbering 
 
 "A.n" is the reference markup and CSS in Appendix A.
 
-Plus two persistent overlays present on every page load (not scroll sections):
+Shared components outside the section flow include the
 **Chatbot widget** (§13) and, only on the homepage hero, the optional **promotional
 banner module** (§14).
+
+Also include the **Myth Busters page, header link and bottom-attached home invitation**
+(§46, Appendix A.20). The invitation is a fixed overlay on `index.html`, shown after
+the hero scrolls past the header; it does not replace or reorder a home-page section.
 
 Every page also needs: a unique `<title>`, `<meta name="description">`, exactly one
 `<h1>`, and semantic HTML5 elements throughout (`<header>`, `<section>`, `<article>`,
@@ -1434,7 +1486,10 @@ every microsite loads the same project ID and self-identifies via two custom tag
 
 ## 28. New Microsite Build Checklist
 
-Begin with current web references and the design direction described at the start of this guide.
+Begin with current web references and the [Design Standard](#design-standard).
+Record the practice-specific design brief and identify the hero and two later
+sections that will differ structurally from the closest existing variant before
+implementation. Verify those differences in the rendered desktop and phone views.
 
 1. Create the folder structure (§20) and the page shell (Appendix A.1), including the shared
    Clarity snippet + `microsite`/`specialty` tags on every page (§27).
@@ -1469,7 +1524,11 @@ Begin with current web references and the design direction described at the star
 18. Add GA4 + `analytics.js` (Appendix A.14) and every event in §40 (on top of Clarity, §27).
 19. Copy the exact Privacy Policy and Terms of Service text, with the Back button (§41,
     page markup and `legal.css` in Appendix A.12).
-20. Check content accuracy and template hygiene (§42), then run the audit in
+20. Add the Myth Busters page, its header link and the bottom-attached invitation on
+    `index.html` (§46, Appendix A.20). Use the site's colours without changing the
+    supplied Myth Busters layout or the existing home-page layout. Verify section V
+    of `verification.md` for both the source and rendered `-param` site.
+21. Check content accuracy and template hygiene (§42), then run the audit in
     `verification.md` (§43).
 
 ---
@@ -2560,9 +2619,67 @@ legal-page Back arrow, and the chatbot (FAB logo, avatar, close ×, send icon).
 
 ---
 
+## 46. Myth Busters Page and Bottom-Attached Home Invitation
+
+For every new microsite, and whenever adding Myth Busters to an existing microsite,
+deliver all three parts in the source and its `-param` counterpart:
+
+1. Create `myth-busters.html` and add **Mythbuster** to the desktop and mobile header
+   navigation, after Research and before Blog (§3). Use the same practice header,
+   quick-action rail, booking and consent dialogs, chatbot and footer on this page.
+   Home-section links on the secondary page must return to the matching home anchors.
+2. Add the floating **Myth Busters invitation card to `index.html`, rooted to the
+   bottom of the viewport**. Keep its bottom edge attached even while it lifts on
+   hover or keyboard focus. It belongs outside the home sections, near the end of
+   `<body>`. An optional in-page invitation cannot replace this card.
+3. Apply the **current site's colours without changing the Myth Busters page's
+   layout**. Preserve the supplied deck composition, card dimensions, spacing,
+   responsive rules, typography and interactions. Keep the existing home-page
+   composition too; adding the invitation must not rearrange its sections.
+
+The implementation reference is
+[`Gastroenterology/microsite-gastroenterology-23-male`](Gastroenterology/microsite-gastroenterology-23-male/).
+[Appendix A.20](#a20-myth-busters-integration-46) stores its integration markup,
+stylesheet and invitation JavaScript. Use the approved deck for the destination
+specialty; do not copy digestive-health content to an unrelated practice. Keep the
+catalogue order, evidence links, voting, question form and local/live delivery
+behaviour. Derive any displayed myth count from the actual catalogue; do not copy
+a stale count from a reference page's title, description or invitation.
+
+**Layout preservation is intentional for this shared component.** The general
+requirement to design an original microsite does not require redesigning the
+Myth Busters deck. Reuse its layout and change its palette. The surrounding site
+shell retains the practice's design and applicable typography/accessibility rules.
+
+| Integration | Required behaviour |
+|---|---|
+| Routes | Static links use `myth-busters.html`; templates use `/{{slug}}/myth-busters`. The destination header link has `aria-current="page"`. Back to profile uses `index.html` or `/{{slug}}` respectively. Add the matching footer link. |
+| Assets and identity | Load `styles/gastro-myths.css` after the site styles on both pages; load `script/myths-invitation.js` only on the home page and the specialty deck bundle only on the Myth Busters page. Template assets use `{{path}}`. Give the deck a practice-specific `storage-key` (`{{slug}}` in templates), never the reference doctor's identity or a shared `default`. Preserve `data-clarity-mask="true"`. |
+| Bottom attachment | Reference `.myths-peek` uses `position: fixed`, a negative `bottom` equal to the lift, extra bottom padding equal to that lift, and square lower corners. Hover/focus brings `bottom` to `0`, so no gap opens beneath the card. Safe-area padding and the mobile version remain intact. |
+| Appearance and dismissal | Start with `hidden`; show only after `.hero-section` has passed beneath `.site-header`. Recompute the header height on resize. Returning to the hero hides it. Dismissal disconnects both observers and keeps it hidden for the current page view; it may return after reload. |
+| Other controls | Preserve the separate 44px dismiss target above the stretched invitation link. Hide the card while booking, consent, chat, gallery, confirmation or the mobile menu is open. Keep the chatbot reachable beside the compact mobile card. Preserve reduced-motion handling. |
+| Shared page services | Keep the same practice identity, GA4 configuration, Clarity tags, visitor counter and booking/chat endpoints. Supply a unique title, description, canonical URL and discovery-file entry for the new page. Preserve the widget's heading hierarchy and its no-JavaScript fallback. |
+| Analytics | Header: `nav_link_click` / `Mythbuster`; invitation CTA: `myth_busters_card_click` / `Floating invitation`; footer: `footer_nav_link_click` / `Myth Busters`. Dismissal must not count as an invitation click. Retain the `.myths-page` event bridge in Appendix A.14 for deck actions (§40). |
+
+**Theme through tokens, including inside the shadow root.** The reference's bundled
+deck already uses the host site's `--brand`, `--brand-dark`, `--brand-light`,
+`--accent`, `--accent-dark`, `--bg`, `--surface`, `--border`, `--text` and `--muted`.
+Supply those existing site tokens rather than copying Gastroenterology 23's hex
+palette. Its internal colour mixes are included in Appendix A.20. External
+descendant selectors cannot style the internals of this shadow-root widget. If a
+different specialty's approved bundle still hardcodes its palette, map its colour
+declarations to the same site tokens in the widget source and rebuild with its
+own build instructions; leave its structural rules and behaviour unchanged.
+Verify AA contrast in all states, including white invitation text on `--brand`.
+
+Run [verification.md section V](verification.md#v-myth-busters-page-and-bottom-attached-home-invitation)
+on the source and rendered template, including desktop, tablet and phone screenshots.
+
+---
+
 ## Appendix A. Reference Code (Copy-Paste)
 
-These examples provide working markup, CSS, JavaScript and shared modules. Adapt their visual structure to the site's design. Preserve the section that owns each field, IDs and selectors consumed by integrations, exact required text and accessible behaviour.
+These examples provide working markup, CSS, JavaScript and shared modules. Adapt their visual structure to the site's design, except for the shared Myth Busters layout, which is preserved under §46. Preserve the section that owns each field, IDs and selectors consumed by integrations, exact required text and accessible behaviour.
 
 How to use it:
 - **Markup** uses bracketed placeholders: `[Doctor Name]`, `[Specialty]`, `[Qualifications]`,
@@ -8840,3 +8957,411 @@ Same code as parameterization.md §4a; **keep the two copies identical**.
 
 })();
 ```
+
+---
+
+### A.20 Myth Busters integration (46)
+
+Implementation source: [Gastroenterology 23 male](Gastroenterology/microsite-gastroenterology-23-male/).
+The home invitation markup, integration CSS and invitation JavaScript below are
+copied from that site. The page mount replaces only its doctor-specific storage
+key with `[practice-slug]`. Replace that placeholder and use the destination
+specialty's approved content, custom-element name and bundle. Keep the supplied
+page and deck layout; apply the destination site's colour tokens as described in
+section 46. Do not replace the site's existing home layout with the reference home.
+
+| Reference file | Use |
+|---|---|
+| [index.html](Gastroenterology/microsite-gastroenterology-23-male/index.html) | Header link and `.myths-peek` invitation below. |
+| [myth-busters.html](Gastroenterology/microsite-gastroenterology-23-male/myth-busters.html) | Secondary-page shell, Back to profile, widget mount and shared services. |
+| [styles/gastro-myths.css](Gastroenterology/microsite-gastroenterology-23-male/styles/gastro-myths.css) | Full integration stylesheet below, including mobile, safe-area, overlay and reduced-motion rules. |
+| [script/myths-invitation.js](Gastroenterology/microsite-gastroenterology-23-male/script/myths-invitation.js) | Complete home-only behaviour below. |
+| [script/digidr-gastroenterology-myths.js](Gastroenterology/microsite-gastroenterology-23-male/script/digidr-gastroenterology-myths.js) | Complete themed Gastroenterology deck, including its content, embedded fonts and interactions. Copy the actual file for a Gastroenterology build; the mount and colour excerpt below do not replace this bundle. |
+
+**Header, footer and assets.** Load the integration CSS after the site's existing
+styles on both pages. Add the header link in section 3's order on both desktop and
+mobile; add `aria-current="page"` only on the Myth Busters destination. Use the
+footer link in the existing footer group. Keep the rest of each practice's shell,
+quick-action rail and shared scripts, including analytics before other page scripts.
+
+```html
+<!-- Both page heads, after the site's styles -->
+<link rel="stylesheet" href="./styles/gastro-myths.css">
+
+<!-- Header navigation; add aria-current="page" on myth-busters.html -->
+<a href="myth-busters.html" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a>
+
+<!-- Footer navigation -->
+<a href="myth-busters.html" data-ga-event="footer_nav_link_click" data-ga-label="Myth Busters">Myth Busters</a>
+
+<!-- index.html only, near the end of body -->
+<script defer src="./script/myths-invitation.js"></script>
+
+<!-- myth-busters.html only, near the end of body -->
+<script defer src="./script/digidr-gastroenterology-myths.js"></script>
+```
+
+**Home invitation.** Place this once outside the home sections, near the end of
+`<body>`. Retain `hidden`, the separate close button and the CTA tracking hooks.
+The question below belongs to the Gastroenterology catalogue; use a real question
+from the destination specialty's catalogue when adapting it.
+
+```html
+<aside class="myths-peek" aria-label="Digestive Health Myth Busters" hidden>
+  <div class="myths-peek-head">
+    <svg class="myths-peek-art" viewBox="0 0 52 46" aria-hidden="true" focusable="false">
+      <rect x="6" y="7" width="27" height="34" rx="5" transform="rotate(-14 20 24)" fill="var(--brand-light)" stroke="currentColor"/>
+      <g transform="rotate(7 29 23)">
+        <rect x="14" y="4" width="29" height="36" rx="5" fill="currentColor"/>
+        <path class="myths-peek-mark" d="M24.5 15c.7-4.8 10-5.2 10 .8 0 3-4.8 3.3-4.8 7m0 4.5v.5" fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M18 9h3m15 26h3" stroke="white" stroke-linecap="round"/>
+      </g>
+      <path d="m45 2 .9 2.8L49 6l-3.1 1.1L45 10l-1-2.9L41 6l3-1.2Z" fill="var(--accent)"/>
+    </svg>
+    <strong>Myth or fact?</strong>
+    <button class="myths-peek-close" type="button" aria-label="Dismiss Myth Busters invitation">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8"/></svg>
+    </button>
+  </div>
+  <p class="myths-peek-question">Does spicy food cause stomach ulcers?</p>
+  <a class="myths-peek-link" href="myth-busters.html" data-ga-event="myth_busters_card_click" data-ga-label="Floating invitation">
+    <span class="myths-peek-title"><span class="myths-peek-verb">Explore </span>Myth Busters</span>
+    <span class="myths-peek-action">Flip a card</span>
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="var(--brand-light)"/><path d="M7.5 12h9m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+</aside>
+```
+
+**Myth Busters page content.** Put this between the practice's shared header and
+its existing booking/consent/footer components. The widget supplies the page's
+main heading; do not add a duplicate hero or rearrange the deck. Keep only one
+`#chatbot-mount` on this page, in the tools row shown here. Update the no-JavaScript
+fallback to an appropriate approved source when changing specialties.
+
+```html
+<main id="main-content" class="myths-page">
+  <div class="container">
+    <div class="myths-tools">
+      <a class="myths-back" href="index.html" data-ga-event="nav_link_click" data-ga-label="Back to profile"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i> Back to profile</a>
+      <div id="chatbot-mount"></div>
+    </div>
+    <digidr-gastroenterology-myths storage-key="[practice-slug]" data-clarity-mask="true"></digidr-gastroenterology-myths>
+    <noscript>Enable JavaScript to explore the illustrated myths. You can also read the <a href="https://www.niddk.nih.gov/health-information/digestive-diseases" target="_blank" rel="noopener noreferrer">NIDDK digestive diseases guide</a>.</noscript>
+  </div>
+</main>
+```
+
+For the `-param` version, keep the same markup and use these substitutions:
+
+| Static example | Template |
+|---|---|
+| `href="myth-busters.html"` | `href="/{{slug}}/myth-busters"` in header, footer and invitation |
+| `href="index.html"` | `href="/{{slug}}"` for Back to profile |
+| `href="index.html#services"` (and other home anchors) | `href="/{{slug}}#services"` with the existing anchor ID |
+| `storage-key="[practice-slug]"` | `storage-key="{{slug}}"` |
+| `./styles/gastro-myths.css` | `{{path}}/styles/gastro-myths.css` |
+| `./script/myths-invitation.js` | `{{path}}/script/myths-invitation.js` |
+| `./script/digidr-gastroenterology-myths.js` | `{{path}}/script/digidr-gastroenterology-myths.js` |
+
+Also substitute the practice identity, page metadata, shared header/footer fields
+and booking configuration using the existing parameterization contract. Test the
+rendered routes and asset URLs, not raw Mustache HTML.
+
+**Integration stylesheet: `styles/gastro-myths.css`.** Copy the whole block so the
+bottom attachment, mobile card, overlay suppression and chatbot separation stay
+together. The `.myths-invite*` rules support the reference's optional in-page card;
+that card is not required and is not a substitute for `.myths-peek`.
+
+```css
+/* Public integration styles for the invitations and deck page. */
+.myths-invite { padding: 20px 0; }
+.myths-invite-panel {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(16px, 3vw, 44px);
+  padding: clamp(20px, 3vw, 42px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl, 28px);
+  background: linear-gradient(110deg, var(--brand-light), var(--surface) 72%);
+}
+.myths-invite img {
+  width: clamp(96px, 13vw, 164px); height: auto; object-fit: contain;
+}
+.myths-invite h2 { font-size: var(--section-title-size); line-height: 1.15; margin-bottom: 6px; }
+.myths-invite p { margin: 0; color: var(--muted); }
+.myths-invite a {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+  padding: 9px 21px; border-radius: 999px; background: var(--accent); color: white;
+  font-weight: 700; text-decoration: none;
+}
+.myths-invite a:hover, .myths-invite a:focus-visible { background: var(--accent-dark); color: white; }
+
+.myths-peek {
+  --peek-inset: clamp(12px, 1.5vw, 22px);
+  --peek-bottom-padding: calc(12px + env(safe-area-inset-bottom));
+  --peek-hover-lift: 32px;
+  position: fixed;
+  z-index: 90;
+  left: max(var(--peek-inset), env(safe-area-inset-left));
+  /* Slide the padded base into view so the card stays attached throughout the lift. */
+  bottom: calc(0px - var(--peek-hover-lift));
+  box-sizing: border-box;
+  width: min(272px, calc(100% - 88px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+  padding: 20px 15px calc(var(--peek-bottom-padding) + var(--peek-hover-lift));
+  border: 1px solid var(--border);
+  border-bottom: 0;
+  border-radius: 18px 18px 0 0;
+  background: var(--brand);
+  box-shadow: 0 0 8px 1px color-mix(in srgb, var(--brand) 28%, transparent),
+              0 0 24px 4px color-mix(in srgb, var(--brand) 20%, transparent);
+  color: white;
+}
+.myths-peek[hidden] { display: none; }
+.myths-peek-head { display: flex; align-items: center; gap: 8px; }
+.myths-peek-art { display: block; width: 48px; height: 42px; flex: none; color: var(--brand-light); }
+.myths-peek-art > rect { fill: var(--accent); }
+.myths-peek-art > path { fill: var(--brand-light); }
+.myths-peek-art g path { stroke: var(--brand-dark); }
+.myths-peek-mark { transform-origin: 50% 55%; transform-box: fill-box; }
+.myths-peek-head strong { color: var(--brand-light); font: 800 1rem/1.2 var(--font-heading, system-ui); }
+.myths-peek-close {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  margin: -6px -10px 0 auto;
+  padding: 0;
+  align-self: flex-start;
+  flex: 0 0 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--brand-light);
+  cursor: pointer;
+}
+.myths-peek-close svg { width: 16px; height: 16px; }
+.myths-peek .myths-peek-question {
+  margin: 9px 0 14px;
+  color: white;
+  font: 800 1.22rem/1.25 var(--font-heading, system-ui);
+  text-wrap: pretty;
+}
+.myths-peek .myths-peek-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 50px;
+  border-top: 1px solid color-mix(in srgb, white 35%, transparent);
+  color: white;
+  font: 750 1rem/1.3 var(--font-heading, system-ui);
+  text-decoration: none;
+}
+.myths-peek-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.myths-peek-link svg { color: var(--brand-dark); width: 24px; height: 24px; flex: none; }
+.myths-peek-link span { color: inherit; }
+.myths-peek-action { display: none; }
+.myths-peek-close:hover { color: var(--brand-dark); background: var(--brand-light); }
+.myths-peek .myths-peek-link:hover { color: var(--brand-light); }
+.myths-peek :is(a, button):focus-visible { outline: 2px solid white; outline-offset: 1px; }
+body:has(.chatbot-fab-wrap.is-open, .booking-modal.is-open, .gallery-lightbox.is-open, #consentModal.is-open, #customPopup, #mainNav.open) .myths-peek { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .myths-peek { animation: myths-peek-arrive .55s cubic-bezier(.22,.82,.25,1) both; }
+  .myths-peek-mark { animation: myths-peek-beat 1.3s .55s 2; }
+}
+.myths-peek:has(:focus-visible) { bottom: 0; }
+@media (hover: hover) and (pointer: fine) {
+  .myths-peek:hover { bottom: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .myths-peek { transition: bottom .18s ease-out; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .myths-peek-art { overflow: visible; }
+  .myths-peek-art > rect {
+    transform-origin: 20px 24px;
+    transform: rotate(-14deg);
+    transition: transform .24s ease-out;
+  }
+  .myths-peek-art > g {
+    transform-origin: 29px 23px;
+    transform: rotate(7deg);
+    transition: transform .28s ease-out;
+  }
+  .myths-peek-link svg { transition: transform .2s ease-out; }
+  .myths-peek:is(:hover, :focus-within) .myths-peek-art > rect {
+    transform: translate(-3px, 1px) rotate(-31deg);
+  }
+  .myths-peek:is(:hover, :focus-within) .myths-peek-art > g {
+    transform: translate(2px, -1px) rotate(18deg);
+  }
+  .myths-peek-link:is(:hover, :focus-visible) svg { transform: translateX(3px); }
+}
+@media (max-width: 640px) and (prefers-reduced-motion: no-preference),
+       (min-width: 1101px) and (prefers-reduced-motion: no-preference) {
+  .myths-peek-art {
+    transform-origin: 50% 80%;
+    animation: myths-peek-tilt 1.6s ease-in-out .55s infinite alternate;
+  }
+  .myths-peek-mark { animation-iteration-count: infinite; }
+}
+@keyframes myths-peek-tilt {
+  from { transform: none; }
+  to { transform: translateY(-2px) rotate(-6deg); }
+}
+@keyframes myths-peek-arrive {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+@keyframes myths-peek-beat {
+  0%, 40%, 100% { transform: scale(1); }
+  12% { transform: scale(1.18); }
+  25% { transform: scale(1.03); }
+  32% { transform: scale(1.1); }
+}
+.myths-page { padding: 16px 0 clamp(30px, 4vw, 60px); }
+.myths-back {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+  margin-bottom: 12px; color: var(--brand); font-weight: 700; text-decoration: none;
+}
+.myths-back:hover { color: var(--brand-dark); text-decoration: underline; }
+.myths-page digidr-gastroenterology-myths { display: block; min-width: 0; }
+@media (max-width: 640px) {
+  .myths-peek {
+    --peek-bottom-padding: env(safe-area-inset-bottom);
+    --peek-hover-lift: 16px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px;
+    align-items: center;
+    width: min(224px, calc(100% - 88px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+    padding: 0 0 calc(var(--peek-bottom-padding) + var(--peek-hover-lift));
+    border-color: var(--brand);
+    border-radius: 16px 16px 0 0;
+  }
+  .myths-peek-head { display: contents; }
+  .myths-peek-head strong, .myths-peek-question, .myths-peek-verb { display: none; }
+  .myths-peek-art {
+    grid-area: 1 / 1;
+    width: 40px;
+    height: 38px;
+    margin-left: 9px;
+    color: var(--brand-light);
+    pointer-events: none;
+  }
+  .myths-peek-close {
+    grid-area: 1 / 2;
+    align-self: center;
+    width: 44px;
+    margin: 0;
+    color: var(--brand-light);
+  }
+  .myths-peek-close:hover { color: white; background: color-mix(in srgb, white 12%, transparent); }
+  .myths-peek .myths-peek-link {
+    grid-area: 1 / 1;
+    display: grid;
+    grid-template-columns: auto 16px;
+    place-content: center start;
+    gap: 2px 3px;
+    min-height: 74px;
+    padding: 7px 0 7px 56px;
+    border: 0;
+    color: white;
+  }
+  .myths-peek-title { grid-column: 1 / -1; font: 800 1.1rem/1.2 var(--font-heading, system-ui); }
+  .myths-peek-link .myths-peek-action {
+    display: block;
+    color: var(--brand-light);
+    font: 600 .9rem/1.3 var(--font-body, system-ui);
+  }
+  .myths-peek-link svg { width: 16px; height: 16px; color: var(--brand-light); }
+  .myths-peek-link svg circle { display: none; }
+  .myths-peek .myths-peek-link:hover { color: white; }
+  .myths-peek :is(a, button):focus-visible { outline-color: white; outline-offset: -3px; }
+  .myths-invite-panel { grid-template-columns: auto minmax(0, 1fr); gap: 12px 16px; }
+  .myths-invite img { width: clamp(62px, 16vw, 90px); }
+  .myths-invite a { grid-column: 2; justify-self: start; }
+  .myths-page { padding-top: 4px; }
+  .myths-back { margin-bottom: 5px; }
+}
+@media (max-width: 1100px) {
+  .myths-tools {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    min-height: 58px;
+    margin-bottom: 8px;
+  }
+  .myths-tools .myths-back { margin: 0; }
+  .myths-tools .chatbot-fab-wrap:not(.is-open) { position: relative; inset: auto; z-index: auto; }
+  .myths-tools .chatbot-fab-wrap:not(.is-open) .chatbot-fab { position: relative; inset: auto; }
+}
+/* Give the expanded chat label a separate tap area beside the mobile invitation. */
+@media (max-width: 400px) {
+  body:has(.myths-peek:not([hidden])) .chatbot-fab-wrap:not(.is-open):has(.chatbot-fab:not(.is-collapsed)) {
+    bottom: calc(100px + env(safe-area-inset-bottom));
+  }
+}
+```
+
+**Home invitation behaviour: `script/myths-invitation.js`.** Keep `.hero-section`,
+`.site-header`, `.myths-peek` and `.myths-peek-close` in the destination markup.
+This code deliberately dismisses the invitation for the current page view, with
+no new storage key or cross-page dismissal preference.
+
+```js
+(() => {
+  const card = document.querySelector('.myths-peek');
+  const hero = document.querySelector('.hero-section');
+  if (!card || !hero) return;
+
+  const header = document.querySelector('.site-header');
+  let heroObserver;
+  function observeHero() {
+    heroObserver?.disconnect();
+    const headerHeight = header?.offsetHeight || 0;
+    heroObserver = new IntersectionObserver(([entry]) => {
+      card.hidden = entry.isIntersecting || entry.boundingClientRect.bottom > headerHeight;
+    }, { rootMargin: `-${headerHeight}px 0px 0px` });
+    heroObserver.observe(hero);
+  }
+
+  observeHero();
+  const headerObserver = new ResizeObserver(observeHero);
+  if (header) headerObserver.observe(header);
+
+  card.querySelector('.myths-peek-close').addEventListener('click', () => {
+    headerObserver.disconnect();
+    heroObserver.disconnect();
+    card.hidden = true;
+  });
+})();
+```
+
+**Deck colour integration.** This is the `:host` rule from the reference's bundled
+shadow-root stylesheet. It shows how site tokens reach the deck; it is already
+inside the bundle and is not an additional rule to paste into `style.css`.
+Preserve the remaining widget stylesheet and its layout. The four `--myth-*`
+properties are internal colour mixes derived from the practice's existing tokens.
+
+```css
+:host{
+  display:block;container-type:inline-size;container-name:myth-widget;
+  --myth-wash:color-mix(in srgb, var(--brand-light) 44%, var(--surface));
+  --myth-highlight:color-mix(in srgb, var(--accent) 32%, var(--surface));
+  --myth-accent-wash:color-mix(in srgb, var(--accent) 7%, var(--surface));
+  --myth-accent-border:color-mix(in srgb, var(--accent) 40%, var(--surface));
+  background:var(--bg);color:var(--text);color-scheme:light;font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif
+}
+```
+
+Follow [verification.md section V](verification.md#v-myth-busters-page-and-bottom-attached-home-invitation)
+for the matching reference excerpts, bottom-edge check and browser acceptance cases.

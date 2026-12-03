@@ -1,0 +1,237 @@
+/* Public integration styles for the invitations and deck page. */
+.myths-invite { padding: 20px 0; }
+.myths-invite-panel {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(16px, 3vw, 44px);
+  padding: clamp(20px, 3vw, 42px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl, 28px);
+  background: linear-gradient(110deg, var(--brand-light), var(--surface) 72%);
+}
+.myths-invite img {
+  width: clamp(96px, 13vw, 164px); height: auto; object-fit: contain;
+}
+.myths-invite h2 { font-size: var(--section-title-size); line-height: 1.15; margin-bottom: 6px; }
+.myths-invite p { margin: 0; color: var(--muted); }
+.myths-invite a {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+  padding: 9px 21px; border-radius: 999px; background: var(--accent); color: white;
+  font-weight: 700; text-decoration: none;
+}
+.myths-invite a:hover, .myths-invite a:focus-visible { background: var(--accent-dark); color: white; }
+
+.myths-peek {
+  --peek-inset: clamp(12px, 1.5vw, 22px);
+  --peek-bottom-padding: calc(12px + env(safe-area-inset-bottom));
+  --peek-hover-lift: 32px;
+  position: fixed;
+  z-index: 90;
+  left: max(var(--peek-inset), env(safe-area-inset-left));
+  /* Slide the padded base into view so the card stays attached throughout the lift. */
+  bottom: calc(0px - var(--peek-hover-lift));
+  box-sizing: border-box;
+  width: min(272px, calc(100% - 88px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+  padding: 20px 15px calc(var(--peek-bottom-padding) + var(--peek-hover-lift));
+  border: 1px solid var(--border);
+  border-bottom: 0;
+  border-radius: 18px 18px 0 0;
+  background: var(--brand);
+  box-shadow: 0 0 8px 1px color-mix(in srgb, var(--brand) 28%, transparent),
+              0 0 24px 4px color-mix(in srgb, var(--brand) 20%, transparent);
+  color: white;
+}
+.myths-peek[hidden] { display: none; }
+.myths-peek-head { display: flex; align-items: center; gap: 8px; }
+.myths-peek-art { display: block; width: 48px; height: 42px; flex: none; color: var(--brand-light); }
+.myths-peek-art > rect { fill: var(--accent); }
+.myths-peek-art > path { fill: var(--brand-light); }
+.myths-peek-art g path { stroke: var(--brand-dark); }
+.myths-peek-mark { transform-origin: 50% 55%; transform-box: fill-box; }
+.myths-peek-head strong { color: var(--brand-light); font: 800 1rem/1.2 var(--font-heading, system-ui); }
+.myths-peek-close {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  margin: -6px -10px 0 auto;
+  padding: 0;
+  align-self: flex-start;
+  flex: 0 0 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--brand-light);
+  cursor: pointer;
+}
+.myths-peek-close svg { width: 16px; height: 16px; }
+.myths-peek .myths-peek-question {
+  margin: 9px 0 14px;
+  color: white;
+  font: 800 1.22rem/1.25 var(--font-heading, system-ui);
+  text-wrap: pretty;
+}
+.myths-peek .myths-peek-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 50px;
+  border-top: 1px solid color-mix(in srgb, white 35%, transparent);
+  color: white;
+  font: 750 1rem/1.3 var(--font-heading, system-ui);
+  text-decoration: none;
+}
+.myths-peek-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.myths-peek-link svg { color: var(--brand-dark); width: 24px; height: 24px; flex: none; }
+.myths-peek-link span { color: inherit; }
+.myths-peek-action { display: none; }
+.myths-peek-close:hover { color: var(--brand-dark); background: var(--brand-light); }
+.myths-peek .myths-peek-link:hover { color: var(--brand-light); }
+.myths-peek :is(a, button):focus-visible { outline: 2px solid white; outline-offset: 1px; }
+body:has(.chatbot-fab-wrap.is-open, .booking-modal.is-open, .gallery-lightbox.is-open, #consentModal.is-open, #customPopup, #mainNav.open) .myths-peek { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .myths-peek { animation: myths-peek-arrive .55s cubic-bezier(.22,.82,.25,1) both; }
+  .myths-peek-mark { animation: myths-peek-beat 1.3s .55s 2; }
+}
+.myths-peek:has(:focus-visible) { bottom: 0; }
+@media (hover: hover) and (pointer: fine) {
+  .myths-peek:hover { bottom: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .myths-peek { transition: bottom .18s ease-out; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .myths-peek-art { overflow: visible; }
+  .myths-peek-art > rect {
+    transform-origin: 20px 24px;
+    transform: rotate(-14deg);
+    transition: transform .24s ease-out;
+  }
+  .myths-peek-art > g {
+    transform-origin: 29px 23px;
+    transform: rotate(7deg);
+    transition: transform .28s ease-out;
+  }
+  .myths-peek-link svg { transition: transform .2s ease-out; }
+  .myths-peek:is(:hover, :focus-within) .myths-peek-art > rect {
+    transform: translate(-3px, 1px) rotate(-31deg);
+  }
+  .myths-peek:is(:hover, :focus-within) .myths-peek-art > g {
+    transform: translate(2px, -1px) rotate(18deg);
+  }
+  .myths-peek-link:is(:hover, :focus-visible) svg { transform: translateX(3px); }
+}
+@media (max-width: 640px) and (prefers-reduced-motion: no-preference),
+       (min-width: 1101px) and (prefers-reduced-motion: no-preference) {
+  .myths-peek-art {
+    transform-origin: 50% 80%;
+    animation: myths-peek-tilt 1.6s ease-in-out .55s infinite alternate;
+  }
+  .myths-peek-mark { animation-iteration-count: infinite; }
+}
+@keyframes myths-peek-tilt {
+  from { transform: none; }
+  to { transform: translateY(-2px) rotate(-6deg); }
+}
+@keyframes myths-peek-arrive {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+@keyframes myths-peek-beat {
+  0%, 40%, 100% { transform: scale(1); }
+  12% { transform: scale(1.18); }
+  25% { transform: scale(1.03); }
+  32% { transform: scale(1.1); }
+}
+.myths-page { padding: 16px 0 clamp(30px, 4vw, 60px); }
+.myths-back {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+  margin-bottom: 12px; color: var(--brand); font-weight: 700; text-decoration: none;
+}
+.myths-back:hover { color: var(--brand-dark); text-decoration: underline; }
+.myths-page digidr-gynaecology-myths { display: block; min-width: 0; }
+@media (max-width: 640px) {
+  .myths-peek {
+    --peek-bottom-padding: env(safe-area-inset-bottom);
+    --peek-hover-lift: 16px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px;
+    align-items: center;
+    width: min(224px, calc(100% - 88px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+    padding: 0 0 calc(var(--peek-bottom-padding) + var(--peek-hover-lift));
+    border-color: var(--brand);
+    border-radius: 16px 16px 0 0;
+  }
+  .myths-peek-head { display: contents; }
+  .myths-peek-head strong, .myths-peek-question, .myths-peek-verb { display: none; }
+  .myths-peek-art {
+    grid-area: 1 / 1;
+    width: 40px;
+    height: 38px;
+    margin-left: 9px;
+    color: var(--brand-light);
+    pointer-events: none;
+  }
+  .myths-peek-close {
+    grid-area: 1 / 2;
+    align-self: center;
+    width: 44px;
+    margin: 0;
+    color: var(--brand-light);
+  }
+  .myths-peek-close:hover { color: white; background: color-mix(in srgb, white 12%, transparent); }
+  .myths-peek .myths-peek-link {
+    grid-area: 1 / 1;
+    display: grid;
+    grid-template-columns: auto 16px;
+    place-content: center start;
+    gap: 2px 3px;
+    min-height: 74px;
+    padding: 7px 0 7px 56px;
+    border: 0;
+    color: white;
+  }
+  .myths-peek-title { grid-column: 1 / -1; font: 800 1.1rem/1.2 var(--font-heading, system-ui); }
+  .myths-peek-link .myths-peek-action {
+    display: block;
+    color: var(--brand-light);
+    font: 600 .9rem/1.3 var(--font-body, system-ui);
+  }
+  .myths-peek-link svg { width: 16px; height: 16px; color: var(--brand-light); }
+  .myths-peek-link svg circle { display: none; }
+  .myths-peek .myths-peek-link:hover { color: white; }
+  .myths-peek :is(a, button):focus-visible { outline-color: white; outline-offset: -3px; }
+  .myths-invite-panel { grid-template-columns: auto minmax(0, 1fr); gap: 12px 16px; }
+  .myths-invite img { width: clamp(62px, 16vw, 90px); }
+  .myths-invite a { grid-column: 2; justify-self: start; }
+  .myths-page { padding-top: 4px; }
+  .myths-back { margin-bottom: 5px; }
+}
+@media (max-width: 1100px) {
+  .myths-tools {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    min-height: 58px;
+    margin-bottom: 8px;
+  }
+  .myths-tools .myths-back { margin: 0; }
+  .myths-tools .chatbot-fab-wrap:not(.is-open) { position: relative; inset: auto; z-index: auto; }
+  .myths-tools .chatbot-fab-wrap:not(.is-open) .chatbot-fab { position: relative; inset: auto; }
+}
+/* Give the expanded chat label a separate tap area beside the mobile invitation. */
+@media (max-width: 400px) {
+  body:has(.myths-peek:not([hidden])) .chatbot-fab-wrap:not(.is-open):has(.chatbot-fab:not(.is-collapsed)) {
+    bottom: calc(100px + env(safe-area-inset-bottom));
+  }
+}

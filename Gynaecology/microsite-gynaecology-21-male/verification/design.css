@@ -1,0 +1,141 @@
+/* Gynaecology 21: a warm editorial composition with a fully oval portrait. */
+.gyn-21 { background:var(--bg); }
+.gyn-21 .container { width:min(1220px,calc(100% - 80px)); }
+.gyn-21 h1,.gyn-21 h2 { font-family:var(--font-heading); font-weight:600; letter-spacing:-.025em; }
+.gyn-21 .site-header { border-bottom:1px solid var(--border); background:var(--bg); }
+.gyn-21 .brand-name { font-family:var(--font-body); }
+.gyn-21 .navbar { min-height:82px; }
+.gyn-21 .brand { min-width:0; }
+.gyn-21 .nav-links { margin-left:auto; }
+.gyn-21 .hero-section { background:var(--bg); padding:24px 0 38px; border-bottom:1px solid var(--border); overflow:hidden; }
+.gyn-21 .hero-backdrop { position:absolute; inset:0; z-index:-1; opacity:.36; pointer-events:none; }
+.gyn-21 .hero-backdrop img { display:block; width:100%; height:100%; object-fit:cover; object-position:right center; transform:scaleX(-1); }
+.gyn-21 .hero-backdrop::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(252,249,245,.36),rgba(252,249,245,.42) 55%,rgba(252,249,245,.68)); }
+.gyn-21 .profile-composition { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,.85fr); gap:18px 44px; align-items:center; }
+.gyn-21 .identity-masthead { grid-column:1/-1; text-align:center; padding-bottom:12px; }
+.gyn-21 .hero-role { display:block; margin:0 0 9px; color:var(--brand); font:500 calc(clamp(30px,2.5vw,40px)*var(--type-scale))/1.2 var(--font-heading); }
+.gyn-21 .hero-section h1 { font-size:calc(clamp(44px,32px + 3vw,72px)*var(--type-scale)); margin:0; color:var(--brand-dark); }
+.gyn-21 .profile-detail { border-top:1px solid var(--brand); padding:25px 0; }
+.gyn-21 .profile-lines { display:grid; gap:16px; }
+.gyn-21 .profile-lines p { display:flex; align-items:flex-start; gap:10px; margin:0; color:var(--text); }
+.gyn-21 .profile-lines i { color:var(--brand); margin-top:5px; flex:none; width:22px; }
+.gyn-21 .hero-actions { margin-top:27px; }
+.gyn-21 .portrait-composition { position:relative; isolation:isolate; padding:18px; }
+.gyn-21 .hero-scenery { position:absolute; inset:-15% -20%; width:140%; height:130%; object-fit:contain; max-width:none; opacity:.65; z-index:-1; pointer-events:none; }
+.gyn-21 .doctor-plate { position:relative; width:100%; max-width:370px; aspect-ratio: .80; margin:auto; border-radius:50%; overflow:hidden; border:8px solid var(--surface); outline:1px solid var(--border); background:var(--bg-2); }
+.gyn-21 .doctor-plate img { width:100%; height:100%; display:block; object-fit:cover; object-position:center 20%; }
+.gyn-21 .profile-resources { min-width:0; padding:0; background:transparent; }
+.gyn-21 .hero-stats { display:grid; grid-template-columns:1fr; gap:0; margin:0; }
+.gyn-21 .hero-stat-box { display:grid; grid-template-columns:1fr; justify-items:start; padding:16px 0; gap:5px; border:0; border-bottom:1px solid var(--border); background:transparent; border-radius:0; box-shadow:none; }
+.gyn-21 .hero-stat-box>i { display:none; }
+.gyn-21 .hero-stat-box>strong { font-family:var(--font-heading); font-size:var(--stat-number-size); color:var(--brand); line-height:1.1; }
+.gyn-21 .hero-stat-box>span { font-size:calc(18px*var(--type-scale)); color:var(--muted); }
+.gyn-21 .consultation-modes { display:grid; gap:8px; justify-content:start; }
+.gyn-21 .consultation-modes strong { font-size:calc(clamp(22px,2vw,26px)*var(--type-scale)); color:var(--brand); }
+.gyn-21 .profile-resources .social-links { display:grid; grid-template-columns:repeat(4,44px); gap:7px; margin-top:20px; }
+.gyn-21 .social { background:var(--surface); border:1px solid var(--border); border-radius:50%; color:var(--brand); width:44px; height:44px; }
+.gyn-21 .cta-btn { background:var(--accent); color:#fff; box-shadow:none; border:1px solid transparent; }
+.gyn-21 .cta-btn:hover { background:var(--accent-dark); }
+.gyn-21 .section-kicker { color:var(--brand); letter-spacing:.02em; }
+.gyn-21 .about-section { background:var(--surface); padding:54px 0; }
+.gyn-21 .about-layout { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr); gap:64px; align-items:center; }
+.gyn-21 .about-content { grid-column:1; grid-row:1; }
+.gyn-21 .practice-plate { grid-column:2; grid-row:1; margin:0; padding:0; }
+.gyn-21 .practice-plate img { display:block; width:100%; aspect-ratio:.94; object-fit:cover; object-position:70% center; border-radius:3px; }
+.gyn-21 .about-intro { margin-bottom:19px; }
+.gyn-21 .about-title { margin:10px 0; }
+.gyn-21 .about-lede { font-size:var(--about-intro-size); color:var(--brand); }
+.gyn-21 .services-section { background:var(--bg-2); padding:48px 0; }
+.gyn-21 .section-heading { display:flex; align-items:end; justify-content:space-between; gap:30px; margin-bottom:28px; }
+.gyn-21 .section-heading>p { max-width:420px; }
+.gyn-21 .services-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 48px; counter-reset:service; }
+.gyn-21 .services-grid .service-card { grid-column:auto; display:grid; grid-template-columns:40px 1fr; gap:8px 15px; padding:24px 0; border:0; border-top:1px solid var(--border); background:transparent; border-radius:0; box-shadow:none; align-content:start; text-align:left; }
+.gyn-21 .service-card .service-icon { grid-column:1; grid-row:1/3; width:40px; height:40px; border-radius:50%; background:var(--brand-light); color:var(--brand); }
+.gyn-21 .service-card h3,.gyn-21 .service-card p { margin:0; grid-column:2; }
+.gyn-21 .service-card:last-child:nth-child(odd) { grid-column:1/-1; max-width:calc(50% - 24px); width:100%; justify-self:center; }
+.gyn-21 .examination-section { background:var(--brand); padding:44px 0; color:#fff; }
+.gyn-21 .examination-layout { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:30px 55px; align-items:start; }
+.gyn-21 .examination-heading { grid-column:1; grid-row:1; }
+.gyn-21 .examination-heading :is(h2,p,span),.gyn-21 .examination-note :is(h3,p,i) { color:#fff; }
+.gyn-21 .examination-photo { grid-column:1; grid-row:2; margin:0; }
+.gyn-21 .examination-photo img { display:block; width:100%; aspect-ratio:2.1; object-fit:cover; border-radius:2px; }
+.gyn-21 .examination-notes { grid-column:2; grid-row:1/3; }
+.gyn-21 .examination-note { padding:21px 0; border-color:#a9948a; }
+.gyn-21 .contact-section { padding:45px 0; }
+.gyn-21 .contact-card { display:grid; grid-template-columns:1.15fr .85fr; background:var(--surface); border:1px solid var(--border); border-radius:0; padding:28px; gap:32px; }
+.gyn-21 .contact-item { display:flex; align-items:start; }
+.gyn-21 .gallery-section { padding:38px 0; background:var(--surface); }
+.gyn-21 .gallery-grid { gap:20px; }
+.gyn-21 .gallery-item { border-radius:2px; }
+.gyn-21 .faq-section { padding:45px 0; background:var(--bg-2); }
+.gyn-21 .faq-layout { display:grid; grid-template-columns:minmax(0,.65fr) minmax(0,1.35fr); gap:60px; }
+.gyn-21 .faq-item { border:0; border-bottom:1px solid var(--border); border-radius:0; background:transparent; box-shadow:none; }
+.gyn-21 .faq-question { padding:19px 0; }
+.gyn-21 .site-footer { background:var(--brand-dark); }
+.gyn-21 .footer-inner { padding:34px 0; width:min(1220px,calc(100% - 80px)); margin:auto; }
+.gyn-21 .booking-modal-dialog,.gyn-21 .consent-modal-content { font-family:var(--font-body); }
+.gyn-21 .myths-page { background:var(--bg); }
+@media(max-width:1200px){.gyn-21 .nav-links{margin-left:0}.gyn-21 .profile-composition{column-gap:24px}.gyn-21 .container{width:calc(100% - 48px)}}
+@media(max-width:1000px){.gyn-21 .profile-composition{grid-template-columns:1fr 1.1fr}.gyn-21 .identity-masthead{text-align:left}.gyn-21 .portrait-composition{grid-column:2;grid-row:2/4}.gyn-21 .profile-resources{grid-column:1}.gyn-21 .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.gyn-21 .consultation-stat{grid-column:1/-1}.gyn-21 .hero-stat-box{padding:10px 0}.gyn-21 .profile-detail{padding-bottom:0}.gyn-21 .about-layout{gap:30px}}
+@media(max-width:640px){
+ .gyn-21 .hero-backdrop{bottom:auto;height:680px;max-height:100%;mask-image:linear-gradient(#000 70%,transparent)}.gyn-21 .hero-backdrop img{object-position:88% center}
+ .gyn-21 .container{width:calc(100% - 36px)}.gyn-21 .navbar{min-height:66px}.gyn-21 .hero-section{padding-top:18px}
+ .gyn-21 .profile-composition{display:flex;flex-direction:column;align-items:stretch;gap:20px}.gyn-21 .identity-masthead{text-align:center;padding:0}.gyn-21 .portrait-composition{order:1;width:min(310px,90%);align-self:center;padding:8px}.gyn-21 .profile-detail{order:2;padding:20px 0 0}.gyn-21 .profile-resources{order:3}.gyn-21 .doctor-plate{max-width:280px;aspect-ratio:.84}.gyn-21 .profile-lines{gap:12px}.gyn-21 .hero-actions{margin:20px 0}.gyn-21 .hero-actions .cta-btn{width:100%}
+ .gyn-21 .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}.gyn-21 .hero-stat-box:last-child{display:grid;grid-column:1/-1}.gyn-21 .profile-resources .social-links{display:grid;grid-template-columns:repeat(4,44px);gap:7px;justify-content:center;width:fit-content;margin:20px auto 0}
+ .gyn-21 .about-layout,.gyn-21 .examination-layout,.gyn-21 .faq-layout,.gyn-21 .contact-card{display:flex;flex-direction:column;gap:24px}.gyn-21 .about-content,.gyn-21 .practice-plate{width:100%}.gyn-21 .practice-plate img{aspect-ratio:1.6}.gyn-21 .section-heading{display:block}.gyn-21 .section-heading>p{margin-top:12px}
+ .gyn-21 .services-grid{grid-template-columns:1fr}.gyn-21 .services-grid .service-card,.gyn-21 .service-card:last-child:nth-child(odd){grid-column:auto;max-width:none}.gyn-21 .examination-photo{width:100%}.gyn-21 .examination-notes{width:100%}.gyn-21 .contact-card{padding:22px 18px}.gyn-21 .faq-layout{gap:15px}
+ .gyn-21 :is(.about-section,.services-section,.examination-section,.contact-section,.gallery-section,.faq-section){padding:32px 0}
+}
+
+/* Rounded card surfaces. Portrait silhouettes remain independent. */
+.gyn-21 .services-grid { row-gap:16px; }
+.gyn-21 .services-grid .service-card { border:1px solid var(--border); border-radius:20px; background:var(--surface); padding:22px 18px; }
+.gyn-21 .contact-card, .gyn-21 .gallery-item, .gyn-21 .practice-plate img, .gyn-21 .examination-photo img { border-radius:20px; }
+
+/* Sculptural refresh: depth and surfaces replace separator lines. */
+:root{--font-heading:'Plus Jakarta Sans',sans-serif}
+.gyn-21 :is(h1,h2,h3){font-family:var(--font-heading);font-weight:700;letter-spacing:-.045em}
+.gyn-21 .hero-section{padding:54px 0 48px;border:0;background:#fcf7f2}
+.gyn-21 .hero-backdrop{opacity:.28}
+.gyn-21 .profile-composition{grid-template-columns:1.1fr 1fr;gap:24px 60px}
+.gyn-21 .identity-masthead{grid-column:1;grid-row:1;text-align:left;align-self:end;padding:0}
+.gyn-21 .profile-detail{grid-column:1;grid-row:2;border:0;padding:0;align-self:start}
+.gyn-21 .hero-role{padding:0;margin-bottom:20px;background:none;border:0}
+.gyn-21 .hero-section h1{line-height:1.12}
+.gyn-21 .portrait-composition{grid-column:2;grid-row:1/3;padding:35px;min-width:0;perspective:1000px}
+.gyn-21 .hero-scenery{display:none}
+.gyn-21 .doctor-plate{max-width:350px;border:0;outline:0;border-radius:46% 54% 48% 52%;box-shadow:18px 28px 65px #63372530;transform:rotate(3deg)}
+.gyn-21 .doctor-plate img{transform:rotate(-3deg) scale(1.08)}
+.hero-sculpture{position:absolute;inset:0;pointer-events:none;z-index:-1}
+.hero-sculpture span{position:absolute;display:block}
+.gyn-21 .sculpture-orbit{width:128%;height:105%;left:-14%;top:-3%;border-radius:50%;background:radial-gradient(ellipse,transparent 49%,#e8b5a0 50%,#fff7ed 55%,#ad7464 63%,transparent 64%);transform:rotate(-24deg) rotateY(32deg);filter:drop-shadow(12px 20px 14px #74432d25)}
+.gyn-21 .sculpture-orb{width:115px;height:115px;right:-8%;top:0;border-radius:50%;background:radial-gradient(circle at 28% 25%,#fffdf8,#efd9be 28%,#ba806e 65%,#704b40);box-shadow:12px 20px 30px #704b4030}
+.gyn-21 .sculpture-pearl{width:70px;height:70px;left:-5%;bottom:4%;border-radius:24px;background:linear-gradient(145deg,#fff8ed,#dfb8a7 45%,#ad7464);transform:rotate(-23deg);box-shadow:12px 16px 20px #704b4030}
+.gyn-21 .profile-resources{grid-column:1/-1;grid-row:3;display:grid;grid-template-columns:1fr auto;align-items:center;gap:25px;margin-top:24px}
+.gyn-21 .hero-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.gyn-21 .hero-stat-box{border:0;border-radius:24px;padding:22px;background:#ffffffd9;box-shadow:0 12px 38px #593b3509;grid-column:auto}
+.gyn-21 .profile-resources .social-links{margin:0}
+.gyn-21 .cta-btn{box-shadow:0 10px 25px #8b402f28}
+.gyn-21 .about-layout{grid-template-columns:.85fr 1.15fr;gap:65px}
+.gyn-21 .practice-plate{grid-column:1}.gyn-21 .about-content{grid-column:2}
+.gyn-21 .services-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.gyn-21 .services-grid .service-card{display:flex;flex-direction:column;align-items:start;border:0;border-radius:28px;padding:28px;gap:16px;box-shadow:0 14px 40px #593b3508}
+.gyn-21 .services-grid .service-card:last-child:nth-child(odd){grid-column:auto;max-width:none}
+.gyn-21 .examination-note{border:0;padding:22px;background:#ffffff0d;border-radius:24px;margin-bottom:14px}
+.gyn-21 .contact-card{border:0;box-shadow:0 15px 50px #593b3510;border-radius:28px}
+.gyn-21 .faq-list{display:grid;gap:14px}.gyn-21 .faq-item{border:0;background:#fff;border-radius:22px;padding:0 22px}
+.gyn-21 :is(.site-header,.site-footer,.footer-bottom,.footer-disclaimer,.contact-item){border:0!important}
+.gyn-21 .contact-card .contact-item+.contact-item{border:0}
+.gyn-21 .section-heading::after,.gyn-21 .section-kicker::after{display:none}
+@media(max-width:1000px){.gyn-21 .profile-composition{gap:24px}.gyn-21 .profile-resources{grid-template-columns:1fr}.gyn-21 .profile-resources .social-links{justify-self:center}.gyn-21 .services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.gyn-21 .hero-section{padding:30px 0}.gyn-21 .profile-composition{display:flex;gap:28px}.gyn-21 .identity-masthead{align-self:stretch}.gyn-21 .portrait-composition{padding:28px;width:88%;order:1}.gyn-21 .profile-detail{order:2;align-self:stretch}.gyn-21 .profile-resources{order:3;display:grid;width:100%;margin:0}.gyn-21 .hero-stats{grid-template-columns:1fr 1fr;gap:12px}.gyn-21 .hero-stat-box{padding:18px}.gyn-21 .hero-stat-box:last-child{grid-column:1/-1}.gyn-21 .services-grid{grid-template-columns:1fr}.gyn-21 .sculpture-orb{width:75px;height:75px;right:-4%}.gyn-21 .sculpture-pearl{width:48px;height:48px}.gyn-21 .about-layout{gap:28px}}
+
+.gyn-21 .footer-bottom-row{border:0}
+
+
+/* Align the specialty kicker and keep its icon in a defined, balanced surface. */
+.gyn-21 .hero-role{display:inline-flex;align-items:center;gap:12px;max-width:100%;width:fit-content;margin-bottom:18px;line-height:1.35;letter-spacing:-.02em;vertical-align:top;overflow-wrap:anywhere}
+.gyn-21 .hero-role i{display:inline-flex;align-items:center;justify-content:center;flex:0 0 36px;width:36px;height:36px;border-radius:12px;background:var(--surface);color:var(--brand);font-size:calc(22px * var(--type-scale));box-shadow:0 5px 16px #63372512;line-height:1;margin:0}
+
+/* Slightly stronger body copy; explicit heading and control weights stay intact. */
+body.gyn-21{font-weight:450}

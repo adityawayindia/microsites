@@ -1,0 +1,39 @@
+/* Sculptural refresh: depth and surfaces replace separator lines. */
+:root{--font-heading:'Plus Jakarta Sans',sans-serif}
+.gyn-21 :is(h1,h2,h3){font-family:var(--font-heading);font-weight:700;letter-spacing:-.045em}
+.gyn-21 .hero-section{padding:54px 0 48px;border:0;background:#fcf7f2}
+.gyn-21 .hero-backdrop{opacity:.16}
+.gyn-21 .profile-composition{grid-template-columns:1.1fr 1fr;gap:24px 60px}
+.gyn-21 .identity-masthead{grid-column:1;grid-row:1;text-align:left;align-self:end;padding:0}
+.gyn-21 .profile-detail{grid-column:1;grid-row:2;border:0;padding:0;align-self:start}
+.gyn-21 .hero-role{padding:0;margin-bottom:20px;background:none;border:0}
+.gyn-21 .hero-section h1{line-height:1.12}
+.gyn-21 .portrait-composition{grid-column:2;grid-row:1/3;padding:35px;min-width:0;perspective:1000px}
+.gyn-21 .hero-scenery{display:none}
+.gyn-21 .doctor-plate{max-width:350px;border:0;outline:0;border-radius:46% 54% 48% 52%;box-shadow:18px 28px 65px #63372530;transform:rotate(3deg)}
+.gyn-21 .doctor-plate img{transform:rotate(-3deg) scale(1.08)}
+.hero-sculpture{position:absolute;inset:0;pointer-events:none;z-index:-1}
+.hero-sculpture span{position:absolute;display:block}
+.gyn-21 .sculpture-orbit{width:128%;height:105%;left:-14%;top:-3%;border-radius:50%;background:radial-gradient(ellipse,transparent 49%,#e8b5a0 50%,#fff7ed 55%,#ad7464 63%,transparent 64%);transform:rotate(-24deg) rotateY(32deg);filter:drop-shadow(12px 20px 14px #74432d25)}
+.gyn-21 .sculpture-orb{width:115px;height:115px;right:-8%;top:0;border-radius:50%;background:radial-gradient(circle at 28% 25%,#fffdf8,#efd9be 28%,#ba806e 65%,#704b40);box-shadow:12px 20px 30px #704b4030}
+.gyn-21 .sculpture-pearl{width:70px;height:70px;left:-5%;bottom:4%;border-radius:24px;background:linear-gradient(145deg,#fff8ed,#dfb8a7 45%,#ad7464);transform:rotate(-23deg);box-shadow:12px 16px 20px #704b4030}
+.gyn-21 .profile-resources{grid-column:1/-1;grid-row:3;display:grid;grid-template-columns:1fr auto;align-items:center;gap:25px;margin-top:24px}
+.gyn-21 .hero-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.gyn-21 .hero-stat-box{border:0;border-radius:24px;padding:22px;background:#ffffffd9;box-shadow:0 12px 38px #593b3509;grid-column:auto}
+.gyn-21 .profile-resources .social-links{margin:0}
+.gyn-21 .cta-btn{box-shadow:0 10px 25px #8b402f28}
+.gyn-21 .about-layout{grid-template-columns:.85fr 1.15fr;gap:65px}
+.gyn-21 .practice-plate{grid-column:1}.gyn-21 .about-content{grid-column:2}
+.gyn-21 .services-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.gyn-21 .services-grid .service-card{display:flex;flex-direction:column;align-items:start;border:0;border-radius:28px;padding:28px;gap:16px;box-shadow:0 14px 40px #593b3508}
+.gyn-21 .services-grid .service-card:last-child:nth-child(odd){grid-column:auto;max-width:none}
+.gyn-21 .examination-note{border:0;padding:22px;background:#ffffff0d;border-radius:24px;margin-bottom:14px}
+.gyn-21 .contact-card{border:0;box-shadow:0 15px 50px #593b3510;border-radius:28px}
+.gyn-21 .faq-list{display:grid;gap:14px}.gyn-21 .faq-item{border:0;background:#fff;border-radius:22px;padding:0 22px}
+.gyn-21 :is(.site-header,.site-footer,.footer-bottom,.footer-disclaimer,.contact-item){border:0!important}
+.gyn-21 .contact-card .contact-item+.contact-item{border:0}
+.gyn-21 .section-heading::after,.gyn-21 .section-kicker::after{display:none}
+@media(max-width:1000px){.gyn-21 .profile-composition{gap:24px}.gyn-21 .profile-resources{grid-template-columns:1fr}.gyn-21 .profile-resources .social-links{justify-self:center}.gyn-21 .services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.gyn-21 .hero-section{padding:30px 0}.gyn-21 .profile-composition{display:flex;gap:28px}.gyn-21 .identity-masthead{align-self:stretch}.gyn-21 .portrait-composition{padding:28px;width:88%;order:1}.gyn-21 .profile-detail{order:2;align-self:stretch}.gyn-21 .profile-resources{order:3;display:grid;width:100%;margin:0}.gyn-21 .hero-stats{grid-template-columns:1fr 1fr;gap:12px}.gyn-21 .hero-stat-box{padding:18px}.gyn-21 .hero-stat-box:last-child{grid-column:1/-1}.gyn-21 .services-grid{grid-template-columns:1fr}.gyn-21 .sculpture-orb{width:75px;height:75px;right:-4%}.gyn-21 .sculpture-pearl{width:48px;height:48px}.gyn-21 .about-layout{gap:28px}}
+
+.gyn-21 .footer-bottom-row{border:0}

@@ -1234,8 +1234,6 @@ html { scroll-behavior:smooth; scroll-padding-top:100px; } html,body { margin:0;
 
 
 /* Practice identity and responsive section typography */
-@font-face { font-family: "Space Grotesk"; src: url("fonts/space-grotesk-latin-wght-normal.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
-@font-face { font-family: "DM Sans"; src: url("fonts/dm-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 :root {
   --bg: #f8f8f4; --bg-2: #dcebed; --bg-3: #f8f8f4; --surface: #fff; --surface-2: #f8f8f4;
   --text: #172e33; --muted: #19585e; --brand: #19585e; --brand-light: #dcebed; --brand-dark: #102f37;
@@ -1458,3 +1456,6 @@ main .about-title { font-size: var(--section-title-size); }
 .nav-links .nav-unavailable { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; color: var(--muted); white-space: nowrap; }
 .nav-unavailable small { padding: 2px 7px; border: 1px solid var(--border); border-radius: var(--radius-pill); background: var(--brand-light); color: var(--brand-dark); font-size: .85em; line-height: 1.4; }
 .nav-links [data-paper-titles]:not([hidden]) + .nav-research-unavailable { display: none; }
+
+/* Slightly stronger body copy; explicit heading and control weights stay intact. */
+body.harbour{font-weight:450}

@@ -7,13 +7,19 @@ the agent and replace `<PATH>` with the new microsite folder.
 
 Audit the microsite at `<PATH>` against the content and behaviour in [AGENTS.md](AGENTS.md) and the field contracts in [parameterization.md](parameterization.md). Verify the rendered design of this site on its own terms. Columns, visual order and decorative shapes can vary. The responsive font sizes in AGENTS.md §0.1–§0.2 are acceptance criteria alongside content, ownership, accessibility, interactions and analytics.
 
-**Originality and design research.** In the report, link the live premium websites consulted for this design, record the date viewed and explain which specific ideas informed it. Compare the rendered hero and at least one subsequent section with the closest existing microsite variant, when one exists. Identify visible differences in composition, hierarchy, portrait treatment and use of colour. A reused arrangement with only new colours, copy or photos fails the originality check. The source and its own `-param` template should share the design.
+**Unique, luxurious, ultra-premium and professional design.** Apply the [AGENTS.md Design Standard](AGENTS.md#design-standard). Every new site or requested redesign must have its own composition, with one or two considered, somewhat unorthodox visual decisions suited to the practice. In the report, include the design brief, link the live websites consulted, record the date viewed and explain the specific ideas adapted. Compare the rendered hero and at least two later sections with the closest existing microsite variant, including another variant in the same specialty when available. Identify at least three structural differences: one in the hero and one in each of the two later sections. A reused arrangement with only new colours, fonts, copy, photographs or a mirrored hero fails the originality check. Run the [design originality and finish checks](#design-originality-and-finish) on desktop and phone. For a narrow maintenance task, inspect the affected design without requiring an unrelated redesign.
+
+**Bland sections require redesign.** During the visual review, flag bland-looking parts as design failures, redesign the affected areas and inspect them again on desktop and phone. A functional section still needs a distinctive, considered presentation. Apply this within the requested scope and preserve the shared design boundaries below.
+
+**Shared design boundaries.** The source and its own `-param` template share the same design. The shared Myth Busters page preserves its supplied layout and adapts its colours under AGENTS.md §46 and section V below. Publication and YouTube cards retain their required structures. Assess originality in the surrounding page composition and sections that permit it; do not redesign these shared components to satisfy a difference count.
+
+**CDN fonts and icons.** Verify every page uses the official Google Fonts CDN and a reputable, version-pinned CDN for icon libraries, including widgets and both source and `-param` variants. Fail local or storage-bucket font/icon-font dependencies. Check the actual font requests and loaded font faces, not only CSS status or pseudo-element content. When a deployed URL is available, verify it from its real origin for CORS errors, 404s and fallback fonts; local same-origin checks do not establish deployment readiness.
 
 **Required visual evidence.** Open every delivered page in a browser, including the source and rendered `-param` version when available. Scroll through every section at 320, 375, 768, 1024, 1440 and 1900 CSS pixels. Inspect the screenshots at readable scale. Record the browser, page, viewport, fixture, screenshot path and an observation for each width. Capture full-page views and detailed views of the portrait, navigation and open overlays. Include a short landscape phone viewport, the on-screen keyboard for forms/chat, and widths immediately around layout transitions. Fix visual failures and inspect the affected views again. An uninspected view is **UNVERIFIED (needs browser)**.
 
 **Section ownership.** Compare each rendered field with its source section and the template contract. Exercise long names and qualifications, a missing fellowship, missing social/contact data and populated, empty and uneven lists. Check the doctor facts, statistics and actions in Hero, biography in About, services in Services, contact details in Contact, images in Gallery, publications, videos and FAQs in their respective sections, and footer and booking values in theirs. Check the expected fallbacks and conditional visibility. Record a field that moved, disappeared, duplicated unexpectedly or rendered as a raw placeholder as a failure.
 
-**The site must be fully mobile-responsive.** Every page (index, privacy-policy, terms-of-service)
+**The site must be fully mobile-responsive.** Every page (index, myth-busters, privacy-policy, terms-of-service)
 and every element (header and menu, hero, all sections, booking modal, consent panel, chatbot,
 footer) must work from 320px to 1440px+ on phones, tablets and desktops. There must be no
 horizontal scroll, clipped or overlapping content, or unreadable text, and tap targets must be at
@@ -23,8 +29,9 @@ Sections A–N organise this audit by component. Visit the sections in the readi
 
 ## RULES FOR THE AUDIT
 
-- Verify by reading the actual files (index.html, privacy-policy.html, terms-of-service.html,
-  styles/style.css, script/index.js). Use grep and diffs. Do not rely on memory of what you wrote.
+- Verify by reading the actual files (index.html, myth-busters.html, privacy-policy.html,
+  terms-of-service.html, styles/style.css, script/index.js and the Myth Busters assets
+  listed in section V). Use `rg` and diffs. Do not rely on memory of what you wrote.
 - For every item, record PASS or FAIL with file:line evidence.
 - For anything that needs runtime behaviour (modal flow, tooltip, chatbot layout, URL hash),
   open the page in a browser at 1440px, 768px and 375px and test it. If you can't, mark the item
@@ -62,7 +69,7 @@ with the full name does not satisfy this requirement.
    | 1 | Services | Lands on the current doctor’s `#services` section. |
    | 2 | Contact | Lands on `#contact-us`. |
    | 3 | Research | Lands on `#research-papers` when publications exist. With empty data, exactly one disabled Research label remains in third position. |
-   | 4 | Mythbuster | Opens this doctor’s Myth Busters page. Check `myth-busters.html` on the static site, `/{{slug}}/myth-busters` after slug substitution on the rendered site, and `aria-current="page"` on the destination. Sites without the page omit this entry and retain the remaining order. |
+   | 4 | Mythbuster | Opens this doctor’s Myth Busters page. Check `myth-busters.html` on the static site, `/{{slug}}/myth-busters` after slug substitution on the rendered site, and `aria-current="page"` on the destination. The page and link are required for new builds and Myth Busters additions; run section V. |
    | 5 | Blog | Its literal `href` is `#`. Both the visible and accessible name are exactly **Blog**. Activation keeps the page in place. |
    | 6 | Dr Login | Opens `https://web.digidr.app/`. Verify the visible label and a computed font weight of at least 700, heavier than its neighbours, in the desktop header and open mobile menu. |
    | 7 | Book Appointment | Primary action opens the existing booking dialog when enabled. Check this full label at 320px and 375px too. Exercise the existing booking-availability rule. |
@@ -475,10 +482,12 @@ gallery counts and run the additional grid stress checks below.
 # PART 2: SITE-WIDE CHECKS
 
 ## O. PROJECT STRUCTURE & COMPLETENESS
-36. The folder contains exactly: index.html, privacy-policy.html, terms-of-service.html,
-    robots.txt, sitemap.xml, llms.txt, styles/style.css, script/index.js and assets/. All CSS is in
-    style.css and all JS in index.js (plus chatbot.js, banner-module.js, analytics.js and profile-share.js). No inline
-    layout styles and no inline scripts, apart from the Clarity and GA4 snippets.
+36. The folder contains index.html, myth-busters.html, privacy-policy.html, terms-of-service.html,
+    robots.txt, sitemap.xml, llms.txt, styles/style.css, script/index.js and assets/, plus the
+    shared component files in AGENTS.md §20. Include styles/gastro-myths.css,
+    script/myths-invitation.js and the appropriate specialty's deck bundle for Myth Busters.
+    Keep component CSS/JS in their documented files. No inline layout styles and no inline
+    scripts, apart from the existing documented analytics and shared integration snippets.
 37. Check the page against the §21 inventory and the site's chosen reading order. Each required section is present and each data field renders in its owning section. Check optional modules against their flags, all anchor destinations and keyboard reading order.
 38. robots.txt, sitemap.xml and llms.txt follow AGENTS.md §29 and Appendix A.15. URLs and doctor
     details match this microsite, with no leftover text from the source template or another specialty.
@@ -511,7 +520,7 @@ gallery counts and run the additional grid stress checks below.
     Source scan: `rg -n -i '(trusted|verified)[\s-]+doctors?\b' <PATH> -g '*.html' -g '*.js' -g '*.txt'`.
 
 ## Q. BRANDING, COLOUR & LAYOUT (AGENTS.md §1.1, §2, §6, §11, §15)
-43. Review the full page for a distinctive, cohesive, ultra-premium appearance. Identify where the site's colour choices complement the imagery, distinguish a section or draw attention to a patient action. A colourful treatment is welcome where it serves that purpose. Check the neutral, brand and accent roles in §1.1–§1.2, including the 60/30/10 balance and small icon accents.
+43. Review the full page for a unique, luxurious, ultra-premium appearance with considered, somewhat unorthodox composition and professional clarity. Run D1–D6 below; working functionality alone does not establish a design pass. Identify where the site's colour choices complement the imagery, distinguish a section or draw attention to a patient action. A colourful treatment is welcome where it serves that purpose. Check the neutral, brand and accent roles in §1.1–§1.2, including the 60/30/10 balance and small icon accents.
 44. Every text/background pair meets WCAG AA 4.5:1, including text on coloured surfaces, buttons,
     badges, the footer and the chatbot. Compute the ratios and list the lowest three.
 45. Inspect spacing **within and between sections** at every audit width. In the screenshots, follow a heading to its content, a label to its value and the last visible item of one section to the next heading. Flag excessive gaps that detach related elements or leave an unexplained empty band. Pay particular attention where adjacent sections both add padding, columns stack on mobile or an optional section is hidden. Keep intentional breathing room around focal points and enough space to tap controls. For each failure, record the two elements or sections, the viewport and the screenshot, then visually recheck the fix.
@@ -536,6 +545,36 @@ gallery counts and run the additional grid stress checks below.
     static specialty sections, contact). No card is nested inside another card.
 49. Cards, hover states and focus states are consistent. Focus rings are visible, and animations
     respect `prefers-reduced-motion`.
+
+### Design originality and finish
+
+Use these checks for item 43. Record PASS, FAIL or **UNVERIFIED (needs browser)**
+with concrete observations and screenshot paths. Inspect the hero and at least
+two later sections in matched desktop and phone views; also review the complete
+page at the six required widths. A code diff or a description of intent is not
+visual evidence.
+
+| Item | Acceptance evidence |
+|---|---|
+| D1 — Design direction and research | The report names the practice and audience, mood, composition, palette roles, portrait treatment, one or two distinctive decisions and phone adaptation. Record live reference URLs, dates viewed and ideas adapted. The rendered result visibly implements the brief. |
+| D2 — Distinct composition | Name the closest existing variant and compare matched screenshots of its hero and two later sections. Record at least three structural differences, one per compared section, explaining the changed arrangement or relationship of elements. Colour, font, photo, copy and radius changes do not count; a mirrored hero alone does not count. If no comparable microsite exists, document the repository search and compare with the chosen layout references. Preserve the shared components identified above. |
+| D3 — Luxurious finish throughout | Inspect image resolution and crops, deliberate proportions, alignment, spacing, text wrapping, surfaces, borders and restrained motion. The portrait is prominent; later sections and the footer are as carefully composed as the hero. Flag accidental gaps, repetitive card stacks, decorative clutter, inconsistent details and weak visual hierarchy. Verify the prescribed type sizes and contrast separately under items 44 and 47. |
+| D4 — Unorthodox yet professional | Identify one or two intentional unconventional decisions in the screenshots and explain how they support the practice's identity or content. Check that patients can immediately identify the doctor, read the services, find contact details and book. Fail hidden actions, confusing reading order, obscured information or novelty that impairs keyboard, touch or reduced-motion use. |
+| D5 — Mobile composition | Compare the desktop idea with tablet and phone views. Its distinctive alignment, portrait treatment, rhythm or details remain recognisable after reflow. Check purposeful spacing, natural reading order, readable content and accessible actions in long-content and open-overlay states. A polished desktop with an unresolved mobile layout fails. |
+| D6 — Coherent practice identity | Follow the palette, imagery and visual details through the home page, legal pages and secondary-page shells. Verify that the rendered `-param` version matches its source with real data and documented fallbacks. Keep the Myth Busters layout and required publication/video structures intact while applying the site's permitted theming. |
+
+For D2, include a compact comparison table:
+
+| Compared section | Reference site and screenshot | New site and screenshot | Structural difference and purpose |
+|---|---|---|---|
+| Hero | Record path and viewport | Record path and viewport | Explain portrait/profile/stat relationships |
+| Later section 1 — name it | Record path and viewport | Record path and viewport | Explain content grouping or composition |
+| Later section 2 — name it | Record path and viewport | Record path and viewport | Explain content grouping or composition |
+
+Repeat the comparison for desktop and phone. A failed D check requires a fix and
+visual recheck before declaring a new design complete. On maintenance-only tasks,
+record the limited scope and assess the affected surfaces; do not trigger a
+whole-site redesign to satisfy this comparison.
 
 ## R. RESPONSIVENESS & STRESS TESTS
 50. Visually inspect the pages at all six widths in the visual evidence requirement above. Use screenshots to check portrait prominence, reading order, wrapping, cropping, overlap and clipping. Also measure horizontal overflow. A `scrollWidth` check alone cannot establish a visual pass.
@@ -700,9 +739,141 @@ events in S2/S3 that are missing here, and events here that aren't in S2/S3.
 
 ---
 
+## V. MYTH BUSTERS PAGE AND BOTTOM-ATTACHED HOME INVITATION
+
+Apply [AGENTS.md §46](AGENTS.md#46-myth-busters-page-and-bottom-attached-home-invitation)
+to every new build and every Myth Busters addition, including its rendered `-param`
+counterpart. The three required deliverables are **a dedicated page with a header
+navlink, a floating home-page card rooted to the bottom of the screen, and the
+site's colours with the supplied Myth Busters layout preserved**. Check both pages;
+an in-page invitation alone does not satisfy this requirement.
+
+Use [Gastroenterology 23 male](Gastroenterology/microsite-gastroenterology-23-male/)
+as the integration reference. Its [home page](Gastroenterology/microsite-gastroenterology-23-male/index.html),
+[Myth Busters page](Gastroenterology/microsite-gastroenterology-23-male/myth-busters.html),
+[stylesheet](Gastroenterology/microsite-gastroenterology-23-male/styles/gastro-myths.css),
+[invitation script](Gastroenterology/microsite-gastroenterology-23-male/script/myths-invitation.js)
+and [deck bundle](Gastroenterology/microsite-gastroenterology-23-male/script/digidr-gastroenterology-myths.js)
+are the source. [AGENTS.md Appendix A.20](AGENTS.md#a20-myth-busters-integration-46)
+stores the complete integration code. Use the destination specialty's approved
+catalogue and bundle when the practice is not Gastroenterology.
+
+| Item | Acceptance check |
+|---|---|
+| MB1 — Page and navigation | `myth-busters.html` exists and loads without missing assets or console errors. **Mythbuster** appears after Research and before Blog in desktop and mobile navigation. Home header, invitation and footer open the same practice's page; its header link has `aria-current="page"`. Back to profile and home-section links return to the correct home page/anchor. |
+| MB2 — Source and template | The source uses `myth-busters.html`; the rendered template resolves `/{{slug}}/myth-busters` and `{{path}}` assets correctly. No reference doctor, raw placeholder or hardcoded unrelated slug remains. Widget `storage-key` is unique to this practice, using `{{slug}}` in the template. |
+| MB3 — Home card and trigger | Exactly one `.myths-peek` exists on `index.html`, outside its sections and initially `hidden`. It appears after the hero passes under the sticky header, hides when returning to the hero and recalculates when the header resizes. It is absent on the Myth Busters and legal pages. |
+| MB4 — Rooted bottom edge | At rest, during and after hover/focus, the visible card reaches the viewport bottom with no strip of page showing beneath it. Preserve negative `bottom` plus compensating padding, square bottom corners, safe-area spacing and mobile rules. Run the measurement helper below after the arrival animation settles; also inspect a screenshot. |
+| MB5 — Dismissal and keyboard | The CTA works with pointer and Enter; its stretched hit area does not intercept the separate 44px dismiss button. Tab focus is visible. Dismiss hides the card without navigating or emitting `myth_busters_card_click`; scrolling and header resizing do not bring it back during that page view. Reload restores the normal trigger. |
+| MB6 — Mobile and overlays | At 320, 375, 768, 1024, 1440 and 1900px, plus a short landscape phone, inspect both pages. The compact card, title, arrow and close control remain usable; the chatbot stays separately reachable, including with its expanded label at ≤400px. The invitation is hidden while booking, consent, chat, gallery, confirmation or mobile navigation is open. Reduced motion disables its animation and lift transition. |
+| MB7 — Colours, unchanged layout | Compare the destination deck with the approved reference at the same viewport and content state. Preserve its columns, card dimensions, spacing, typography, responsive transitions and control order. Inspect shadow-root styles: brand, accent, surfaces, borders and ink use the destination site's tokens, with no leftover reference palette. Check text contrast in default, hover, focus and disabled states. The existing home-page sections keep their layout. |
+| MB8 — Deck interactions and content | Browse the complete specialty catalogue in order; reveal answers, follow evidence links and exercise navigation, tabs, votes, motion controls and the question form with keyboard and pointer. Check persistence after reload and isolation between two practice storage keys. Check the supported local/live mode and failure feedback without inventing a backend connection. Displayed counts, titles and metadata match the actual catalogue. |
+| MB9 — Shared services | Match this practice's header, quick-action rail, footer, booking/consent flow, chatbot, visitor counter, identity and endpoints. There is one chatbot mount. Check the widget's main heading and no-JavaScript fallback, unique metadata/canonical URL and discovery-file entry. |
+| MB10 — Analytics and privacy | Run section S: one page-view configuration; header `nav_link_click`, invitation `myth_busters_card_click` with `Floating invitation`, footer `footer_nav_link_click`, and the deck's navigate/reveal/source/vote/submission events. Preserve `data-clarity-mask="true"`; question text and other private input do not enter analytics payloads. Dismissal emits no invitation event. |
+
+**Reference code to check against.** These excerpts come from Gastroenterology 23
+male; the storage key is the only placeholder below. They identify required hooks
+and bottom-attachment geometry, not a replacement for the full implementation in
+Appendix A.20. Inspect the full mobile and overlay rules too.
+
+```html
+<!-- Header; add aria-current="page" on the destination -->
+<a href="myth-busters.html" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a>
+<!-- Home invitation CTA, inside the complete .myths-peek aside -->
+<a class="myths-peek-link" href="myth-busters.html" data-ga-event="myth_busters_card_click" data-ga-label="Floating invitation">
+  <span class="myths-peek-title"><span class="myths-peek-verb">Explore </span>Myth Busters</span>
+  <span class="myths-peek-action">Flip a card</span>
+</a>
+<!-- Dedicated page, inside .myths-page -->
+<digidr-gastroenterology-myths storage-key="[practice-slug]" data-clarity-mask="true"></digidr-gastroenterology-myths>
+```
+
+```css
+/* Excerpt: retain the complete stylesheet from Appendix A.20. */
+.myths-peek {
+  --peek-bottom-padding: calc(12px + env(safe-area-inset-bottom));
+  --peek-hover-lift: 32px;
+  position: fixed;
+  z-index: 90;
+  bottom: calc(0px - var(--peek-hover-lift));
+  padding: 20px 15px calc(var(--peek-bottom-padding) + var(--peek-hover-lift));
+  border-bottom: 0;
+  border-radius: 18px 18px 0 0;
+  background: var(--brand);
+  color: white;
+}
+.myths-peek[hidden] { display: none; }
+.myths-peek:has(:focus-visible) { bottom: 0; }
+@media (hover: hover) and (pointer: fine) {
+  .myths-peek:hover { bottom: 0; }
+}
+@media (max-width: 640px) {
+  .myths-peek {
+    --peek-bottom-padding: env(safe-area-inset-bottom);
+    --peek-hover-lift: 16px;
+    padding: 0 0 calc(var(--peek-bottom-padding) + var(--peek-hover-lift));
+    border-radius: 16px 16px 0 0;
+  }
+}
+```
+
+The deck's shadow-root theme uses the host site's tokens; these internal mixes
+must retain the same layout declarations around them:
+
+```css
+:host {
+  --myth-wash: color-mix(in srgb, var(--brand-light) 44%, var(--surface));
+  --myth-highlight: color-mix(in srgb, var(--accent) 32%, var(--surface));
+  --myth-accent-wash: color-mix(in srgb, var(--accent) 7%, var(--surface));
+  --myth-accent-border: color-mix(in srgb, var(--accent) 40%, var(--surface));
+  background: var(--bg);
+  color: var(--text);
+}
+```
+
+**Browser measurement helper for MB4.** On the home page, scroll past the hero,
+close overlays and let the arrival animation finish. Run this in the browser
+console at rest and again with hover/keyboard focus active. The padded base may
+extend below the viewport; it must never end above it. This helper checks only
+the card's geometry, not the other acceptance cases or visual quality.
+
+```js
+(() => {
+  const card = document.querySelector('.myths-peek');
+  if (!card) throw new Error('Missing home-page Myth Busters invitation');
+  const css = getComputedStyle(card);
+  const rect = card.getBoundingClientRect();
+  const visible = !card.hidden && css.display !== 'none' &&
+    css.visibility === 'visible' && Number(css.opacity) > 0 &&
+    rect.width > 0 && rect.height > 0 && rect.top < innerHeight && rect.bottom > 0;
+  const result = {
+    visible,
+    fixed: css.position === 'fixed',
+    bottomGapPx: Math.max(0, innerHeight - rect.bottom),
+    withinViewportWidth: rect.left >= -1 && rect.right <= innerWidth + 1,
+    squareBottomCorners: parseFloat(css.borderBottomLeftRadius) === 0 &&
+      parseFloat(css.borderBottomRightRadius) === 0
+  };
+  console.table(result);
+  if (!result.visible || !result.fixed || result.bottomGapPx > 1 ||
+      !result.withinViewportWidth || !result.squareBottomCorners) {
+    throw new Error('Myth Busters bottom-attachment check failed');
+  }
+  return result;
+})();
+```
+
+Record screenshot paths for the unchanged deck layout on desktop/tablet/phone,
+the home invitation at rest and on hover/focus, mobile chatbot coexistence, and an
+open overlay with the invitation hidden. Record browser, viewport, source/template
+fixture, routes, palette/contrast evidence and MB1–MB10 results. Mark untested
+runtime cases **UNVERIFIED (needs browser)**.
+
+---
+
 ## OUTPUT
 
-Give the results table (Item | Status | Evidence | Fix applied), the item 47 computed font-size comparison, the design reference links and the screenshot evidence by page, viewport and state. Identify the fixes that were visually rechecked. List missing evidence and unverified views separately.
+Give the results table (Item | Status | Evidence | Fix applied), the item 47 computed font-size comparison, the design brief, reference links, D1–D6 results and structural comparison table, and the screenshot evidence by page, viewport and state. Identify the fixes that were visually rechecked. List missing evidence and unverified views separately. For a maintenance-only task, state which design checks were outside its scope.
 
 ---
 

@@ -1233,8 +1233,6 @@ html { scroll-behavior:smooth; scroll-padding-top:100px; } html,body { margin:0;
 
 
 /* Practice identity and responsive section typography */
-@font-face { font-family: "Montagu Slab"; src: url("fonts/montagu-slab-latin-wght-normal.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
-@font-face { font-family: "Source Sans 3"; src: url("fonts/source-sans-3-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 :root {
   --bg: #fff9f6; --bg-2: #f0e5f2; --bg-3: #fff9f6; --surface: #fff; --surface-2: #fff9f6;
   --text: #382538; --muted: #653852; --brand: #653852; --brand-light: #f0e5f2; --brand-dark: #482441;
@@ -1457,3 +1455,6 @@ main .about-title { font-size: var(--section-title-size); }
 .nav-links .nav-unavailable { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; color: var(--muted); white-space: nowrap; }
 .nav-unavailable small { padding: 2px 7px; border: 1px solid var(--border); border-radius: var(--radius-pill); background: var(--brand-light); color: var(--brand-dark); font-size: .85em; line-height: 1.4; }
 .nav-links [data-paper-titles]:not([hidden]) + .nav-research-unavailable { display: none; }
+
+/* Slightly stronger body copy; explicit heading and control weights stay intact. */
+body.aster{font-weight:450}

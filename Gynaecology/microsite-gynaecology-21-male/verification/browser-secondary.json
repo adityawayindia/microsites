@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-03",
+  "variant": "base",
+  "browser": "Google Chrome headless via Playwright",
+  "fixture": "Synthetic Mustache fields and a source-only synthetic doctor ID in the interaction run; API reads/writes, chat and Facebook SDK intercepted. No bookings sent to a practice. Third-party font/style libraries loaded normally.",
+  "screenshots": [
+    "privacy-policy-320.jpg",
+    "privacy-policy-375.jpg",
+    "privacy-policy-768.jpg",
+    "privacy-policy-1024.jpg",
+    "privacy-policy-1440.jpg",
+    "privacy-policy-1900.jpg",
+    "terms-of-service-320.jpg",
+    "terms-of-service-375.jpg",
+    "terms-of-service-768.jpg",
+    "terms-of-service-1024.jpg",
+    "terms-of-service-1440.jpg",
+    "terms-of-service-1900.jpg",
+    "myths-page-320.jpg",
+    "myths-page-375.jpg",
+    "myths-page-768.jpg",
+    "myths-page-1024.jpg",
+    "myths-page-1440.jpg",
+    "myths-page-1900.jpg"
+  ],
+  "results": [
+    {
+      "check": "Final privacy-policy appearance at six widths",
+      "status": "PASS",
+      "evidence": "Final footer, dates and six-width page captures"
+    },
+    {
+      "check": "Final terms-of-service appearance at six widths",
+      "status": "PASS",
+      "evidence": "Final footer, dates and six-width page captures"
+    },
+    {
+      "check": "Final myth-busters appearance at six widths",
+      "status": "PASS",
+      "evidence": "Final footer, dates and six-width page captures"
+    },
+    {
+      "check": "No browser errors, missing files or failed requests",
+      "status": "PASS",
+      "evidence": {
+        "errors": 0,
+        "failed": 0,
+        "badResponses": 0
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "badResponses": [],
+  "apiRequests": [],
+  "submittedPayloads": []
+}

@@ -1,0 +1,146 @@
+{
+  "date": "2026-12-03",
+  "variant": "param",
+  "browser": "Google Chrome headless via Playwright",
+  "fixture": "Synthetic Mustache fields and a source-only synthetic doctor ID in the interaction run; API reads/writes, chat and Facebook SDK intercepted. No bookings sent to a practice. Third-party font/style libraries loaded normally.",
+  "screenshots": [
+    "index-320.jpg",
+    "hero-320.jpg",
+    "socials-320.jpg",
+    "index-375.jpg",
+    "hero-375.jpg",
+    "socials-375.jpg",
+    "hero-320.jpg",
+    "hero-375.jpg",
+    "hero-768.jpg",
+    "index-768.jpg",
+    "hero-1024.jpg",
+    "index-1024.jpg",
+    "hero-1440.jpg",
+    "index-1440.jpg",
+    "hero-1900.jpg",
+    "index-1900.jpg"
+  ],
+  "results": [
+    {
+      "check": "Eight hero social controls fit in two rows of four on phones",
+      "status": "PASS",
+      "evidence": [
+        {
+          "width": 320,
+          "rows": [
+            4,
+            4
+          ]
+        },
+        {
+          "width": 375,
+          "rows": [
+            4,
+            4
+          ]
+        },
+        {
+          "width": 450,
+          "rows": [
+            4,
+            4
+          ]
+        },
+        {
+          "width": 320,
+          "onlineY": 954.78125,
+          "offlineY": 983.46875
+        },
+        {
+          "width": 375,
+          "onlineY": 959.734375,
+          "offlineY": 988.421875
+        },
+        {
+          "width": 768,
+          "onlineY": 602.796875,
+          "offlineY": 631.484375
+        },
+        {
+          "width": 1024,
+          "onlineY": 713.5,
+          "offlineY": 742.1875
+        },
+        {
+          "width": 1440,
+          "onlineY": 713.5,
+          "offlineY": 745.953125
+        },
+        {
+          "width": 1900,
+          "onlineY": 713.5,
+          "offlineY": 745.953125
+        }
+      ]
+    },
+    {
+      "check": "No browser errors, missing files or failed requests",
+      "status": "PASS",
+      "evidence": {
+        "errors": 0,
+        "failed": 0,
+        "badResponses": 0
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "badResponses": [],
+  "apiRequests": [
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getavailabledays"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getappointment"
+    },
+    {
+      "method": "GET",
+      "path": "/api/MicrositeSocialFeed/qa-gynaecology-21"
+    },
+    {
+      "method": "POST",
+      "path": "/api/Microsite/qa-gynaecology-21/visit"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getavailabledays"
+    },
+    {
+      "method": "POST",
+      "path": "/api/Microsite/qa-gynaecology-21/visit"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getappointment"
+    },
+    {
+      "method": "GET",
+      "path": "/api/MicrositeSocialFeed/qa-gynaecology-21"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getavailabledays"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getappointment"
+    },
+    {
+      "method": "GET",
+      "path": "/api/MicrositeSocialFeed/qa-gynaecology-21"
+    },
+    {
+      "method": "POST",
+      "path": "/api/Microsite/qa-gynaecology-21/visit"
+    }
+  ],
+  "submittedPayloads": []
+}

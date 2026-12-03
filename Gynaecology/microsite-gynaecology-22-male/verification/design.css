@@ -1,0 +1,159 @@
+/* Gynaecology 22: geometric blue architecture and a faceted portrait. */
+.gyn-22{background:var(--bg)}
+.gyn-22 .container{width:min(1240px,calc(100% - 72px))}
+.gyn-22 :is(h1,h2,h3){font-family:var(--font-heading);letter-spacing:-.025em}
+.gyn-22 .site-header{background:var(--surface);border-bottom:1px solid var(--border)}
+.gyn-22 .navbar{min-height:84px}.gyn-22 .brand-name{font-family:var(--font-heading)}
+.gyn-22 .nav-links{margin-left:auto}.gyn-22 .cta-btn{background:var(--accent);box-shadow:none;border-radius:7px;color:#fff}
+.gyn-22 .cta-btn:hover{background:var(--accent-dark)}
+.gyn-22 .hero-section{padding:38px 0 0;background:var(--bg);overflow:hidden}
+.gyn-22 .hero-backdrop{position:absolute;inset:0;z-index:-1;opacity:.32;pointer-events:none}
+.gyn-22 .hero-backdrop img{display:block;width:100%;height:100%;object-fit:cover;object-position:right center;transform:none}
+.gyn-22 .hero-backdrop::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(245,248,250,.72),rgba(245,248,250,.48) 50%,rgba(245,248,250,.4))}
+.gyn-22 .profile-composition{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr);gap:26px 80px;align-items:center}
+.gyn-22 .identity-masthead{border-left:3px solid var(--brand);padding:12px 0 12px 32px}
+.gyn-22 .hero-role{display:block;font:500 calc(clamp(30px,2.5vw,40px)*var(--type-scale))/1.2 var(--font-heading);color:var(--brand);margin-bottom:15px}
+.gyn-22 .hero-section h1{font-size:calc(clamp(44px,32px + 3vw,72px)*var(--type-scale));font-weight:600;line-height:1.08;max-width:520px;margin:0 0 25px;color:var(--text)}
+.gyn-22 .profile-lines{display:grid;gap:12px}.gyn-22 .profile-lines p{margin:0;display:flex;gap:12px;align-items:start;color:var(--muted)}
+.gyn-22 .profile-lines i{width:21px;flex:none;color:var(--brand);margin-top:5px}.gyn-22 .hero-actions{margin-top:25px}
+.gyn-22 .portrait-composition{position:relative;isolation:isolate;min-width:0;padding:30px 24px}
+.gyn-22 .hero-scenery{position:absolute;inset:-10% -15%;width:130%;height:120%;max-width:none;object-fit:contain;z-index:-1;pointer-events:none}
+.gyn-22 .doctor-plate{width:100%;max-width:380px;aspect-ratio:.91;margin:0 auto;clip-path:polygon(17% 0,83% 0,100% 17%,100% 83%,83% 100%,17% 100%,0 83%,0 17%);border-radius:0;padding:9px;background:var(--brand);box-shadow:none}
+.gyn-22 .doctor-plate img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 19%;clip-path:polygon(16% 0,84% 0,100% 16%,100% 84%,84% 100%,16% 100%,0 84%,0 16%)}
+.gyn-22 .profile-resources{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:center;border-top:1px solid var(--border);padding:24px 0;background:transparent}
+.gyn-22 .hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:0}
+.gyn-22 .hero-stat-box{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;background:none;border:0;border-right:1px solid var(--border);border-radius:0;padding:0 16px 0 0;box-shadow:none;gap:7px}
+.gyn-22 .hero-stat-box>i{display:none}.gyn-22 .hero-stat-box>strong{font-size:var(--stat-number-size);line-height:1.1;font-weight:600;color:var(--brand)}
+.gyn-22 .hero-stat-box>span{font-size:calc(18px*var(--type-scale));color:var(--muted)}
+.gyn-22 .consultation-modes{display:grid;gap:2px;justify-content:start}.gyn-22 .consultation-modes strong{font-size:calc(clamp(22px,2vw,26px)*var(--type-scale));color:var(--brand)}
+.gyn-22 .profile-resources .social-links{display:grid;grid-template-columns:repeat(4,44px);gap:6px;margin:0}
+.gyn-22 .social{width:44px;height:44px;border-radius:7px;border:1px solid var(--border);background:var(--surface);color:var(--brand)}
+.gyn-22 .section-kicker{color:var(--brand);letter-spacing:.025em}.gyn-22 main h2{font-weight:600}
+.gyn-22 .about-section{padding:50px 0;background:var(--surface)}
+.gyn-22 .about-layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:0;align-items:stretch;border:1px solid var(--border)}
+.gyn-22 .practice-plate{margin:0;min-width:0;min-height:360px}.gyn-22 .practice-plate img{display:block;width:100%;height:100%;object-fit:cover;object-position:39% center}
+.gyn-22 .about-content{padding:32px 38px;background:var(--bg);min-width:0}.gyn-22 .about-title{margin:14px 0}.gyn-22 .about-lede{font-size:var(--about-intro-size);color:var(--brand)}
+.gyn-22 .about-intro{margin-bottom:20px}
+.gyn-22 .services-section{background:var(--brand-dark);padding:48px 0;color:#fff}
+.gyn-22 .services-section>.container{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:55px;align-items:start}
+.gyn-22 .services-section .section-heading{display:block;padding-top:20px;margin:0}.gyn-22 .services-section .section-heading :is(p,h2,span){color:#fff}.gyn-22 .services-section .section-heading p{margin-top:22px}
+.gyn-22 .services-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.gyn-22 .services-grid .service-card{grid-column:auto;display:flex;flex-direction:column;align-items:flex-start;gap:13px;padding:24px;background:var(--surface);border:0;border-radius:3px;box-shadow:none;text-align:left}
+.gyn-22 .service-card:nth-child(even){transform:translateY(16px)}
+.gyn-22 .service-card .service-icon{width:40px;height:40px;color:var(--brand);background:var(--bg-2);border-radius:7px}.gyn-22 .service-card :is(h3,p){margin:0;color:var(--text)}
+.gyn-22 .service-card:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 9px);justify-self:center}
+.gyn-22 .examination-section{padding:50px 0;background:var(--bg-2)}
+.gyn-22 .examination-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:30px 45px;align-items:center}
+.gyn-22 .examination-heading{grid-column:1}.gyn-22 .examination-heading h2{margin:12px 0}.gyn-22 .examination-heading p{max-width:620px}
+.gyn-22 .examination-photo{grid-column:2;margin:0}.gyn-22 .examination-photo img{width:100%;display:block;aspect-ratio:1.7;object-fit:contain}
+.gyn-22 .examination-notes{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.gyn-22 .examination-note{display:block;padding:22px;border:1px solid var(--border);border-top:3px solid var(--brand);background:var(--surface)}
+.gyn-22 .examination-note>i{display:block;margin-bottom:18px}.gyn-22 .examination-note h3{margin:0 0 12px}
+.gyn-22 .contact-section{padding:45px 0;background:var(--surface)}
+.gyn-22 .contact-section>.container{display:grid;grid-template-columns:minmax(0,.65fr) minmax(0,1.35fr);gap:50px;align-items:center}.gyn-22 .contact-section .section-heading{display:block;margin:0}
+.gyn-22 .contact-card{display:grid;grid-template-columns:1fr;gap:22px;padding:30px;border:1px solid var(--border);border-radius:3px;background:var(--bg)}
+.gyn-22 .contact-item{display:flex;gap:20px;align-items:start}.gyn-22 .contact-card .contact-item+.contact-item{border-left:0;border-top:1px solid var(--border);padding:20px 0 0}
+.gyn-22 .gallery-section{padding:40px 0;background:var(--bg)}.gyn-22 .section-heading{display:flex;align-items:end;justify-content:space-between;gap:40px;margin-bottom:28px}.gyn-22 .section-heading>p{max-width:400px}
+.gyn-22 .gallery-item{border-radius:3px}.gyn-22 .gallery-grid{gap:16px}
+.gyn-22 .faq-section{background:var(--surface);padding:45px 0}.gyn-22 .faq-layout{display:block}.gyn-22 .faq-heading{max-width:650px;margin-bottom:30px}
+.gyn-22 .faq-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 32px;align-items:start}
+.gyn-22 .faq-item{border:0;border-top:1px solid var(--border);border-radius:0;background:transparent;box-shadow:none}.gyn-22 .faq-question{padding:20px 0}
+.gyn-22 .site-footer{background:var(--brand-dark);border-top:4px solid var(--brand-2)}
+.gyn-22 .footer-inner{width:min(1240px,calc(100% - 72px));margin:auto;padding:34px 0}.gyn-22 .footer-links-group h4{font-family:var(--font-heading)}
+@media(max-width:1200px){.gyn-22 .nav-links{margin-left:0}.gyn-22 .profile-composition{gap:25px 30px}.gyn-22 .container{width:calc(100% - 48px)}}
+@media(max-width:1000px){.gyn-22 .identity-masthead{padding-left:20px}.gyn-22 .profile-resources{grid-template-columns:1fr}.gyn-22 .profile-resources .social-links{display:flex;flex-wrap:wrap}.gyn-22 .services-section>.container{grid-template-columns:1fr;gap:24px}.gyn-22 .services-section .section-heading{max-width:680px;padding:0}.gyn-22 .about-content{padding:25px}.gyn-22 .contact-section>.container{grid-template-columns:1fr;gap:25px}}
+@media(max-width:640px){
+ .gyn-22 .hero-backdrop{bottom:auto;height:680px;max-height:100%;mask-image:linear-gradient(#000 70%,transparent)}.gyn-22 .hero-backdrop img{object-position:86% center}
+ .gyn-22 .container{width:calc(100% - 36px)}.gyn-22 .navbar{min-height:66px}.gyn-22 .hero-section{padding-top:22px}
+ .gyn-22 .profile-composition{display:flex;flex-direction:column;align-items:stretch;gap:22px}.gyn-22 .identity-masthead{border:0;padding:0}.gyn-22 .hero-section h1{max-width:100%;margin-bottom:20px}.gyn-22 .hero-role{margin-bottom:12px}.gyn-22 .hero-actions{margin-top:20px}.gyn-22 .portrait-composition{padding:14px 20px;max-width:330px;width:100%;align-self:center;order:1}.gyn-22 .profile-resources{order:2;padding:22px 0;gap:22px}.gyn-22 .doctor-plate{aspect-ratio:.95}
+ .gyn-22 .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.gyn-22 .hero-stat-box:last-child{grid-column:1/-1;border:0;border-top:1px solid var(--border);padding:15px 0 0}.gyn-22 .hero-stat-box:nth-child(2){border-right:0}.gyn-22 .profile-resources .social-links{display:grid;grid-template-columns:repeat(4,44px);gap:7px;width:fit-content;margin:auto}
+ .gyn-22 .about-layout{display:flex;flex-direction:column}.gyn-22 .practice-plate{min-height:0}.gyn-22 .practice-plate img{aspect-ratio:1.5;height:auto}.gyn-22 .about-content{padding:25px 20px}
+ .gyn-22 .services-grid{grid-template-columns:1fr;gap:14px}.gyn-22 .services-grid .service-card,.gyn-22 .service-card:last-child:nth-child(odd){grid-column:auto;transform:none;width:100%;padding:23px}.gyn-22 .service-card{display:grid!important;grid-template-columns:40px 1fr!important;gap:12px 15px!important}.gyn-22 .service-icon{grid-row:1/3}.gyn-22 .service-card :is(h3,p){grid-column:2}
+ .gyn-22 .examination-layout{display:flex;flex-direction:column;gap:20px;align-items:stretch}.gyn-22 .examination-photo{max-width:300px;align-self:center}.gyn-22 .examination-notes{display:flex;flex-direction:column;gap:14px}.gyn-22 .examination-note{padding:20px}.gyn-22 .section-heading{display:block}.gyn-22 .section-heading>p{margin-top:12px}.gyn-22 .contact-card{padding:22px 18px}.gyn-22 .faq-list{grid-template-columns:1fr;gap:0}
+ .gyn-22 :is(.about-section,.services-section,.examination-section,.contact-section,.gallery-section,.faq-section){padding:32px 0}.gyn-22 .footer-inner{width:calc(100% - 36px)}
+}
+
+/* Rounded card surfaces. Portrait silhouettes remain independent. */
+.gyn-22 .services-grid .service-card, .gyn-22 .contact-card, .gyn-22 .examination-note, .gyn-22 .gallery-item { border-radius:20px; }
+.gyn-22 .about-layout { border-radius:20px; overflow:hidden; }
+
+/* Cool sculptural composition; no divider-based grouping. */
+.gyn-22 .hero-section{padding:50px 0;background:radial-gradient(ellipse at 20% 40%,#dae9f5,transparent 60%),#f5f8fa}
+.gyn-22 .hero-backdrop{opacity:.26}
+.gyn-22 .profile-composition{grid-template-columns:1fr 1.1fr;gap:26px 65px}
+.gyn-22 .identity-masthead{grid-column:2;grid-row:1;border:0;padding:0}
+.gyn-22 .portrait-composition{grid-column:1;grid-row:1/3;padding:40px 25px;perspective:1000px}
+.gyn-22 .hero-scenery{display:none}
+.gyn-22 .doctor-plate{clip-path:none;border-radius:38% 38% 32% 32%;padding:0;max-width:370px;transform:rotate(-4deg);box-shadow:-20px 30px 60px #154a6230}
+.gyn-22 .doctor-plate img{clip-path:none;transform:rotate(4deg) scale(1.09)}
+.gyn-22 .hero-sculpture{position:absolute;inset:0;pointer-events:none;z-index:-1}
+.gyn-22 .hero-sculpture span{position:absolute;display:block}
+.gyn-22 .sculpture-orbit{inset:5% -7%;border-radius:36%;background:linear-gradient(135deg,#ccefff,#6baacb 35%,#d9f6ff 55%,#397397);transform:rotate(13deg) rotateY(-22deg);box-shadow:inset 8px 8px 18px #ffffffb0,inset -14px -12px 25px #154a6230,20px 25px 40px #154a6225}
+.gyn-22 .sculpture-orb{width:110px;height:110px;left:-7%;top:-2%;border-radius:32px;background:linear-gradient(135deg,#f2fcff,#a4d7ed 45%,#488cad);box-shadow:inset 5px 5px 10px #fff9,15px 20px 30px #154a6225;transform:rotate(23deg)}
+.gyn-22 .sculpture-pearl{width:85px;height:85px;right:-8%;bottom:0;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff,#b7e6f2 32%,#548ca9 65%,#1e4e69);box-shadow:10px 18px 25px #154a6230}
+.gyn-22 .profile-resources{grid-column:2;grid-row:2;grid-template-columns:1fr;border:0;padding:0;gap:20px}
+.gyn-22 .hero-stats{grid-template-columns:1fr 1fr;gap:12px}
+.gyn-22 .hero-stat-box{border:0;border-radius:22px;background:#ffffffd9;padding:18px;box-shadow:0 10px 28px #154a6208}
+.gyn-22 .hero-stat-box:last-child{grid-column:1/-1;border:0;padding:18px}
+.gyn-22 .consultation-modes{grid-template-columns:1fr;gap:6px}
+.gyn-22 .profile-resources .social-links{display:flex;flex-wrap:wrap;gap:7px}
+.gyn-22 .hero-role{background:none;border:0;padding:0}.gyn-22 .hero-section h1{font-weight:700;letter-spacing:-.045em}
+.gyn-22 .cta-btn{border-radius:999px;box-shadow:0 10px 25px #255ab028}
+.gyn-22 .about-layout{border:0;border-radius:32px;box-shadow:0 18px 50px #154a6210}.gyn-22 .about-content{background:#edf4f8;padding:42px}
+.gyn-22 .services-section{border-radius:40px;margin:20px 24px;padding:48px 0}.gyn-22 .services-section>.container{display:block}.gyn-22 .services-section .section-heading{max-width:650px;margin-bottom:35px}
+.gyn-22 .services-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.gyn-22 .services-grid .service-card{transform:none;border-radius:26px;padding:28px;box-shadow:0 12px 30px #05192320}
+.gyn-22 .service-card:last-child:nth-child(odd){grid-column:auto;width:100%}
+.gyn-22 .examination-note{border:0;border-radius:26px;box-shadow:0 12px 35px #154a6209}
+.gyn-22 .contact-card{border:0;border-radius:28px;box-shadow:0 15px 40px #154a6210}.gyn-22 .contact-card .contact-item+.contact-item{border:0}
+.gyn-22 .faq-list{gap:16px}.gyn-22 .faq-item{border:0;border-radius:22px;background:#edf4f8;padding:0 22px}
+.gyn-22 :is(.site-header,.site-footer,.footer-bottom,.footer-disclaimer){border:0!important}
+.gyn-22 .section-heading::after,.gyn-22 .section-kicker::after{display:none}
+@media(max-width:1000px){.gyn-22 .profile-composition{gap:24px}.gyn-22 .portrait-composition{padding:25px}.gyn-22 .services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.gyn-22 .hero-section{padding:30px 0}.gyn-22 .profile-composition{display:flex;gap:30px}.gyn-22 .identity-masthead{order:0}.gyn-22 .portrait-composition{order:1;width:85%;padding:28px}.gyn-22 .profile-resources{order:2;width:100%;display:grid}.gyn-22 .hero-stat-box:last-child{border:0;padding:18px}.gyn-22 .profile-resources .social-links{display:grid;grid-template-columns:repeat(4,44px);margin:auto}.gyn-22 .sculpture-orb{width:65px;height:65px;left:-3%}.gyn-22 .sculpture-pearl{width:60px;height:60px;right:-4%}.gyn-22 .services-section{margin:12px;border-radius:28px;padding:30px 0}.gyn-22 .services-grid{grid-template-columns:1fr}.gyn-22 .about-content{padding:26px}.gyn-22 .about-layout{border-radius:26px}}
+
+.gyn-22 .footer-bottom-row{border:0}
+.gyn-22 .doctor-plate{overflow:hidden;border-radius:32px 110px 32px 110px}
+
+/* Contact destination panel: sculptural depth and separate surfaces, no dividers. */
+.gyn-22 .contact-section{padding:52px 0;background:var(--surface)}
+.gyn-22 .contact-section>.container{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:48px;align-items:center;padding:44px;border-radius:36px;background:radial-gradient(ellipse at 10% 100%,#245c76 0,transparent 65%),var(--brand-dark);box-shadow:0 24px 65px #102e3c20}
+.gyn-22 .contact-section .section-heading{align-self:stretch;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:18px;margin:0;min-width:0}
+.gyn-22 .contact-section .section-heading :is(h2,p,.section-kicker){color:#fff;margin:0}
+.gyn-22 .contact-section .section-heading .section-kicker{color:#c9e8f5;margin-bottom:12px}
+.gyn-22 .contact-section .section-heading>div,.gyn-22 .contact-section .section-heading>p{flex:0 0 auto}
+.gyn-22 .contact-section .section-heading>p{color:#e0edf4;max-width:360px;line-height:1.6}
+.gyn-22 .contact-sculpture{position:relative;width:230px;height:165px;margin:4px 0 0 14px;pointer-events:none;perspective:650px}
+.gyn-22 .contact-map-plane{position:absolute;left:18px;bottom:12px;width:160px;height:110px;border-radius:22px;background:linear-gradient(135deg,#94cde0,#397594 65%,#225773);transform:rotateX(54deg) rotateZ(-26deg);box-shadow:inset 5px 5px 12px #ccefff80,10px 18px 22px #071c3540}
+.gyn-22 .contact-map-plane.plane-back{left:50px;bottom:28px;background:linear-gradient(135deg,#c5e9f4,#6da9c3);transform:rotateX(54deg) rotateZ(-26deg) translateZ(10px)}
+.gyn-22 .contact-map-pin{position:absolute;left:89px;top:6px;width:66px;height:66px;border-radius:50% 50% 50% 7px;background:linear-gradient(135deg,#f4fcff,#9dd3e9 45%,#427b9e);transform:rotate(-45deg);box-shadow:inset 5px 5px 10px #fff8,9px 12px 20px #071c3540}
+.gyn-22 .contact-map-pin::after{content:"";position:absolute;inset:20px;border-radius:50%;background:var(--brand-dark);box-shadow:inset 3px 3px 5px #071c3580}
+.gyn-22 .contact-card{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:0;border:0;background:none;box-shadow:none;border-radius:0;min-width:0}
+.gyn-22 .contact-card .contact-item,.gyn-22 .contact-card .contact-item+.contact-item{display:flex;align-items:flex-start;gap:18px;padding:26px;border:0;border-radius:26px;background:#e7f2f8;box-shadow:0 12px 30px #061c2820}
+.gyn-22 .contact-card .contact-item+.contact-item{background:var(--surface)}
+.gyn-22 .contact-item>div{min-width:0;flex:1}
+.gyn-22 .contact-item h3{margin:0 0 10px;color:var(--brand-dark)}
+.gyn-22 .contact-item p{margin:0;line-height:1.65}
+.gyn-22 .contact-item-icon{width:48px;height:48px;border:0;border-radius:16px;background:#fff;color:var(--brand);box-shadow:0 5px 15px #154a6210}
+.gyn-22 [data-contact-info] .contact-item-icon{background:#e7f2f8}
+.gyn-22 .contact-card .cta-btn{width:100%;min-height:50px;margin-top:22px;padding:12px 18px;justify-content:space-between;gap:12px;box-shadow:0 10px 20px #255ab026}
+.gyn-22 .contact-card .cta-btn::after{content:"\2192";font-size:1.2em;flex:none}
+@media(max-width:1000px){.gyn-22 .contact-section>.container{padding:32px;gap:30px;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}.gyn-22 .contact-card .contact-item,.gyn-22 .contact-card .contact-item+.contact-item{padding:22px;gap:14px}}
+@media(max-width:800px){.gyn-22 .contact-section>.container{grid-template-columns:1fr;gap:24px}.gyn-22 .contact-section .section-heading{position:relative;padding-right:220px;min-height:165px}.gyn-22 .contact-sculpture{position:absolute;right:-15px;top:5px;margin:0;width:210px}.gyn-22 .contact-card{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}}
+@media(max-width:640px){.gyn-22 .contact-section{padding:32px 0}.gyn-22 .contact-section>.container{padding:24px 18px;border-radius:28px}.gyn-22 .contact-section .section-heading{padding-right:0;min-height:0;gap:14px}.gyn-22 .contact-sculpture{position:relative;right:auto;top:auto;width:200px;height:140px;margin:0 auto;align-self:center}.gyn-22 .contact-card{grid-template-columns:1fr}.gyn-22 .contact-card .contact-item,.gyn-22 .contact-card .contact-item+.contact-item{padding:20px 16px;gap:12px;border-radius:22px}.gyn-22 .contact-item-icon{width:40px;height:40px;border-radius:13px}.gyn-22 .contact-card .cta-btn{padding:12px;gap:8px}}
+
+
+/* Align the specialty kicker and keep its icon in a defined, balanced surface. */
+.gyn-22 .hero-role{display:inline-flex;align-items:center;gap:12px;max-width:100%;width:fit-content;margin-bottom:18px;line-height:1.35;letter-spacing:-.02em;vertical-align:top;overflow-wrap:anywhere}
+.gyn-22 .hero-role i{display:inline-flex;align-items:center;justify-content:center;flex:0 0 36px;width:36px;height:36px;border-radius:12px;background:var(--surface);color:var(--brand);font-size:calc(22px * var(--type-scale));box-shadow:0 5px 16px #154a6212;line-height:1;margin:0}
+
+
+/* The contact booking action uses the entire card, including on narrow phones. */
+.gyn-22 .contact-card [data-contact-info].contact-item{display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px 18px}
+.gyn-22 [data-contact-info]>div{display:contents}
+.gyn-22 [data-contact-info] .contact-item-icon{grid-column:1;grid-row:1/3}
+.gyn-22 [data-contact-info] :is(h3,p){grid-column:2;margin:0}
+.gyn-22 .contact-card .cta-btn{grid-column:1/-1;margin-top:12px;justify-content:center;gap:12px}
+@media(max-width:640px){.gyn-22 .contact-card [data-contact-info].contact-item{grid-template-columns:40px minmax(0,1fr);column-gap:12px}}
+
+/* Slightly stronger body copy; explicit heading and control weights stay intact. */
+body.gyn-22{font-weight:450}

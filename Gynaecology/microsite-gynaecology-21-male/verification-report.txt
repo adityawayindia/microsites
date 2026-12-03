@@ -1,0 +1,104 @@
+CDN UPDATE: See verification/cdn-update.md for CDN-only fonts/icons and removal of bundled font files.
+
+LATEST APPEARANCE UPDATE: See verification/appearance-update.md for hero/background adjustments.
+
+CURRENT DESIGN: See verification/modern-redesign.md (modern-redesign.md from the verification folder). Earlier design descriptions below are retained as historical evidence.
+
+Gynaecology 21 male source — verification report
+Date: 3 December 2026. Browser: Google Chrome, headless Playwright.
+
+Design brief
+Audience: patients arranging gynaecology consultations and preparing questions for the doctor.
+Warm limestone, terracotta and deep brown; Cormorant Garamond with DM Sans. A centred name spans a three-part profile: facts, oval portrait and a separate statistics column. Fine botanical linework surrounds the oval without crossing the face.
+The source is an illustrative profile for Dr. Arvind Rao; credentials, year and practice details are demonstration data. No deployed practice IDs are invented.
+
+Design research and comparison (D1–D6)
+https://www.aman.com/resorts/amangiri — viewed 3 December 2026, desktop and phone. Adapted quiet surface contrast, controlled image framing and a clearly visible appointment action. The reference's hero video did not load in the captured phone view; its text hierarchy and mobile reservation control were visible.
+https://stripe.press/ — viewed 3 December 2026, desktop and phone. Adapted deliberate relationships between headings, metadata and imagery, using the prescribed medical-site type sizes.
+https://themodernhouse.com/ — content inspected through web reader; direct browser was stopped by a security challenge. This was not counted as a successful visual reference.
+Reference captures and availability details: verification/reference-*.jpg and design-reference-evidence.json.
+Hero: the reference Gynaecology 14 puts its portrait at one side of a conventional two-column profile; 21 uses a full-width masthead and separate facts/portrait/stats columns. Services: two ruled columns replace the reference three-card grid. Visit preparation: a dark reading panel with a compact illustration and stacked notes replaces the large image-led philosophy and separate journey.
+The Myth Busters deck and publication/video component structures are intentionally preserved. Shared component reuse is not claimed as a new design.
+Desktop/phone evidence: verification/index-1440.jpg and index-375.jpg; six-width captures cover 320, 375, 768, 1024, 1440 and 1900px. Comparison: ../microsite-gynaecology-21-male/verification/comparison-gynaecology-14-*.jpg and the two new sites' matching views.
+
+Implementation and verification
+46 recorded browser checks pass across 6 browser reports.
+Every page has matching footer content and practice identity. Home anchors resolve from secondary pages; source navigation uses .html and templates use the slug routes.
+The source and rendered template retain the same composition, local assets, portrait ownership and shared behavior.
+Shared booking, banner and profile-share scripts are byte-for-byte copies of the corresponding established Gastroenterology 23 integration. The chatbot differs only in its specialty greeting. Appointment logic was not rewritten.
+Online and offline booking: validation, available-date/slot fixtures, consent scroll gate, submission and confirmation were exercised. Source tests inject a synthetic doctor ID only in the test server's response.
+Facebook inactive/populated states, banner disabled/active/future/expired states, chat reply, gallery keyboard navigation, optional research/video data, escaped FAQs, long names and missing contact/fellowship states were checked with fixtures.
+Myth Busters: all 11 answers and evidence links, voting, saved questions after reload, all six page widths, invitation trigger, bottom attachment, hover/focus, dismissal and mobile navigation were exercised. The approved Gynaecology catalogue and layout are preserved with token-based colours.
+Typography measurements: verification/browser-typography.json in the rendered template; the 0.855 scale is checked at audit widths and immediately around breakpoints. Legal h1 scope was corrected after the initial check and reverified.
+Accessibility: automated WCAG A/AA checks and keyboard interactions are recorded in the browser reports. These are local checks, not an accessibility certification.
+Palette contrast pairs (foreground/background/ratio): [('#332a28', '#fcf9f5', 13.32), ('#5b4a43', '#fcf9f5', 7.99), ('#ffffff', '#593b35', 9.99), ('#ffffff', '#8b402f', 7.31)].
+
+Detailed evidence
+
+verification/browser-final.json
+  PASS | All four pages resolve local navigation and section anchors
+  PASS | Gynaecology chatbot greeting and reply at phone and landscape widths
+  PASS | Final full home captures after footer correction
+  PASS | No browser errors, missing files or failed requests
+
+verification/browser-interactions.json
+  PASS | offline validation, consent, submit and confirmation
+  PASS | online validation, consent, submit and confirmation
+  PASS | FAQ, Gallery, social, navigation and profile rail
+  PASS | Chat panel, phone landscape and chat reply
+  PASS | GA4 and Clarity callbacks on booking and consent
+  PASS | Footer consistency, contacts, legal Back
+  PASS | No browser errors, missing files or failed requests
+
+verification/browser-layout.json
+  PASS | index layout 320
+  PASS | index layout 375
+  PASS | index layout 768
+  PASS | index layout 1024
+  PASS | index layout 1440
+  PASS | index layout 1900
+  PASS | privacy-policy layout 320
+  PASS | privacy-policy layout 375
+  PASS | privacy-policy layout 768
+  PASS | privacy-policy layout 1024
+  PASS | privacy-policy layout 1440
+  PASS | privacy-policy layout 1900
+  PASS | terms-of-service layout 320
+  PASS | terms-of-service layout 375
+  PASS | terms-of-service layout 768
+  PASS | terms-of-service layout 1024
+  PASS | terms-of-service layout 1440
+  PASS | terms-of-service layout 1900
+  PASS | axe WCAG 2A and AA homepage
+  PASS | No browser errors, missing files or failed requests
+
+verification/browser-myths.json
+  PASS | Bottom invitation reveal, attached hover edge and dismissal
+  PASS | Myth Busters layout 320
+  PASS | Myth Busters layout 375
+  PASS | Myth Busters layout 768
+  PASS | Myth Busters layout 1024
+  PASS | Myth Busters layout 1440
+  PASS | Myth Busters layout 1900
+  PASS | All eleven myth answers, evidence, voting and saved questions
+  PASS | No browser errors, missing files or failed requests
+
+verification/browser-polish.json
+  PASS | Eight hero social controls fit in two rows of four on phones
+  PASS | No browser errors, missing files or failed requests
+
+verification/browser-secondary.json
+  PASS | Final privacy-policy appearance at six widths
+  PASS | Final terms-of-service appearance at six widths
+  PASS | Final myth-busters appearance at six widths
+  PASS | No browser errors, missing files or failed requests
+
+Limits and deployment configuration
+All appointment writes, chat replies, visitor counts and Facebook SDK/feed responses were intercepted by QA. No appointment was sent to a real practice. Live API availability, real doctor scheduling, provider delivery, operating-system share sheets and physical on-screen keyboards are not verified by these desktop browser runs. Reduced viewport and landscape simulations were tested.
+Configure real doctor, contact, booking and analytics values and upload the template's static images to the slug asset bucket before deployment. Source records are illustrative; templates retain the backend placeholders and availability flags. No publishing, commit or push was performed.
+Lighthouse and physical-device testing were not run.
+
+
+Hero background follow-up, 3 December 2026: added a unique, softly faded specialty photograph. See verification/hero-background-update.md (or hero-background-update.md from this verification directory), hero-background-contrast.json and the refreshed hero-{width}.jpg captures. Foreground typography, portraits, page structure and booking logic are preserved.
+
+Rounded-card update: 3 December 2026. Applied 20px corners to card surfaces and image cards in source and parameterized versions. Site 21 service rows now use lightly bordered rounded surfaces; its two-column arrangement is retained. Portrait silhouettes are unchanged. Service-count/responsive checks and mobile accessibility checks pass (parameterized browser-config.json); source full-page captures refreshed by browser-polish.json.
