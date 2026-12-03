@@ -79,7 +79,7 @@ Rules that apply to every conversion:
 - **Page links use `{{slug}}`, no `.html`.** Every relative link to another page (nav, logo,
   footer, legal-page back button, consent modal) is `/{{slug}}/<page-name>`, e.g. `/{{slug}}`,
   `/{{slug}}/#services`, `/{{slug}}/privacy-policy`, `/{{slug}}/terms-of-service`. See §6.
-- **Hero registration line:** `Medical Regd. No.: {{mci}}` inside `{{#hasmic}}`.
+- **Hero registration line:** Render `Medical Regd. No.: {{mci}}` only when `hasmic` is enabled and `mci` contains a registration number. Omit the entire row, including its icon, from the DOM when the value is missing.
 - **Blog:** keep the header placeholder `<a href="#">Blog</a>` with its navigation analytics. It needs no page, route or `{{#hasBlog}}` flag.
 - **Verify each template** by rendering it with sample data (long name, `15+`, `20,000+`, some
   `has*`/`no*` flags each way, some `has_`/`no_` section texts each way) and checking no `{{…}}`
@@ -120,9 +120,10 @@ Syntax: `{{var}}` for values, `{{#flag}}…{{/flag}}` for sections that show or 
 `awards`, `experience`, `totalpatient`, `languages`, `council`, `mci`, `profile`
 
 - `experience` and `totalpatient` are **strings**, e.g. `15` or `15+`.
-- Qualification line pattern: `{{awards}},{{education}}`.
-- Registration: `{{#hasmic}}…Medical Regd. No.: {{mci}}…{{/hasmic}}`.
+- In the hero, join the available qualification (`{{awards}}`) and institute (`{{education}}`) with a comma and a space. If only one is supplied, render it on its own. If both are missing, omit the whole row and icon from the DOM.
+- Keep the hero registration row inside `{{#hasmic}}…{{/hasmic}}`. Even when the flag is true, omit the row if `{{mci}}` is empty. For these hero fields, treat whitespace, unresolved template tags and missing-value markers such as `N/A` or `Not provided` as missing.
 - **Hero stat tiles** in order: Practising Since (`{{practising_since}}` with `data-practising-since`), Languages (`{{languages_count}}`) and Consultation Modes. Numeric values use `data-counter` (§4). The third card uses `{{consultation_modes_count}}` until the doctor's booking settings supply the mode names ([§5g](#5g-hero-consultation-modes)).
+- Always render the **Practising Since** card and its label. Display the four-digit year from the supplied year or date. If the parameter is absent, blank, unresolved or contains no usable year, display the literal `NA` in the year’s place.
 - **Fellowships (placeholder `{{fellowship}}`, flag `hasFellowship`).
   Shown ONLY when the backend sends a value:** the line is `<p data-hero-fellowship>` wrapped in
   `<!-- {{#hasFellowship}} -->…<!-- {{/hasFellowship}} -->` (comment-wrapped so an unsupported
@@ -146,7 +147,7 @@ Syntax: `{{var}}` for values, `{{#flag}}…{{/flag}}` for sections that show or 
 `email`, `whatsapp`, `website`
 
 - Phone pattern: `<a href="tel:+{{code}}{{phone}}">+{{code}}-{{phone}}</a>`.
-- Address pattern: `<strong>{{clinicname}}</strong><br />{{address}}<br />{{district}}, {{state}} - {{pincode}}`.
+- Keep the **Clinic address** card visible. Show the available clinic name, street and locality on separate lines. Use `city` when `district` is missing, and insert commas, dashes and line breaks only between populated parts. If all address details are missing, show `NA` once in the card body.
 
 ### Social links (both Facebook flags are required)
 | Flag pair | URL placeholder | Meaning |
@@ -761,18 +762,17 @@ read its target from the rendered text instead.
 })();
 ```
 
-### Hero year and fellowship script (append verbatim)
+### Hero year and fellowship script
 
-Shows only the year in "Practising since" (the backend may send a full date) and hides the
-fellowship line when it is empty or unrendered (§1):
+Place this block before the counter initializer in `script/index.js`. It sets the Practising Since value to a year or `NA` before the counter reads it. The counter leaves `NA` as text. The fellowship line follows its separate visibility rule (§1).
 
 ```javascript
-/* Hero: show only the year in "Practising since"; hide the fellowship line when empty */
 (function () {
-  var since = document.querySelector('[data-practising-since]');
+  const since = document.querySelector('[data-practising-since]');
   if (since) {
-    var m = since.textContent.match(/\b(?:19|20)\d{2}\b/);
-    if (m) since.textContent = m[0];
+    const raw = since.textContent.trim();
+    const year = raw.match(/\b(?:19|20)\d{2}\b/);
+    since.textContent = year && !raw.includes('{{') ? year[0] : 'NA';
   }
   var fel = document.querySelector('[data-hero-fellowship]');
   if (fel && (!fel.textContent.replace(/Fellowship:/i, "").trim() || fel.textContent.indexOf("{{") !== -1)) { fel.hidden = true; fel.style.display = "none"; }
@@ -783,10 +783,9 @@ fellowship line when it is empty or unrendered (§1):
 - [ ] Stat numbers carry `data-counter` (and the practising-since tile `data-practising-since`).
 - [ ] Remove `data-count-to` and `data-suffix`.
 - [ ] Remove the old counter IIFE, if present.
-- [ ] Remove any older "practising since" / fellowship script (e.g. a `/* Hero: show only the
-      year in "Practising since" */` IIFE); the hero script below replaces it.
+- [ ] Replace older year-handling code with the hero script above. Run it once before the counter initializer.
 - [ ] Append the shared counter IIFE, if its marker isn't already there.
-- [ ] Append the hero year/fellowship script, if missing.
+- [ ] Render `2012` and `2012-06-01` and verify that each settles on `2012`. Repeat with the key omitted, whitespace, an unresolved tag and `0001-01-01`. In each missing-year case, verify that the card stays visible and reads `NA` after scrolling it into view.
 
 ---
 
@@ -3804,9 +3803,10 @@ For each `<Specialty>/microsite-*/` folder:
 
 
 **index.html**
-- [ ] Hero: `{{profile}}`, `{{awards}},{{education}}`, `{{#hasmic}}{{mci}}`,
+- [ ] Hero: `{{profile}}`, the available parts of `{{awards}}` and `{{education}}`, `{{#hasmic}}{{mci}}`,
       `{{languages}}`, the stat tiles (§1 "Hero stat tiles"). Optional fellowship line:
       `{{#hasFellowship}}Fellowship: {{fellowship}}{{/hasFellowship}}` (comment-wrapped, §1).
+- [ ] Test qualification alone, institute alone and both missing. Verify the separators and confirm the empty row is absent from the DOM. With `hasmic` true and `mci` empty, verify the registration row and icon are absent.
 - [ ] Banner block wrapped in `{{#has_banner}}` with the banner fields.
 - [ ] About: title and subtitle has_/no_ pairs, `{{introduction}}`.
 - [ ] Services: title and subtitle pairs, cards become a `{{#services}}` loop
@@ -3816,6 +3816,7 @@ For each `<Specialty>/microsite-*/` folder:
 - [ ] Process: title, subtitle and 4 step pairs.
 - [ ] Contact: `contact_us_subtitle` pair, `{{clinicname}}`, `{{address}}`,
       `{{district}}, {{state}} - {{pincode}}`, `+{{code}}-{{phone}}`, `{{email}}`.
+- [ ] Render a partial clinic address, then omit every address field. Confirm the card shows only the supplied details in the first case and remains visible with `NA` in the second.
 - [ ] Gallery (§5h): bind `{{image}}` inside `{{#images}}`. Verify one image, mixed entries and an empty list. For empty data, confirm that the gallery, lightbox and Gallery links are absent from the rendered DOM on every applicable page.
 - [ ] Render the YouTube list (§5f) with zero, one, three, four and six playable videos. Check section removal, the optional channel, first-three display, expansion, collapse and playback.
 - [ ] Render the doctor FAQ loop (§5e) with one complete pair, mixed pairs and no data. Verify the exact supplied text and confirm the empty section is absent from the DOM.
@@ -5198,3 +5199,7 @@ body:has(.gallery-lightbox.is-open) .chatbot-fab-wrap {
     pointer-events: none;
 }
 ```
+
+## Final step — remove the verification folder
+
+After the source and `-param` microsites pass visual verification and smoke testing, and all fixes have been re-tested, delete the `verification/` folder wherever it exists in that pair. This removes the screenshots and other files collected during testing. Before marking the build complete, confirm that neither microsite contains a `verification/` folder.

@@ -1135,8 +1135,7 @@ document.addEventListener("click", (event) => {
   const value = document.querySelector('[data-practising-since]');
   if (!value) return;
   const year = value.textContent.match(/\b(?:19|20)\d{2}\b/);
-  if (year && !value.textContent.includes('{{')) value.textContent = year[0];
-  else value.closest('.hero-stat-box').remove();
+  value.textContent = year && !value.textContent.includes('{{') ? year[0] : 'NA';
 })();
 
 // DigiDr Stat Counter
