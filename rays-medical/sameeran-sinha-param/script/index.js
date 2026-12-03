@@ -1136,6 +1136,19 @@ document.addEventListener("click", (event) => {
     section.scrollIntoView({ behavior: "smooth", block: "start" });
 });
 
+// Resolve each hero stat before the counter reads its value.
+document.querySelectorAll(".hero-stat-box [data-counter]").forEach((stat) => {
+  const raw = stat.textContent.trim();
+  if (raw.includes("{{")) {
+    stat.textContent = "NA";
+  } else if (stat.hasAttribute("data-practising-since")) {
+    const year = raw.match(/\b(?:19|20)\d{2}\b/);
+    stat.textContent = year ? year[0] : "NA";
+  } else if (!(parseInt(raw.replace(/,/g, ""), 10) > 0)) {
+    stat.textContent = "NA";
+  }
+});
+
 // DigiDr Stat Counter
 (function () {
   const statEls = document.querySelectorAll("[data-counter]");
@@ -1245,13 +1258,8 @@ window.__trackBookingSuccess = function (type) {
   window.trackEvent?.("booking_submitted", { appointment_type: type });
 };
 
-/* Hero: show only the year in "Practising since"; hide the fellowship line when empty */
+/* Hide the fellowship line when empty. */
 (function () {
-  var since = document.querySelector('[data-practising-since]');
-  if (since) {
-    var m = since.textContent.match(/\b(?:19|20)\d{2}\b/);
-    if (m) since.textContent = m[0];
-  }
   var fel = document.querySelector('[data-hero-fellowship]');
   if (fel && (!fel.textContent.replace(/Fellowship:/i, "").trim() || fel.textContent.indexOf("{{") !== -1)) { fel.hidden = true; fel.style.display = "none"; }
 })();
@@ -1779,39 +1787,13 @@ if(incomingSectionHash && performance.getEntriesByType('navigation')[0]?.type !=
   window.addEventListener("resize", debounce(function () { initReadMore(); }, 200));
 })();
 
-/* ==========================================================================
-   DigiDr: Hide empty hero stats & Medical Regd. No. (parameterized sites)
-   --------------------------------------------------------------------------
-   1. Hero stat cards (Practising Since / Languages / Consultation Modes):
-      if ANY ONE of the three values is null, empty, "null", 0, or an
-      unreplaced {{placeholder}}, ALL THREE cards are removed from the DOM
-      (the whole .hero-stats wrapper is removed, not just hidden).
-   2. Medical Regd. No. line (p.hero-reg): if the registration number is
-      null, empty, "null", or an unreplaced {{placeholder}}, the whole line
-      is removed from the DOM.
-   Runs once on load, before the stat counters start animating.
-   ========================================================================== */
+/* Remove the registration line when its number is missing. */
 (function () {
   function isEmptyValue(text) {
     var t = (text == null ? "" : String(text)).trim();
     return !t || t.indexOf("{{") !== -1 || /^(null|undefined|nan)$/i.test(t);
   }
 
-  // 1. Hero stats: remove all three cards if any value is missing or zero
-  var statsWrap = document.querySelector(".hero-stats");
-  if (statsWrap) {
-    var values = statsWrap.querySelectorAll(".hero-stat-box strong");
-    var hideStats = values.length === 0;
-    values.forEach(function (el) {
-      var t = el.textContent;
-      if (isEmptyValue(t)) { hideStats = true; return; }
-      var n = parseInt(t.replace(/,/g, "").trim(), 10);
-      if (isNaN(n) || n === 0) hideStats = true;
-    });
-    if (hideStats) statsWrap.remove();
-  }
-
-  // 2. Medical Regd. No.: remove the whole line if the number is missing
   var regLine = document.querySelector(".hero-reg");
   if (regLine) {
     var regNo = regLine.textContent.replace(/Medical\s*Regd\.?\s*No\.?\s*:?/i, "");
