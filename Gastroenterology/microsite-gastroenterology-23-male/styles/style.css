@@ -1262,6 +1262,8 @@ main>section:where(:not(.research-section, .heart-videos)){padding:clamp(28px,3.
 .hero-role i{font-size:calc(18px * var(--type-scale))}
 .profile-lines p{display:flex;align-items:baseline;gap:.68rem;padding:0;margin:5px 0;font:400 calc(18px * var(--type-scale))/1.5 var(--font-body)}
 .profile-lines i{flex:none;width:1em;text-align:center}
+/* Nested credential spans must inherit the hero text colour, not the global reset. */
+.hero-copy .profile-lines p span { color: inherit; }
 .hero-actions{display:flex;gap:12px;margin:18px 0 0}
 
 .hero-stats{display:flex;align-items:stretch;gap:0;width:auto;margin:0}
