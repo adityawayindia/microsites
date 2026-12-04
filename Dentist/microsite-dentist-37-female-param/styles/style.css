@@ -1357,7 +1357,7 @@ body.harbour{font-weight:450}
 .dental .hero-role{display:inline-flex;align-items:center;gap:12px;margin:0 0 18px;padding:0;background:none;color:var(--brand);font:500 calc(clamp(30px,2.5vw,40px)*var(--type-scale))/1.25 var(--font-heading)}
 .dental .hero-role i{font-size:calc(22px*var(--type-scale))}
 .dental .hero-section h1{font:600 calc(clamp(44px,32px + 3vw,72px)*var(--type-scale))/1.08 var(--font-heading);letter-spacing:-.055em;margin:0;overflow-wrap:anywhere;color:var(--text)}
-.dental .profile-lines{display:grid;gap:12px}.dental .profile-lines p{margin:0;gap:12px;display:flex;align-items:baseline;color:var(--muted)}
+.dental .profile-lines{display:grid;gap:12px}.dental .profile-lines p{margin:0;gap:12px;display:flex;align-items:baseline;color:var(--muted);font-weight:600}
 .dental .profile-lines p span{color:inherit}
 .dental .profile-lines i{width:20px;flex:none;color:var(--brand)}
 .dental .hero-actions{margin:24px 0 0}.dental .hero-actions .cta-btn{min-height:48px}
@@ -1488,6 +1488,24 @@ body.harbour{font-weight:450}
  .dental .navbar .cta-text-mobile{display:inline}
 }
 @media(prefers-reduced-motion:reduce){.dental .service-card{transition:none}}
+
+/* Give the close control its own column, including when the tabs wrap. */
+.dental .booking-modal-header {
+ display:grid;
+ grid-template-columns:minmax(0,1fr) 44px;
+ align-items:start;
+ column-gap:8px;
+}
+.dental .booking-modal-header .booking-modal-close {
+ position:static;
+ grid-area:1 / 2;
+ margin:0;
+}
+.dental .booking-modal-header .booking-modal-tabs {
+ grid-area:1 / 1;
+ flex-wrap:wrap;
+ padding-right:0;
+}
 
 /* Progressive, user-controlled visit infographic. All advice remains visible. */
 .dental .visit-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}

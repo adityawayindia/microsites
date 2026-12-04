@@ -521,6 +521,34 @@ initPhonePlugin();
     if (tabsBar && "ResizeObserver" in window) new ResizeObserver(moveTabIndicator).observe(tabsBar);
     window.addEventListener("resize", moveTabIndicator);
 
+    // Gentle mode-change feedback without an initial jump or forced layout restart.
+    const rowRevealId = 'booking-row-reveal';
+    const reducedModeMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    function cancelModeTransition() {
+        for (const animation of form.getAnimations({ subtree: true })) {
+            if (animation.id === rowRevealId) animation.cancel();
+        }
+    }
+    reducedModeMotion.addEventListener('change', () => {
+        if (reducedModeMotion.matches) cancelModeTransition();
+    });
+    function animateModeChange() {
+        if (!modal.classList.contains('is-open') || reducedModeMotion.matches || !form.animate) return;
+        const groups = form.querySelectorAll(':scope > .booking-form-row, :scope > .booking-field, :scope > .booking-submit-btn');
+        let delay = 0;
+        for (const group of groups) {
+            if (!group.getClientRects().length) continue;
+            const previous = group.getAnimations().find(animation => animation.id === rowRevealId);
+            const opacity = previous ? getComputedStyle(group).opacity : .25;
+            previous?.cancel();
+            const reveal = group.animate([{ opacity }, { opacity: 1 }], {
+                duration: 210, delay, easing: 'ease-out', fill: 'backwards'
+            });
+            reveal.id = rowRevealId;
+            delay += 24;
+        }
+    }
+
     function setActiveTab(active) {
         if (!clinicTab || !onlineTab) return;
         const alreadyActive = (active === "clinic" ? clinicTab : onlineTab).classList.contains("is-active");
@@ -544,9 +572,7 @@ initPhonePlugin();
             if (timeSelect) timeSelect.innerHTML = '<option value="">Select Time Slot</option>';
             showError("preferredDate", "");
             showError("preferredTime", "");
-            form.classList.remove("is-switching");
-            void form.offsetWidth; // restart the animation
-            form.classList.add("is-switching");
+            animateModeChange();
         }
     }
 

@@ -145,6 +145,16 @@ Run this console check on each rendered parameterized rail page with both valid 
     padding and an `18–20px` icon. Check standalone and `-param` versions, including
     representative rendered template values; allow wrapping and auto height as needed.
 
+6b. **Hero profile details are semibold (AGENTS.md §4).** On source and rendered `-param`
+    pages at 320px, 375px, 768px and 1440px, check qualification/education, registration,
+    fellowship when present and languages. Their labels and nested text values must compute
+    to `font-weight: 600` and **15.39px**, with the 600 font weight loaded from the CDN.
+    Inspect long values for natural wrapping and verify at least **4.5:1** contrast against
+    the actual hero background. Exclude icon glyphs from the weight check. Fail lighter
+    nested text or breakpoint overrides that undo the semibold styling; record computed
+    weights, sizes and contrast in the report. Preserve the separate name, specialty,
+    statistics and button roles.
+
 ### Consultation modes card
 
 Test the [source hero card](AGENTS.md#a3a-consultation-modes-card) and the [rendered doctor template](parameterization.md#5g-hero-consultation-modes). Use controlled responses for the existing `getappointment` request so all four combinations can be reproduced.
@@ -433,6 +443,27 @@ gallery counts and run the additional grid stress checks below.
     end to end (review step → confirmation). Escape and backdrop click close the modal, focus is
     trapped inside, and focus returns to the trigger on close. The body doesn't scroll behind the
     modal.
+    - On a profile with both modes enabled, open the dialog on the home and Myth Busters pages of the source and rendered `-param` site. At phone, tablet and desktop widths, switch in both directions. Visible rows should brighten smoothly from top to bottom while the form stays in place. The initial open and a click on the selected tab should leave the rows at rest.
+    - Type a name, select an available date and time, then switch modes. The name should persist and the date and time selections should clear. Switch back before the reveal finishes and check for flicker. Click × during the reveal and verify the dialog closes and focus returns to the booking trigger.
+    - With reduced motion enabled, switch modes and check that every visible row immediately has full opacity. Enabling reduced motion during a reveal should also end it immediately.
+
+    To inspect the timing, open the dialog with both modes available and run this in the browser console. It switches to the other mode and samples the animations in the same frame. With ordinary motion, expect one entry per visible group in form order, each lasting 210ms, with delays of 0ms, 24ms, 48ms and so on. With reduced motion, expect an empty table.
+
+    ```js
+    {
+      const modal = document.querySelector('#bookingModal.is-open');
+      modal.querySelector('[role="tab"][aria-selected="false"]').click();
+      const form = modal.querySelector('#bookingForm');
+      const reveals = form.getAnimations({ subtree: true })
+        .filter(animation => animation.id === 'booking-row-reveal');
+      console.table(reveals.map(({ effect }) => ({
+        group: effect.target.querySelector('label')?.textContent.trim() || effect.target.className,
+        delay: effect.getTiming().delay,
+        duration: effect.getTiming().duration
+      })));
+    }
+    ```
+
 25. Computed-style check with `getComputedStyle`: button labels wrapped in `<span>` are white on
     coloured buttons (the global `span { color }` reset gotcha). Nested widget inputs aren't broken
     by `.booking-field input` padding. Widget dropdowns aren't collapsed by `max-width: 100%`.

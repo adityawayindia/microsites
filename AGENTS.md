@@ -405,6 +405,14 @@ to custom heroes and `-param` versions too. The wording restrictions in §42 als
 
 Design the hero around the name, profile facts, three statistics, social actions and appointment action (§33). An editorial layout could place the portrait beside an oversized name and run the statistics beneath both. Another could group the profile details beside a broad portrait. Choose a treatment for this site and preserve the template's portrait owner.
 
+**Hero profile details use semibold text.** Set qualification/education, medical registration,
+fellowship (when supplied) and language lines to `font-weight: 600`, including their labels
+and nested text values. Keep the §0.2 body size of **15.39px** at every viewport, natural
+wrapping and at least **4.5:1** contrast against the actual hero surface. Load the 600 weight
+or a variable range containing it through the font CDN. Apply this to source and rendered
+`-param` versions. Preserve the separate typography roles for the doctor's name, specialty,
+stat numbers and buttons; do not override icon-library font weights.
+
 Stat numbers **must** animate as live counters (IntersectionObserver threshold `0.4`,
 `1400ms` cubic-ease-out, triggers once, respects `prefers-reduced-motion`, preserves
 `+`/`%`/`k` suffixes) — this is non-negotiable. Use the shared counter in Appendix A.13:
@@ -500,6 +508,10 @@ be clipped or leave a gap as the browser chrome appears/disappears. Prefer `dvh`
 ---
 
 ## 11. Booking Modal
+
+When a patient switches between **Clinic Visit** and **Online Consultation** in an open dialog, reveal the visible form rows from top to bottom. Apply the same behaviour on the home and Myth Busters pages in both source and rendered `-param` sites. Use the working `animateModeChange()` example in Appendix A.18(C), inside the existing `setActiveTab()` handler.
+
+Fade each row from 25% to full opacity over 210ms with `ease-out`, starting successive rows 24ms apart. Keep the layout still, the fields interactive and the close button reachable throughout. A rapid switch continues each row from its current opacity. Opening the dialog or selecting the active tab leaves the rows at rest. With reduced motion enabled, show all fields immediately and cancel any reveal in progress. Preserve entered patient details and the existing mode-specific date and time reset.
 
 The following measurements describe the reference dialog. Choose dimensions that keep all fields, validation messages and actions usable on this site's screens.
 
@@ -8055,6 +8067,34 @@ tooltip, validation (including the required consent check) and the submit (`pati
     if (tabsBar && "ResizeObserver" in window) new ResizeObserver(moveTabIndicator).observe(tabsBar);
     window.addEventListener("resize", moveTabIndicator);
 
+    // Gentle mode-change feedback without an initial jump or forced layout restart.
+    const rowRevealId = 'booking-row-reveal';
+    const reducedModeMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    function cancelModeTransition() {
+        for (const animation of form.getAnimations({ subtree: true })) {
+            if (animation.id === rowRevealId) animation.cancel();
+        }
+    }
+    reducedModeMotion.addEventListener('change', () => {
+        if (reducedModeMotion.matches) cancelModeTransition();
+    });
+    function animateModeChange() {
+        if (!modal.classList.contains('is-open') || reducedModeMotion.matches || !form.animate) return;
+        const groups = form.querySelectorAll(':scope > .booking-form-row, :scope > .booking-field, :scope > .booking-submit-btn');
+        let delay = 0;
+        for (const group of groups) {
+            if (!group.getClientRects().length) continue;
+            const previous = group.getAnimations().find(animation => animation.id === rowRevealId);
+            const opacity = previous ? getComputedStyle(group).opacity : .25;
+            previous?.cancel();
+            const reveal = group.animate([{ opacity }, { opacity: 1 }], {
+                duration: 210, delay, easing: 'ease-out', fill: 'backwards'
+            });
+            reveal.id = rowRevealId;
+            delay += 24;
+        }
+    }
+
     function setActiveTab(active) {
         if (!clinicTab || !onlineTab) return;
         const alreadyActive = (active === "clinic" ? clinicTab : onlineTab).classList.contains("is-active");
@@ -8078,9 +8118,7 @@ tooltip, validation (including the required consent check) and the submit (`pati
             if (timeSelect) timeSelect.innerHTML = '<option value="">Select Time Slot</option>';
             showError("preferredDate", "");
             showError("preferredTime", "");
-            form.classList.remove("is-switching");
-            void form.offsetWidth; // restart the animation
-            form.classList.add("is-switching");
+            animateModeChange();
         }
     }
 

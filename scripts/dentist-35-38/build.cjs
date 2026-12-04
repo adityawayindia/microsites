@@ -55,6 +55,7 @@ for(const [n,c] of Object.entries(configs)){
  css+='\n'+fs.readFileSync(path.join(here,'header-fit.css'),'utf8')+'\n'+fs.readFileSync(path.join(here,'depth.css'),'utf8');
  for(const param of [false,true]){
   const dest=source+(param?'-param':'');fs.writeFileSync(path.join(dest,'styles/style.css'),css);
+  const styleVersion=crypto.createHash('sha256').update(css).digest('hex').slice(0,8);
   const invitationFile=path.join(dest,'styles/gastro-myths.css');
   const invitationBase=fs.readFileSync(invitationFile,'utf8').split('/* Compact invitation with a bottom-attached browser-status buffer. */')[0].trimEnd();
   const invitationCSS=invitationBase+'\n'+fs.readFileSync(path.join(here,'myths-invitation-compact.css'),'utf8');
@@ -79,6 +80,7 @@ for(const [n,c] of Object.entries(configs)){
   const mythVersion=crypto.createHash('sha256').update(mythScript).digest('hex').slice(0,8);
   for(const page of ['index.html','myth-busters.html','privacy-policy.html','terms-of-service.html']){
    const f=path.join(dest,page);let html=fs.readFileSync(f,'utf8');
+   html=html.replace(/styles\/style\.css(?:\?v=[^"\s]+)?/g,'styles/style.css?v='+styleVersion);
    html=html.replace(/gastro-myths\.css(?:\?v=[^"\s]+)?/g,'gastro-myths.css?v='+invitationVersion);
    html=html.replace(/https:\/\/fonts.googleapis.com\/css2\?[^"\s]+/g,'https://fonts.googleapis.com/css2?family='+c.fonts.replaceAll('&','&amp;')+'&amp;display=swap');
    html=html.replace(/(<meta name="theme-color" content=")[^"]+/,`$1${c.brand}`);
@@ -117,6 +119,7 @@ for(const [n,c] of Object.entries(configs)){
   }
   const js=path.join(dest,'script/index.js');let script=fs.readFileSync(js,'utf8');script=script.split('/* Render optional profile and address fields without empty punctuation. */')[0].trimEnd();
   script=require('./practising-since.cjs').normalizePractisingSince(script);
+  script=require('./booking-motion.cjs').smoothBookingMotion(script);
   script=script.replace('var isTruncated = content.scrollHeight > content.clientHeight + 2;','var isTruncated = wrap.classList.contains("is-expanded") || content.scrollHeight > content.clientHeight + 2;');
   fs.writeFileSync(js,script+'\n'+normalize);
   const indexVersion=crypto.createHash('sha256').update(fs.readFileSync(js)).digest('hex').slice(0,8);

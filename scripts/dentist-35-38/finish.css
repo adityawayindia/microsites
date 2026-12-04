@@ -20,3 +20,21 @@
  .dental .navbar .cta-text-mobile{display:inline}
 }
 @media(prefers-reduced-motion:reduce){.dental .service-card{transition:none}}
+
+/* Give the close control its own column, including when the tabs wrap. */
+.dental .booking-modal-header {
+ display:grid;
+ grid-template-columns:minmax(0,1fr) 44px;
+ align-items:start;
+ column-gap:8px;
+}
+.dental .booking-modal-header .booking-modal-close {
+ position:static;
+ grid-area:1 / 2;
+ margin:0;
+}
+.dental .booking-modal-header .booking-modal-tabs {
+ grid-area:1 / 1;
+ flex-wrap:wrap;
+ padding-right:0;
+}
