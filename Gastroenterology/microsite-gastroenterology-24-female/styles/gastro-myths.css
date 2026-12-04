@@ -215,6 +215,7 @@ body:has(.chatbot-fab-wrap.is-open, .booking-modal.is-open, .gallery-lightbox.is
   .myths-page { padding-top: 4px; }
   .myths-back { margin-bottom: 5px; }
 }
+/* The chat mount stays viewport-fixed via chatbot.css at every width. */
 @media (max-width: 1100px) {
   .myths-tools {
     display: flex;
@@ -226,8 +227,6 @@ body:has(.chatbot-fab-wrap.is-open, .booking-modal.is-open, .gallery-lightbox.is
     margin-bottom: 8px;
   }
   .myths-tools .myths-back { margin: 0; }
-  .myths-tools .chatbot-fab-wrap:not(.is-open) { position: relative; inset: auto; z-index: auto; }
-  .myths-tools .chatbot-fab-wrap:not(.is-open) .chatbot-fab { position: relative; inset: auto; }
 }
 /* Give the expanded chat label a separate tap area beside the mobile invitation. */
 @media (max-width: 400px) {

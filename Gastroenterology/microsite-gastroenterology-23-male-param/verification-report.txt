@@ -170,3 +170,6 @@ The historical verification folder and unused local font bundle were removed aft
 
 4 December 2026 - Credential contrast and Blog navigation
 Nested qualification and registration spans now inherit the hero paragraph colour instead of the global text reset. Blog anchors are commented out in the home and Myth Busters headers, including the shared mobile navigation. Local Chrome checks at 375, 768 and 1440px confirmed computed span colours, no horizontal overflow and no active Blog links. Light credential text contrast is 12.45:1 on the dark hero. Synthetic parameterized records and local assets were used; API calls were intercepted. Evidence: artifacts/gastro-23-24-credential-fix/results.json and adjacent screenshots.
+
+4 December 2026 - Ask Doctor responsive positioning
+Removed the Myth Busters <=1100px overrides that changed the chat launcher and its wrapper to relative positioning. The shared chatbot stylesheet now controls the fixed bottom-right launcher at every width, including after scrolling and closing chat. Source and parameterized Myth Busters styles remain identical. Browser evidence is in artifacts/gastro-23-24-chat-position/results.json and adjacent screenshots. Checks use local Chrome with synthetic records and intercepted API calls; native phone keyboard behavior and deployment were not tested.
