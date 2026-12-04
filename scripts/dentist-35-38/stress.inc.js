@@ -1,9 +1,12 @@
  if(scope==='visual'){
+  await record('Photographic hero background applies and image decodes',async()=>{
+   await go();const result=await page.evaluate(async()=>{const background=getComputedStyle(document.querySelector('.hero-section')).backgroundImage;const url=background.match(/url\(["']?([^"')]+)["']?\)/)?.[1];if(!url)return {background};const img=new Image();img.src=url;await img.decode();return {background,width:img.naturalWidth,height:img.naturalHeight};});assert(result.background.includes('hero-background.webp'),JSON.stringify(result));assert(result.width>0&&result.height>0,JSON.stringify(result));return result;
+  });
   await record('Section evidence cropped from full document without viewport resizing',async()=>{
    await go();const canvasPage=await context.newPage();
    try{for(const width of [375,768,1440]){
     await page.setViewportSize({width,height:950});await wait(700);
-    await page.evaluate(async()=>{for(let y=0;y<document.body.scrollHeight;y+=650){scrollTo(0,y);await new Promise(r=>setTimeout(r,30));}scrollTo(0,0);});await wait(700);
+    await page.evaluate(async()=>{for(let y=0;y<document.body.scrollHeight;y+=650){scrollTo({top:y,behavior:'instant'});await new Promise(r=>setTimeout(r,30));}scrollTo({top:0,behavior:'instant'});await document.fonts.ready;});await wait(700);
     const boxes=await page.evaluate(()=>['.hero-section','#about','#services','#visit-notes','#contact-us','#gallery','#faq','.site-footer'].map(selector=>{const e=document.querySelector(selector);if(!e)return null;const r=e.getBoundingClientRect();return {name:selector.replace(/[.#]/g,''),x:r.x,y:r.y+scrollY,width:r.width,height:r.height};}).filter(Boolean));
     const png=await page.screenshot({fullPage:true,animations:'disabled',style:'.site-header,.chatbot-fab-wrap,.myths-peek,.skip-link{visibility:hidden!important}'});
     for(const box of boxes){const encoded=await canvasPage.evaluate(async({data,box})=>{const img=new Image();img.src=data;await img.decode();const c=document.createElement('canvas');c.width=Math.ceil(box.width);c.height=Math.ceil(box.height);c.getContext('2d').drawImage(img,box.x,box.y,box.width,box.height,0,0,box.width,box.height);return c.toDataURL('image/jpeg',.88).split(',')[1];},{data:'data:image/png;base64,'+png.toString('base64'),box});fs.writeFileSync(path.join(out,'final-'+box.name+'-'+width+'.jpg'),Buffer.from(encoded,'base64'));}

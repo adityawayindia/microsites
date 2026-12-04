@@ -6,7 +6,7 @@
 .dental .navbar{min-height:82px;gap:18px;padding-block:12px}
 .dental .brand{min-width:0}.dental .brand-text{min-width:0}
 .dental .brand-name{white-space:normal;overflow-wrap:anywhere;text-overflow:clip;overflow:visible;max-width:none}
-.dental .nav-links{margin-left:auto;gap:0}.dental .nav-links a{padding-inline:10px;min-height:44px;display:inline-flex;align-items:center}
+.dental .nav-links{margin-left:auto;gap:8px;flex-shrink:0}.dental .nav-links :is(a,.nav-research-unavailable){padding:10px 14px;min-height:44px;display:inline-flex;align-items:center}
 .dental .nav-links .doc-login{font-weight:800}.dental .menu-toggle{min-width:44px;min-height:44px}
 .dental .hero-section{isolation:isolate;position:relative;overflow:visible;padding:48px 0 56px;background:var(--bg)}
 .dental .profile-composition{display:grid;position:relative;align-items:center;gap:28px}
@@ -15,6 +15,7 @@
 .dental .hero-role i{font-size:calc(22px*var(--type-scale))}
 .dental .hero-section h1{font:600 calc(clamp(44px,32px + 3vw,72px)*var(--type-scale))/1.08 var(--font-heading);letter-spacing:-.055em;margin:0;overflow-wrap:anywhere;color:var(--text)}
 .dental .profile-lines{display:grid;gap:12px}.dental .profile-lines p{margin:0;gap:12px;display:flex;align-items:baseline;color:var(--muted)}
+.dental .profile-lines p span{color:inherit}
 .dental .profile-lines i{width:20px;flex:none;color:var(--brand)}
 .dental .hero-actions{margin:24px 0 0}.dental .hero-actions .cta-btn{min-height:48px}
 .dental .portrait-composition{position:relative;margin:0;padding:0;isolation:isolate}
@@ -65,7 +66,7 @@
 .dental .legal-section{background:var(--bg-2)}
 .dental .legal-top .brand-text{max-width:none}.dental .blog-detail-back-link{min-width:44px;flex:none}
 .dental .nav-links{max-height:calc(100dvh - var(--header-height,130px));overflow-y:auto}
-@media(max-width:1300px){
+@media(max-width:1400px){
  .dental .menu-toggle{display:flex}.dental .nav-actions{margin-left:auto}
  .dental .nav-links{display:none;position:absolute;left:0;right:0;top:100%;background:var(--surface);margin-left:0;padding:16px 24px;box-shadow:var(--shadow-card);flex-direction:column;align-items:stretch}
  .dental .nav-links.open{display:flex}

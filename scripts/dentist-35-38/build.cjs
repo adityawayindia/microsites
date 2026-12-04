@@ -1,10 +1,10 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto');
 const root=path.resolve('.'),here=__dirname;
 const configs={
-35:{name:'Glacier',brand:'#205369',dark:'#143b4d',light:'#d9e9ef',second:'#426777',bg:'#f6f9fb',bg2:'#e9f1f5',text:'#21333e',muted:'#475d69',border:'#c5d6df',accent:'#84415e',accentDark:'#663048',rgb:'132,65,94',heading:"'Inter',sans-serif",body:"'Inter',sans-serif",fonts:'Inter:wght@100..900'},
-36:{name:'Folio',brand:'#35466c',dark:'#222f4c',light:'#e1e7f1',second:'#536685',bg:'#fafbfc',bg2:'#edf0f5',text:'#252e40',muted:'#505b6e',border:'#c9d0dd',accent:'#983d50',accentDark:'#752b3b',rgb:'152,61,80',heading:"'Outfit',sans-serif",body:"'Inter',sans-serif",fonts:'Outfit:wght@100..900&family=Inter:wght@100..900'},
-37:{name:'Atelier',brand:'#754b3f',dark:'#50332b',light:'#eadbd2',second:'#805f50',bg:'#fbf8f4',bg2:'#f0e9e2',text:'#382e2a',muted:'#67584f',border:'#d6c7bb',accent:'#286266',accentDark:'#1c484c',rgb:'40,98,102',heading:"'DM Serif Display',Georgia,serif",body:"'DM Sans',sans-serif",fonts:'DM+Serif+Display&family=DM+Sans:wght@100..1000'},
-38:{name:'Conservatory',brand:'#335d4d',dark:'#203e33',light:'#dce9e1',second:'#526c5d',bg:'#f8faf7',bg2:'#eaf0e9',text:'#29382e',muted:'#506054',border:'#c6d4c9',accent:'#754969',accentDark:'#59364f',rgb:'117,73,105',heading:"'Manrope',sans-serif",body:"'Manrope',sans-serif",fonts:'Manrope:wght@200..800'}
+35:{name:'Botanical Gallery',brand:'#2d5745',dark:'#193d30',light:'#dfe9d9',second:'#6a5a3e',bg:'#fafbf7',bg2:'#edf0e6',text:'#26372c',muted:'#4b5e4f',border:'#c7d2bd',accent:'#843d61',accentDark:'#602744',rgb:'132,61,97',heading:"'Outfit',sans-serif",body:"'Inter',sans-serif",fonts:'Outfit:wght@100..900&family=Inter:wght@100..900'},
+36:{name:'Prism Studio',brand:'#25499a',dark:'#162b64',light:'#dfeaff',second:'#296273',bg:'#f8faff',bg2:'#eaf0fa',text:'#202e49',muted:'#455875',border:'#c2d2e9',accent:'#a13d38',accentDark:'#7c2b29',rgb:'161,61,56',heading:"'Sora',sans-serif",body:"'Inter',sans-serif",fonts:'Sora:wght@100..800&family=Inter:wght@100..900'},
+37:{name:'Terracotta Salon',brand:'#813f38',dark:'#4e282a',light:'#f2ddd0',second:'#79533c',bg:'#fffaf5',bg2:'#f3e9de',text:'#3b2b2b',muted:'#68504a',border:'#ddc6b8',accent:'#206266',accentDark:'#17484c',rgb:'32,98,102',heading:"'Plus Jakarta Sans',sans-serif",body:"'DM Sans',sans-serif",fonts:'Plus+Jakarta+Sans:wght@200..800&family=DM+Sans:wght@100..1000'},
+38:{name:'Iridescent',brand:'#63417b',dark:'#35264e',light:'#eadef4',second:'#45627a',bg:'#fbf9fe',bg2:'#f0eaf7',text:'#352a45',muted:'#5f506e',border:'#d6c7e3',accent:'#20666b',accentDark:'#164b50',rgb:'32,102,107',heading:"'Manrope',sans-serif",body:"'Manrope',sans-serif",fonts:'Manrope:wght@200..800'}
 };
 const normalize=`
 /* Render optional profile and address fields without empty punctuation. */
@@ -51,17 +51,45 @@ for(const [n,c] of Object.entries(configs)){
  css=css.split('/* Shared accessibility and component foundations.')[0];
  for(const [key,value] of Object.entries(tokens))css=css.replace(new RegExp(`--${key}\\s*:[^;]+;`,'g'),`--${key}:${value};`);
  const composition=fs.readFileSync(path.join(here,'shared.css'),'utf8')+'\n'+fs.readFileSync(path.join(here,n+'.css'),'utf8');
- css+=composition.replaceAll('@media(max-width:640px)','@media(max-width:760px)')+'\n'+fs.readFileSync(path.join(here,'finish.css'),'utf8').replace('@media(max-width:640px)','@media(max-width:760px)');
+ css+=composition.replaceAll('@media(max-width:640px)','@media(max-width:760px)')+'\n'+fs.readFileSync(path.join(here,'finish.css'),'utf8')+'\n'+fs.readFileSync(path.join(here,'visit-explorer.css'),'utf8');
+ css+='\n'+fs.readFileSync(path.join(here,'header-fit.css'),'utf8')+'\n'+fs.readFileSync(path.join(here,'depth.css'),'utf8');
  for(const param of [false,true]){
   const dest=source+(param?'-param':'');fs.writeFileSync(path.join(dest,'styles/style.css'),css);
+  const invitationFile=path.join(dest,'styles/gastro-myths.css');
+  const invitationBase=fs.readFileSync(invitationFile,'utf8').split('/* Compact invitation with a bottom-attached browser-status buffer. */')[0].trimEnd();
+  const invitationCSS=invitationBase+'\n'+fs.readFileSync(path.join(here,'myths-invitation-compact.css'),'utf8');
+  fs.writeFileSync(invitationFile,invitationCSS);
+  const invitationVersion=crypto.createHash('sha256').update(invitationCSS).digest('hex').slice(0,8);
+  const explorer=fs.readFileSync(path.join(here,'visit-explorer.js'),'utf8').replace('/* VISIT_SCENES */',()=>fs.readFileSync(path.join(here,'visit-scenes.inc.js'),'utf8'));
+  fs.writeFileSync(path.join(dest,'script/visit-explorer.js'),explorer);
+  const depth=fs.readFileSync(path.join(here,'site-depth.js'),'utf8');fs.writeFileSync(path.join(dest,'script/site-depth.js'),depth);
+  const depthVersion=crypto.createHash('sha256').update(depth).digest('hex').slice(0,8);
+  const explorerVersion=crypto.createHash('sha256').update(explorer).digest('hex').slice(0,8);
+  const headerFit=fs.readFileSync(path.join(here,'header-fit.js'),'utf8');
+  fs.writeFileSync(path.join(dest,'script/header-fit.js'),headerFit);
+  const headerVersion=crypto.createHash('sha256').update(headerFit).digest('hex').slice(0,8);
+  const mythFile=path.join(dest,'script/digidr-dentist-myths.js');
+  let mythScript=fs.readFileSync(mythFile,'utf8');
+  mythScript=require('./myth-selection.cjs').selectMyths(mythScript,n);
+  mythScript=mythScript.replace(/const STYLE=("[^\r\n]+");/,(_,json)=>{
+   const base=JSON.parse(json).split('/* Fit the complete wordmark')[0].trimEnd();
+   return 'const STYLE='+JSON.stringify(base+'\n'+fs.readFileSync(path.join(here,'myths-fit.css'),'utf8'))+';';
+  });
+  fs.writeFileSync(mythFile,mythScript);
+  const mythVersion=crypto.createHash('sha256').update(mythScript).digest('hex').slice(0,8);
   for(const page of ['index.html','myth-busters.html','privacy-policy.html','terms-of-service.html']){
    const f=path.join(dest,page);let html=fs.readFileSync(f,'utf8');
+   html=html.replace(/gastro-myths\.css(?:\?v=[^"\s]+)?/g,'gastro-myths.css?v='+invitationVersion);
    html=html.replace(/https:\/\/fonts.googleapis.com\/css2\?[^"\s]+/g,'https://fonts.googleapis.com/css2?family='+c.fonts.replaceAll('&','&amp;')+'&amp;display=swap');
    html=html.replace(/(<meta name="theme-color" content=")[^"]+/,`$1${c.brand}`);
    html=html.replace(/<span class="share-label">Call Doctor<\/span>/g,'<span class="share-label" data-disabled-label="Not Enabled">Call Doctor</span>');
    html=html.replace(/data-profile-call(?![^>]*data-ga-label)/g,'data-profile-call data-ga-label="Call practice"');
    if(param)html=html.replace(/href="(privacy-policy|terms-of-service)\.html"/g,'href="/{{slug}}/$1"');
    if(page==='index.html'){
+    html=html.replace(/(<span class="myths-peek-action">)[^<]*(<\/span>)/g,'$1See the facts$2');
+    html=html.replace(/(<p class="myths-peek-question">)[\s\S]*?(<\/p>)/,(_,open,close)=>open+require('./myth-selection.cjs').invitationQuestion(mythScript,n)+close);
+    html=html.replace(/\s*<script[^>]*src="[^"]*site-depth\.js[^"\s]*"[^>]*>\s*<\/script>/g,'');
+    html=html.replace('</body>',`<script defer src="${param?'{{path}}':'.'}/script/site-depth.js?v=${depthVersion}"></script>\n</body>`);
     html=html.replace(/<div class="hero-backdrop"[^>]*>[\s\S]*?<\/div>/,'');
     html=html.replace(/<div class="hero-sculpture"[\s\S]*?<\/div>/,'');
     html=html.replace(/<img class="hero-scenery"[^>]*>/,'');
@@ -72,6 +100,19 @@ for(const [n,c] of Object.entries(configs)){
      html=html.replace(/<p>\s*<strong>\{\{clinicname\}\}<\/strong>\s*<br>\{\{address\}\}<br>\{\{district\}\}, \{\{state\}\} – \{\{pincode\}\}<\/p>/,'<p data-practice-address data-clinic="{{clinicname}}" data-street="{{address}}" data-district="{{district}}" data-city="{{city}}" data-state="{{state}}" data-pincode="{{pincode}}"><strong>{{clinicname}}</strong><br>{{address}}<br>{{district}}, {{state}} – {{pincode}}</p>');
     }else html=html.replace(/<p class="hero-reg">\s*<i class="fa-solid fa-id-card" aria-hidden="true">\s*<\/i> Medical Regd\. No\.: Not provided<\/p>/,'');
    }
+   if(page==='myth-busters.html'){
+    html=html.replace(/Explore \d+ illustrated dental health myths/g,'Explore '+require('./myth-selection.cjs').selections[n].length+' illustrated dental health myths');
+    html=html.replace(/digidr-dentist-myths\.js(?:\?v=[^"\s]+)?/g,'digidr-dentist-myths.js?v='+mythVersion);
+   }
+   if(page==='index.html'||page==='myth-busters.html'){
+    html=html.replace(/(<span class="cta-text-mobile">)[^<]*(<\/span>)/g,'$1Appointment$2');
+    html=html.replace(/\s*<script[^>]*src="[^"]*header-fit\.js[^"\s]*"[^>]*>\s*<\/script>/g,'');
+    html=html.replace('</body>',`<script defer src="${param?'{{path}}':'.'}/script/header-fit.js?v=${headerVersion}"></script>\n</body>`);
+   }
+   if(page==='index.html'){
+    html=html.replace(/\s*<script[^>]*src="[^"]*visit-explorer\.js[^"\s]*"[^>]*>\s*<\/script>/g,'');
+    html=html.replace('</body>',`<script defer src="${param?'{{path}}':'.'}/script/visit-explorer.js?v=${explorerVersion}"></script>\n</body>`);
+   }
    fs.writeFileSync(f,html);
   }
   const js=path.join(dest,'script/index.js');let script=fs.readFileSync(js,'utf8');script=script.split('/* Render optional profile and address fields without empty punctuation. */')[0].trimEnd();
@@ -80,10 +121,11 @@ for(const [n,c] of Object.entries(configs)){
   const rail=path.join(dest,'script/profile-share.js');let share=fs.readFileSync(rail,'utf8');
   share=share.replace("link.querySelector('.share-label').textContent = 'Not Enabled';","(link.querySelector('[data-disabled-label]') || link.querySelector('.share-label')).textContent = 'Not Enabled';");
   share=share.replace("const title = document.querySelector('h1')?.textContent.trim() || document.title;","const title = document.querySelector('.brand-name')?.textContent.trim() || document.title;");
-  share=share.replace("    copy.hidden = true;\n    status.textContent = '';","    clearTimeout(copiedTimer);\n    share.classList.remove('is-copied');\n    copy.hidden = true;\n    status.textContent = '';");
+  if(!share.includes("    clearTimeout(copiedTimer);\n    share.classList.remove('is-copied');\n    copy.hidden = true;"))share=share.replace("    copy.hidden = true;\n    status.textContent = '';","    clearTimeout(copiedTimer);\n    share.classList.remove('is-copied');\n    copy.hidden = true;\n    status.textContent = '';");
   fs.writeFileSync(rail,share);const version=crypto.createHash('sha256').update(share).digest('hex').slice(0,8);
   for(const page of ['index.html','myth-busters.html']){const f=path.join(dest,page);fs.writeFileSync(f,fs.readFileSync(f,'utf8').replace(/profile-share\.js(?:\?v=[^"\s]+)?/g,'profile-share.js?v='+version));}
  }
 }
+require('./source-media.cjs').install();
 console.log('Updated four source/template pairs.');
 module.exports={configs};

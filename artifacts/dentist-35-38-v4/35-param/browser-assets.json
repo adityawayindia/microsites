@@ -1,0 +1,384 @@
+{
+  "date": "2026-12-04",
+  "variant": "param",
+  "browser": "Google Chrome headless via Playwright",
+  "fixture": "Synthetic Mustache fields and a source-only synthetic doctor ID in the interaction run; API reads/writes, chat and Facebook SDK intercepted. No bookings sent to a practice. Third-party font/style libraries loaded normally.",
+  "screenshots": [],
+  "results": [
+    {
+      "check": "Actual CDN font faces and icon glyphs load on all four pages",
+      "status": "PASS",
+      "evidence": [
+        {
+          "page": "index",
+          "faces": [
+            {
+              "family": "Outfit",
+              "weight": 700,
+              "count": 1,
+              "loaded": true
+            },
+            {
+              "family": "Inter",
+              "weight": 450,
+              "count": 1,
+              "loaded": true
+            },
+            {
+              "family": "Font Awesome 6 Free",
+              "weight": 900,
+              "count": 1,
+              "loaded": true
+            },
+            {
+              "family": "Font Awesome 6 Brands",
+              "weight": 400,
+              "count": 1,
+              "loaded": true
+            }
+          ],
+          "icons": 40,
+          "badIcons": [],
+          "resources": [],
+          "bodyWeight": "450"
+        },
+        {
+          "page": "privacy-policy",
+          "faces": [
+            {
+              "family": "Outfit",
+              "weight": 700,
+              "count": 1,
+              "loaded": true
+            },
+            {
+              "family": "Inter",
+              "weight": 450,
+              "count": 1,
+              "loaded": true
+            },
+            {
+              "family": "Font Awesome 6 Free",
+              "weight": 900,
+              "count": 1,
+              "loaded": true
+            },
+            {
+              "family": "Font Awesome 6 Brands",
+              "weight": 400,
+              "count": 1,
+              "loaded": true
+            }
+          ],
+          "icons": 10,
+          "badIcons": [],
+          "resources": [],
+          "bodyWeight": "450"
+        },
+        {
+          "page": "terms-of-service",
+          "faces": [
+            {
+              "family": "Outfit",
+              "weight": 700,
+              "count": 1,
+              "loaded": true
+            },
+            {
+              "family": "Inter",
+              "weight": 450,
+              "count": 1,
+              "loaded": true
+            },
+            {
+              "family": "Font Awesome 6 Free",
+              "weight": 900,
+              "count": 1,
+              "loaded": true
+            },
+            {
+              "family": "Font Awesome 6 Brands",
+              "weight": 400,
+              "count": 1,
+              "loaded": true
+            }
+          ],
+          "icons": 10,
+          "badIcons": [],
+          "resources": [],
+          "bodyWeight": "450"
+        },
+        {
+          "page": "myth-busters",
+          "faces": [
+            {
+              "family": "Outfit",
+              "weight": 700,
+              "count": 1,
+              "loaded": true
+            },
+            {
+              "family": "Inter",
+              "weight": 450,
+              "count": 1,
+              "loaded": true
+            },
+            {
+              "family": "Font Awesome 6 Free",
+              "weight": 900,
+              "count": 1,
+              "loaded": true
+            },
+            {
+              "family": "Font Awesome 6 Brands",
+              "weight": 400,
+              "count": 1,
+              "loaded": true
+            }
+          ],
+          "icons": 14,
+          "badIcons": [],
+          "resources": [],
+          "bodyWeight": "450"
+        }
+      ]
+    },
+    {
+      "check": "Phone hero booking action remains clear of the chat launcher",
+      "status": "PASS",
+      "evidence": [
+        {
+          "width": 320,
+          "buttonY": 708.5625,
+          "visible": true,
+          "clear": true
+        },
+        {
+          "width": 375,
+          "buttonY": 714.515625,
+          "visible": true,
+          "clear": true
+        },
+        {
+          "width": 640,
+          "buttonY": 755.703125,
+          "visible": true,
+          "clear": true
+        }
+      ]
+    },
+    {
+      "check": "No browser errors, missing files or failed requests",
+      "status": "PASS",
+      "evidence": {
+        "errors": 0,
+        "failed": 0,
+        "badResponses": 0
+      }
+    }
+  ],
+  "fontRequests": [
+    {
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-brands-400.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-solid-900.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/outfit/v15/QGYvz_MVcBeNP4NJtEtq.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-solid-900.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/outfit/v15/QGYvz_MVcBeNP4NJtEtq.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-brands-400.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-solid-900.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-brands-400.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/outfit/v15/QGYvz_MVcBeNP4NJtEtq.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-solid-900.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-brands-400.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/outfit/v15/QGYvz_MVcBeNP4NJtEtq.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/outfit/v15/QGYvz_MVcBeNP4NJtEtq.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-solid-900.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-brands-400.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-solid-900.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-brands-400.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/outfit/v15/QGYvz_MVcBeNP4NJtEtq.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/outfit/v15/QGYvz_MVcBeNP4NJtEtq.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-solid-900.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-brands-400.woff2",
+      "status": 200
+    }
+  ],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "badResponses": [],
+  "apiRequests": [
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getavailabledays"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getappointment"
+    },
+    {
+      "method": "GET",
+      "path": "/api/MicrositeSocialFeed/qa-dentist-35"
+    },
+    {
+      "method": "POST",
+      "path": "/api/Microsite/qa-dentist-35/visit"
+    },
+    {
+      "method": "POST",
+      "path": "/api/Microsite/qa-dentist-35/visit"
+    },
+    {
+      "method": "POST",
+      "path": "/api/Microsite/qa-dentist-35/visit"
+    },
+    {
+      "method": "POST",
+      "path": "/api/Microsite/qa-dentist-35/visit"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getavailabledays"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getappointment"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getavailabledays"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getappointment"
+    },
+    {
+      "method": "GET",
+      "path": "/api/MicrositeSocialFeed/qa-dentist-35"
+    },
+    {
+      "method": "POST",
+      "path": "/api/Microsite/qa-dentist-35/visit"
+    },
+    {
+      "method": "POST",
+      "path": "/api/Microsite/qa-dentist-35/visit"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getavailabledays"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getappointment"
+    },
+    {
+      "method": "GET",
+      "path": "/api/MicrositeSocialFeed/qa-dentist-35"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getavailabledays"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getappointment"
+    },
+    {
+      "method": "GET",
+      "path": "/api/MicrositeSocialFeed/qa-dentist-35"
+    },
+    {
+      "method": "POST",
+      "path": "/api/Microsite/qa-dentist-35/visit"
+    }
+  ],
+  "submittedPayloads": []
+}

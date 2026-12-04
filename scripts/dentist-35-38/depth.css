@@ -1,0 +1,32 @@
+/* Dimensional materials and section imagery; text stays on readable surfaces. */
+.dental .visit-replay{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:12px;padding:8px 0;background:none;border:0;color:var(--brand);font:600 calc(18px * var(--type-scale))/1.4 var(--font-body);cursor:pointer}
+.dental .visit-replay:disabled{color:var(--muted);cursor:default}
+.dental .visit-replay i{color:inherit}
+.dental .examination-photo.visit-ready{background:radial-gradient(ellipse at 30% 15%,#ffffffd9,transparent 62%),linear-gradient(145deg,var(--brand-light),var(--bg-2));border:1px solid #ffffffd9;box-shadow:inset 0 2px 2px #fff,0 18px 38px color-mix(in srgb,var(--brand-dark) 12%,transparent),0 7px 0 color-mix(in srgb,var(--brand) 22%,var(--bg))}
+.dental .visit-scene{min-height:0;transform-origin:center 70%}
+.dental .visit-scene>svg{max-height:420px;filter:drop-shadow(0 10px 10px color-mix(in srgb,var(--brand-dark) 8%,transparent))}
+.dental-35 .examination-photo.visit-ready{padding:8px;border-width:10px}
+.dental-36 .examination-photo.visit-ready{padding:12px;transform:perspective(1200px) rotateY(-4deg)}
+.dental-37 .examination-photo.visit-ready{padding:10px;border-radius:52px 12px 52px 12px}
+.dental-38 .examination-photo.visit-ready{padding:10px;background:radial-gradient(ellipse at 30% 15%,#fff,transparent 60%),linear-gradient(135deg,#e3d9f3,#dceff0 58%,#ebd5e8)}
+.dental-36 .visit-scene,.dental-37 .visit-scene,.dental-38 .visit-scene{height:300px}
+.dental .examination-note.is-visit-active{outline:0;box-shadow:0 12px 28px color-mix(in srgb,var(--brand-dark) 10%,transparent),inset 4px 0 0 var(--brand);background:var(--surface);border-radius:18px;padding:22px}
+.dental .service-card{position:relative;isolation:isolate}
+.dental .service-card:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--pointer-x,20%) var(--pointer-y,0%),#ffffff55,transparent 58%);z-index:-1}
+.dental .service-icon{box-shadow:inset 0 2px 2px #ffffff66,0 6px 10px color-mix(in srgb,var(--brand-dark) 15%,transparent)}
+.dental-35 .contact-section{background:linear-gradient(90deg,#e8eedff5 15%,#e8eedfe8 48%,#e8eedf60),url('../assets/hero-background.webp') center 55%/cover}
+.dental-35 .contact-card{background:#ffffffed;backdrop-filter:blur(14px)}
+.dental-36 .gallery-section{background:linear-gradient(110deg,#eef4fff2 25%,#e8f0ffbf 70%,#e8f0ff45),url('../assets/hero-background.webp') center/cover}
+.dental-36 .gallery-item{box-shadow:0 8px 0 #b0c6e0,0 20px 30px #162b641c}
+.dental-37 .about-section{background:linear-gradient(90deg,#fffaf5f7 48%,#fffaf5b8),url('../assets/hero-background.webp') center/cover}
+.dental-37 .about-content{background:#fffaf5ed;padding:28px;border-radius:24px 8px 24px 8px;box-shadow:0 14px 32px #4e282a14}
+.dental-38 .contact-section{background:linear-gradient(90deg,#f0eaf7e6,#f0eaf79c),url('../assets/hero-background.webp') center/cover}
+.dental-38 .contact-section .section-heading{background:#eee5f4eb;backdrop-filter:blur(14px)}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .dental .depth-card{transition:transform .25s ease,box-shadow .25s ease;transform-style:preserve-3d}
+ .dental .depth-card:hover{transform:perspective(1000px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) translateY(-4px);box-shadow:0 18px 30px color-mix(in srgb,var(--brand-dark) 18%,transparent)}
+ .dental .visit-step{transition:transform .2s,box-shadow .2s}.dental .visit-step:hover{transform:translateY(-2px)}
+ .dental .gallery-item img{transition:transform .5s ease}.dental .gallery-item:hover img{transform:scale(1.04)}
+}
+@media(max-width:760px){.dental-36 .examination-photo.visit-ready{transform:none}.dental-36 .visit-scene,.dental-37 .visit-scene,.dental-38 .visit-scene{height:250px}.dental-37 .about-content{padding:24px}.dental .visit-replay{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){.dental .depth-card,.dental .gallery-item img,.dental .visit-step{transition:none!important;transform:none!important}}

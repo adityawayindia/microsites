@@ -1,24 +1,22 @@
-/* Corrections from rendered phone and desktop review. */
-.dental-35 .doctor-plate{aspect-ratio:.85}
-.dental-37 :is(h1,h2,h3,h4){font-weight:400}
+/* Shared final safeguards; each composition owns its own mobile reflow. */
+.dental-37 :is(h1,h2,h3,h4){font-weight:650}
 .dental .section-kicker:before{display:none}
-@media(min-width:641px) and (max-width:1390px){
- .dental .container,.dental .footer-inner{width:calc(100% - 112px)}
-}
-@media(max-width:640px){
- .dental .identity-masthead,.dental .profile-detail,.dental .profile-resources{align-self:stretch;width:100%}
- .dental .portrait-composition{max-width:360px}
- .dental .profile-detail{display:flex;flex-direction:column;gap:22px}
+.dental .profile-lines p span,.dental .contact-item p span{color:inherit}
+.dental .service-card{transition:box-shadow .2s,background-color .2s}
+@media(max-width:760px){
+ .dental .profile-detail{display:flex;flex-direction:column;gap:20px}
  .dental .profile-detail .hero-actions{order:-1;margin:0}
  .dental .profile-detail .profile-lines{margin:0}
- .dental-35 .doctor-plate{aspect-ratio:.9}
- .dental-37 .profile-resources{grid-template-columns:1fr}
- .dental-37 .identity-masthead{text-align:left}
 }
-@media(max-width:480px){
- .dental .navbar{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px 12px;padding-block:10px}
- .dental .navbar .brand{grid-column:1;grid-row:1;width:100%;min-width:0}
- .dental .navbar .nav-actions{display:contents}
- .dental .navbar #openBookingBtn{grid-column:1/-1;grid-row:2;width:100%;min-height:44px}
- .dental .navbar .menu-toggle{grid-column:2;grid-row:1;align-self:center}
+@media(min-width:641px) and (max-width:1390px){.dental .container,.dental .footer-inner{width:calc(100% - 112px)}}
+.dental .navbar .cta-text-desktop{display:inline}
+.dental .navbar .cta-text-mobile{display:none}
+@media(max-width:640px){
+ .dental .navbar{flex-wrap:nowrap;gap:8px;padding-block:10px}
+ .dental .navbar .brand{flex:1;min-width:0}
+ .dental .navbar .nav-actions{display:flex;flex-shrink:0;align-items:center;gap:4px}
+ .dental .navbar #openBookingBtn{width:auto;min-width:44px;min-height:44px;padding-inline:12px}
+ .dental .navbar .cta-text-desktop{display:none}
+ .dental .navbar .cta-text-mobile{display:inline}
 }
+@media(prefers-reduced-motion:reduce){.dental .service-card{transition:none}}

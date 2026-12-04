@@ -1,0 +1,132 @@
+{
+  "date": "2026-12-04",
+  "variant": "base",
+  "browser": "Google Chrome headless via Playwright",
+  "fixture": "Synthetic Mustache fields and a source-only synthetic doctor ID in the interaction run; API reads/writes, chat and Facebook SDK intercepted. No bookings sent to a practice. Third-party font/style libraries loaded normally.",
+  "screenshots": [
+    "four-myths-375.jpg",
+    "four-myths-1440.jpg"
+  ],
+  "results": [
+    {
+      "check": "Home invitation belongs to selected deck",
+      "status": "PASS",
+      "evidence": "M05"
+    },
+    {
+      "check": "Exactly four myths, accurate counts and responsive layout",
+      "status": "PASS",
+      "evidence": [
+        "M05",
+        "M06",
+        "M07",
+        "M11"
+      ]
+    },
+    {
+      "check": "All four answers, sources, voting, wraparound and saved state",
+      "status": "PASS",
+      "evidence": [
+        {
+          "id": "M05",
+          "sources": [
+            "https://www.nidcr.nih.gov/health-info/tooth-decay/more-info/tooth-decay-process",
+            "https://www.nidcr.nih.gov/health-info/tooth-decay/more-info/tooth-decay-process"
+          ]
+        },
+        {
+          "id": "M06",
+          "sources": [
+            "https://www.mouthhealthy.org/all-topics-a-z/natural-teeth-whitening/",
+            "https://www.mouthhealthy.org/all-topics-a-z/natural-teeth-whitening/",
+            "https://www.ada.org/resources/ada-library/oral-health-topics/whitening"
+          ]
+        },
+        {
+          "id": "M07",
+          "sources": [
+            "https://www.ada.org/resources/ada-library/oral-health-topics/whitening",
+            "https://www.ada.org/resources/ada-library/oral-health-topics/whitening",
+            "https://www.mouthhealthy.org/all-topics-a-z/teeth-whitening"
+          ]
+        },
+        {
+          "id": "M11",
+          "sources": [
+            "https://www.mouthhealthy.org/dental-care/dental-emergencies/",
+            "https://www.mouthhealthy.org/dental-care/dental-emergencies/",
+            "https://www.mayoclinic.org/first-aid/first-aid-toothache/basics/art-20056628"
+          ]
+        }
+      ]
+    },
+    {
+      "check": "No browser errors, missing files or failed requests",
+      "status": "PASS",
+      "evidence": {
+        "errors": 0,
+        "failed": 0,
+        "badResponses": 0
+      }
+    }
+  ],
+  "fontRequests": [
+    {
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-solid-900.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-brands-400.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-regular-400.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggexSg.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggexSg.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-solid-900.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-brands-400.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggexSg.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-solid-900.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-brands-400.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-solid-900.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggexSg.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-brands-400.woff2",
+      "status": 200
+    }
+  ],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "badResponses": [],
+  "apiRequests": [],
+  "submittedPayloads": []
+}

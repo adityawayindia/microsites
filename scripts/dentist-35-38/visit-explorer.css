@@ -1,0 +1,16 @@
+/* Progressive, user-controlled visit infographic. All advice remains visible. */
+.dental .visit-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.dental .visit-step{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 14px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--brand-dark);font:600 calc(18px * var(--type-scale))/1.4 var(--font-body);cursor:pointer;box-shadow:0 3px 0 var(--brand-light)}
+.dental .visit-step[aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand);box-shadow:0 3px 0 var(--brand-dark)}
+.dental .visit-step:hover{border-color:var(--brand)}
+.dental .visit-step:focus-visible{outline:3px solid var(--brand);outline-offset:4px}
+.dental .visit-step-number{font:inherit;color:inherit;opacity:.85}
+.dental .examination-photo.visit-ready{position:relative;display:grid;place-items:center;overflow:visible}
+.dental .visit-scene{width:100%;height:100%;min-height:210px;display:grid;place-items:center;color:var(--brand)}
+.dental .visit-scene>svg{width:100%;height:100%;max-height:360px;overflow:visible}
+.dental-36 .visit-scene{height:240px}.dental-37 .visit-scene{height:250px}.dental-38 .visit-scene{height:230px}
+.dental .visit-scene[hidden],.dental .examination-photo.visit-ready>img[hidden]{display:none!important}
+.dental .examination-note.is-visit-active{outline:2px solid var(--brand);outline-offset:5px;border-radius:12px}
+.dental .examination-note.is-visit-active>i{color:var(--accent)}
+.dental .visit-announcement{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:760px){.dental .visit-controls{gap:8px}.dental .visit-step{flex:1;padding:10px 8px}.dental .visit-scene{min-height:200px}}

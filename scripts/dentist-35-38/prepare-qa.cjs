@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path');
 const original='Dentist/microsite-dentist-35-male/verification/qa.cjs';
 let qa=fs.readFileSync(fs.existsSync(original)?original:'artifacts/dentist-35-38/previous-verification/microsite-dentist-35-male/qa.cjs','utf8');
-qa=qa.replace('out=path.join(folder,"verification")','out=path.resolve("artifacts/dentist-35-38",num+"-"+kind)');
+qa=qa.replace('out=path.join(folder,"verification")','out=path.resolve("artifacts/dentist-35-38-v4",num+"-"+kind)');
 qa=qa.replace('!param&&scope==="interactions"','!param&&["all","interactions"].includes(scope)');
 qa=qa.replace('for(const part of ["index","privacy-policy","terms-of-service"]){const dest','for(const part of ["index","privacy-policy","terms-of-service","myth-busters"]){const dest');
 qa=qa.replace('quality:59','quality:78');
@@ -10,7 +10,7 @@ qa=qa.replace('date:"3 December 2026"','date:"4 December 2026"');
 qa=qa.replace("const rows=[],design=JSON.parse(fs.readFileSync(path.join(source,'verification/design.json'),'utf8'));", "const rows=[],css=fs.readFileSync(path.join(source,'styles/style.css'),'utf8'),design={heading:css.match(/--font-heading:([^;]+)/)[1],body:css.match(/--font-body:([^;]+)/)[1]};");
 qa=qa.replace("[families[0],700]","[families[0],families[0]==='DM Serif Display'?400:700]");
 qa=qa.replace('await capture(page,part+"-"+w,true);','await capture(page,part+"-"+w,true);\n if(part==="index"&&[375,768,1440].includes(w)){await page.evaluate(()=>document.querySelector(".myths-peek-close")?.click());for(const selector of [".hero-section","#about","#services","#visit-notes","#contact-us","#gallery","#faq",".site-footer"]){if(await page.locator(selector).count()){await page.locator(selector).screenshot({path:path.join(out,selector.replace(/[.#]/g,"")+"-"+w+".jpg"),type:"jpeg",quality:82,animations:"disabled"});}}await page.evaluate(()=>scrollTo({top:0,behavior:"instant"}));}');
-const custom=fs.readFileSync(path.join(__dirname,'stress.inc.js'),'utf8').replace("scope==='stress'","['stress','review'].includes(scope)").replace("scope==='a11y'","['a11y','review'].includes(scope)");
+const custom=(fs.readFileSync(path.join(__dirname,'refine.inc.js'),'utf8')+'\n'+fs.readFileSync(path.join(__dirname,'stress.inc.js'),'utf8')).replace("scope==='stress'","['stress','review'].includes(scope)").replace("scope==='a11y'","['a11y','review'].includes(scope)");
 qa=qa.replace("scope==='content-visual'","['content-visual','review'].includes(scope) && param");
 qa=qa.replace(' await record("No browser errors, missing files or failed requests"',custom+'\n await record("No browser errors, missing files or failed requests"');
 fs.writeFileSync(path.join(__dirname,'qa.cjs'),qa);

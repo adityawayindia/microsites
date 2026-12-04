@@ -1,0 +1,148 @@
+{
+  "date": "2026-12-04",
+  "variant": "base",
+  "browser": "Google Chrome headless via Playwright",
+  "fixture": "Synthetic Mustache fields and a source-only synthetic doctor ID in the interaction run; API reads/writes, chat and Facebook SDK intercepted. No bookings sent to a practice. Third-party font/style libraries loaded normally.",
+  "screenshots": [
+    "four-myths-375.jpg",
+    "four-myths-1440.jpg"
+  ],
+  "results": [
+    {
+      "check": "Home invitation belongs to selected deck",
+      "status": "PASS",
+      "evidence": "M04"
+    },
+    {
+      "check": "Exactly four myths, accurate counts and responsive layout",
+      "status": "PASS",
+      "evidence": [
+        "M04",
+        "M08",
+        "M09",
+        "M11"
+      ]
+    },
+    {
+      "check": "All four answers, sources, voting, wraparound and saved state",
+      "status": "PASS",
+      "evidence": [
+        {
+          "id": "M04",
+          "sources": [
+            "https://www.nidcr.nih.gov/health-info/tooth-decay",
+            "https://www.nidcr.nih.gov/health-info/tooth-decay"
+          ]
+        },
+        {
+          "id": "M08",
+          "sources": [
+            "https://www.mouthhealthy.org/all-topics-a-z/dietary-acids-and-your-teeth/",
+            "https://www.mouthhealthy.org/all-topics-a-z/dietary-acids-and-your-teeth/",
+            "https://www.ada.org/resources/ada-library/oral-health-topics/dental-erosion"
+          ]
+        },
+        {
+          "id": "M09",
+          "sources": [
+            "https://www.mouthhealthy.org/all-topics-a-z/bleeding-gums",
+            "https://www.mouthhealthy.org/all-topics-a-z/bleeding-gums",
+            "https://www.mouthhealthy.org/all-topics-a-z/flossing"
+          ]
+        },
+        {
+          "id": "M11",
+          "sources": [
+            "https://www.mouthhealthy.org/dental-care/dental-emergencies/",
+            "https://www.mouthhealthy.org/dental-care/dental-emergencies/",
+            "https://www.mayoclinic.org/first-aid/first-aid-toothache/basics/art-20056628"
+          ]
+        }
+      ]
+    },
+    {
+      "check": "No browser errors, missing files or failed requests",
+      "status": "PASS",
+      "evidence": {
+        "errors": 0,
+        "failed": 0,
+        "badResponses": 0
+      }
+    }
+  ],
+  "fontRequests": [
+    {
+      "url": "https://fonts.gstatic.com/s/sora/v17/xMQbuFFYT72XzQUpDg.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-brands-400.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-solid-900.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-regular-400.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-solid-900.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-brands-400.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/sora/v17/xMQbuFFYT72XzQUpDg.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-solid-900.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-brands-400.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/sora/v17/xMQbuFFYT72XzQUpDg.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-solid-900.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-brands-400.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/sora/v17/xMQbuFFYT72XzQUpDg.woff2",
+      "status": 200
+    }
+  ],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "badResponses": [],
+  "apiRequests": [],
+  "submittedPayloads": []
+}

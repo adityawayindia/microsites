@@ -1,0 +1,9 @@
+/* Fit the complete wordmark to its intro column, including the mascot and underline. */
+.identity{container-type:inline-size;width:100%;max-width:100%;--mark-tile:96px;--mark-gap:15px;gap:var(--mark-gap)}
+.identity .wordmark{min-width:0;flex-shrink:1;font-size:clamp(24px,calc((100cqi - var(--mark-tile) - var(--mark-gap) - 40px)/5.15),86px)}
+.identity .wordmark-check{width:.52em;height:.42em;right:.12em;top:.05em;border-radius:.14em}
+.identity .wordmark-check svg{width:.31em;height:.31em}
+.identity .logo-tile{width:var(--mark-tile);height:var(--mark-tile)}
+@container myth-widget (max-width:1150px){.identity{--mark-tile:74px;--mark-gap:12px}}
+@container myth-widget (max-width:850px){.identity{--mark-tile:86px;--mark-gap:15px;max-width:540px}}
+@container myth-widget (max-width:530px){.identity{--mark-tile:clamp(48px,20cqi,76px);--mark-gap:12px}}
