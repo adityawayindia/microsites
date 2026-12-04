@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-04",
+  "variant": "param",
+  "browser": "Google Chrome headless via Playwright",
+  "fixture": "Synthetic Mustache fields and a source-only synthetic doctor ID in the interaction run; API reads/writes, chat and Facebook SDK intercepted. No bookings sent to a practice. Third-party font/style libraries loaded normally.",
+  "screenshots": [],
+  "results": [
+    {
+      "check": "Biography truncation and collapse survive viewport changes",
+      "status": "PASS",
+      "evidence": [
+        {
+          "width": 1440,
+          "height": 178,
+          "scroll": 254,
+          "display": "inline-flex",
+          "expanded": false
+        },
+        {
+          "width": 375,
+          "height": 178,
+          "scroll": 508,
+          "display": "inline-flex",
+          "expanded": false
+        },
+        {
+          "width": 768,
+          "height": 178,
+          "scroll": 254,
+          "display": "inline-flex",
+          "expanded": false
+        },
+        {
+          "width": 320,
+          "height": 178,
+          "scroll": 711,
+          "display": "inline-flex",
+          "expanded": false
+        },
+        {
+          "width": 1900,
+          "height": 178,
+          "scroll": 254,
+          "display": "inline-flex",
+          "expanded": false
+        }
+      ]
+    },
+    {
+      "check": "No browser errors, missing files or failed requests",
+      "status": "PASS",
+      "evidence": {
+        "errors": 0,
+        "failed": 0,
+        "badResponses": 0
+      }
+    }
+  ],
+  "fontRequests": [
+    {
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-solid-900.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-brands-400.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/dmserifdisplay/v17/-nFnOHM81r4j6k0gjAW3mujVU2B2G_Bx0g.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K4.woff2",
+      "status": 200
+    }
+  ],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "badResponses": [],
+  "apiRequests": [
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getavailabledays"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getappointment"
+    },
+    {
+      "method": "GET",
+      "path": "/api/MicrositeSocialFeed/qa-dentist-37"
+    },
+    {
+      "method": "POST",
+      "path": "/api/Microsite/qa-dentist-37/visit"
+    }
+  ],
+  "submittedPayloads": []
+}

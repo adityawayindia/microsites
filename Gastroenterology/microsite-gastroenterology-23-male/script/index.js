@@ -1091,6 +1091,20 @@ document.addEventListener("click", (event) => {
     section.scrollIntoView({ behavior: "smooth", block: "start" });
 });
 
+// Resolve hero values before starting the numeric counters.
+(function () {
+  const since = document.querySelector('[data-practising-since]');
+  if (since) {
+    const raw = since.textContent.trim();
+    const year = raw.match(/\b(?:19|20)\d{2}\b/);
+    since.textContent = year && !raw.includes('{{') ? year[0] : 'NA';
+  }
+  document.querySelectorAll('[data-languages-count], [data-consultation-count]').forEach((count) => {
+    const raw = count.textContent.trim();
+    if (!/^\d+$/.test(raw) || Number(raw) === 0) count.textContent = 'NA';
+  });
+})();
+
 // DigiDr Stat Counter
 (function () {
   const statEls = document.querySelectorAll("[data-counter]");
@@ -1200,13 +1214,8 @@ window.__trackBookingSuccess = function (type) {
   window.trackEvent?.("booking_submitted", { appointment_type: type });
 };
 
-/* Hero: show only the year in "Practising since"; hide the fellowship line when empty */
+/* Hide the fellowship line when empty. */
 (function () {
-  var since = document.querySelector('[data-practising-since]');
-  if (since) {
-    var m = since.textContent.match(/\b(?:19|20)\d{2}\b/);
-    if (m) since.textContent = m[0];
-  }
   var fel = document.querySelector('[data-hero-fellowship]');
   if (fel && (!fel.textContent.replace(/Fellowship:/i, "").trim() || fel.textContent.indexOf("{{") !== -1)) { fel.hidden = true; fel.style.display = "none"; }
 })();

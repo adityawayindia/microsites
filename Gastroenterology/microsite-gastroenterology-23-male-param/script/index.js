@@ -1130,6 +1130,20 @@ document.addEventListener("click", (event) => {
     section.scrollIntoView({ behavior: "smooth", block: "start" });
 });
 
+// Resolve hero values before starting the numeric counters.
+(function () {
+  const since = document.querySelector('[data-practising-since]');
+  if (since) {
+    const raw = since.textContent.trim();
+    const year = raw.match(/\b(?:19|20)\d{2}\b/);
+    since.textContent = year && !raw.includes('{{') ? year[0] : 'NA';
+  }
+  document.querySelectorAll('[data-languages-count], [data-consultation-count]').forEach((count) => {
+    const raw = count.textContent.trim();
+    if (!/^\d+$/.test(raw) || Number(raw) === 0) count.textContent = 'NA';
+  });
+})();
+
 // DigiDr Stat Counter
 (function () {
   const statEls = document.querySelectorAll("[data-counter]");
@@ -1239,13 +1253,56 @@ window.__trackBookingSuccess = function (type) {
   window.trackEvent?.("booking_submitted", { appointment_type: type });
 };
 
-/* Hero: show only the year in "Practising since"; hide the fellowship line when empty */
-(function () {
-  var since = document.querySelector('[data-practising-since]');
-  if (since) {
-    var m = since.textContent.match(/\b(?:19|20)\d{2}\b/);
-    if (m) since.textContent = m[0];
+(function renderClinicAddress() {
+  const card = document.querySelector('[data-clinic-card]');
+  if (!card) return;
+
+  function clean(value) {
+    const text = (value || '').trim();
+    if (/\{\{|\}\}|^(?:n\/?a|none|null|undefined|not (?:available|provided|specified)|(?:clinic address )?to be configured|clinic address available on registration|0+|[-–—]+)$/i.test(text)) return '';
+    return text;
   }
+
+  const details = card.querySelector('p');
+  const name = details.querySelector('strong');
+  const street = clean(details.querySelector('[data-clinic-street]').textContent);
+  const district = clean(details.querySelector('[data-clinic-district]').textContent) || clean(details.dataset.city);
+  const state = clean(details.querySelector('[data-clinic-state]').textContent);
+  const pin = clean(details.querySelector('[data-clinic-pin]').textContent);
+  const locality = [district, state].filter(Boolean).join(', ');
+  const region = [locality, pin].filter(Boolean).join(' – ');
+  const lines = [clean(name.textContent) && name, street, region].filter(Boolean);
+
+  if (!lines.length) {
+    details.textContent = 'NA';
+    return;
+  }
+  details.replaceChildren();
+  lines.forEach((line, index) => {
+    if (index) details.append(document.createElement('br'));
+    details.append(line);
+  });
+})();
+
+(function renderHeroCredentials() {
+  function fieldValue(element) {
+    const value = element.textContent.trim();
+    return /\{\{|\}\}|^(?:n\s*\/?\s*a|none|null|undefined|not (?:available|provided|specified)|0+|[-\u2013\u2014]+)$/i.test(value) ? '' : value;
+  }
+
+  const education = document.querySelector('[data-hero-education]');
+  if (education) {
+    const parts = Array.from(education.children, fieldValue).filter(Boolean);
+    if (parts.length) education.textContent = parts.join(', ');
+    else education.closest('p').remove();
+  }
+
+  const registration = document.querySelector('[data-hero-registration]');
+  if (registration && !fieldValue(registration)) registration.closest('p').remove();
+})();
+
+/* Hide the fellowship line when empty. */
+(function () {
   var fel = document.querySelector('[data-hero-fellowship]');
   if (fel && (!fel.textContent.replace(/Fellowship:/i, "").trim() || fel.textContent.indexOf("{{") !== -1)) { fel.hidden = true; fel.style.display = "none"; }
 })();

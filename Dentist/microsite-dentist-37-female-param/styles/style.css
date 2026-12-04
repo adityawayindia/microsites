@@ -7,22 +7,22 @@
   --service-title-size: calc(24px * var(--type-scale));
   --item-title-size: calc(23px * var(--type-scale));
   --faq-question-size: calc(23px * var(--type-scale));
-  --bg:#fcf7f3;
-  --bg-2:#f4e7de;
-  --bg-3:#f4e7de;
-  --text:#382b27;
-  --muted:#695149;
-  --brand:#744331;
-  --brand-dark:#4b2a21;
-  --brand-light:#f1d8c8;
-  --brand-2:#8c5a48;
-  --brand-2-dark:#4b2a21;
-  --brand-2-light:#f1d8c8;
-  --accent:#93452f;
-  --accent-dark:#713422;
-  --accent-light:#f4e7de;
-  --accent-rgb:147,69,47;
- --surface:#ffffff;--surface-2:#fcf7f3;--border:#f1d8c8;--border-light:#f4e7de;--button:var(--accent);--button-hover:var(--accent-dark);--radius-xl:28px;--radius-lg:20px;--radius-md:16px;--radius-sm:12px;--radius-pill:999px;--shadow-card:0 4px 18px rgba(28,75,87,.10);--shadow-hover:0 12px 30px rgba(28,75,87,.16);--shadow-brand:0 16px 36px rgba(28,75,87,.24);--shadow-accent:0 14px 30px rgba(155,79,34,.20);--shadow-brand-2:0 14px 30px rgba(28,75,87,.24);--overlay-backdrop:rgba(16,46,55,.72);--font-heading:'Plus Jakarta Sans',sans-serif;--font-body:'DM Sans',sans-serif;
+  --bg:#fbf8f4;
+  --bg-2:#f0e9e2;
+  --bg-3:#f0e9e2;
+  --text:#382e2a;
+  --muted:#67584f;
+  --brand:#754b3f;
+  --brand-dark:#50332b;
+  --brand-light:#eadbd2;
+  --brand-2:#805f50;
+  --brand-2-dark:#50332b;
+  --brand-2-light:#eadbd2;
+  --accent:#286266;
+  --accent-dark:#1c484c;
+  --accent-light:#f0e9e2;
+  --accent-rgb:40,98,102;
+ --surface:#ffffff;--surface-2:#fbf8f4;--border:#d6c7bb;--border-light:#eadbd2;--button:var(--accent);--button-hover:var(--accent-dark);--radius-xl:28px;--radius-lg:20px;--radius-md:16px;--radius-sm:12px;--radius-pill:999px;--shadow-card:0 4px 18px rgba(28,75,87,.10);--shadow-hover:0 12px 30px rgba(28,75,87,.16);--shadow-brand:0 16px 36px rgba(28,75,87,.24);--shadow-accent:0 14px 30px rgba(155,79,34,.20);--shadow-brand-2:0 14px 30px rgba(28,75,87,.24);--overlay-backdrop:rgba(16,46,55,.72);--font-heading:'DM Serif Display',Georgia,serif;--font-body:'DM Sans',sans-serif;
 }
 /* ==========================================================================
    DigiDr Global — Responsive Text & Auto-Height Container Rules
@@ -1235,11 +1235,11 @@ html { scroll-behavior:smooth; scroll-padding-top:100px; } html,body { margin:0;
 
 /* Practice identity and responsive section typography */
 :root {
-  --bg:#fcf7f3; --bg-2:#f4e7de; --bg-3:#f4e7de; --surface:#ffffff; --surface-2:#fcf7f3;
-  --text:#382b27; --muted:#695149; --brand:#744331; --brand-light:#f1d8c8; --brand-dark:#4b2a21;
-  --brand-2:#8c5a48; --brand-2-dark:#4b2a21; --brand-2-light:#f1d8c8; --border:#f1d8c8; --border-light:#f4e7de;
-  --accent:#93452f; --accent-dark:#713422; --accent-light:#f4e7de; --accent-rgb:147,69,47;
-  --font-body:'DM Sans',sans-serif; --font-heading:'Plus Jakarta Sans',sans-serif;
+  --bg:#fbf8f4; --bg-2:#f0e9e2; --bg-3:#f0e9e2; --surface:#ffffff; --surface-2:#fbf8f4;
+  --text:#382e2a; --muted:#67584f; --brand:#754b3f; --brand-light:#eadbd2; --brand-dark:#50332b;
+  --brand-2:#805f50; --brand-2-dark:#50332b; --brand-2-light:#eadbd2; --border:#d6c7bb; --border-light:#eadbd2;
+  --accent:#286266; --accent-dark:#1c484c; --accent-light:#f0e9e2; --accent-rgb:40,98,102;
+  --font-body:'DM Sans',sans-serif; --font-heading:'DM Serif Display',Georgia,serif;
 }
 body{margin:0;color:var(--text);font-family:var(--font-body);background:var(--bg)}
 [hidden]{display:none!important}
@@ -1341,66 +1341,149 @@ main .about-title { font-size: var(--section-title-size); }
 /* Slightly stronger body copy; explicit heading and control weights stay intact. */
 body.harbour{font-weight:450}
 
-/* Shared interaction typography; each practice defines its own composition below. */
+/* Shared accessibility and component foundations. Compositions live below. */
 .dental{font-weight:450;background:var(--bg)}
-.dental .container{width:min(1240px,calc(100% - 64px));padding-inline:0}
+.dental .container{width:min(1280px,calc(100% - 80px));padding-inline:0}
 .dental :is(h1,h2,h3,h4){font-family:var(--font-heading);letter-spacing:-.035em}
-.dental .site-header,.dental .site-footer,.dental .footer-bottom,.dental .footer-bottom-row,.dental .footer-disclaimer{border:0}
-.dental .navbar{min-height:82px;gap:18px}.dental .nav-links{margin-left:auto}.dental .brand{min-width:0}.dental .brand-name{white-space:normal;overflow-wrap:anywhere}
-.dental .hero-section{position:relative;isolation:isolate;overflow:hidden;padding:52px 0;background:var(--bg)}
-.dental .hero-backdrop{position:absolute;inset:0;z-index:-2;opacity:.23;pointer-events:none}
-.dental .hero-backdrop img{width:100%;height:100%;object-fit:cover;object-position:left center}
-.dental .hero-backdrop:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,var(--bg))}
-.dental .profile-composition{display:grid;grid-template-columns:1.05fr 1fr;gap:28px 70px;align-items:center}
-.dental .identity-masthead{min-width:0}.dental .hero-role{display:inline-flex;align-items:center;gap:12px;background:none;border:0;padding:0;margin-bottom:18px;font:500 calc(clamp(30px,2.5vw,40px)*var(--type-scale))/1.3 var(--font-heading);color:var(--brand)}
-.dental .hero-role i{width:38px;height:38px;display:grid;place-items:center;border-radius:13px;background:var(--surface);font-size:calc(22px*var(--type-scale));flex:none;box-shadow:0 8px 22px #173a2c0c}
-.dental .hero-section h1{font-size:calc(clamp(44px,32px + 3vw,72px)*var(--type-scale));font-weight:700;line-height:1.12;margin:0;color:var(--text);overflow-wrap:anywhere}
-.dental .profile-lines{display:grid;gap:12px}.dental .profile-lines p{margin:0;display:flex;gap:12px;align-items:baseline;color:var(--muted)}
-.dental .profile-lines i{width:22px;flex:none;color:var(--brand)}.dental .hero-actions{margin:25px 0 0}
-.dental .portrait-composition{position:relative;isolation:isolate;min-width:0;padding:30px;perspective:1000px}.dental .hero-scenery{display:none}
-.dental .doctor-plate{width:100%;max-width:390px;margin:auto;aspect-ratio:.95;overflow:hidden;border:0;outline:0;background:var(--brand-light);box-shadow:0 30px 65px #18352e25}
-.dental .doctor-plate img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
-.dental .hero-sculpture{position:absolute;inset:0;pointer-events:none;z-index:-1}.dental .hero-sculpture span{position:absolute;display:block}
-.dental .sculpture-orbit{inset:0;border-radius:50%;background:linear-gradient(140deg,var(--surface),var(--brand-light) 40%,var(--brand-2));transform:rotateY(-25deg) rotateZ(-12deg);box-shadow:inset 10px 10px 18px #fff9,15px 20px 35px #173a2c20}
-.dental .sculpture-orb{width:90px;height:90px;right:-4%;top:0;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff,var(--brand-light) 35%,var(--brand-2));box-shadow:12px 20px 26px #18352e25}
-.dental .sculpture-pearl{width:65px;height:65px;left:0;bottom:0;border-radius:22px;background:linear-gradient(130deg,#fff,var(--brand-light),var(--brand-2));transform:rotate(-25deg);box-shadow:12px 15px 26px #18352e25}
-.dental .profile-resources{display:grid;gap:20px;min-width:0}.dental .hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:0}
-.dental .hero-stat-box{background:var(--surface);border:0;border-radius:24px;padding:20px;box-shadow:0 12px 36px #18352e08;min-width:0}.dental .hero-stat-box>i{display:none}.dental .hero-stat-box>strong{font-size:var(--stat-number-size);color:var(--brand)}
-.dental .hero-stat-box>span{color:var(--muted)}.dental .consultation-modes{display:grid;grid-template-columns:1fr;gap:5px}.dental .consultation-modes strong{font-size:calc(clamp(22px,2vw,26px)*var(--type-scale));color:var(--brand)}
-.dental .profile-resources .social-links{display:flex;gap:8px;flex-wrap:wrap;margin:0}.dental .social{border-radius:14px;width:44px;height:44px;border:0;background:var(--brand-light);color:var(--brand)}
-.dental .section-heading{display:flex;align-items:end;justify-content:space-between;gap:32px;margin-bottom:30px}.dental .section-heading>p{max-width:420px}.dental .section-heading>div,.dental .section-heading>p{flex:initial}
-.dental .section-kicker{background:none;border:0;padding:0;color:var(--brand);margin-bottom:14px}.dental .section-heading:after,.dental .section-kicker:after{display:none}
-.dental :is(.about-section,.services-section,.examination-section,.contact-section,.gallery-section,.faq-section){padding:48px 0}
-.dental .about-layout{display:grid;grid-template-columns:1fr 1.05fr;gap:60px;align-items:center}.dental .practice-plate{margin:0;min-width:0}.dental .practice-plate img{width:100%;height:420px;object-fit:cover;border-radius:32px}
-.dental .about-content{min-width:0}.dental .about-title{margin:12px 0}.dental .about-lede{font-size:var(--about-intro-size);font-weight:600;line-height:1.4}.dental .about-intro{margin-bottom:20px}
-.dental .services-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.dental .services-grid .service-card{grid-column:auto!important;max-width:none!important;width:100%!important;display:flex;flex-direction:column;align-items:start;text-align:left;padding:28px;gap:14px;border:0;border-radius:26px;background:var(--surface);box-shadow:0 12px 35px #18352e08}.dental .service-card :is(h3,p){margin:0}.dental .service-icon{width:48px;height:48px;border-radius:16px;background:var(--brand-light);color:var(--brand)}
-.dental .examination-layout{display:grid;grid-template-columns:1.2fr .8fr;gap:28px 50px;align-items:center}.dental .examination-heading h2{margin:12px 0}.dental .examination-photo{margin:0}.dental .examination-photo img{width:100%;border-radius:30px}.dental .examination-notes{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.dental .examination-note{background:var(--surface);padding:25px;border-radius:24px;border:0}.dental .examination-note>i{display:block;color:var(--brand);margin-bottom:16px}.dental .examination-note h3{margin-bottom:12px}
-.dental .contact-card{display:grid;grid-template-columns:1fr 1fr;gap:24px;border:0;border-radius:32px;background:var(--brand-dark);padding:36px;box-shadow:0 20px 50px #18352e20}.dental .contact-item{display:flex;align-items:start;gap:18px;border:0!important;padding:0!important;min-width:0}.dental .contact-item>div{min-width:0;flex:1}.dental .contact-item :is(h3,p){color:#fff}.dental .contact-item a{color:#d3eaff}.dental .contact-item-icon{background:var(--brand-light);color:var(--brand-dark);border:0;border-radius:16px}.dental .contact-card .cta-btn{margin-top:18px;background:var(--surface);color:var(--brand-dark)}
-.dental .gallery-item{border-radius:24px}.dental .gallery-grid{gap:20px}.dental .faq-layout{display:grid;grid-template-columns:.65fr 1.35fr;gap:60px}.dental .faq-list{display:grid;gap:14px}.dental .faq-item{border:0;background:var(--surface);border-radius:22px;box-shadow:0 8px 24px #18352e07}.dental .faq-question{padding:20px 24px}.dental .faq-answer{padding-inline:24px}
-.dental .site-footer{background:var(--brand-dark)}.dental .footer-inner{width:min(1240px,calc(100% - 64px));margin:auto;padding:36px 0}.dental .footer-bottom-row{border:0}
-.dental .research-list{grid-auto-rows:auto}
-@media(max-width:1200px){.dental .nav-links{margin-left:0}.dental .profile-composition{gap:25px 35px}.dental .hero-stats{gap:12px}}
-@media(max-width:1000px){.dental .container,.dental .footer-inner{width:calc(100% - 48px)}.dental .services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dental .about-layout{gap:30px}.dental .faq-layout{grid-template-columns:1fr;gap:24px}.dental .contact-card{padding:28px}.dental .examination-notes{gap:14px}}
-@media(max-width:640px){.dental .container,.dental .footer-inner{width:calc(100% - 36px)}.dental .navbar{min-height:66px;gap:8px}.dental .hero-section{padding:30px 0}.dental .hero-backdrop{height:700px;max-height:100%;mask-image:linear-gradient(#000 75%,transparent)}.dental .hero-backdrop img{object-position:20% center}.dental .profile-composition{display:flex;flex-direction:column;align-items:stretch;gap:26px}.dental .portrait-composition{order:1;width:100%;max-width:350px;padding:28px;align-self:center}.dental .profile-detail{order:2}.dental .profile-resources{order:3}.dental .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.dental .hero-stat-box{padding:18px}.dental .hero-stat-box:last-child{grid-column:1/-1}.dental .profile-resources .social-links{display:grid;grid-template-columns:repeat(4,44px);width:fit-content;margin:auto}.dental .sculpture-orb{width:65px;height:65px;right:0}.dental .sculpture-pearl{width:48px;height:48px}.dental .section-heading{display:block}.dental .section-heading>p{margin-top:14px}.dental .about-layout{display:flex;flex-direction:column;gap:24px;align-items:stretch}.dental .practice-plate img{height:260px}.dental .services-grid{grid-template-columns:1fr}.dental .examination-layout{display:flex;flex-direction:column;gap:24px;align-items:stretch}.dental .examination-photo{max-width:350px;align-self:center}.dental .examination-notes{display:grid;grid-template-columns:1fr}.dental .contact-card{grid-template-columns:1fr;padding:24px;gap:28px}.dental .contact-card .cta-btn{width:100%;padding-inline:10px}.dental .contact-item{gap:12px}.dental :is(.about-section,.services-section,.examination-section,.contact-section,.gallery-section,.faq-section){padding:32px 0}}
+.dental .site-header{background:var(--surface);border-bottom:1px solid var(--border-light);box-shadow:0 2px 20px color-mix(in srgb,var(--brand) 7%,transparent)}
+.dental .navbar{min-height:82px;gap:18px;padding-block:12px}
+.dental .brand{min-width:0}.dental .brand-text{min-width:0}
+.dental .brand-name{white-space:normal;overflow-wrap:anywhere;text-overflow:clip;overflow:visible;max-width:none}
+.dental .nav-links{margin-left:auto;gap:0}.dental .nav-links a{padding-inline:10px;min-height:44px;display:inline-flex;align-items:center}
+.dental .nav-links .doc-login{font-weight:800}.dental .menu-toggle{min-width:44px;min-height:44px}
+.dental .hero-section{isolation:isolate;position:relative;overflow:visible;padding:48px 0 56px;background:var(--bg)}
+.dental .profile-composition{display:grid;position:relative;align-items:center;gap:28px}
+.dental :is(.identity-masthead,.profile-detail,.portrait-composition,.profile-resources){min-width:0}
+.dental .hero-role{display:inline-flex;align-items:center;gap:12px;margin:0 0 18px;padding:0;background:none;color:var(--brand);font:500 calc(clamp(30px,2.5vw,40px)*var(--type-scale))/1.25 var(--font-heading)}
+.dental .hero-role i{font-size:calc(22px*var(--type-scale))}
+.dental .hero-section h1{font:600 calc(clamp(44px,32px + 3vw,72px)*var(--type-scale))/1.08 var(--font-heading);letter-spacing:-.055em;margin:0;overflow-wrap:anywhere;color:var(--text)}
+.dental .profile-lines{display:grid;gap:12px}.dental .profile-lines p{margin:0;gap:12px;display:flex;align-items:baseline;color:var(--muted)}
+.dental .profile-lines i{width:20px;flex:none;color:var(--brand)}
+.dental .hero-actions{margin:24px 0 0}.dental .hero-actions .cta-btn{min-height:48px}
+.dental .portrait-composition{position:relative;margin:0;padding:0;isolation:isolate}
+.dental .doctor-plate{width:100%;margin:0;overflow:hidden;background:var(--brand-light);aspect-ratio:4/5}
+.dental .doctor-plate img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.dental .profile-resources{display:grid;gap:22px}
+.dental .hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0;width:100%}
+.dental .hero-stats .hero-stat-box{display:grid;grid-template-columns:1fr;align-content:center;justify-items:start;gap:8px;padding:18px 20px;border:0;border-radius:0;box-shadow:none;min-width:0;background:transparent}
+.dental .hero-stat-box>i{display:none}.dental .hero-stat-box>strong{font-size:var(--stat-number-size);color:var(--brand)}
+.dental .hero-stat-box>span{font-size:calc(18px*var(--type-scale));color:var(--muted);line-height:1.45}
+.dental .consultation-modes{display:grid;grid-template-columns:1fr;gap:5px}.dental .consultation-modes strong{font-size:calc(clamp(22px,2vw,26px)*var(--type-scale));color:var(--brand)}
+.dental .profile-resources .social-links{display:flex;gap:8px;flex-wrap:wrap;margin:0}
+.dental .hero-section .social{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border);background:var(--surface);color:var(--brand);border-radius:50%;width:44px;height:44px;box-shadow:none}
+.dental main>section:where(:not(.hero-section,.research-section,.heart-videos)){padding:64px 0}
+.dental .section-heading{display:flex;align-items:end;justify-content:space-between;gap:32px;margin:0 0 32px;text-align:left}
+.dental .section-heading>p{max-width:430px;margin:0}.dental .section-heading:after,.dental .section-kicker:after{display:none}
+.dental .section-kicker{color:var(--brand);margin-bottom:16px;padding:0;border:0;background:none;letter-spacing:.025em}
+.dental main section h2{line-height:1.15;font-size:var(--section-title-size)}
+.dental .about-layout{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.dental .practice-plate{margin:0;min-width:0}.dental .practice-plate img{display:block;width:100%;height:400px;object-fit:cover}
+.dental .about-content{min-width:0}.dental .about-intro{margin:0 0 20px}.dental .about-title{margin:0}
+.dental .about-lede{font-size:var(--about-intro-size);font-weight:500;line-height:1.45;margin:20px 0;color:var(--brand)}
+.dental .read-more-content p{text-align:start;line-height:1.65}.dental .read-more-btn{min-height:44px;color:#175b9c}
+.dental .services-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.dental .services-grid .service-card{grid-column:auto!important;max-width:none!important;width:100%!important;min-width:0;display:flex;flex-direction:column;align-items:start;justify-content:start;text-align:left;padding:28px;gap:16px;border:0;background:var(--surface);border-radius:0;box-shadow:none;transform:none}
+.dental .service-card :is(h3,p){margin:0}.dental .service-card h3{font-size:var(--service-title-size);line-height:1.3}.dental .service-card p{line-height:1.6}
+.dental .service-icon{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:50%;background:var(--brand-light);color:var(--brand);margin:0}
+.dental .examination-layout{display:grid;grid-template-columns:1fr 1fr;gap:30px 56px;align-items:center}
+.dental .examination-heading h2{margin:0}.dental .examination-photo{margin:0}.dental .examination-photo img{display:block;width:100%;height:330px;object-fit:contain}
+.dental .examination-notes{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.dental .examination-note{display:flex;align-items:start;gap:16px;padding:24px 0;border:0;border-top:1px solid var(--border);background:none}
+.dental .examination-note>i{color:var(--brand);margin-top:3px;flex:none}.dental .examination-note h3{font-size:var(--item-title-size);margin:0 0 12px}
+.dental .examination-note p{margin:0}
+.dental .contact-card{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:38px;background:var(--brand-dark);border:0;border-radius:0;box-shadow:none}
+.dental .contact-item{display:flex;gap:18px;align-items:start;min-width:0;padding:0!important;border:0!important}
+.dental .contact-item>div{min-width:0;flex:1}.dental .contact-item :is(h3,p){color:#fff}.dental .contact-item a{color:#d3eaff;overflow-wrap:anywhere}
+.dental .contact-item-icon{width:44px;height:44px;border-radius:50%;background:var(--brand-light);color:var(--brand-dark);border:0;flex:none}
+.dental .contact-card .cta-btn{margin-top:20px;background:#fff;color:var(--brand-dark)}
+.dental .gallery-grid{gap:24px}.dental .gallery-item{border-radius:0;box-shadow:none}
+.dental .faq-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}
+.dental .faq-list{display:grid;gap:0;min-width:0}.dental .faq-item{border:0;border-bottom:1px solid var(--border);background:transparent;border-radius:0;box-shadow:none}
+.dental .faq-question{padding:22px 0;font-size:var(--faq-question-size);line-height:1.4;min-height:50px}.dental .faq-answer{padding-inline:0}
+.dental .site-footer{background:var(--brand-dark);border:0;padding-top:0}
+.dental .footer-inner{width:min(1280px,calc(100% - 80px));margin:auto;padding:44px 0;gap:36px}
+.dental .footer-bottom-row{border-color:#ffffff30}.dental .footer-disclaimer{border:0}
+.dental .blog-detail-article{border:1px solid var(--border);border-radius:16px;background:var(--surface);padding:clamp(22px,4vw,60px)}
+.dental .blog-detail-header{border-bottom:1px solid var(--border);padding-bottom:24px;margin-bottom:28px}
+.dental .legal-section{background:var(--bg-2)}
+.dental .legal-top .brand-text{max-width:none}.dental .blog-detail-back-link{min-width:44px;flex:none}
+.dental .nav-links{max-height:calc(100dvh - var(--header-height,130px));overflow-y:auto}
+@media(max-width:1300px){
+ .dental .menu-toggle{display:flex}.dental .nav-actions{margin-left:auto}
+ .dental .nav-links{display:none;position:absolute;left:0;right:0;top:100%;background:var(--surface);margin-left:0;padding:16px 24px;box-shadow:var(--shadow-card);flex-direction:column;align-items:stretch}
+ .dental .nav-links.open{display:flex}
+}
+@media(max-width:1000px){.dental .container,.dental .footer-inner{width:calc(100% - 48px)}.dental .about-layout,.dental .examination-layout{gap:30px}.dental .services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dental .faq-layout{gap:32px}}
+@media(max-width:760px){
+ .dental .container,.dental .footer-inner{width:calc(100% - 36px)}.dental .navbar{min-height:70px;gap:8px}.dental .navbar .avatar{width:36px;height:36px}
+ .dental .section-heading{display:block}.dental .section-heading>p{margin-top:16px}
+ .dental .about-layout,.dental .examination-layout,.dental .faq-layout{grid-template-columns:1fr;gap:26px}
+ .dental .examination-notes{grid-template-columns:1fr;gap:0}.dental .examination-photo img{height:260px}
+ .dental .contact-card{grid-template-columns:1fr;gap:30px;padding:28px 24px}
+ .dental main>section:where(:not(.hero-section,.research-section,.heart-videos)){padding:40px 0}
+ .dental .practice-plate img{height:280px}.dental .footer-inner{display:grid;grid-template-columns:1fr;gap:24px;padding:32px 0}
+}
+@media(max-width:760px){
+ .dental .hero-section{padding:28px 0 36px}.dental .profile-composition{display:flex;flex-direction:column;align-items:stretch;gap:24px}
+ .dental .identity-masthead{order:0}.dental .portrait-composition{order:1;align-self:center;width:min(100%,360px)}
+ .dental .profile-detail{order:2}.dental .profile-resources{order:3}.dental .hero-section h1{line-height:1.1}
+ .dental .hero-stats{grid-template-columns:1fr 1fr}.dental .hero-stat-box:last-child{grid-column:1/-1}
+ .dental .hero-stats .hero-stat-box{padding:18px 14px}
+ .dental .profile-resources .social-links{display:grid;grid-template-columns:repeat(4,44px);width:fit-content;margin-inline:auto;gap:10px}
+ .dental .services-grid{grid-template-columns:1fr}.dental .services-grid .service-card{padding:24px}
+ .dental .contact-card .cta-btn{width:100%;padding-inline:12px}
+ .dental .hero-actions .cta-btn{width:100%}.dental .hero-actions{margin-top:22px}
+}
+@supports(backdrop-filter:blur(16px)){
+ .dental .site-header{background:transparent;isolation:isolate}
+ .dental .site-header:before{content:"";position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);pointer-events:none}
+}
+@media(prefers-reduced-transparency:reduce){.dental .site-header:before{background:var(--surface);backdrop-filter:none}}
 
-/* Atelier: centered oval portrait, warm clay salon, rounded service rows. */
-.dental-37 .hero-section{padding-top:40px;background:var(--bg)}
-.dental-37 .profile-composition{grid-template-columns:.9fr 1.2fr .9fr;gap:32px 42px}
-.dental-37 .identity-masthead{grid-column:1/-1;text-align:center}.dental-37 .hero-role{margin-bottom:12px}
-.dental-37 .profile-detail{grid-column:1;grid-row:2;background:#fffcf8ed;padding:26px;border-radius:28px;box-shadow:0 16px 40px #7443310b}
-.dental-37 .portrait-composition{grid-column:2;grid-row:2;padding:20px 24px}
-.dental-37 .doctor-plate{aspect-ratio:.78;border-radius:50%;max-width:330px}
-.dental-37 .sculpture-orbit{inset:8% -1%;border-radius:50%;transform:rotate(-18deg);background:linear-gradient(135deg,#fff8f1,#f0c4a6 45%,#b67d60);box-shadow:inset 9px 10px 20px #fff8,15px 20px 35px #74433125}
-.dental-37 .sculpture-orb{width:72px;height:72px;right:-3%;top:4%;background:radial-gradient(circle at 30% 20%,#fff4eb,#f4d2b7 40%,#a06443)}
-.dental-37 .sculpture-pearl{border-radius:50%;width:48px;height:48px;left:0;bottom:10%}
-.dental-37 .profile-resources{grid-column:3;grid-row:2;gap:18px}.dental-37 .hero-stats{grid-template-columns:1fr;gap:12px}.dental-37 .hero-stat-box{padding:18px 22px;background:#fffcf8ed}.dental-37 .hero-stat-box strong{display:block}.dental-37 .profile-resources .social-links{display:grid;grid-template-columns:repeat(4,44px);gap:9px;justify-content:center}
-.dental-37 .hero-backdrop{opacity:.26}.dental-37 .hero-backdrop:after{background:linear-gradient(90deg,transparent,var(--bg) 80%)}
-.dental-37 .about-layout{display:block}.dental-37 .practice-plate img{height:320px;border-radius:38px;object-position:center 60%}.dental-37 .about-content{display:grid;grid-template-columns:.85fr 1.15fr;gap:0 65px;padding:32px 10px 0}.dental-37 .about-intro{grid-column:1}.dental-37 .read-more-wrap{grid-column:2;align-self:center}
-.dental-37 .services-section{background:var(--bg-2)}.dental-37 .services-section .section-heading{max-width:800px;display:block}.dental-37 .services-grid{grid-template-columns:1fr;gap:14px}.dental-37 .services-grid .service-card{display:grid;grid-template-columns:54px .85fr 1.15fr;gap:26px;align-items:center;padding:25px 30px;border-radius:24px}.dental-37 .service-card:nth-child(3n+2){background:var(--brand-dark);color:#fff}.dental-37 .service-card:nth-child(3n+2) :is(h3,p){color:#fff}
-.dental-37 .examination-layout{grid-template-columns:.85fr 1.15fr}.dental-37 .examination-photo{grid-column:1;grid-row:1/3}.dental-37 .examination-heading{grid-column:2;grid-row:1}.dental-37 .examination-notes{grid-column:2;grid-row:2;grid-template-columns:1fr}.dental-37 .examination-note{display:grid;grid-template-columns:32px 1fr;gap:0 14px;padding:22px;background:var(--bg-2)}.dental-37 .examination-note>i{grid-row:1/3;margin:0}.dental-37 .examination-note h3,.dental-37 .examination-note p{grid-column:2}
-.dental-37 .contact-section{background:var(--brand-dark);margin:20px auto;border-radius:48px;width:calc(100% - 32px)}.dental-37 .contact-section .section-heading{display:block;text-align:center}.dental-37 .contact-section .section-heading :is(h2,p,span){color:#fff}.dental-37 .contact-section .section-heading>p{margin:12px auto 0}.dental-37 .contact-card{background:transparent;padding:0;box-shadow:none;gap:28px}.dental-37 .contact-item{background:var(--bg);padding:30px!important;border-radius:28px}.dental-37 .contact-item :is(h3,p){color:var(--text)}.dental-37 .contact-item a{color:#175b9c}.dental-37 .contact-card .cta-btn{background:var(--accent);color:#fff}
-.dental-37 .faq-layout{grid-template-columns:1fr;gap:25px;max-width:900px}.dental-37 .faq-heading{text-align:center}.dental-37 .faq-item{background:var(--surface)}
-@media(max-width:1100px){.dental-37 .profile-composition{grid-template-columns:1fr 1.1fr;gap:28px}.dental-37 .profile-resources{grid-column:1/-1;grid-row:3}.dental-37 .hero-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.dental-37 .profile-resources .social-links{display:flex}.dental-37 .portrait-composition{grid-column:2}.dental-37 .about-content{gap:0 35px}}
-@media(max-width:760px){.dental-37 .about-content{display:block;padding:25px 0 0}.dental-37 .services-grid .service-card{grid-template-columns:48px 1fr;gap:15px 20px;padding:24px}.dental-37 .service-card p{grid-column:2}.dental-37 .contact-card{grid-template-columns:1fr}}
-@media(max-width:640px){.dental-37 .hero-section{padding-top:28px}.dental-37 .identity-masthead{text-align:left}.dental-37 .hero-stats{grid-template-columns:1fr 1fr}.dental-37 .profile-detail{padding:24px}.dental-37 .profile-resources .social-links{display:grid}.dental-37 .doctor-plate{aspect-ratio:.83;max-width:265px}.dental-37 .portrait-composition{padding:15px 32px}.dental-37 .practice-plate img{height:240px;border-radius:28px}.dental-37 .examination-photo{order:1}.dental-37 .examination-notes{order:2}.dental-37 .contact-section{width:calc(100% - 16px);border-radius:30px}.dental-37 .contact-section .container{width:calc(100% - 32px)}.dental-37 .contact-item{padding:22px 18px!important}.dental-37 .services-grid .service-card{grid-template-columns:40px 1fr;padding:22px 18px;gap:14px}.dental-37 .service-icon{width:40px;height:40px}.dental-37 .service-card p{grid-column:1/-1}.dental-37 .hero-backdrop img{object-position:15% center}}
-@media(max-width:640px){.dental-37 .profile-detail{display:flex;flex-direction:column;gap:22px}.dental-37 .profile-detail .hero-actions{order:-1;margin-top:0}.dental-37 .profile-detail .profile-lines{margin:0}}
+/* 37 — Atelier. Architectural arches, a photographic biography and paired care panels. */
+.dental-37 .hero-section{padding:48px 0;background:linear-gradient(90deg,var(--bg) 62%,var(--brand-dark) 62%)}
+.dental-37 .profile-composition{grid-template-columns:1.2fr .8fr;gap:24px 72px}
+.dental-37 .identity-masthead{grid-column:1;grid-row:1;align-self:end}.dental-37 .hero-section h1{font-weight:400;letter-spacing:-.035em}
+.dental-37 .profile-detail{grid-column:1;grid-row:2;align-self:start}.dental-37 .portrait-composition{grid-column:2;grid-row:1/4}
+.dental-37 .doctor-plate{border-radius:200px 200px 0 0;aspect-ratio:.7;border:10px solid var(--bg);box-shadow:0 0 0 1px #ffffff70}
+.dental-37 .profile-resources{grid-column:1;grid-row:3;border-top:1px solid var(--border);padding-top:8px}.dental-37 .hero-stats .hero-stat-box{padding:18px 16px 18px 0}
+.dental-37 .hero-section .social{border:0;background:var(--brand-light)}
+.dental-37 .about-layout{display:grid;grid-template-columns:1fr 1fr;gap:0}.dental-37 .practice-plate{grid-column:1/-1;grid-row:1}.dental-37 .practice-plate img{height:480px;border-radius:0}
+.dental-37 .about-content{grid-column:2;grid-row:1;align-self:end;background:var(--surface);padding:34px;margin:100px 28px -28px 0;box-shadow:0 18px 45px #49312b14;border-top:3px solid var(--brand)}
+.dental-37 .about-intro{margin-bottom:16px}.dental-37 .about-lede{margin:16px 0}
+.dental-37 .services-section{background:var(--bg-2)}.dental-37 .services-section .section-heading{max-width:800px;margin:0 auto 36px;text-align:center;display:block}.dental-37 .services-section .section-heading>p{margin:18px auto 0}
+.dental-37 .services-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 52px}.dental-37 .services-grid .service-card{display:grid;grid-template-columns:44px 1fr;gap:12px 22px;padding:30px 0;border-bottom:1px solid var(--border);background:transparent}.dental-37 .service-card p{grid-column:2}.dental-37 .service-icon{background:var(--brand-dark);color:white;border-radius:50% 50% 6px 6px}
+.dental-37 .examination-layout{grid-template-columns:.75fr 1.25fr;gap:32px 72px}.dental-37 .examination-heading{grid-column:2;grid-row:1}.dental-37 .examination-photo{grid-column:1;grid-row:1/3;background:var(--brand-light);padding:30px;border-radius:180px 180px 8px 8px}.dental-37 .examination-photo img{height:390px}.dental-37 .examination-notes{grid-column:2;grid-row:2;grid-template-columns:1fr;gap:0}
+.dental-37 .contact-section{background:var(--brand-dark)}.dental-37 .contact-section>.container{display:grid;grid-template-columns:.7fr 1.3fr;gap:56px;align-items:start}.dental-37 .contact-section .section-heading{display:block;margin:0}.dental-37 .contact-section .section-heading :is(h2,p,span){color:#fff}.dental-37 .contact-section .section-heading>p{margin-top:20px}
+.dental-37 .contact-card{grid-template-columns:1fr;padding:0;gap:32px}.dental-37 .contact-item{padding:0 0 28px!important;border-bottom:1px solid #ffffff35!important}.dental-37 .contact-item-icon{background:#ffffff18;color:white;border:1px solid #ffffff38}
+.dental-37 .gallery-grid{gap:32px}.dental-37 .gallery-item:nth-child(2){margin-top:36px}.dental-37 .gallery-item img{border-radius:100px 100px 0 0;aspect-ratio:.95}
+.dental-37 .faq-section{background:var(--bg-2)}.dental-37 .faq-heading{border-left:3px solid var(--brand);padding-left:28px}.dental-37 .faq-item{background:var(--surface);padding-inline:24px;margin-bottom:12px;border:0}
+.dental-37 .blog-detail-article{border-radius:70px 0 0 0;border-top:4px solid var(--brand)}.dental-37 .site-footer{border-top:1px solid #ffffff30}
+@media(max-width:1050px){.dental-37 .profile-composition{gap:24px 36px}.dental-37 .profile-resources{grid-column:1/-1;grid-row:4;background:var(--bg);padding:18px;grid-template-columns:1fr auto;align-items:center}.dental-37 .profile-resources .social-links{display:grid;grid-template-columns:repeat(4,44px)}.dental-37 .about-content{grid-column:1/-1;margin:260px 30px -24px;max-width:700px;justify-self:end}.dental-37 .contact-section>.container{grid-template-columns:1fr;gap:30px}}
+@media(max-width:760px){.dental-37 .services-grid{grid-template-columns:1fr}.dental-37 .examination-layout{grid-template-columns:1fr;gap:26px}.dental-37 .examination-heading,.dental-37 .examination-photo,.dental-37 .examination-notes{grid-column:auto;grid-row:auto}.dental-37 .examination-photo{padding:20px;max-width:360px;justify-self:center}.dental-37 .examination-photo img{height:260px}.dental-37 .gallery-item:nth-child(2){margin-top:0}.dental-37 .gallery-item img{aspect-ratio:1.3}}
+@media(max-width:760px){.dental-37 .hero-section{background:var(--bg);padding:28px 0}.dental-37 .profile-composition{gap:24px}.dental-37 .portrait-composition{width:calc(100% - 28px);max-width:320px;background:var(--brand-dark);padding:16px 16px 0;border-radius:150px 150px 0 0}.dental-37 .doctor-plate{border:0;aspect-ratio:.84;box-shadow:none}.dental-37 .profile-resources{display:grid;padding:0;border-top:1px solid var(--border)}.dental-37 .hero-stats .hero-stat-box{padding:18px 8px}.dental-37 .about-layout{display:flex;flex-direction:column}.dental-37 .practice-plate img{height:260px}.dental-37 .about-content{margin:-38px 14px 0;padding:26px 20px;position:relative}.dental-37 .services-section .section-heading{text-align:left}.dental-37 .services-grid .service-card{padding:26px 0}.dental-37 .faq-heading{padding-left:20px}.dental-37 .gallery-grid{gap:20px}}
+
+/* Corrections from rendered phone and desktop review. */
+.dental-35 .doctor-plate{aspect-ratio:.85}
+.dental-37 :is(h1,h2,h3,h4){font-weight:400}
+.dental .section-kicker:before{display:none}
+@media(min-width:641px) and (max-width:1390px){
+ .dental .container,.dental .footer-inner{width:calc(100% - 112px)}
+}
+@media(max-width:760px){
+ .dental .identity-masthead,.dental .profile-detail,.dental .profile-resources{align-self:stretch;width:100%}
+ .dental .portrait-composition{max-width:360px}
+ .dental .profile-detail{display:flex;flex-direction:column;gap:22px}
+ .dental .profile-detail .hero-actions{order:-1;margin:0}
+ .dental .profile-detail .profile-lines{margin:0}
+ .dental-35 .doctor-plate{aspect-ratio:.9}
+ .dental-37 .profile-resources{grid-template-columns:1fr}
+ .dental-37 .identity-masthead{text-align:left}
+}
+@media(max-width:480px){
+ .dental .navbar{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px 12px;padding-block:10px}
+ .dental .navbar .brand{grid-column:1;grid-row:1;width:100%;min-width:0}
+ .dental .navbar .nav-actions{display:contents}
+ .dental .navbar #openBookingBtn{grid-column:1/-1;grid-row:2;width:100%;min-height:44px}
+ .dental .navbar .menu-toggle{grid-column:2;grid-row:1;align-self:center}
+}

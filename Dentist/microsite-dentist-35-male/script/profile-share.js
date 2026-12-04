@@ -20,7 +20,7 @@
     link.setAttribute('aria-disabled', 'true');
     link.setAttribute('aria-label', label + ' not enabled');
     link.tabIndex = 0;
-    link.querySelector('.share-label').textContent = 'Not Enabled';
+    (link.querySelector('[data-disabled-label]') || link.querySelector('.share-label')).textContent = 'Not Enabled';
   }
 
   // Template inputs are separate so a missing country code cannot yield a plausible dial link.
@@ -48,7 +48,7 @@
   const configuredUrl = share.dataset.profileUrl;
   const url = configuredUrl ? publicUrl(configuredUrl) :
     publicUrl(document.querySelector('link[rel="canonical"]')?.href) || publicUrl(location.href);
-  const title = document.querySelector('h1')?.textContent.trim() || document.title;
+  const title = document.querySelector('.brand-name')?.textContent.trim() || document.title;
   let sharing = false;
   let copiedTimer;
   input.addEventListener('blur', () => { copy.hidden = true; });

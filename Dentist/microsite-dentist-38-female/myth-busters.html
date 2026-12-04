@@ -17,11 +17,11 @@
 <meta name="twitter:title" content="Dental Health Myth Busters | Dr. Leena Iyer">
 <meta name="twitter:description" content="Explore 11 illustrated dental health myths, reveal the evidence and save questions for your next dentist visit.">
 <meta name="twitter:image" content="https://digidr.app/dr-leena-iyer/assets/doctor.jpg">
-<meta name="theme-color" content="#19585e">
+<meta name="theme-color" content="#335d4d">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@200..800&amp;family=DM+Sans:wght@100..900&amp;family=Inter:wght@100..900&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 <link rel="stylesheet" href="styles/phone.css">
 <link rel="stylesheet" href="./styles/style.css">
@@ -77,11 +77,11 @@
     <span class="share-label">Share Profile</span>
 <span class="compact-label">Share</span>
   </button>
-  <a class="share-action call-action" data-profile-call aria-label="Call practice"
+  <a class="share-action call-action" data-profile-call data-ga-label="Call practice" aria-label="Call practice"
      data-ga-event="phone_number_click">
     <i class="fa-solid fa-phone" aria-hidden="true">
 </i>
-    <span class="share-label">Call Doctor</span>
+    <span class="share-label" data-disabled-label="Not Enabled">Call Doctor</span>
 <span class="compact-label">Call</span>
   </a>
   <span class="share-action whatsapp-share" role="link" tabindex="0"
@@ -409,7 +409,7 @@
       .catch(err => console.error("Visitor count error:", err));
   })();
 </script>
-<script src="./script/profile-share.js">
+<script src="./script/profile-share.js?v=2e616946">
 </script>
 </body>
 </html>

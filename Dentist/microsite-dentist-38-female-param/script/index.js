@@ -1737,7 +1737,7 @@ if(incomingSectionHash && performance.getEntriesByType('navigation')[0]?.type !=
     var btn = wrap.querySelector(".read-more-btn");
     var content = wrap.querySelector(".read-more-content");
     if (!btn || !content) return;
-    var isTruncated = content.scrollHeight > content.clientHeight + 2;
+    var isTruncated = wrap.classList.contains("is-expanded") || content.scrollHeight > content.clientHeight + 2;
     btn.style.display = isTruncated ? "" : "none";
   }
   function bindToggle(wrap) {
@@ -1989,3 +1989,38 @@ if(incomingSectionHash && performance.getEntriesByType('navigation')[0]?.type !=
 })();
 
 (function(){document.querySelectorAll('[data-doctor-faq-link]').forEach(a=>{const home=document.querySelector('main #home');const pairs=(a.dataset.faqPairs||'').split('\n').some(v=>{const p=v.split('|');return p.length===2&&p.every(x=>x.trim())});if(home?!document.getElementById('faq'):!pairs)a.remove();else a.removeAttribute('data-faq-pairs');});})();
+
+/* Render optional profile and address fields without empty punctuation. */
+(() => {
+  document.querySelectorAll('#mainNav a[href="#"]').forEach(link => link.addEventListener('click', event => {
+    event.preventDefault();
+    document.getElementById('mainNav')?.classList.remove('open');
+    document.getElementById('menuToggle')?.setAttribute('aria-expanded', 'false');
+  }));
+  const clean = value => {
+    const text = String(value || '').trim();
+    return /[{}]/.test(text) || /^(?:n\/?a|not provided|null|undefined|none)$/i.test(text) ? '' : text;
+  };
+  const qualifications = document.querySelector('[data-profile-qualification]');
+  if (qualifications) {
+    const parts = [qualifications.dataset.awards, qualifications.dataset.education].map(clean).filter(Boolean);
+    if (!parts.length) qualifications.remove();
+    else qualifications.querySelector('[data-qualification-value]').textContent = parts.join(', ');
+  }
+  const registration = document.querySelector('[data-profile-registration]');
+  if (registration && !clean(registration.dataset.registration)) registration.remove();
+  const address = document.querySelector('[data-practice-address]');
+  if (address) {
+    const d = address.dataset, name = clean(d.clinic), street = clean(d.street);
+    const locality = [clean(d.district) || clean(d.city), clean(d.state)].filter(Boolean).join(', ');
+    const region = [locality, clean(d.pincode)].filter(Boolean).join(' – ');
+    address.replaceChildren();
+    for (const [index, value] of [name, street, region].entries()) {
+      if (!value) continue;
+      if (address.childNodes.length) address.append(document.createElement('br'));
+      if (index === 0) { const strong = document.createElement('strong'); strong.textContent = value; address.append(strong); }
+      else address.append(document.createTextNode(value));
+    }
+    if (!address.childNodes.length) address.textContent = 'NA';
+  }
+})();

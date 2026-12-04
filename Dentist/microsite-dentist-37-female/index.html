@@ -17,11 +17,11 @@
 <meta name="twitter:title" content="Dr. Anika Shah | Dentist">
 <meta name="twitter:description" content="Dentist consultations with Dr. Anika Shah.">
 <meta name="twitter:image" content="https://digidr.app/dr-anika-shah/assets/doctor.jpg">
-<meta name="theme-color" content="#19585e">
+<meta name="theme-color" content="#754b3f">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@100..900&amp;family=Plus+Jakarta+Sans:wght@200..800&amp;family=Inter:wght@100..900&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=DM+Sans:wght@100..1000&amp;display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 <link rel="stylesheet" href="styles/phone.css">
 <link rel="stylesheet" href="./styles/banner-module.css">
@@ -79,11 +79,11 @@
     <span class="share-label">Share Profile</span>
 <span class="compact-label">Share</span>
   </button>
-  <a class="share-action call-action" data-profile-call aria-label="Call practice"
+  <a class="share-action call-action" data-profile-call data-ga-label="Call practice" aria-label="Call practice"
      data-ga-event="phone_number_click">
     <i class="fa-solid fa-phone" aria-hidden="true">
 </i>
-    <span class="share-label">Call Doctor</span>
+    <span class="share-label" data-disabled-label="Not Enabled">Call Doctor</span>
 <span class="compact-label">Call</span>
   </a>
   <span class="share-action whatsapp-share" role="link" tabindex="0"
@@ -100,7 +100,7 @@
 </div>
 </header>
 <main id="main-content" class="gastro-composition">
-<section class="hero-section" id="home"><div class="hero-backdrop" aria-hidden="true"><img src="assets/hero-background.webp" alt="" width="1920" height="640" decoding="async" fetchpriority="low"></div>
+<section class="hero-section" id="home">
 <div
   class="digidr-banner-module single-image-banner-section"
   id="digidrBannerModule"
@@ -130,15 +130,13 @@
 <p class="hero-credentials">
 <i class="fa-solid fa-graduation-cap" aria-hidden="true">
 </i> BDS</p>
-<p class="hero-reg">
-<i class="fa-solid fa-id-card" aria-hidden="true">
-</i> Medical Regd. No.: Not provided</p>
+
 <p class="languages">
 <i class="fa-solid fa-language" aria-hidden="true">
 </i> English, Hindi, Marathi</p>
 </div><div class="hero-actions">
 <button type="button" class="cta-btn" data-ga-event="book_appointment_click" data-ga-label="Hero">Book Appointment</button>
-</div></div><div class="portrait-composition"><div class="hero-sculpture" aria-hidden="true"><span class="sculpture-orbit"></span><span class="sculpture-orb"></span><span class="sculpture-pearl"></span></div><img class="hero-scenery" src="assets/hero.svg" alt="" aria-hidden="true" width="1000" height="1000"><figure class="doctor-plate">
+</div></div><div class="portrait-composition"><figure class="doctor-plate">
 <img src="assets/doctor.jpg" alt="Dr. Anika Shah" width="800" height="960" fetchpriority="high">
 </figure></div><div class="profile-resources"><div class="hero-stats">
 <div class="hero-stat-box">
@@ -725,7 +723,7 @@ Email: NA
       .catch(err => console.error("Visitor count error:", err));
   })();
 </script>
-<script src="./script/profile-share.js">
+<script src="./script/profile-share.js?v=2e616946">
 </script>
 </body>
 </html>

@@ -1,0 +1,24 @@
+/* Corrections from rendered phone and desktop review. */
+.dental-35 .doctor-plate{aspect-ratio:.85}
+.dental-37 :is(h1,h2,h3,h4){font-weight:400}
+.dental .section-kicker:before{display:none}
+@media(min-width:641px) and (max-width:1390px){
+ .dental .container,.dental .footer-inner{width:calc(100% - 112px)}
+}
+@media(max-width:640px){
+ .dental .identity-masthead,.dental .profile-detail,.dental .profile-resources{align-self:stretch;width:100%}
+ .dental .portrait-composition{max-width:360px}
+ .dental .profile-detail{display:flex;flex-direction:column;gap:22px}
+ .dental .profile-detail .hero-actions{order:-1;margin:0}
+ .dental .profile-detail .profile-lines{margin:0}
+ .dental-35 .doctor-plate{aspect-ratio:.9}
+ .dental-37 .profile-resources{grid-template-columns:1fr}
+ .dental-37 .identity-masthead{text-align:left}
+}
+@media(max-width:480px){
+ .dental .navbar{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px 12px;padding-block:10px}
+ .dental .navbar .brand{grid-column:1;grid-row:1;width:100%;min-width:0}
+ .dental .navbar .nav-actions{display:contents}
+ .dental .navbar #openBookingBtn{grid-column:1/-1;grid-row:2;width:100%;min-height:44px}
+ .dental .navbar .menu-toggle{grid-column:2;grid-row:1;align-self:center}
+}
