@@ -1,0 +1,941 @@
+{
+  "date": "2026-12-04",
+  "variant": "param",
+  "browser": "Google Chrome headless via Playwright",
+  "fixture": "Synthetic Mustache fields and a source-only synthetic doctor ID in the interaction run; API reads/writes, chat and Facebook SDK intercepted. No bookings sent to a practice. Third-party font/style libraries loaded normally.",
+  "screenshots": [],
+  "results": [
+    {
+      "check": "Original stylesheet reproduces mixed contrast with nested biography content",
+      "status": "PASS",
+      "evidence": [
+        {
+          "tag": "DIV",
+          "text": "Direct text outside a paragraph must remain readable.",
+          "foreground": "rgb(32, 46, 73)",
+          "background": "rgb(22, 43, 100)",
+          "ratio": 1.0098579702684274
+        },
+        {
+          "tag": "DIV",
+          "text": "Your visit is a chance to discuss your concerns, relevant records and ",
+          "foreground": "rgb(32, 46, 73)",
+          "background": "rgb(22, 43, 100)",
+          "ratio": 1.0098579702684274
+        },
+        {
+          "tag": "DIV",
+          "text": "Nested biography text has the same contrast as the introduction.",
+          "foreground": "rgb(32, 46, 73)",
+          "background": "rgb(22, 43, 100)",
+          "ratio": 1.0098579702684274
+        },
+        {
+          "tag": "EM",
+          "text": "Emphasized information remains visible.",
+          "foreground": "rgb(32, 46, 73)",
+          "background": "rgb(22, 43, 100)",
+          "ratio": 1.0098579702684274
+        },
+        {
+          "tag": "LI",
+          "text": "Bring relevant records.",
+          "foreground": "rgb(32, 46, 73)",
+          "background": "rgb(22, 43, 100)",
+          "ratio": 1.0098579702684274
+        },
+        {
+          "tag": "DIV",
+          "text": "The final biography paragraphs must stay readable after expanding Read",
+          "foreground": "rgb(32, 46, 73)",
+          "background": "rgb(22, 43, 100)",
+          "ratio": 1.0098579702684274
+        }
+      ]
+    },
+    {
+      "check": "All biography text has AA contrast across wrappers, expansion and link states",
+      "status": "PASS",
+      "evidence": [
+        {
+          "width": 375,
+          "expanded": false,
+          "rows": [
+            {
+              "tag": "SPAN",
+              "text": "About the doctor",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "H2",
+              "text": "Meet Dr. Rishi Malhotra",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "P",
+              "text": "A considered view of your dental health.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "STRONG",
+              "text": "Dr. Sample Dentist",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "P",
+              "text": "discusses your questions and dental history during the consultation.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "DIV",
+              "text": "Direct text outside a paragraph must remain readable.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "DIV",
+              "text": "Your visit is a chance to discuss your concerns, relevant records and ",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "DIV",
+              "text": "Nested biography text has the same contrast as the introduction.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "EM",
+              "text": "Emphasized information remains visible.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "SPAN",
+              "text": "Publisher-formatted text uses the panel colours.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "STRONG",
+              "text": "Important details",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "P",
+              "text": "remain readable.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "LI",
+              "text": "Bring relevant records.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "SPAN",
+              "text": "Prepare the questions you wish to discuss.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "SPAN",
+              "text": "Contact the practice",
+              "foreground": "rgb(211, 234, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 10.860819051642785
+            },
+            {
+              "tag": "P",
+              "text": "for appointment information.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "DIV",
+              "text": "The final biography paragraphs must stay readable after expanding Read",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "SPAN",
+              "text": "Read More",
+              "foreground": "rgb(211, 234, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 10.860819051642785
+            }
+          ]
+        },
+        {
+          "width": 375,
+          "expanded": true,
+          "rows": [
+            {
+              "tag": "SPAN",
+              "text": "About the doctor",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "H2",
+              "text": "Meet Dr. Rishi Malhotra",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "P",
+              "text": "A considered view of your dental health.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "STRONG",
+              "text": "Dr. Sample Dentist",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "P",
+              "text": "discusses your questions and dental history during the consultation.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "DIV",
+              "text": "Direct text outside a paragraph must remain readable.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "DIV",
+              "text": "Your visit is a chance to discuss your concerns, relevant records and ",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "DIV",
+              "text": "Nested biography text has the same contrast as the introduction.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "EM",
+              "text": "Emphasized information remains visible.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "SPAN",
+              "text": "Publisher-formatted text uses the panel colours.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "STRONG",
+              "text": "Important details",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "P",
+              "text": "remain readable.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "LI",
+              "text": "Bring relevant records.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "SPAN",
+              "text": "Prepare the questions you wish to discuss.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "SPAN",
+              "text": "Contact the practice",
+              "foreground": "rgb(211, 234, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 10.860819051642785
+            },
+            {
+              "tag": "P",
+              "text": "for appointment information.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "DIV",
+              "text": "The final biography paragraphs must stay readable after expanding Read",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "SPAN",
+              "text": "Read Less",
+              "foreground": "rgb(211, 234, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 10.860819051642785
+            }
+          ]
+        },
+        {
+          "width": 768,
+          "expanded": false,
+          "rows": [
+            {
+              "tag": "SPAN",
+              "text": "About the doctor",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "H2",
+              "text": "Meet Dr. Rishi Malhotra",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "P",
+              "text": "A considered view of your dental health.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "STRONG",
+              "text": "Dr. Sample Dentist",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "P",
+              "text": "discusses your questions and dental history during the consultation.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "DIV",
+              "text": "Direct text outside a paragraph must remain readable.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "DIV",
+              "text": "Your visit is a chance to discuss your concerns, relevant records and ",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "DIV",
+              "text": "Nested biography text has the same contrast as the introduction.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "EM",
+              "text": "Emphasized information remains visible.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "SPAN",
+              "text": "Publisher-formatted text uses the panel colours.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "STRONG",
+              "text": "Important details",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "P",
+              "text": "remain readable.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "LI",
+              "text": "Bring relevant records.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "SPAN",
+              "text": "Prepare the questions you wish to discuss.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "SPAN",
+              "text": "Contact the practice",
+              "foreground": "rgb(211, 234, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 10.860819051642785
+            },
+            {
+              "tag": "P",
+              "text": "for appointment information.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "DIV",
+              "text": "The final biography paragraphs must stay readable after expanding Read",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "SPAN",
+              "text": "Read More",
+              "foreground": "rgb(211, 234, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 10.860819051642785
+            }
+          ]
+        },
+        {
+          "width": 768,
+          "expanded": true,
+          "rows": [
+            {
+              "tag": "SPAN",
+              "text": "About the doctor",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "H2",
+              "text": "Meet Dr. Rishi Malhotra",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "P",
+              "text": "A considered view of your dental health.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "STRONG",
+              "text": "Dr. Sample Dentist",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "P",
+              "text": "discusses your questions and dental history during the consultation.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "DIV",
+              "text": "Direct text outside a paragraph must remain readable.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "DIV",
+              "text": "Your visit is a chance to discuss your concerns, relevant records and ",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "DIV",
+              "text": "Nested biography text has the same contrast as the introduction.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "EM",
+              "text": "Emphasized information remains visible.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "SPAN",
+              "text": "Publisher-formatted text uses the panel colours.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "STRONG",
+              "text": "Important details",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "P",
+              "text": "remain readable.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "LI",
+              "text": "Bring relevant records.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "SPAN",
+              "text": "Prepare the questions you wish to discuss.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "SPAN",
+              "text": "Contact the practice",
+              "foreground": "rgb(211, 234, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 10.860819051642785
+            },
+            {
+              "tag": "P",
+              "text": "for appointment information.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "DIV",
+              "text": "The final biography paragraphs must stay readable after expanding Read",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "SPAN",
+              "text": "Read Less",
+              "foreground": "rgb(211, 234, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 10.860819051642785
+            }
+          ]
+        },
+        {
+          "width": 1440,
+          "expanded": false,
+          "rows": [
+            {
+              "tag": "SPAN",
+              "text": "About the doctor",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "H2",
+              "text": "Meet Dr. Rishi Malhotra",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "P",
+              "text": "A considered view of your dental health.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "STRONG",
+              "text": "Dr. Sample Dentist",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "P",
+              "text": "discusses your questions and dental history during the consultation.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "DIV",
+              "text": "Direct text outside a paragraph must remain readable.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "DIV",
+              "text": "Your visit is a chance to discuss your concerns, relevant records and ",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "DIV",
+              "text": "Nested biography text has the same contrast as the introduction.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "EM",
+              "text": "Emphasized information remains visible.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "SPAN",
+              "text": "Publisher-formatted text uses the panel colours.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "STRONG",
+              "text": "Important details",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "P",
+              "text": "remain readable.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "LI",
+              "text": "Bring relevant records.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "SPAN",
+              "text": "Prepare the questions you wish to discuss.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "SPAN",
+              "text": "Contact the practice",
+              "foreground": "rgb(211, 234, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 10.860819051642785
+            },
+            {
+              "tag": "P",
+              "text": "for appointment information.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "DIV",
+              "text": "The final biography paragraphs must stay readable after expanding Read",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "SPAN",
+              "text": "Read More",
+              "foreground": "rgb(211, 234, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 10.860819051642785
+            }
+          ]
+        },
+        {
+          "width": 1440,
+          "expanded": true,
+          "rows": [
+            {
+              "tag": "SPAN",
+              "text": "About the doctor",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "H2",
+              "text": "Meet Dr. Rishi Malhotra",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "P",
+              "text": "A considered view of your dental health.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "STRONG",
+              "text": "Dr. Sample Dentist",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "P",
+              "text": "discusses your questions and dental history during the consultation.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "DIV",
+              "text": "Direct text outside a paragraph must remain readable.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "DIV",
+              "text": "Your visit is a chance to discuss your concerns, relevant records and ",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "DIV",
+              "text": "Nested biography text has the same contrast as the introduction.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "EM",
+              "text": "Emphasized information remains visible.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "SPAN",
+              "text": "Publisher-formatted text uses the panel colours.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "STRONG",
+              "text": "Important details",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "P",
+              "text": "remain readable.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "LI",
+              "text": "Bring relevant records.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "SPAN",
+              "text": "Prepare the questions you wish to discuss.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "SPAN",
+              "text": "Contact the practice",
+              "foreground": "rgb(211, 234, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 10.860819051642785
+            },
+            {
+              "tag": "P",
+              "text": "for appointment information.",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "DIV",
+              "text": "The final biography paragraphs must stay readable after expanding Read",
+              "foreground": "rgb(255, 255, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 13.429811378696325
+            },
+            {
+              "tag": "SPAN",
+              "text": "Read Less",
+              "foreground": "rgb(211, 234, 255)",
+              "background": "rgb(22, 43, 100)",
+              "ratio": 10.860819051642785
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "check": "Axe AA scan of expanded About panel",
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "check": "No browser errors, missing files or failed requests",
+      "status": "PASS",
+      "evidence": {
+        "errors": 0,
+        "failed": 0,
+        "badResponses": 0
+      }
+    }
+  ],
+  "fontRequests": [
+    {
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-brands-400.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/sora/v17/xMQbuFFYT72XzQUpDg.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-solid-900.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/sora/v17/xMQbuFFYT72XzQUpDg.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-solid-900.woff2",
+      "status": 200
+    },
+    {
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-brands-400.woff2",
+      "status": 200
+    }
+  ],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "badResponses": [],
+  "apiRequests": [
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getavailabledays"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getappointment"
+    },
+    {
+      "method": "GET",
+      "path": "/api/MicrositeSocialFeed/qa-dentist-36"
+    },
+    {
+      "method": "POST",
+      "path": "/api/Microsite/qa-dentist-36/visit"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getavailabledays"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getappointment"
+    },
+    {
+      "method": "GET",
+      "path": "/api/MicrositeSocialFeed/qa-dentist-36"
+    },
+    {
+      "method": "POST",
+      "path": "/api/Microsite/qa-dentist-36/visit"
+    }
+  ],
+  "submittedPayloads": []
+}

@@ -119,6 +119,19 @@ Syntax: `{{var}}` for values, `{{#flag}}…{{/flag}}` for sections that show or 
 `full_name`, `speciality`, `introduction`, `education`,
 `awards`, `experience`, `totalpatient`, `languages`, `council`, `mci`, `profile`
 
+- **Dynamic text must inherit the owning surface's readable colours.** Set foreground and
+  background roles together on the content container, particularly About biographies on
+  dark panels. A rule that colours only `p` or the first paragraph is insufficient: direct
+  text nodes and nested `div`, `span`, emphasis, lists and links must remain readable.
+  Keep the existing escaping/sanitization contract; do not change `{{introduction}}` to
+  unescaped HTML for styling. If the publishing pipeline already accepts sanitized rich
+  text, normalize its presentation within that field so exported text/background colours
+  cannot override the site's contrast. Preserve content, emphasis and link destinations;
+  give links a separately tested colour and visible affordance. Scope any necessary CSS
+  overrides to the field, never globally to all page descendants. Test the rendered source
+  and `-param` page, including the expanded biography, at 375px, 768px and 1440px; every
+  normal-text/background pairing must reach 4.5:1. Follow verification.md item 44a and record
+  actual computed colours and visual evidence, not just the theme-token ratios.
 - `experience` and `totalpatient` are **strings**, e.g. `15` or `15+`.
 - In the hero, join the available qualification (`{{awards}}`) and institute (`{{education}}`) with a comma and a space. If only one is supplied, render it on its own. If both are missing, omit the whole row and icon from the DOM.
 - Keep the hero registration row inside `{{#hasmic}}…{{/hasmic}}`. Even when the flag is true, omit the row if `{{mci}}` is empty. For these hero fields, treat whitespace, unresolved template tags and missing-value markers such as `N/A` or `Not provided` as missing.
@@ -3824,6 +3837,12 @@ For each `<Specialty>/microsite-*/` folder:
 - [ ] Test qualification alone, institute alone and both missing. Verify the separators and confirm the empty row is absent from the DOM. With `hasmic` true and `mci` empty, verify the registration row and icon are absent.
 - [ ] Banner block wrapped in `{{#has_banner}}` with the banner fields.
 - [ ] About: title and subtitle has_/no_ pairs, `{{introduction}}`.
+- [ ] About contrast: render a long multi-paragraph introduction, including nested wrappers,
+      emphasis, lists and links where supported by the publishing contract. Check direct text
+      nodes and every paragraph in both collapsed and expanded Read More states on phone,
+      tablet and desktop. Verify 4.5:1 computed contrast and inspect screenshots in source and
+      rendered `-param` pages, including publisher text/background styles when supported.
+      Preserve escaping; see the dynamic-text rule in §1 and verification.md item 44a.
 - [ ] Services: title and subtitle pairs, cards become a `{{#services}}` loop
       (`title` + `description` only — no `{{icon}}` field; icon is one fixed
       Font Awesome class per specialty, hardcoded in the template markup).

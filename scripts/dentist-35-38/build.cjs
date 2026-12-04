@@ -116,8 +116,14 @@ for(const [n,c] of Object.entries(configs)){
    fs.writeFileSync(f,html);
   }
   const js=path.join(dest,'script/index.js');let script=fs.readFileSync(js,'utf8');script=script.split('/* Render optional profile and address fields without empty punctuation. */')[0].trimEnd();
+  script=require('./practising-since.cjs').normalizePractisingSince(script);
   script=script.replace('var isTruncated = content.scrollHeight > content.clientHeight + 2;','var isTruncated = wrap.classList.contains("is-expanded") || content.scrollHeight > content.clientHeight + 2;');
   fs.writeFileSync(js,script+'\n'+normalize);
+  const indexVersion=crypto.createHash('sha256').update(fs.readFileSync(js)).digest('hex').slice(0,8);
+  for(const page of ['index.html','myth-busters.html','privacy-policy.html','terms-of-service.html']){
+   const file=path.join(dest,page);
+   fs.writeFileSync(file,fs.readFileSync(file,'utf8').replace(/script\/index\.js(?:\?v=[^"\s]+)?/g,'script/index.js?v='+indexVersion));
+  }
   const rail=path.join(dest,'script/profile-share.js');let share=fs.readFileSync(rail,'utf8');
   share=share.replace("link.querySelector('.share-label').textContent = 'Not Enabled';","(link.querySelector('[data-disabled-label]') || link.querySelector('.share-label')).textContent = 'Not Enabled';");
   share=share.replace("const title = document.querySelector('h1')?.textContent.trim() || document.title;","const title = document.querySelector('.brand-name')?.textContent.trim() || document.title;");

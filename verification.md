@@ -523,6 +523,24 @@ gallery counts and run the additional grid stress checks below.
 43. Review the full page for a unique, luxurious, ultra-premium appearance with considered, somewhat unorthodox composition and professional clarity. Run D1–D6 below; working functionality alone does not establish a design pass. Identify where the site's colour choices complement the imagery, distinguish a section or draw attention to a patient action. A colourful treatment is welcome where it serves that purpose. Check the neutral, brand and accent roles in §1.1–§1.2, including the 60/30/10 balance and small icon accents.
 44. Every text/background pair meets WCAG AA 4.5:1, including text on coloured surfaces, buttons,
     badges, the footer and the chatbot. Compute the ratios and list the lowest three.
+44a. **Rendered dynamic-content contrast regression check (mandatory).** Check source and
+    populated `-param` pages at 375px, 768px and 1440px. For every dark, coloured, glass or
+    image-backed text panel, inspect the actual text nodes and their computed foreground
+    against the effective background, including inherited colours, transparency and overlays.
+    A passing palette-token calculation or one white introductory paragraph is insufficient.
+    In About, exercise a long biography with multiple paragraphs, direct text nodes, nested
+    `div`/`span` wrappers, `strong`/`em`, lists and links. Where the publisher supports sanitized
+    rich text, include its normal exported markup and hardcoded foreground/background styles;
+    otherwise retain escaped text and simulate wrappers only in the browser QA fixture.
+    Do not enable unescaped HTML merely to pass this check. Open **Read More**, inspect the
+    middle and final paragraphs, then collapse it and check again. All visible normal text
+    must meet 4.5:1, including links in hover/focus states. Run axe plus computed-colour checks
+    and visually inspect screenshots; record any untestable image/gradient pairing for manual
+    review instead of counting it as a pass. Record viewport, content state, failing selector
+    or text node, foreground, effective background and ratio. Fail dark-on-dark, light-on-light,
+    mixed-contrast paragraphs, or a source/template mismatch, and add a regression fixture
+    before marking the issue fixed. Repeat for populated credentials, registration, services,
+    contact and footer values when their owning surfaces are changed.
 45. Inspect spacing **within and between sections** at every audit width. In the screenshots, follow a heading to its content, a label to its value and the last visible item of one section to the next heading. Flag excessive gaps that detach related elements or leave an unexplained empty band. Pay particular attention where adjacent sections both add padding, columns stack on mobile or an optional section is hidden. Keep intentional breathing room around focal points and enough space to tap controls. For each failure, record the two elements or sections, the viewport and the screenshot, then visually recheck the fix.
 46. Check long text at small and large widths for comfortable reading length, natural wrapping and unobscured links.
 47. **Verify the standard responsive font sizes.** Compare each text role with [AGENTS.md §0.2](AGENTS.md#02-typography-size-reference-all-font-sizes-in-one-place) at the six audit widths. Check both source and rendered `-param` pages. For a fluid role, evaluate the formula at that viewport width. At a type breakpoint, also check the widths immediately to either side. The reference is [cardiology-male](cardiology-male/index.html).
