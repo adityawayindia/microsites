@@ -49,7 +49,10 @@ class PublicContent(HTMLParser):
             if marked: parts.append(data)
 
 
-def prepare(pages: list[Path], output: Path) -> int:
+def prepare(pages: list[Path], output: Path, site: Path | None = None) -> int:
+    labels = (site or ROOT / 'microsite-testing-male-param') / 'locales/en.json'
+    if not labels.is_file():
+        raise ValueError(f'Missing English interface catalog: {labels}')
     values, facts = [], None
     for page in pages:
         text = page.read_text(encoding='utf-8-sig')
@@ -82,7 +85,9 @@ def prepare(pages: list[Path], output: Path) -> int:
     if not (output / 'content/doctor_display.json').exists():
         save_json(output / 'content/doctor_display.json', {})
     (output / 'locales').mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(ROOT / 'microsite-testing-male-param/locales/en.json', output / 'locales/en.json')
+    destination = output / 'locales/en.json'
+    if labels.resolve() != destination.resolve():
+        shutil.copyfile(labels, destination)
     return len(fields)
 
 
@@ -91,9 +96,10 @@ if __name__ == '__main__':
     parser.add_argument('--html', type=Path, nargs='+', required=True,
                         help='Rendered English home, privacy and terms HTML files.')
     parser.add_argument('--output', type=Path, required=True, help='Doctor-specific translation package directory.')
+    parser.add_argument('--site', type=Path, help='Template folder containing the matching English interface catalog.')
     args = parser.parse_args()
     try:
-        count = prepare(args.html, args.output)
+        count = prepare(args.html, args.output, args.site)
     except (ValueError, OSError) as error:
         parser.exit(1, f'ERROR: {error}\n')
     print(f'Prepared {count} public text fields in {args.output}. No translation API calls made.')

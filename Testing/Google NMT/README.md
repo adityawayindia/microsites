@@ -1,5 +1,24 @@
 # Google NMT testing microsites
 
+## Female testing pair
+
+`microsite-testing-female` is the English preview for the illustrative Fernwood General Medicine profile. `microsite-testing-female-param` is its Mustache template. Both include the language picker on the home, Myth Busters, privacy and terms pages. Each ships with English inputs and an empty language manifest. Hindi, Odia and Bengali become available when their catalogs are generated and listed in that site's manifest.
+
+Validate the female inputs without contacting Google or writing translations:
+
+```powershell
+.\.venv\Scripts\python.exe "Testing/Google NMT/translate.py" --site "Testing/Google NMT/microsite-testing-female" --dry-run
+.\.venv\Scripts\python.exe "Testing/Google NMT/translate.py" --site "Testing/Google NMT/microsite-testing-female-param" --dry-run
+```
+
+To prepare English inputs for a different doctor using this template, export the four rendered pages and select the matching interface catalog:
+
+```powershell
+.\.venv\Scripts\python.exe "Testing/Google NMT/prepare_content.py" --site "Testing/Google NMT/microsite-testing-female-param" --html "rendered/index.html" "rendered/myth-busters.html" "rendered/privacy-policy.html" "rendered/terms-of-service.html" --output "doctor-package"
+```
+
+## Male testing pair
+
 `microsite-testing-male` is the browser preview. `microsite-testing-male-param` is its backend template. Both start in English and include Hindi, Odia and Bengali catalogs, a keyboard-accessible language menu, and translated booking/chat interface messages. The menu only enables languages listed in a completed `drafts/review_report.json`.
 
 From the workspace root, check the English inputs without contacting Google.

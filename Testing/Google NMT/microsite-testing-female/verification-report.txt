@@ -1,0 +1,115 @@
+Fernwood General Medicine | 5 December 2026
+Design brief
+An illustrative adult general-medicine practice for patients comparing online and clinic visits. A warm paper ground and forest-green ink connect a portrait frontispiece, a ruled clinical service index and a visit guide. The consultation action sits with qualifications; the statistical strip has its own baseline. On phones the specialty and name precede the portrait and the booking action stays in the header.
+Research: https://stripe.press/ — separation of a title from a compact metadata register, and strong horizontal rules on mobile. https://www.aman.com/ — a persistent booking action and restrained title hierarchy on mobile. Viewed 5 December 2026.
+
+Browser and fixtures
+Local HTTP, Google Chrome via Playwright. Google Fonts and Font Awesome were loaded from their CDNs. Booking, chat, analytics delivery and other third-party integrations ran against controlled responses. Source interaction tests supplied a test doctor ID only to the served response. The template was rendered with sample Mustache records, including a long name, missing fields, custom content and uneven lists. The sample practice and photographs are illustrative.
+
+Design acceptance
+Item | Status | Evidence | Change or observation
+D1 Hero | PASS | index.html:136 | The male test profile and General Medicine 90 use different portrait/stat arrangements. This hero has an arched portrait, a parallel identity column and a separate ruled register underneath.
+D2 About | PASS | styles/materials.css:49 | The previous two-panel story becomes a narrow photographic margin, an introduction and a separate biography column. On phones the margin becomes a shallow horizontal photograph.
+D3 Services | PASS | styles/materials.css:53 | A forest-green introduction accompanies a continuous index with aligned service titles and descriptions. At tablet widths the introduction spans the list, keeping long headings readable.
+D4 Practice identity | PASS | styles/materials.css:8 | Spectral headings, warm paper, forest-green structure, rust booking buttons and a lined portrait frame. The contact band, legal-page rule and footer repeat the same color roles.
+D5 Responsive layouts | PASS | styles/hero.css:49 | Phone places name and portrait side by side, then credentials, booking, two four-icon rows and the statistics. The unchanged 44px actions fit the narrow viewport.
+D6 Shared structures | PASS | index.html:377 | The education deck retains its standard shell. Publications, videos, contact values, gallery and FAQ retain their dedicated sections.
+
+Functional checks
+Item | Status | Evidence | Change or observation
+English-only release | PASS | drafts/review_report.json:2 | The manifest has zero published languages. The option list stays English for a stale preference or ?lang=hi. Both site-specific CLI dry runs completed without an API call or generated translation.
+Catalog scope | PASS | script/language.js:52 | In-memory English test markers exercised switching and restoration on the home and legal pages. The doctor name, email link and patient input stayed intact. No non-English catalog was saved.
+Rendered doctor package | PASS | script/language.js:315 | The custom export test captured a rendered biography, service, FAQ and heading. A manifest belonging to another doctor did not expose a language.
+English clinical text | PASS | script/digidr-general-medicine-myths.js:8 | Authored card claims, facts and scene captions have English catalog entries. Submitted questions and evidence URLs are outside those entries.
+Header and quick actions | PASS | script/profile-share.js:37 | Clipboard success, a two-second reset and manual-copy focus were tested with native share unavailable. The compact navigation supports arrow-key selection and Escape.
+Booking and consent | PASS | index.html:597 | Clinic and online fixture submissions passed validation, consent scrolling and confirmation. Booking fields retained their original payload keys.
+Chat | PASS | script/chatbot.js:24 | Phone and landscape chat opened, accepted input and displayed the fixture reply. UI labels and system messages use the language catalog.
+Legal and footer | PASS | privacy-policy.html:47 | Back to Home and the language control are available before the legal text. Footer content matched across home and legal pages.
+Accessibility | PASS | index.html:44 | The automated homepage axe WCAG A/AA scan returned zero violations. The consultation guide responded to keyboard selection and reduced motion.
+Current component and asset inventory | PASS | index.html:136 | Each page loaded its relative assets. The four template pages preserve the reference field vocabulary. Shared CSS and English inputs match between the pair. No bundled font binaries or verification folder.
+
+Browser assertions
+The local evidence directory relative to this site is ../qa/artifacts/female/base/. browser-all.json contains interaction results. browser-layout.json contains the final viewport checks. profile.json contains the isolated clipboard tests.
+
+Check | Status
+Deck, reveal and navigation | PASS
+Unpublished language URL and keyboard picker | PASS
+Three-dimensional visit guide and loaded font files | PASS
+AA homepage scan | PASS
+offline validation, consent, submit and confirmation | PASS
+online validation, consent, submit and confirmation | PASS
+FAQ, Gallery, social, navigation and profile rail | PASS
+Chat panel, phone landscape and chat reply | PASS
+GA4 and Clarity callbacks on booking and consent | PASS
+Footer consistency, contacts, legal Back | PASS
+Final material surfaces, portrait, guide and keyboard controls | PASS
+Myth invitation and legal contact rows | PASS
+No browser errors, missing files or failed requests | PASS
+Clipboard caption, manual copy and focus | PASS
+Keyboard language picker in the mobile navigation | PASS
+
+Computed text sizes in CSS pixels
+Width | Name | Specialty | Body | About heading | Service title | Header name | Header booking | Disclaimer
+320 | 37.62px | 25.65px | 15.39px | 26.505px | 19.665px | 13.68px | 11.115px | 11.97px
+375 | 37.62px | 25.65px | 15.39px | 26.505px | 19.665px | 13.68px | 11.115px | 11.97px
+768 | 47.0592px | 25.65px | 15.39px | 32.49px | 20.52px | 14.535px | 12.825px | 11.97px
+1024 | 53.6256px | 25.65px | 15.39px | 32.49px | 20.52px | 14.535px | 12.825px | 11.97px
+1440 | 61.56px | 30.78px | 15.39px | 32.49px | 20.52px | 15.39px | 15.39px | 11.97px
+1900 | 61.56px | 34.2px | 15.39px | 32.49px | 20.52px | 15.39px | 15.39px | 11.97px
+
+Screenshots by page and viewport
+Page | Width | Screenshot in the evidence directory | Observation
+index | 320 | page-320.jpg | Name and portrait share the first row, with actions below. Zero horizontal overflow.
+index | 375 | page-375.jpg | Name and portrait share the first row, with actions below. Zero horizontal overflow.
+index | 768 | page-768.jpg | Compact navigation preserves the name and booking action. Zero horizontal overflow.
+index | 1024 | page-1024.jpg | Compact navigation preserves the name and booking action. Zero horizontal overflow.
+index | 1440 | page-1440.jpg | The portrait, identity and statistic register share the page grid. Zero horizontal overflow.
+index | 1900 | page-1900.jpg | The portrait, identity and statistic register share the page grid. Zero horizontal overflow.
+privacy-policy | 320 | privacy-policy-320.jpg | The language selector and Back to Home precede a readable legal column. Zero horizontal overflow.
+privacy-policy | 375 | privacy-policy-375.jpg | The language selector and Back to Home precede a readable legal column. Zero horizontal overflow.
+privacy-policy | 768 | privacy-policy-768.jpg | The language selector and Back to Home precede a readable legal column. Zero horizontal overflow.
+privacy-policy | 1024 | privacy-policy-1024.jpg | The language selector and Back to Home precede a readable legal column. Zero horizontal overflow.
+privacy-policy | 1440 | privacy-policy-1440.jpg | The language selector and Back to Home precede a readable legal column. Zero horizontal overflow.
+privacy-policy | 1900 | privacy-policy-1900.jpg | The language selector and Back to Home precede a readable legal column. Zero horizontal overflow.
+terms-of-service | 320 | terms-of-service-320.jpg | The language selector and Back to Home precede a readable legal column. Zero horizontal overflow.
+terms-of-service | 375 | terms-of-service-375.jpg | The language selector and Back to Home precede a readable legal column. Zero horizontal overflow.
+terms-of-service | 768 | terms-of-service-768.jpg | The language selector and Back to Home precede a readable legal column. Zero horizontal overflow.
+terms-of-service | 1024 | terms-of-service-1024.jpg | The language selector and Back to Home precede a readable legal column. Zero horizontal overflow.
+terms-of-service | 1440 | terms-of-service-1440.jpg | The language selector and Back to Home precede a readable legal column. Zero horizontal overflow.
+terms-of-service | 1900 | terms-of-service-1900.jpg | The language selector and Back to Home precede a readable legal column. Zero horizontal overflow.
+myth-busters | 320 | myth-busters-320.jpg | The shared deck fits the viewport and supports reveal and next. Zero horizontal overflow.
+myth-busters | 375 | myth-busters-375.jpg | The shared deck fits the viewport and supports reveal and next. Zero horizontal overflow.
+myth-busters | 768 | myth-busters-768.jpg | The shared deck fits the viewport and supports reveal and next. Zero horizontal overflow.
+myth-busters | 1024 | myth-busters-1024.jpg | The shared deck fits the viewport and supports reveal and next. Zero horizontal overflow.
+myth-busters | 1440 | myth-busters-1440.jpg | The shared deck fits the viewport and supports reveal and next. Zero horizontal overflow.
+myth-busters | 1900 | myth-busters-1900.jpg | The shared deck fits the viewport and supports reveal and next. Zero horizontal overflow.
+
+Detail screenshots
+hero-375.jpg · hero-768.jpg · hero-1440.jpg · mobile-menu.jpg · booking-offline.jpg · booking-online.jpg · consent-online.jpg · confirmation-offline.jpg · gallery-lightbox.jpg · guide-final.jpg · chatbot-landscape.jpg
+
+Analytics callbacks
+Event | Trigger location | Runtime observation
+book_appointment_click | index.html:68 | Clarity, GA4
+booking_submitted | script/index.js:1313 | Clarity, GA4
+clinic_visit_tab_click | index.html:605 | Not individually captured
+consent_agreed | script/index.js:522 | Clarity, GA4
+consent_modal_open | script/index.js:512 | Clarity, GA4
+consent_scrolled_to_bottom | script/index.js:483 | Clarity, GA4
+event_name | script/analytics.js:3 | Not individually captured
+footer_nav_link_click | index.html:836 | Not individually captured
+myth_busters_card_click | index.html:886 | Not individually captured
+myth_busters_navigate | script/analytics.js:38 | Not individually captured
+myth_busters_reveal | script/analytics.js:41 | Not individually captured
+myth_busters_submission | script/analytics.js:47 | Not individually captured
+myth_busters_vote | script/analytics.js:44 | Not individually captured
+nav_link_click | index.html:57 | Clarity, GA4
+online_consult_tab_click | index.html:606 | Clarity, GA4
+phone_number_click | index.html:91 | Not individually captured
+profile_share_click | index.html:85 | Clarity, GA4
+read_more_click | index.html:232 | Not individually captured
+research_publication_click | index.html:402 | Not individually captured
+upload_report_click | index.html:704 | Not individually captured
+youtube_video_click | index.html:457 | Not individually captured
+
+Limits of local verification
+A deployed page origin, production credentials and a physical phone with the operating-system keyboard were unavailable. CDN font-file success was verified on the local page origin. Patient, analytics, Facebook and player traffic used fixtures. Individual analytics callbacks without runtime evidence are identified above. Automated accessibility results cover the homepage. No production appointment, translated catalog or live translation request was created.

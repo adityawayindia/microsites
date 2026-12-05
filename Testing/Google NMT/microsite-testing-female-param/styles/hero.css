@@ -1,0 +1,68 @@
+﻿/* A portrait frontispiece with a separate full-width register of practice facts. */
+.fernwood section.hero-section {
+  padding: clamp(26px,4vw,70px) 0 0;
+  background: var(--bg);
+}
+.fernwood .profile-sheet {
+  display: grid;
+  grid-template-columns: minmax(0,1.25fr) minmax(0,.85fr);
+  grid-template-areas: "identity portrait" "details portrait" "register register";
+  align-items: center;
+  gap: 18px clamp(30px,7vw,110px);
+}
+.fernwood .profile-sheet > * { min-width: 0; }
+.fernwood .identity-masthead { grid-area: identity; align-self: end; }
+.fernwood .hero-role { color: var(--brand); margin-bottom: 12px; gap: 10px; }
+.fernwood .hero-role i { font-size: var(--type-body,15.39px); }
+.fernwood .hero-section h1 { font-family: var(--font-heading); font-weight: 500; line-height: 1.04; letter-spacing: -.05em; }
+.fernwood .profile-information { grid-area: details; align-self: start; }
+.fernwood .profile-detail { display: block; }
+.fernwood .profile-detail .hero-actions { margin: 20px 0; }
+.fernwood .profile-information .social-links { display: flex; flex-wrap: wrap; gap: 5px; margin: 0; }
+.fernwood .profile-information .social { border: 1px solid var(--border); box-shadow: none; }
+.fernwood .profile-sheet .portrait-composition {
+  grid-area: portrait; width: 100%; max-width: 420px; justify-self: center; align-self: stretch;
+  position: relative; inset: auto; transform: none; margin: 0; isolation: isolate;
+  display: grid; align-items: end; padding: 0 12% 0 0;
+}
+.fernwood .portrait-composition::before {
+  content: ""; position: absolute; inset: 10% 0 0 16%; z-index: -1; border-radius: 48% 48% 0 0;
+  background: repeating-linear-gradient(0deg,transparent 0 10px,#ffffff2b 10px 11px),var(--brand);
+}
+.fernwood .profile-sheet .doctor-plate {
+  width: 100%; max-width: none; margin: 0; padding: 0; aspect-ratio: 4/4.8;
+  background: var(--brand-light); border-radius: 49% 49% 0 0; clip-path: none; overflow: hidden; box-shadow: none;
+}
+.fernwood .doctor-plate img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; }
+.fernwood .profile-sheet .hero-stats {
+  grid-area: register; display: grid; grid-template-columns: .8fr .8fr 1.4fr; gap: 0;
+  margin: 12px 0 0; border-block: 1px solid var(--border); background: var(--bg-2);
+}
+.fernwood .hero-stats .hero-stat-box {
+  display: flex; flex-wrap: wrap; justify-content: center; align-content: center; align-items: center;
+  gap: 6px 14px; grid-column: auto; border: 0; padding: 16px; box-shadow: none; background: transparent;
+}
+.fernwood .hero-stats .hero-stat-box + .hero-stat-box { border-inline-start: 1px solid var(--border); }
+.fernwood .hero-stats .hero-stat-box > strong { color: var(--brand); }
+.fernwood .hero-stats .consultation-modes { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; }
+.fernwood .hero-stats .consultation-stat-label { width: 100%; text-align: center; }
+@media(max-width: 700px) {
+  .fernwood .profile-sheet {
+    grid-template-columns: minmax(0,1fr) minmax(106px,.68fr);
+    grid-template-areas: "identity portrait" "details details" "register register";
+    gap: 16px 10px;
+  }
+  .fernwood .identity-masthead { align-self: center; }
+  .fernwood .hero-role { display: block; }
+  .fernwood .hero-role i { display: none; }
+  .fernwood .profile-sheet .portrait-composition { padding-right: 9%; align-self: center; }
+  .fernwood .profile-information { border-top: 1px solid var(--border); padding-top: 12px; }
+  .fernwood .profile-detail { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; }
+  .fernwood .profile-detail .hero-actions { order: 0; margin: 5px 0; }
+  .fernwood .profile-information .social-links { display: grid; grid-template-columns: repeat(4, 44px); margin-top: 10px; }
+  .fernwood .profile-sheet .hero-stats { grid-template-columns: 1fr 1fr; margin-top: 0; }
+  .fernwood .hero-stats .hero-stat-box { padding: 12px 7px; }
+  .fernwood .hero-stats .hero-stat-box:last-child { grid-column: 1/-1; border-inline-start: 0; border-top: 1px solid var(--border); }
+  .fernwood .hero-stats .consultation-stat-label { width: auto; }
+}
+

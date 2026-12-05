@@ -1,0 +1,91 @@
+﻿/* Fernwood General Medicine */
+:root {
+  --bg: #f8f7f1;
+  --bg-2: #eeeee5;
+  --bg-3: #e6eee8;
+  --surface: #fffefa;
+  --surface-2: #fbfaf4;
+  --brand: #295547;
+  --brand-dark: #173a30;
+  --brand-light: #dbe8de;
+  --brand-2: #456152;
+  --brand-2-dark: #284237;
+  --brand-2-light: #e7ece3;
+  --border: #becabe;
+  --border-light: #dce1d6;
+  --text: #20362d;
+  --muted: #4f6158;
+  --accent: #93472e;
+  --accent-dark: #733621;
+  --accent-light: #faf0e9;
+  --accent-rgb: 147,71,46;
+  --font-heading: 'Spectral', Georgia, serif;
+  --font-body: 'Instrument Sans', Arial, sans-serif;
+}
+.fernwood .section-kicker {
+  letter-spacing: .075em;
+  font-weight: 600;
+  color: var(--brand);
+}
+.fernwood :is(h1,h2,h3,h4) { letter-spacing: -.025em; }
+.fernwood main :is(h1,h2) { font-weight: 500; }
+.fernwood .cta-btn { border-radius: 7px; }
+.fernwood .site-header { border-bottom: 1px solid var(--border); }
+.fernwood .nav-fit-wide .nav-links { overflow: visible; align-items: center; }
+.fernwood .nav-fit-compact .language-picker { align-self: flex-start; }
+.fernwood .nav-fit-compact .language-picker.is-open { margin-bottom: 52px; }
+.fernwood .nav-fit-compact .language-menu { position: static; margin-block: 5px; }
+.fernwood .nav-fit-compact .language-picker.is-open { flex-wrap: wrap; margin-bottom: 0; }
+.fernwood .nav-fit-compact .language-picker.is-open > svg { top: 14px; }
+.fernwood .nav-fit-compact .language-picker.is-open::after { top: 20px; right: auto; left: 90px; }
+.legal-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
+.language-status:not(:empty) { display: block; color: var(--text); background: var(--surface); }
+.fernwood .blog-detail-article { border-radius: 0; border-top: 5px solid var(--brand); }
+.fernwood .blog-detail-content { max-width: 78ch; }
+.fernwood .about-section { background: var(--surface); }
+.fernwood .about-layout { grid-template-columns: minmax(170px,.75fr) minmax(0,2.2fr); align-items: stretch; gap: clamp(24px,5vw,76px); }
+.fernwood .about-layout .practice-plate { margin: 0; border-bottom: 7px solid var(--brand); }
+.fernwood .about-layout .practice-plate img { height: 100%; min-height: 180px; object-fit: cover; }
+.fernwood .about-content { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(20px,3vw,46px); }
+.fernwood .about-intro { margin: 0; }
+.fernwood .about-title { text-wrap: balance; }
+.fernwood .services-section { background: var(--bg); }
+.fernwood .services-section > .container { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.6fr); gap: clamp(24px,6vw,92px); align-items: start; }
+.fernwood .services-section .section-heading { display: block; padding: clamp(24px,3vw,48px); margin: 0; border-radius: 0 0 60px 0; background: var(--brand-dark); }
+.fernwood .services-section .section-heading :is(h2,p) { color: #fffefa; }
+.fernwood .services-section .section-kicker { color: #d3e4d8; }
+.fernwood .services-section .section-heading > p { margin: 1.2em 0 0; }
+.fernwood .services-grid { display: grid; grid-template-columns: 1fr; gap: 0; }
+.fernwood .services-grid .service-card { display: grid; grid-template-columns: 44px 1fr; align-items: baseline; gap: 18px; border: 0; border-top: 1px solid var(--border); border-radius: 0; box-shadow: none; padding: 18px 0; background: transparent; }
+.fernwood .service-card > div { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.2fr); gap: 16px; align-items: baseline; }
+.fernwood .service-card .service-icon { align-self: start; background: var(--brand-light); }
+.fernwood .service-card h3 { font-family: var(--font-heading); }
+.fernwood .visit-guide { background: var(--bg-3); border-block: 1px solid var(--border); }
+.fernwood .guide-object { border-radius: 55px 5px 5px; background: var(--surface); }
+.fernwood .contact-card { background: var(--brand-dark); border-radius: 0; border-inline-start: 8px solid #a7c1ae; }
+.fernwood .faq-list { border-block: 1px solid var(--border); }
+.fernwood .site-footer { border-top: 5px solid #8bac98; }
+@media(max-width: 960px) {
+  .fernwood .about-content, .fernwood .service-card > div { grid-template-columns: 1fr; gap: 10px; }
+}
+@media(max-width: 700px) {
+  .fernwood .services-section > .container { grid-template-columns: 1fr; }
+  .fernwood .services-section .section-heading { border-radius: 0 0 36px 0; }
+  .fernwood .about-layout { grid-template-columns: 1fr; }
+  .fernwood .about-layout .practice-plate img { height: 145px; min-height: 0; }
+  .fernwood .about-content { gap: 15px; }
+}
+
+
+.fernwood :is(.hero-section .social, .footer-social > span).is-disabled > i { opacity: 1; }
+.fernwood .hero-section .social.is-disabled { color: var(--muted); }
+.fernwood .footer-social > span.is-disabled { color: #e0e9e0; }
+@media (prefers-reduced-motion: reduce) {
+  .fernwood .visit-guide .instrument-part { transition: none !important; }
+}
+@media (min-width: 701px) and (max-width: 900px) {
+  .fernwood .services-section > .container { grid-template-columns: 1fr; gap: 22px; }
+  .fernwood .services-section .section-heading { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: center; }
+  .fernwood .services-section .section-heading > p { margin: 0; }
+  .fernwood .service-card > div { grid-template-columns: 1fr 1fr; gap: 18px; }
+}
