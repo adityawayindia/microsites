@@ -98,24 +98,34 @@
 
 /* A graduated instrument dial separates the clinician from the readings. */
 .edition-dial.edition { padding:clamp(34px,5vw,82px) var(--gutter) 26px; background:radial-gradient(ellipse at 52% 40%,#e1ebff 0,#f7faff 60%); }
-.edition-dial.edition .instrument { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,.63fr); align-items:center; gap:clamp(20px,3vw,56px); }
+.edition-dial.edition .instrument { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.53fr) minmax(0,1fr); align-items:center; gap:clamp(20px,3vw,56px); }
 .edition-dial.edition .instrument-title { display:grid; gap:26px; }
 .edition-dial.edition .dial { position:relative; aspect-ratio:1; border-radius:50%; display:grid; place-items:center; background:repeating-conic-gradient(from -1deg,#34537c 0 0.9deg,#d3e3f5 1deg 5deg); box-shadow:inset 0 2px 4px #fff,0 0 0 6px #ebf3fc,0 0 0 7px #b6c8df,var(--lift); }
 .edition-dial.edition .dial .edition-photo { position:absolute; inset:4%; border:5px solid #c4d6ea; border-radius:50%; box-shadow:inset 0 0 22px #243d5c44; }
 .edition-dial.edition .dial .portrait-composition { width:71%; grid-area:1/1; justify-self:center; align-self:center; }
 .edition-dial.edition .readings { padding-left:clamp(14px,2vw,35px); }
 .edition-dial.edition .hero-stats { grid-template-columns:1fr; gap:22px; }
-.edition-dial.edition .instrument-dock { width:fit-content; margin:30px auto 0; padding:5px 10px; border-radius:30px; background:#dce7f5; box-shadow:inset 0 2px 4px #8291b044,0 2px 0 white; }
+.edition-dial.edition .instrument-dock { width:fit-content; max-width:100%; margin:30px auto 0; padding:5px 10px; border-radius:30px; background:#dce7f5; box-shadow:inset 0 2px 4px #8291b044,0 2px 0 white; }
+.edition-dial.edition .social-links { justify-content:center; }
 @media(max-width:880px){
- .edition-dial.edition .instrument { grid-template-columns:1fr 1fr; } .edition-dial.edition .readings { grid-column:1/-1; border:0; padding:0; }
- .edition-dial.edition .hero-stats { grid-template-columns:1fr 1fr 1.25fr; }
+ .edition-dial.edition { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:center; gap:28px; }
+ .edition-dial.edition .instrument { display:contents; }
+ .edition-dial.edition .instrument-title { grid-area:1 / 1; }
+ .edition-dial.edition .readings { grid-area:1 / 2; justify-self:center; padding:0; }
+ .edition-dial.edition .dial { grid-area:2 / 1 / auto / -1; width:min(100%,380px); justify-self:center; }
+ .edition-dial.edition .instrument-dock { grid-column:1 / -1; margin:0 auto; }
 }
 @media(max-width:570px){
- .edition-dial.edition .instrument { display:grid; grid-template-columns:1fr; gap:24px; }
- .edition-dial.edition .instrument-title { display:contents; } .edition-dial.edition .instrument-title .profile-detail { grid-row:3; }
- .edition-dial.edition .dial { width:min(77%,270px); justify-self:center; }
- .edition-dial.edition .readings { grid-column:1; } .edition-dial.edition .hero-stats { gap:5px; }
- .edition-dial.edition .instrument-dock { border-radius:20px; } .edition-dial.edition .social-links { justify-content:center; }
+ .edition-dial.edition { grid-template-columns:minmax(0,1fr); gap:24px; }
+ .edition-dial.edition .instrument-title { display:contents; }
+ .edition-dial.edition .instrument-title .profile-detail { grid-row:4; }
+ .edition-dial.edition .dial { width:min(77%,270px); }
+ .edition-dial.edition .instrument-dock { grid-row:3; border-radius:20px; }
+ .edition-dial.edition .readings { grid-area:5 / 1; justify-self:stretch; }
+ .edition-dial.edition .hero-stats { grid-template-columns:1fr 1fr 1.25fr; gap:5px; }
+}
+@media(max-width:435px){
+ .edition-dial.edition .instrument-dock { max-width:calc(4 * 44px + 3 * 3px + 20px); }
 }
 
 /* Full hero photograph; the gradient protects type over the scene. */
