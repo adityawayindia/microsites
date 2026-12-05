@@ -1,23 +1,24 @@
 (function () {
     /* ── Config ── */
     var BOT_NAME = 'Assistant';
-    var BOT_ICON = 'https://storage.googleapis.com/digidr/chatbot-icon.svg';
+    var BOT_ICON = document.getElementById('chatbot-mount').dataset.assistantIcon;
+    var API_BASE = 'https://digidrapi.digidr.app';
 
-    var WELCOME_MSG = "Hi there! \uD83D\uDC4B I'm the clinic assistant. I can share general information about the clinic and help you book a visit. How can I help?";
+    var WELCOME_MSG = "Hello! I can help with general medicine consultations, clinic information and appointment booking. How can I help?";
 
     /* ── Inject CSS ── */
     (function injectCSS() {
         if (document.getElementById('chatbot-css')) return;
         var link = document.createElement('link');
-        link.id   = 'chatbot-css';
-        link.rel  = 'stylesheet';
+        link.id = 'chatbot-css';
+        link.rel = 'stylesheet';
         link.href = './styles/chatbot.css';
         document.head.appendChild(link);
     })();
 
     /* ── Build HTML ── */
     function svgSend() {
-        return '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22 2L11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>';
+        return '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22 2L11 13" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>';
     }
 
     function escHtml(str) {
@@ -39,47 +40,47 @@
     var widgetHTML =
         '<div class="chatbot-fab-wrap" id="chatbotFabWrap">' +
 
-            '<div class="chatbot-backdrop" id="chatbotBackdrop" aria-hidden="true"></div>' +
+        '<div class="chatbot-backdrop" id="chatbotBackdrop" aria-hidden="true"></div>' +
 
-            /* Chat window */
-            '<div class="chatbot-window" id="chatbotWindow" style="display:none;" role="dialog" aria-modal="true" aria-label="' + BOT_NAME + ' chat window">' +
+        /* Chat window */
+        '<div class="chatbot-window" id="chatbotWindow" style="display:none;" role="dialog" aria-modal="true" aria-label="' + BOT_NAME + ' chat window">' +
 
-                /* Header */
-                '<div class="chatbot-header">' +
-                    '<div class="chatbot-header-avatar">' +
-                        '<img src="' + BOT_ICON + '" alt="' + BOT_NAME + '">' +
-                    '</div>' +
-                    '<div class="chatbot-header-info">' +
-                        '<p class="chatbot-header-name">' + BOT_NAME + '</p>' +
-                    '</div>' +
-                    '<button type="button" class="chatbot-header-close" id="chatbotCloseBtn" aria-label="Close chat">' +
-                        /* This microsite loads Font Awesome, not Material Symbols */
-                        '<i class="fa-solid fa-xmark" aria-hidden="true"></i>' +
-                    '</button>' +
-                '</div>' +
+        /* Header */
+        '<div class="chatbot-header">' +
+        '<div class="chatbot-header-avatar">' +
+        '<img src="' + BOT_ICON + '" alt="' + BOT_NAME + '">' +
+        '</div>' +
+        '<div class="chatbot-header-info">' +
+        '<p class="chatbot-header-name">' + BOT_NAME + '</p>' +
+        '</div>' +
+        '<button type="button" class="chatbot-header-close" id="chatbotCloseBtn" aria-label="Close chat">' +
+        /* This microsite loads Font Awesome, not Material Symbols */
+        '<i class="fa-solid fa-xmark" aria-hidden="true"></i>' +
+        '</button>' +
+        '</div>' +
 
-                /* Messages */
-                '<div class="chatbot-messages" id="chatbotMessages" role="log" aria-live="polite" aria-label="Chat messages"></div>' +
+        /* Messages */
+        '<div class="chatbot-messages" id="chatbotMessages" tabindex="0" role="log" aria-live="polite" aria-label="Chat messages"></div>' +
 
-                /* Input */
-                '<div class="chatbot-input-area">' +
-                    '<div class="chatbot-input-wrap">' +
-                        '<textarea class="chatbot-input" id="chatbotInput" placeholder="Type your message…" rows="1" aria-label="Type your message"></textarea>' +
-                    '</div>' +
-                    '<button class="chatbot-send-btn" id="chatbotSendBtn" aria-label="Send message" disabled>' + svgSend() + '</button>' +
-                '</div>' +
+        /* Input */
+        '<div class="chatbot-input-area">' +
+        '<div class="chatbot-input-wrap">' +
+        '<textarea class="chatbot-input" id="chatbotInput" placeholder="Type your message…" rows="1" aria-label="Type your message"></textarea>' +
+        '</div>' +
+        '<button class="chatbot-send-btn" id="chatbotSendBtn" aria-label="Send message" disabled>' + svgSend() + '</button>' +
+        '</div>' +
 
-                /* Footer */
-                '<div class="chatbot-footer">Informational only, not medical advice.<br>Consult your doctor.</div>' +
+        /* Footer */
+        '<div class="chatbot-footer">Informational only, not medical advice.<br>Consult your doctor.</div>' +
 
-            '</div>' +
+        '</div>' +
 
-            /* FAB */
-            '<button class="chatbot-fab" id="chatbotFab" aria-label="Open Assistant" aria-expanded="false" aria-controls="chatbotWindow">' +
-                '<img class="chatbot-fab-logo" src="' + BOT_ICON + '" alt="" aria-hidden="true">' +
-                '<span class="chatbot-fab-text">Ask Doctor</span>' +
-                '<span class="chatbot-badge" id="chatbotBadge" aria-label="1 new message">1</span>' +
-            '</button>' +
+        /* FAB */
+        '<button class="chatbot-fab" id="chatbotFab" aria-expanded="false" aria-controls="chatbotWindow">' +
+        '<img class="chatbot-fab-logo" src="' + BOT_ICON + '" alt="" aria-hidden="true">' +
+        '<span class="chatbot-fab-text">Ask Doctor</span>' +
+        '<span class="chatbot-badge" id="chatbotBadge" aria-label="1 new message">1</span>' +
+        '</button>' +
 
         '</div>';
 
@@ -94,19 +95,19 @@
     }
 
     /* ── DOM References ── */
-    var wrap        = document.getElementById('chatbotFabWrap');
-    var fab         = document.getElementById('chatbotFab');
-    var closeBtn    = document.getElementById('chatbotCloseBtn');
-    var backdrop    = document.getElementById('chatbotBackdrop');
-    var window_     = document.getElementById('chatbotWindow');
-    var messagesEl  = document.getElementById('chatbotMessages');
-    var inputEl     = document.getElementById('chatbotInput');
-    var sendBtn     = document.getElementById('chatbotSendBtn');
-    var suggWrap    = document.getElementById('chatbotSuggestionsWrap');
+    var wrap = document.getElementById('chatbotFabWrap');
+    var fab = document.getElementById('chatbotFab');
+    var closeBtn = document.getElementById('chatbotCloseBtn');
+    var backdrop = document.getElementById('chatbotBackdrop');
+    var window_ = document.getElementById('chatbotWindow');
+    var messagesEl = document.getElementById('chatbotMessages');
+    var inputEl = document.getElementById('chatbotInput');
+    var sendBtn = document.getElementById('chatbotSendBtn');
+    var suggWrap = document.getElementById('chatbotSuggestionsWrap');
     var suggestions = document.getElementById('chatbotSuggestions');
-    var suggPrev    = document.getElementById('chatbotSuggPrev');
-    var suggNext    = document.getElementById('chatbotSuggNext');
-    var badge       = document.getElementById('chatbotBadge');
+    var suggPrev = document.getElementById('chatbotSuggPrev');
+    var suggNext = document.getElementById('chatbotSuggNext');
+    var badge = document.getElementById('chatbotBadge');
 
     var isOpen = false;
     var hasOpened = false;
@@ -121,14 +122,14 @@
             msgEl.innerHTML =
                 '<div class="chatbot-msg-avatar"><img src="' + BOT_ICON + '" alt="bot"></div>' +
                 '<div>' +
-                    '<div class="chatbot-msg-bubble">' + escHtml(text) + '</div>' +
-                    '<div class="chatbot-msg-time">' + getTime() + '</div>' +
+                '<div class="chatbot-msg-bubble">' + escHtml(text) + '</div>' +
+                '<div class="chatbot-msg-time">' + getTime() + '</div>' +
                 '</div>';
         } else {
             msgEl.innerHTML =
                 '<div>' +
-                    '<div class="chatbot-msg-bubble">' + escHtml(text) + '</div>' +
-                    '<div class="chatbot-msg-time">' + getTime() + '</div>' +
+                '<div class="chatbot-msg-bubble">' + escHtml(text) + '</div>' +
+                '<div class="chatbot-msg-time">' + getTime() + '</div>' +
                 '</div>';
         }
 
@@ -185,13 +186,41 @@
 
         /* Focus input after animation */
         setTimeout(function () { inputEl.focus(); }, 330);
+        syncKeyboard();
+    }
+
+    /* ── Mobile keyboard: dock the window flush against the on-screen keyboard ── */
+    var kbBaseHeight = 0; /* tallest visible height seen = no-keyboard height */
+    function syncKeyboard() {
+        var vv = window.visualViewport;
+        if (!vv || !isOpen || window.innerWidth > 480) {
+            wrap.classList.remove('is-kb-open');
+            return;
+        }
+        /* Works whether the browser shrinks only the visual viewport or the layout too */
+        if (!kbBaseHeight || vv.height > kbBaseHeight) kbBaseHeight = vv.height;
+        var offset = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+        var kbOpen = (kbBaseHeight - vv.height) > 120;
+        wrap.classList.toggle('is-kb-open', kbOpen);
+        if (kbOpen) {
+            wrap.style.setProperty('--chatbot-vvh', vv.height + 'px');
+            wrap.style.setProperty('--chatbot-kb-offset', offset + 'px');
+            scrollToBottom();
+        }
+    }
+    if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', syncKeyboard);
+        window.visualViewport.addEventListener('scroll', syncKeyboard);
+        window.addEventListener('orientationchange', function () { kbBaseHeight = 0; });
     }
 
     function closeChat() {
         isOpen = false;
         wrap.classList.remove('is-open');
+        wrap.classList.remove('is-kb-open');
+        kbBaseHeight = 0;
         fab.setAttribute('aria-expanded', 'false');
-        fab.setAttribute('aria-label', 'Open Assistant');
+
         if (backdrop) backdrop.setAttribute('aria-hidden', 'true');
         window_.classList.add('is-closing');
 
@@ -202,37 +231,7 @@
         }, 220);
     }
 
-    /* On-topic replies: general practice information only, never medical
-       advice. Everything points back to booking or "consult your doctor". */
-    function getReply(text) {
-        var t = text.toLowerCase();
-        if (/emergenc|chest|breath|faint|bleed|urgent|severe|stroke/.test(t)) {
-            return "I can't assess symptoms here. For chest pain, breathing difficulty, heavy bleeding or any sudden severe symptom, please call 112 or go to the nearest emergency facility.";
-        }
-        if (/pain|fever|cough|cold|symptom|sick|ill|unwell|diabet|sugar|pressure|bp|thyroid/.test(t)) {
-            return "I can't give medical advice or assess symptoms here. Please book a consultation so the doctor can examine you, or consult your doctor for personal advice.";
-        }
-        if (/online|video|tele/.test(t)) {
-            return "Online consultations are available for follow-ups and report reviews. Choose \"Online Consultation\" when you book. They are not for emergencies.";
-        }
-        if (/child|kid|baby|pedia/.test(t)) {
-            return "The practice sees patients of all ages. For a child, please book a visit so the doctor can advise on your child's needs, or consult your doctor.";
-        }
-        if (/book|appointment|slot|visit|schedule/.test(t)) {
-            return "You can book a clinic visit or an online consultation with the Book Appointment button at the top of the page. The clinic will confirm your slot directly.";
-        }
-        if (/service|treat|offer|check-?up|screen|vaccin|chronic|checkup|lifestyle|diet|weight/.test(t)) {
-            return "The practice offers care for everyday illnesses and infections, diabetes and thyroid care, blood pressure and heart-health checks, preventive health check-ups, chronic disease management, and lifestyle and nutrition guidance. See the Services section for details.";
-        }
-        if (/fee|cost|price|charge|insurance/.test(t)) {
-            return "Fees depend on the consultation and any tests advised. Please book a consultation and the clinic will guide you.";
-        }
-        if (/address|location|where|contact|phone|call|email|timing|hour/.test(t)) {
-            return "You will find the clinic address, phone number and email in the Contact section of this page.";
-        }
-        return "Thanks for your message. I can only share general information about this practice. Please use Book Appointment to reach the clinic, or consult your doctor for personal advice.";
-    }
-
+    /* ── Send message → real MicrositeChat API call ── */
     function sendMessage(text) {
         text = text.trim();
         if (!text) return;
@@ -245,12 +244,38 @@
         inputEl.style.height = 'auto';
         sendBtn.disabled = true;
 
-        /* Simulate typing → placeholder for AI integration */
+        var slug = document.body.dataset.slug || '';
+
         showTyping();
-        setTimeout(function () {
-            hideTyping();
-            addMessage(getReply(text), 'bot');
-        }, 1200);
+
+        var formData = new FormData();
+        formData.append('Message', text);
+
+        fetch(API_BASE + '/api/MicrositeChat?slug=' + encodeURIComponent(slug), {
+            method: 'POST',
+            body: formData
+        })
+            .then(function (res) {
+                if (!res.ok) {
+                    throw new Error('MicrositeChat request failed: ' + res.status);
+                }
+                return res.json();
+            })
+            .then(function (data) {
+                hideTyping();
+                var reply =
+                    (data && (data.reply || data.message || data.answer || data.response)) ||
+                    "Thanks for your message! Our team will get back to you shortly. For immediate assistance, please call or visit our support page.";
+                addMessage(reply, 'bot');
+            })
+            .catch(function (err) {
+                console.error('MicrositeChat error:', err);
+                hideTyping();
+                addMessage(
+                    "Sorry, I'm having trouble responding right now. Please call or visit our support page for immediate assistance.",
+                    'bot'
+                );
+            });
     }
 
     /* ── Auto-resize textarea ── */
@@ -271,9 +296,6 @@
     /* ── Button events ── */
     fab.addEventListener('click', function () {
         if (!isOpen) openChat();
-        if (typeof gtag === 'function') {
-            gtag('event', 'chatbot_open_click', { page_path: window.location.pathname });
-        }
     });
 
     if (closeBtn) {
@@ -286,47 +308,10 @@
 
     sendBtn.addEventListener('click', function () {
         sendMessage(inputEl.value);
-        if (typeof gtag === 'function') {
-            gtag('event', 'chatbot_send_click', { page_path: window.location.pathname });
-        }
     });
 
     /* ── Suggestion chips ── */
-    if (suggestions) {
-        suggestions.addEventListener('click', function (e) {
-            var chip = e.target.closest('.chatbot-suggestion-chip');
-            if (!chip) return;
-            sendMessage(chip.textContent);
-        });
-    }
-
-    /* ── Suggestion chips: left/right arrow scroll + swipe ── */
-    function updateSuggArrows() {
-        if (!suggPrev || !suggNext) return;
-        var maxScroll = suggestions.scrollWidth - suggestions.clientWidth;
-        var atStart = suggestions.scrollLeft <= 6;
-        var atEnd = suggestions.scrollLeft >= maxScroll - 6;
-
-        suggPrev.disabled = atStart;
-        suggNext.disabled = atEnd || maxScroll <= 6;
-
-        /* Hide the whole arrow row when there's nothing to scroll (e.g. wide window) */
-        if (suggWrap) suggWrap.classList.toggle('chatbot-suggestions-wrap--no-scroll', maxScroll <= 1);
-    }
-
-    function scrollSuggestions(direction) {
-        var chip = suggestions.querySelector('.chatbot-suggestion-chip');
-        var step = chip ? chip.getBoundingClientRect().width + 8 : 160;
-        suggestions.scrollBy({ left: direction * step * 2, behavior: 'smooth' });
-    }
-
-    if (suggPrev && suggNext) {
-        suggPrev.addEventListener('click', function () { scrollSuggestions(-1); });
-        suggNext.addEventListener('click', function () { scrollSuggestions(1); });
-        suggestions.addEventListener('scroll', updateSuggArrows, { passive: true });
-        window.addEventListener('resize', updateSuggArrows);
-        updateSuggArrows();
-    }
+    
 
     /* ── Close on Escape ── */
     document.addEventListener('keydown', function (e) {

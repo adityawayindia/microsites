@@ -1,17 +1,10 @@
 (function () {
     /* ── Config ── */
     var BOT_NAME = 'Assistant';
-    var BOT_ICON = 'https://storage.googleapis.com/digidr/chatbot-icon.svg';
+    var BOT_ICON = document.getElementById('chatbot-mount').dataset.assistantIcon;
     var API_BASE = 'https://digidrapi.digidr.app';
 
-    var WELCOME_MSG = "Hi there! 👋 I'm your Assistant. How can I help you today?";
-
-    var SUGGESTIONS = [
-        'What services do you offer?',
-        'How to get started?',
-        'Pricing plans',
-        'Book a demo'
-    ];
+    var WELCOME_MSG = "Hello! I can help with general medicine consultations, clinic information and appointment booking. How can I help?";
 
     /* ── Inject CSS ── */
     (function injectCSS() {
@@ -67,7 +60,7 @@
         '</div>' +
 
         /* Messages */
-        '<div class="chatbot-messages" id="chatbotMessages" role="log" aria-live="polite" aria-label="Chat messages"></div>' +
+        '<div class="chatbot-messages" id="chatbotMessages" tabindex="0" role="log" aria-live="polite" aria-label="Chat messages"></div>' +
 
         /* Input */
         '<div class="chatbot-input-area">' +
@@ -78,12 +71,12 @@
         '</div>' +
 
         /* Footer */
-        '<div class="chatbot-footer">Informational only, not medical advice.<br>Consult your doctor</div>' +
+        '<div class="chatbot-footer">Informational only, not medical advice.<br>Consult your doctor.</div>' +
 
         '</div>' +
 
         /* FAB */
-        '<button class="chatbot-fab" id="chatbotFab" aria-label="Open Assistant" aria-expanded="false" aria-controls="chatbotWindow">' +
+        '<button class="chatbot-fab" id="chatbotFab" aria-expanded="false" aria-controls="chatbotWindow">' +
         '<img class="chatbot-fab-logo" src="' + BOT_ICON + '" alt="" aria-hidden="true">' +
         '<span class="chatbot-fab-text">Ask Doctor</span>' +
         '<span class="chatbot-badge" id="chatbotBadge" aria-label="1 new message">1</span>' +
@@ -193,13 +186,41 @@
 
         /* Focus input after animation */
         setTimeout(function () { inputEl.focus(); }, 330);
+        syncKeyboard();
+    }
+
+    /* ── Mobile keyboard: dock the window flush against the on-screen keyboard ── */
+    var kbBaseHeight = 0; /* tallest visible height seen = no-keyboard height */
+    function syncKeyboard() {
+        var vv = window.visualViewport;
+        if (!vv || !isOpen || window.innerWidth > 480) {
+            wrap.classList.remove('is-kb-open');
+            return;
+        }
+        /* Works whether the browser shrinks only the visual viewport or the layout too */
+        if (!kbBaseHeight || vv.height > kbBaseHeight) kbBaseHeight = vv.height;
+        var offset = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+        var kbOpen = (kbBaseHeight - vv.height) > 120;
+        wrap.classList.toggle('is-kb-open', kbOpen);
+        if (kbOpen) {
+            wrap.style.setProperty('--chatbot-vvh', vv.height + 'px');
+            wrap.style.setProperty('--chatbot-kb-offset', offset + 'px');
+            scrollToBottom();
+        }
+    }
+    if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', syncKeyboard);
+        window.visualViewport.addEventListener('scroll', syncKeyboard);
+        window.addEventListener('orientationchange', function () { kbBaseHeight = 0; });
     }
 
     function closeChat() {
         isOpen = false;
         wrap.classList.remove('is-open');
+        wrap.classList.remove('is-kb-open');
+        kbBaseHeight = 0;
         fab.setAttribute('aria-expanded', 'false');
-        fab.setAttribute('aria-label', 'Open Assistant');
+
         if (backdrop) backdrop.setAttribute('aria-hidden', 'true');
         window_.classList.add('is-closing');
 
@@ -244,14 +265,14 @@
                 hideTyping();
                 var reply =
                     (data && (data.reply || data.message || data.answer || data.response)) ||
-                    "Thanks for your message! My team will get back to you shortly. For immediate assistance, please call or visit my support page.";
+                    "Thanks for your message! Our team will get back to you shortly. For immediate assistance, please call or visit our support page.";
                 addMessage(reply, 'bot');
             })
             .catch(function (err) {
                 console.error('MicrositeChat error:', err);
                 hideTyping();
                 addMessage(
-                    "Sorry, I'm having trouble responding right now. Please call or visit my support page for immediate assistance.",
+                    "Sorry, I'm having trouble responding right now. Please call or visit our support page for immediate assistance.",
                     'bot'
                 );
             });
@@ -290,7 +311,7 @@
     });
 
     /* ── Suggestion chips ── */
-
+    
 
     /* ── Close on Escape ── */
     document.addEventListener('keydown', function (e) {

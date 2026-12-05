@@ -1,0 +1,141 @@
+/* Home hero. The banner remains in its own container above the composition. */
+.practice section.hero-section {
+  padding: 0;
+  background: var(--bg);
+}
+.edition {
+  --gutter: clamp(22px, 6vw, 112px);
+  --panel-pad: clamp(20px, 3vw, 52px);
+  --lift: 0 18px 45px color-mix(in srgb, var(--brand-dark) 16%, transparent);
+  position: relative;
+  isolation: isolate;
+  color: var(--text);
+}
+.edition *, .edition *::before, .edition *::after { box-sizing: border-box; }
+.edition div, .edition figure { min-width: 0; }
+.edition.edition :is(.identity-masthead, .portrait-composition, .profile-detail) {
+  grid-area: auto;
+  order: initial;
+  justify-self: stretch;
+  align-self: auto;
+  margin: 0;
+}
+.edition.edition .portrait-composition {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  max-width: none;
+  transform: none;
+  z-index: 1;
+}
+.edition.edition .doctor-plate { margin: auto; width: 100%; max-width: 100%; }
+.edition.edition .doctor-plate img { height: 100%; width: 100%; object-fit: cover; }
+.edition-photo {
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+.edition.edition .hero-role { color: var(--brand); margin: 0 0 .42em; }
+.edition.edition .identity-masthead h1 { color: var(--text); margin: 0; text-wrap: balance; overflow-wrap: anywhere; }
+.edition.edition .profile-detail {
+  display: flex;
+  flex-flow: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+.edition.edition .profile-detail .hero-actions { order: 0; margin: 0; display: flex; }
+.edition.edition .profile-lines { margin: 0; gap: 8px; }
+.edition.edition .profile-lines p { color: var(--muted); overflow-wrap: anywhere; }
+.edition.edition .hero-stats {
+  grid-area: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.4fr;
+  align-content: center;
+  margin: 0;
+  width: 100%;
+  border: 0;
+  gap: 12px;
+}
+.edition.edition .hero-stats .hero-stat-box {
+  grid-column: auto;
+  padding: 0;
+  gap: 4px;
+  align-content: center;
+  justify-items: start;
+  text-align: start;
+  min-width: 0;
+}
+.edition.edition .hero-stat-box > span { color: var(--muted); text-align: inherit; }
+.edition.edition .hero-stat-box > strong, .edition.edition .consultation-modes strong { color: var(--brand-dark); }
+.edition.edition .consultation-modes { flex-wrap: wrap; justify-content: flex-start; }
+.edition.edition .social-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  max-width: 100%;
+}
+.edition.edition .social-links .social {
+  width: 44px;
+  height: 44px;
+  background: var(--surface);
+  color: var(--brand-dark);
+  border: 1px solid var(--border);
+}
+@media (max-width: 700px) {
+  .edition { --gutter: clamp(16px, 4.5vw, 30px); --panel-pad: clamp(16px, 4.5vw, 28px); }
+  .edition.edition .hero-stats { gap: 8px; }
+  .edition.edition .social-links { gap: 3px; }
+}
+.edition.edition .profile-lines p i { color:var(--brand); }
+.edition.edition .profile-detail .profile-lines,
+.edition.edition .profile-detail .hero-actions { flex:0 1 auto; }
+.edition.edition .profile-detail { justify-content:flex-start; }
+
+
+/* Three freestanding columns share a single baseline beneath the masthead. */
+.edition-colonnade.edition { padding:clamp(28px,4vw,64px) var(--gutter); background:linear-gradient(180deg,#fff8ed,#f3ddc6); }
+.edition-colonnade.edition .ochre-title { border-bottom:1px solid #ad704955; margin-bottom:22px; padding-bottom:18px; }
+.edition-colonnade.edition .identity-masthead { display:flex; flex-direction:row-reverse; align-items:baseline; justify-content:space-between; gap:20px; }
+.edition-colonnade.edition .colonnade { display:grid; grid-template-columns:minmax(0,.84fr) minmax(0,1fr) minmax(0,1.2fr); gap:clamp(12px,2vw,34px); align-items:stretch; }
+.edition-colonnade.edition .pillar-face { display:grid; align-items:end; background:linear-gradient(160deg,#d9a87e,#f3d9bb 50%,#be8761); padding:18px; border-radius:120px 120px 26px 26px; box-shadow:var(--lift); }
+.edition-colonnade.edition .pillar-paper { display:grid; align-content:center; gap:30px; background:#fff8ec; padding:var(--panel-pad); border-radius:80px 80px 24px 24px; box-shadow:inset 0 2px white,var(--lift); }
+.edition-colonnade.edition .pillar-landscape { display:flex; flex-direction:column; min-height:330px; background:#fdf2e2; border-radius:110px 110px 26px 26px; overflow:hidden; box-shadow:var(--lift); }
+.edition-colonnade.edition .edition-photo { flex:1; min-height:150px; }
+.edition-colonnade.edition .hero-stats { padding:18px; grid-template-columns:1fr 1fr; }
+.edition-colonnade.edition .hero-stat-box:last-child { grid-column:1/-1; }
+@media(max-width:940px) {
+ .edition-colonnade.edition .identity-masthead { flex-direction:column; gap:0; } .edition-colonnade.edition .colonnade { grid-template-columns: .85fr 1.15fr; }
+ .edition-colonnade.edition .pillar-landscape { grid-column:1/-1; display:grid; grid-template-columns:.8fr 1.2fr; min-height:0; border-radius:26px; }
+}
+@media(max-width:560px){
+ .edition-colonnade.edition .colonnade { grid-template-columns: minmax(0,.76fr) minmax(0,1.24fr); align-items:start; gap:12px; }
+ .edition-colonnade.edition .pillar-face { padding:7px; margin-top:18px; }
+ .edition-colonnade.edition .pillar-paper { padding:25px 10px 15px; gap:15px; border-radius:40px 40px 16px 16px; }
+ .edition-colonnade.edition .pillar-landscape { grid-template-columns:.6fr 1fr; }
+ .edition-colonnade.edition .social-links { display:grid; grid-template-columns:repeat(3,44px); }
+ .edition-colonnade.edition .profile-lines p { gap:4px; }
+}
+@media(max-width:360px) { .edition-colonnade.edition .social-links { grid-template-columns:repeat(2,44px); } }
+@media(max-width:560px) {
+  .edition-colonnade.edition .pillar-paper { display:contents; }
+  .edition-colonnade.edition .pillar-paper .profile-detail { border-radius:33px 33px 15px 15px; padding:18px 12px; background:#fff8ee; box-shadow:var(--lift); align-self:center; }
+  .edition-colonnade.edition .pillar-paper .social-links { grid-column:1/-1; display:flex; justify-content:center; margin:0 auto; }
+}
+
+/* Full hero photograph; the gradient protects type over the scene. */
+.edition-colonnade.edition {
+  --hero-wash: linear-gradient(165deg, #fff4e6ef 2%, #fff0d9bf 22%, #f5d6af3b 55%, #70461c45);
+  background-size: cover;
+  background-position: 54% 46%;
+  background-repeat: no-repeat;
+}
+@media (max-width: 700px) {
+  .edition-colonnade.edition {
+    background-position: 67% center;
+    --hero-wash: linear-gradient(160deg,#fff5e7ed 2%,#fae3c89c 29%,#e5c39955 65%);
+  }
+}

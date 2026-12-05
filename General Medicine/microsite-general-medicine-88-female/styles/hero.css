@@ -1,0 +1,138 @@
+/* Home hero. The banner remains in its own container above the composition. */
+.practice section.hero-section {
+  padding: 0;
+  background: var(--bg);
+}
+.edition {
+  --gutter: clamp(22px, 6vw, 112px);
+  --panel-pad: clamp(20px, 3vw, 52px);
+  --lift: 0 18px 45px color-mix(in srgb, var(--brand-dark) 16%, transparent);
+  position: relative;
+  isolation: isolate;
+  color: var(--text);
+}
+.edition *, .edition *::before, .edition *::after { box-sizing: border-box; }
+.edition div, .edition figure { min-width: 0; }
+.edition.edition :is(.identity-masthead, .portrait-composition, .profile-detail) {
+  grid-area: auto;
+  order: initial;
+  justify-self: stretch;
+  align-self: auto;
+  margin: 0;
+}
+.edition.edition .portrait-composition {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  max-width: none;
+  transform: none;
+  z-index: 1;
+}
+.edition.edition .doctor-plate { margin: auto; width: 100%; max-width: 100%; }
+.edition.edition .doctor-plate img { height: 100%; width: 100%; object-fit: cover; }
+.edition-photo {
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+.edition.edition .hero-role { color: var(--brand); margin: 0 0 .42em; }
+.edition.edition .identity-masthead h1 { color: var(--text); margin: 0; text-wrap: balance; overflow-wrap: anywhere; }
+.edition.edition .profile-detail {
+  display: flex;
+  flex-flow: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+.edition.edition .profile-detail .hero-actions { order: 0; margin: 0; display: flex; }
+.edition.edition .profile-lines { margin: 0; gap: 8px; }
+.edition.edition .profile-lines p { color: var(--muted); overflow-wrap: anywhere; }
+.edition.edition .hero-stats {
+  grid-area: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.4fr;
+  align-content: center;
+  margin: 0;
+  width: 100%;
+  border: 0;
+  gap: 12px;
+}
+.edition.edition .hero-stats .hero-stat-box {
+  grid-column: auto;
+  padding: 0;
+  gap: 4px;
+  align-content: center;
+  justify-items: start;
+  text-align: start;
+  min-width: 0;
+}
+.edition.edition .hero-stat-box > span { color: var(--muted); text-align: inherit; }
+.edition.edition .hero-stat-box > strong, .edition.edition .consultation-modes strong { color: var(--brand-dark); }
+.edition.edition .consultation-modes { flex-wrap: wrap; justify-content: flex-start; }
+.edition.edition .social-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  max-width: 100%;
+}
+.edition.edition .social-links .social {
+  width: 44px;
+  height: 44px;
+  background: var(--surface);
+  color: var(--brand-dark);
+  border: 1px solid var(--border);
+}
+@media (max-width: 700px) {
+  .edition { --gutter: clamp(16px, 4.5vw, 30px); --panel-pad: clamp(16px, 4.5vw, 28px); }
+  .edition.edition .hero-stats { gap: 8px; }
+  .edition.edition .social-links { gap: 3px; }
+}
+.edition.edition .profile-lines p i { color:var(--brand); }
+.edition.edition .profile-detail .profile-lines,
+.edition.edition .profile-detail .hero-actions { flex:0 1 auto; }
+.edition.edition .profile-detail { justify-content:flex-start; }
+
+
+/* An elliptical glass island sits between three independent tide markers. */
+.edition-island.edition { background:#dcefe9; }
+.edition-island.edition .lagoon { position:relative; isolation:isolate; padding:clamp(32px,3vw,50px) var(--gutter); display:grid; grid-template-columns:minmax(0,.64fr) minmax(0,1.38fr) minmax(0,.64fr); gap:20px; align-items:center; }
+.edition-island.edition .lagoon::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(125deg,#a2d4c554,#e1f9f230 45%,#397d7552); }
+.edition-island.edition .island { grid-area:1/2/4/3; display:grid; gap:14px; justify-items:center; text-align:center; padding:clamp(20px,3vw,42px); border-radius:85px 100px 75px 110px / 72px 105px 70px 110px; border:2px solid #ffffffd9; background:linear-gradient(135deg,#effffcf2,#e7f4ecd9); backdrop-filter:blur(14px); box-shadow:inset 0 -5px 12px #478d7c23,inset 0 2px 7px white,0 17px 50px #235d5645; }
+.edition-island.edition .island .portrait-composition { width:clamp(115px,12vw,189px); justify-self:center; }
+.edition-island.edition .island .profile-detail { align-items:center; } .edition-island.edition .island .profile-lines p { justify-content:center; }
+.edition-island.edition .hero-stats { display:contents; } .edition-island.edition .hero-stats .hero-stat-box { justify-self:center; justify-items:center; text-align:center; padding:18px; border:1px solid #fff; border-radius:40%; background:linear-gradient(145deg,#ffffffef,#dbf1eae8); box-shadow:inset 0 -4px 9px #438d7838,0 12px 24px #204d4330; }
+.edition-island.edition .hero-stat-box:nth-child(1) { grid-area:1/1/3/2; } .edition-island.edition .hero-stat-box:nth-child(2) { grid-area:2/3/3/4; } .edition-island.edition .hero-stat-box:nth-child(3) { grid-area:3/1/4/2; }
+.edition-island.edition .waterline { padding:10px var(--gutter); border-top:1px solid white; } .edition-island.edition .social-links { justify-content:center; }
+@media(max-width:790px) {
+ .edition-island.edition .lagoon { grid-template-columns:minmax(0,1fr) minmax(0,.45fr); padding:23px var(--gutter); gap:10px; }
+ .edition-island.edition .island { grid-area:1/1/4/2; border-radius:48px 65px 38px 65px; }
+ .edition-island.edition .hero-stat-box:nth-child(1) {grid-area:1/2} .edition-island.edition .hero-stat-box:nth-child(2) {grid-area:2/2} .edition-island.edition .hero-stat-box:nth-child(3) {grid-area:3/2}
+ .edition-island.edition .hero-stats .hero-stat-box { padding:12px; }
+}
+@media(max-width:540px) {
+ .edition-island.edition .lagoon { display:flex; flex-direction:column; align-items:stretch; }
+ .edition-island.edition .island { margin:0 3%; } .edition-island.edition .hero-stats { display:grid; grid-template-columns:1fr .85fr 1.3fr; gap:3px; align-items:center; }
+ .edition-island.edition .hero-stats .hero-stat-box { grid-area:auto; padding:10px 5px; border-radius:23px; }
+}
+@media(prefers-reduced-motion:no-preference) and (min-width:800px) {
+  .edition-island.edition .lagoon .hero-stat-box { animation:buoy-rise 6s ease-in-out infinite alternate; }
+  .edition-island.edition .lagoon .hero-stat-box:nth-child(2) { animation-delay:-3s; }
+  .edition-island.edition .lagoon .hero-stat-box:nth-child(3) { animation-delay:-1.5s; }
+}
+@keyframes buoy-rise { to { transform:translateY(-5px); } }
+
+/* Full hero photograph; the gradient protects type over the scene. */
+.edition-island.edition {
+  background-size: cover;
+  background-position: 55% 49%;
+  background-repeat: no-repeat;
+}
+.edition-island.edition .waterline { background:#e5f5eded; }
+@media (max-width: 700px) {
+  .edition-island.edition {
+    background-position: 57% center;
+  }
+}

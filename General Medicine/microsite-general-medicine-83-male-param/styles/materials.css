@@ -1,0 +1,104 @@
+/* Materials and lighting for Current Adult Medicine. */
+:root {
+  --glow: #cadaff;
+  --warm-light: #f4dff0;
+  --round: 30px;
+  --shadow-ink: color-mix(in srgb, var(--brand-dark) 15%, transparent);
+  --well: inset 0 1px 2px #ffffffdf, 0 5px 12px -6px var(--shadow-ink), 0 18px 40px -26px var(--brand);
+  --raised: inset 0 1px 2px #fff, inset 0 -2px 4px var(--shadow-ink), 0 7px 13px -9px var(--brand-dark), 0 22px 40px -20px var(--shadow-ink);
+}
+.practice .site-header{border-bottom:0;box-shadow:0 4px 24px -16px var(--brand)}
+.practice .site-header .avatar,.practice .site-footer .avatar{border:2px solid var(--brand-light);box-shadow:0 2px 7px var(--shadow-ink)}
+.practice .cta-btn,.practice .navbar #openBookingBtn{background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 95%,white),var(--accent));border:1px solid color-mix(in srgb,var(--accent) 85%,black);box-shadow:inset 0 1px 1px #ffffff55,inset 0 -2px 3px #0002,0 5px 11px -4px color-mix(in srgb,var(--accent) 46%,transparent);border-radius:99px}
+.practice .cta-btn:hover,.practice .navbar #openBookingBtn:hover{background:var(--accent-dark)}
+.practice .hero-section{background:linear-gradient(175deg,var(--bg),color-mix(in srgb,var(--glow) 22%,white) 65%,var(--bg));padding:clamp(14px,2vw,30px) 0;overflow:visible}
+.practice .cover-stage{
+  width:min(1560px,calc(100% - clamp(24px,4vw,72px)));margin:auto;isolation:isolate;
+  border-radius:calc(var(--round) * 1.5);border:1px solid #ffffffd9;
+  background:radial-gradient(ellipse at 14% 0%,#fffffff0,transparent 56%),radial-gradient(ellipse at 82% 95%,var(--glow),transparent 60%),linear-gradient(140deg,var(--bg),color-mix(in srgb,var(--glow) 57%,white));
+  box-shadow:inset 0 2px 2px #ffffff70,inset 0 -3px 8px var(--shadow-ink),0 18px 44px -28px var(--brand-dark);
+}
+.practice .cover-stage .cover-art{z-index:-2;inset:6% 2% 6% 55%;clip-path:none;border-radius:19% 52px 27% 48px;background-position:60% 52%;border:1px solid #ffffff99;box-shadow:inset 0 1px 2px #fffc,inset 0 -10px 32px #12222120,0 14px 26px -12px var(--shadow-ink)}
+.practice .cover-stage::after{border-radius:inherit;pointer-events:none}
+.cover-stage::before{content:"";pointer-events:none;position:absolute;z-index:-1}
+.cover-stage::before{width:28%;height:75%;right:13%;top:9%;border:8px solid #ffffff82;border-radius:45%;transform:rotate(28deg);box-shadow:inset -2px 2px 10px white,0 7px 20px var(--shadow-ink)}
+.practice .profile-composition{width:calc(100% - clamp(44px,6vw,112px));min-height:clamp(490px,41vw,650px);padding-block:clamp(36px,4vw,62px)}
+.practice .portrait-composition{filter:drop-shadow(0 10px 10px var(--shadow-ink)) drop-shadow(0 22px 20px var(--shadow-ink));transform:perspective(1100px) rotateY(4deg)}
+.practice .doctor-plate{position:relative;clip-path:none;border-radius:30% 11% 29% 12%;aspect-ratio:1.04;padding:clamp(4px,.52vw,8px);background:linear-gradient(145deg,#fff 7%,var(--brand-light) 38%,color-mix(in srgb,var(--brand) 57%,white) 72%,white 95%);box-shadow:inset 0 1px 2px #fff,inset 0 -1px 2px #29312d55}
+.practice .doctor-plate img{border-radius:inherit;box-shadow:0 0 0 1px #ffffff58;object-position:50% 26%}
+.practice .profile-resources .hero-stats{border-radius:var(--round);border:1px solid #ffffffcf;background:linear-gradient(140deg,#fffffff7,color-mix(in srgb,var(--bg) 95%,transparent));box-shadow:var(--raised);backdrop-filter:blur(14px)}
+.practice .hero-stats .hero-stat-box{background:none;border-radius:0;box-shadow:none}
+.practice .profile-resources .social-links{width:fit-content;max-width:100%;justify-content:center;background:color-mix(in srgb,var(--bg) 94%,transparent);border:1px solid #ffffffbf;border-radius:23px;box-shadow:var(--well);padding:8px;gap:5px}
+.practice .hero-section .social{border-color:var(--border);box-shadow:inset 0 1px 2px white,0 2px 4px var(--shadow-ink)}
+.practice .about-section{background:radial-gradient(ellipse at 0 80%,color-mix(in srgb,var(--glow) 36%,white),transparent 52%),var(--bg)}
+.practice .about-layout{border-radius:var(--round)}
+.practice .practice-plate{border-radius:var(--round);min-width:0;padding:6px;background:linear-gradient(140deg,#fff,var(--brand-light));box-shadow:var(--raised)}
+.practice .about-layout .practice-plate img{clip-path:none;border:0;border-radius:calc(var(--round) - 5px)}
+.practice .about-content{border-radius:var(--round)}
+.practice .services-section{background:radial-gradient(ellipse at 93% 6%,color-mix(in srgb,var(--glow) 57%,white),transparent 58%),var(--bg-2)}
+.practice .services-grid .service-card{border:1px solid #ffffffc9;border-radius:var(--round);background:linear-gradient(148deg,white 15%,color-mix(in srgb,var(--glow) 20%,white));box-shadow:var(--well)}
+.practice .service-icon,.practice .contact-item-icon,.practice .guide-step button i{border:1px solid #ffffffad;background:linear-gradient(140deg,white,var(--brand-light) 65%,var(--glow));color:var(--brand-dark);box-shadow:inset 1px 2px 3px white,inset -1px -3px 6px var(--shadow-ink),0 5px 9px -5px var(--brand)}
+.practice .services-grid{gap:15px}.practice .services-grid .service-card{border-radius:26px 14px 26px 14px}.practice .services-section .section-heading{align-self:start;padding:24px;border-radius:26px;background:var(--surface);box-shadow:var(--well)}
+.practice .visit-guide{background:radial-gradient(ellipse at 86% 22%,var(--warm-light),transparent 56%),var(--brand-light)}
+.practice .guide-object{border-radius:calc(var(--round) * 1.5);border:1px solid #ffffffb3;background:radial-gradient(ellipse at 44% 23%,white,transparent 67%),linear-gradient(147deg,color-mix(in srgb,var(--warm-light) 52%,white),var(--glow));box-shadow:inset 1px 2px 3px white,inset -2px -5px 14px var(--shadow-ink),0 15px 24px -17px var(--brand)}
+.practice .guide-step{border-color:color-mix(in srgb,var(--brand) 30%,transparent);border-radius:12px}
+.practice .guide-step button[aria-pressed="true"] i{background:linear-gradient(145deg,var(--brand),var(--brand-dark));color:white;box-shadow:inset 0 1px 2px #ffffff77,0 4px 9px var(--shadow-ink)}
+.practice .contact-card{border:1px solid color-mix(in srgb,var(--brand-dark) 48%,var(--brand-light));border-radius:calc(var(--round) * 1.25);background:radial-gradient(ellipse at 93% 0%,var(--brand),transparent 67%),linear-gradient(140deg,var(--brand-dark),color-mix(in srgb,var(--brand-dark) 85%,var(--brand)));box-shadow:inset 0 1px 2px #ffffff66,inset 0 -3px 6px #0002,0 18px 35px -22px var(--brand-dark)}
+.practice .contact-card .cta-btn{color:var(--brand-dark);background:linear-gradient(155deg,white,var(--brand-light));border:1px solid #ffffffc9}
+.practice .gallery-grid .gallery-item{clip-path:none;border-radius:var(--round);overflow:hidden;padding:5px;background:linear-gradient(140deg,white,var(--brand-light));box-shadow:var(--raised)}
+.practice .gallery-grid .gallery-item img{border-radius:calc(var(--round) - 5px)}
+.practice .faq-list{border-radius:var(--round)}
+.practice .faq-item{border-radius:16px}
+.practice .research-card,.practice .video-widget{border-radius:20px;box-shadow:var(--well)}
+.practice .site-footer{border-radius:var(--round) var(--round) 0 0;box-shadow:inset 0 2px 2px #ffffff55,0 -8px 26px -22px var(--brand)}
+.practice .blog-detail-article,.practice .booking-modal-dialog,.practice .consent-modal-dialog,.practice .custom-popup-content{border-radius:var(--round);box-shadow:0 18px 50px -24px var(--brand-dark),inset 0 1px 2px #fff}
+@media(min-width:901px){
+ .practice .gallery-grid .gallery-item:first-child{transform:rotate(-1.2deg)}.practice .gallery-grid .gallery-item:last-child{transform:rotate(calc(-1 * -1.2deg))}
+ .practice .about-layout .practice-plate{transform:perspective(1000px) rotateY(-3deg)}
+ .practice .faq-list{background:color-mix(in srgb,var(--surface) 88%,var(--glow));padding:10px clamp(16px,2vw,32px);box-shadow:var(--well)}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .practice .service-card,.practice .gallery-grid .gallery-item,.practice .hero-section .social{transition:transform .24s ease,box-shadow .24s ease}
+ .practice .services-grid .service-card:hover,.practice .gallery-grid .gallery-item:hover{transform:translateY(-4px);box-shadow:var(--raised)}
+ .practice .hero-section .social:not(.is-disabled):hover{transform:translateY(-2px)}
+}
+@media(max-width:1050px) and (min-width:761px){.practice .cover-stage .cover-art{inset:4% 2% 28% 58%}.practice .cover-stage::before{opacity:.52}}
+@media(max-width:760px){
+ .practice .hero-section{padding-block:12px 18px}.practice .cover-stage{width:calc(100% - 16px);border-radius:25px}
+ .practice .profile-composition{width:calc(100% - 26px);min-height:0;padding-block:21px;gap:17px 10px}
+ .practice .cover-stage .cover-art{inset:25% 53% 34% 1%;border-radius:26px}
+ .practice .cover-stage::before{opacity:.42;width:19%;height:26%;box-shadow:inset 1px 1px 3px #fff,0 3px 9px var(--shadow-ink)}
+ .practice .portrait-composition{transform:none}.practice .doctor-plate{padding:4px}
+ .practice .profile-resources .hero-stats{border-radius:18px}
+ .practice .profile-resources .social-links{justify-self:center;max-width:100%;border-radius:19px;padding:6px;gap:5px;display:grid;grid-template-columns:repeat(4,44px)}
+ .practice .guide-object{border-radius:24px}.practice .guide-step{padding-inline:9px}
+ .practice .faq-list{background:var(--surface);padding:4px 16px;box-shadow:var(--well)}.practice .service-card{padding:20px}
+}
+@media(max-width:370px){.practice .profile-composition{width:calc(100% - 20px)}.practice .hero-stats .hero-stat-box{padding-inline:4px}}
+
+@media(prefers-reduced-motion:reduce){.visit-guide .instrument-part{transition:none!important}}
+
+.practice .hero-section .social.is-disabled>i{opacity:.78;color:var(--muted)}
+
+/* Keep short final rows centred at the same card width as full rows. */
+.practice .services-grid {
+  --columns: 2;
+  --column-gap: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: center;
+  column-gap: var(--column-gap);
+}
+.practice .services-grid .service-card {
+  flex: 0 0 calc((100% - (var(--columns) - 1) * var(--column-gap)) / var(--columns));
+  min-width: 0;
+}
+@media (min-width: 541px) and (max-width: 900px) {
+  .practice .services-grid { --columns: 2; }
+}
+@media (max-width: 540px) {
+  .practice .services-grid { --columns: 1; }
+}
+
+@media(min-width:1220px){.practice .profile-resources .social-links{display:grid;grid-template-columns:repeat(4,44px);justify-self:center}}

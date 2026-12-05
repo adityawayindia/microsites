@@ -1,0 +1,137 @@
+/* Home hero. The banner remains in its own container above the composition. */
+.practice section.hero-section {
+  padding: 0;
+  background: var(--bg);
+}
+.edition {
+  --gutter: clamp(22px, 6vw, 112px);
+  --panel-pad: clamp(20px, 3vw, 52px);
+  --lift: 0 18px 45px color-mix(in srgb, var(--brand-dark) 16%, transparent);
+  position: relative;
+  isolation: isolate;
+  color: var(--text);
+}
+.edition *, .edition *::before, .edition *::after { box-sizing: border-box; }
+.edition div, .edition figure { min-width: 0; }
+.edition.edition :is(.identity-masthead, .portrait-composition, .profile-detail) {
+  grid-area: auto;
+  order: initial;
+  justify-self: stretch;
+  align-self: auto;
+  margin: 0;
+}
+.edition.edition .portrait-composition {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  max-width: none;
+  transform: none;
+  z-index: 1;
+}
+.edition.edition .doctor-plate { margin: auto; width: 100%; max-width: 100%; }
+.edition.edition .doctor-plate img { height: 100%; width: 100%; object-fit: cover; }
+.edition-photo {
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+.edition.edition .hero-role { color: var(--brand); margin: 0 0 .42em; }
+.edition.edition .identity-masthead h1 { color: var(--text); margin: 0; text-wrap: balance; overflow-wrap: anywhere; }
+.edition.edition .profile-detail {
+  display: flex;
+  flex-flow: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+.edition.edition .profile-detail .hero-actions { order: 0; margin: 0; display: flex; }
+.edition.edition .profile-lines { margin: 0; gap: 8px; }
+.edition.edition .profile-lines p { color: var(--muted); overflow-wrap: anywhere; }
+.edition.edition .hero-stats {
+  grid-area: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.4fr;
+  align-content: center;
+  margin: 0;
+  width: 100%;
+  border: 0;
+  gap: 12px;
+}
+.edition.edition .hero-stats .hero-stat-box {
+  grid-column: auto;
+  padding: 0;
+  gap: 4px;
+  align-content: center;
+  justify-items: start;
+  text-align: start;
+  min-width: 0;
+}
+.edition.edition .hero-stat-box > span { color: var(--muted); text-align: inherit; }
+.edition.edition .hero-stat-box > strong, .edition.edition .consultation-modes strong { color: var(--brand-dark); }
+.edition.edition .consultation-modes { flex-wrap: wrap; justify-content: flex-start; }
+.edition.edition .social-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  max-width: 100%;
+}
+.edition.edition .social-links .social {
+  width: 44px;
+  height: 44px;
+  background: var(--surface);
+  color: var(--brand-dark);
+  border: 1px solid var(--border);
+}
+@media (max-width: 700px) {
+  .edition { --gutter: clamp(16px, 4.5vw, 30px); --panel-pad: clamp(16px, 4.5vw, 28px); }
+  .edition.edition .hero-stats { gap: 8px; }
+  .edition.edition .social-links { gap: 3px; }
+}
+.edition.edition .profile-lines p i { color:var(--brand); }
+.edition.edition .profile-detail .profile-lines,
+.edition.edition .profile-detail .hero-actions { flex:0 1 auto; }
+.edition.edition .profile-detail { justify-content:flex-start; }
+
+
+/* Three progressively raised terraces progress from portrait to consultation. */
+.edition-terraces.edition { padding:clamp(28px,4vw,65px) var(--gutter); background:linear-gradient(165deg,#fbf9ff,#e5e4fb 72%,#cfceef); }
+.edition-terraces.edition .terrace-heading .identity-masthead { display:flex; align-items:baseline; flex-wrap:wrap; gap:12px 35px; }
+.edition-terraces.edition .terrace-heading .hero-role { margin:0; border-bottom:3px solid #aaa6d9; padding-bottom:6px; }
+.edition-terraces.edition .terraces { display:grid; grid-template-columns: .8fr 1.1fr 1fr; align-items:end; margin-top:22px; }
+.edition-terraces.edition .riser { border:1px solid #fff9; background:linear-gradient(145deg,#fcfbff,#e1dff4); box-shadow:inset 0 2px 1px white,8px 10px 0 #bcb9dd,10px 18px 22px #45426c24; border-radius:25px; }
+.edition-terraces.edition .riser-one { padding:clamp(10px,1.8vw,27px); margin-right:-10px; z-index:2; }
+.edition-terraces.edition .riser-two { display:grid; padding:15px 15px 22px; gap:14px; margin:0 -8px 50px 0; z-index:1; }
+.edition-terraces.edition .edition-photo { height:clamp(145px,15vw,230px); border-radius:16px; }
+.edition-terraces.edition .hero-stats { grid-template-columns:1fr 1fr; } .edition-terraces.edition .hero-stat-box:last-child { grid-column:1/-1; }
+.edition-terraces.edition .riser-three { margin-bottom:100px; display:grid; gap:22px; padding:var(--panel-pad); background:linear-gradient(135deg,#edecff,#fcfbff); }
+@media(max-width:850px){
+ .edition-terraces.edition .terraces { grid-template-columns:.8fr 1.2fr; gap:14px; align-items:start; }
+ .edition-terraces.edition .riser-one { margin:30px 0 0; } .edition-terraces.edition .riser-two { margin:0; } .edition-terraces.edition .riser-three { grid-column:1/-1; margin:0 0 0 12%; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; }
+}
+@media(max-width:500px){
+ .edition-terraces.edition .terraces { grid-template-columns:.75fr 1.15fr; gap:10px; }
+ .edition-terraces.edition .riser { border-radius:18px; box-shadow:inset 0 1px white,4px 6px 0 #bcb9dd,5px 10px 13px #45426c22; }
+ .edition-terraces.edition .riser-one { margin-top:40px; padding:6px; } .edition-terraces.edition .riser-two { padding:8px; gap:8px; } .edition-terraces.edition .edition-photo { height:95px; border-radius:12px; }
+ .edition-terraces.edition .hero-stats { grid-template-columns:1fr; } .edition-terraces.edition .riser-three { margin-left:5%; }
+}
+@media(max-width:500px) {
+  .edition-terraces.edition .terraces { grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); }
+  .edition-terraces.edition .riser-two { grid-column:2; } .edition-terraces.edition .riser-one { align-self:center; margin-top:12px; }
+}
+
+/* Full hero photograph; the gradient protects type over the scene. */
+.edition-terraces.edition {
+  --hero-wash: linear-gradient(155deg, #fbf9ffee 4%, #eeeaffc2 24%, #e6e3fb4d 60%, #d5d2eea6 96%);
+  background-size: cover;
+  background-position: 56% 42%;
+  background-repeat: no-repeat;
+}
+@media (max-width: 700px) {
+  .edition-terraces.edition {
+    background-position: 63% center;
+    --hero-wash: linear-gradient(157deg,#faf8fff2 2%,#f2edffaf 25%,#dbd6f04a 62%,#dddaf1b0);
+  }
+}

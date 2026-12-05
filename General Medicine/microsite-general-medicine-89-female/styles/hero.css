@@ -1,0 +1,127 @@
+/* Home hero. The banner remains in its own container above the composition. */
+.practice section.hero-section {
+  padding: 0;
+  background: var(--bg);
+}
+.edition {
+  --gutter: clamp(22px, 6vw, 112px);
+  --panel-pad: clamp(20px, 3vw, 52px);
+  --lift: 0 18px 45px color-mix(in srgb, var(--brand-dark) 16%, transparent);
+  position: relative;
+  isolation: isolate;
+  color: var(--text);
+}
+.edition *, .edition *::before, .edition *::after { box-sizing: border-box; }
+.edition div, .edition figure { min-width: 0; }
+.edition.edition :is(.identity-masthead, .portrait-composition, .profile-detail) {
+  grid-area: auto;
+  order: initial;
+  justify-self: stretch;
+  align-self: auto;
+  margin: 0;
+}
+.edition.edition .portrait-composition {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  max-width: none;
+  transform: none;
+  z-index: 1;
+}
+.edition.edition .doctor-plate { margin: auto; width: 100%; max-width: 100%; }
+.edition.edition .doctor-plate img { height: 100%; width: 100%; object-fit: cover; }
+.edition-photo {
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+.edition.edition .hero-role { color: var(--brand); margin: 0 0 .42em; }
+.edition.edition .identity-masthead h1 { color: var(--text); margin: 0; text-wrap: balance; overflow-wrap: anywhere; }
+.edition.edition .profile-detail {
+  display: flex;
+  flex-flow: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+.edition.edition .profile-detail .hero-actions { order: 0; margin: 0; display: flex; }
+.edition.edition .profile-lines { margin: 0; gap: 8px; }
+.edition.edition .profile-lines p { color: var(--muted); overflow-wrap: anywhere; }
+.edition.edition .hero-stats {
+  grid-area: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.4fr;
+  align-content: center;
+  margin: 0;
+  width: 100%;
+  border: 0;
+  gap: 12px;
+}
+.edition.edition .hero-stats .hero-stat-box {
+  grid-column: auto;
+  padding: 0;
+  gap: 4px;
+  align-content: center;
+  justify-items: start;
+  text-align: start;
+  min-width: 0;
+}
+.edition.edition .hero-stat-box > span { color: var(--muted); text-align: inherit; }
+.edition.edition .hero-stat-box > strong, .edition.edition .consultation-modes strong { color: var(--brand-dark); }
+.edition.edition .consultation-modes { flex-wrap: wrap; justify-content: flex-start; }
+.edition.edition .social-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  max-width: 100%;
+}
+.edition.edition .social-links .social {
+  width: 44px;
+  height: 44px;
+  background: var(--surface);
+  color: var(--brand-dark);
+  border: 1px solid var(--border);
+}
+@media (max-width: 700px) {
+  .edition { --gutter: clamp(16px, 4.5vw, 30px); --panel-pad: clamp(16px, 4.5vw, 28px); }
+  .edition.edition .hero-stats { gap: 8px; }
+  .edition.edition .social-links { gap: 3px; }
+}
+.edition.edition .profile-lines p i { color:var(--brand); }
+.edition.edition .profile-detail .profile-lines,
+.edition.edition .profile-detail .hero-actions { flex:0 1 auto; }
+.edition.edition .profile-detail { justify-content:flex-start; }
+
+
+/* A perforated admission ticket over a wide photographic field. */
+.edition-ticket.edition { padding:clamp(36px,6vw,100px) var(--gutter); background:#837642; }
+.edition-ticket.edition .ticket { width:min(100%,1060px); margin-inline:auto; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.28fr); filter:drop-shadow(0 18px 25px #3d351f44); }
+.edition-ticket.edition .ticket-leaf, .edition-ticket.edition .stub { background:#fff7d9; }
+.edition-ticket.edition .ticket-leaf { display:grid; grid-template-columns:minmax(0,1fr); gap:20px; padding:var(--panel-pad); border-radius:23px 12px 12px 23px; border-left:10px solid #bb7f25; }
+.edition-ticket.edition .ticket-id { display:grid; grid-template-columns:.6fr 1.4fr; align-items:center; gap:28px; }
+.edition-ticket.edition .ticket-id .portrait-composition { max-width:210px; }
+.edition-ticket.edition .stub { position:relative; display:grid; padding:24px; border-left:2px dashed #a88542; border-radius:12px 23px 23px 12px; background:linear-gradient(90deg,#f7e1a6,#fff0be); }
+.edition-ticket.edition .stub::after { content:""; align-self:end; height:22px; opacity:.6; background:repeating-linear-gradient(90deg,#574422 0 2px,transparent 2px 5px,#574422 5px 6px,transparent 6px 9px); }
+.edition-ticket.edition .hero-stats { grid-template-columns:1fr; gap:18px; }
+@media(max-width:750px){
+ .edition-ticket.edition .ticket { grid-template-columns:1fr; } .edition-ticket.edition .ticket-leaf { border-radius:22px 22px 12px 12px; }
+ .edition-ticket.edition .stub { padding:18px; border:0; border-top:2px dashed #a88542; border-radius:12px 12px 22px 22px; gap:14px; }
+ .edition-ticket.edition .hero-stats { grid-template-columns:1fr 1fr 1.3fr; gap:8px; }
+ .edition-ticket.edition .stub::after { width:85px; justify-self:end; height:13px; }
+}
+@media(max-width:460px){ .edition-ticket.edition .ticket-leaf { border-left-width:5px; } .edition-ticket.edition .ticket-id {grid-template-columns:.72fr 1fr; gap:12px;} }
+
+/* Full hero photograph; the gradient protects type over the scene. */
+.edition-ticket.edition {
+  background-size: cover;
+  background-position: 55% 55%;
+  background-repeat: no-repeat;
+}
+@media (max-width: 700px) {
+  .edition-ticket.edition {
+    background-position: 59% center;
+  }
+}

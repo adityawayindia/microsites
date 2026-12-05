@@ -2,7 +2,7 @@
  * DigiDr Modular Banner System — Client & Backend API Module
  * ============================================================
  * Provides an easy, developer-friendly interface for backend integration.
- *
+ * 
  * Features:
  * 1. Global Manual On/Off Toggle (`DigiDrBanner.enabled`)
  * 2. Automated Date & Time Scheduling (`DigiDrBanner.schedule`)

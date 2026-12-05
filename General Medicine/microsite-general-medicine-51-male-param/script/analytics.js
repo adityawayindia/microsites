@@ -21,7 +21,7 @@ window.trackEvent = function trackEvent(eventName, params) {
 };
 
 document.addEventListener("click", (event) => {
-  const el = event.target.closest("[data-ga-event]");
+  const el = event.composedPath().find(node => node instanceof Element && node.hasAttribute("data-ga-event"));
   if (!el) return;
 
   window.trackEvent(el.getAttribute("data-ga-event"), {
@@ -31,3 +31,19 @@ document.addEventListener("click", (event) => {
       el.textContent.trim().slice(0, 60),
   });
 });
+
+const mythPage = document.querySelector(".myths-page");
+if (mythPage) {
+  mythPage.addEventListener("digidr:navigate", ({ detail }) => {
+    window.trackEvent("myth_busters_navigate", { myth_id: detail.id, myth_position: detail.index + 1 });
+  });
+  mythPage.addEventListener("digidr:reveal", ({ detail }) => {
+    window.trackEvent("myth_busters_reveal", { myth_id: detail.id });
+  });
+  mythPage.addEventListener("digidr:vote", ({ detail }) => {
+    window.trackEvent("myth_busters_vote", { myth_id: detail.id, vote_state: detail.voted ? "added" : "removed" });
+  });
+  mythPage.addEventListener("digidr:submission", ({ detail }) => {
+    window.trackEvent("myth_busters_submission", { mode: detail.mode });
+  });
+}

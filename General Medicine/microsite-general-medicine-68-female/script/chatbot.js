@@ -1,12 +1,10 @@
 (function () {
     /* ── Config ── */
     var BOT_NAME = 'Assistant';
-    var BOT_ICON = 'https://storage.googleapis.com/digidr/chatbot-icon.svg';
-    var mount = document.getElementById('chatbot-mount');
-    var assistantIcon = escHtml((mount && mount.dataset.assistantIcon) || BOT_ICON);
+    var BOT_ICON = document.getElementById('chatbot-mount').dataset.assistantIcon;
     var API_BASE = 'https://digidrapi.digidr.app';
 
-    var WELCOME_MSG = "Hello! I can help with General Medicine services, clinic information and appointment booking. How can I help?";
+    var WELCOME_MSG = "Hello! I can help with general medicine consultations, clinic information and appointment booking. How can I help?";
 
     /* ── Inject CSS ── */
     (function injectCSS() {
@@ -50,7 +48,7 @@
         /* Header */
         '<div class="chatbot-header">' +
         '<div class="chatbot-header-avatar">' +
-        '<img src="' + assistantIcon + '" alt="' + BOT_NAME + '">' +
+        '<img src="' + BOT_ICON + '" alt="' + BOT_NAME + '">' +
         '</div>' +
         '<div class="chatbot-header-info">' +
         '<p class="chatbot-header-name">' + BOT_NAME + '</p>' +
@@ -78,8 +76,8 @@
         '</div>' +
 
         /* FAB */
-        '<button class="chatbot-fab" id="chatbotFab" aria-label="Open Assistant" aria-expanded="false" aria-controls="chatbotWindow">' +
-        '<img class="chatbot-fab-logo" src="' + assistantIcon + '" alt="" aria-hidden="true">' +
+        '<button class="chatbot-fab" id="chatbotFab" aria-expanded="false" aria-controls="chatbotWindow">' +
+        '<img class="chatbot-fab-logo" src="' + BOT_ICON + '" alt="" aria-hidden="true">' +
         '<span class="chatbot-fab-text">Ask Doctor</span>' +
         '<span class="chatbot-badge" id="chatbotBadge" aria-label="1 new message">1</span>' +
         '</button>' +
@@ -87,6 +85,7 @@
         '</div>';
 
     /* ── Mount ── */
+    var mount = document.getElementById('chatbot-mount');
     if (mount) {
         mount.outerHTML = widgetHTML;
     } else {
@@ -121,7 +120,7 @@
 
         if (sender === 'bot') {
             msgEl.innerHTML =
-                '<div class="chatbot-msg-avatar"><img src="' + assistantIcon + '" alt="bot"></div>' +
+                '<div class="chatbot-msg-avatar"><img src="' + BOT_ICON + '" alt="bot"></div>' +
                 '<div>' +
                 '<div class="chatbot-msg-bubble">' + escHtml(text) + '</div>' +
                 '<div class="chatbot-msg-time">' + getTime() + '</div>' +
@@ -143,7 +142,7 @@
         el.className = 'chatbot-typing';
         el.id = 'chatbotTyping';
         el.innerHTML =
-            '<div class="chatbot-msg-avatar"><img src="' + assistantIcon + '" alt="bot"></div>' +
+            '<div class="chatbot-msg-avatar"><img src="' + BOT_ICON + '" alt="bot"></div>' +
             '<div class="chatbot-typing-dots"><span></span><span></span><span></span></div>';
         messagesEl.appendChild(el);
         scrollToBottom();
@@ -221,7 +220,7 @@
         wrap.classList.remove('is-kb-open');
         kbBaseHeight = 0;
         fab.setAttribute('aria-expanded', 'false');
-        fab.setAttribute('aria-label', 'Open Assistant');
+
         if (backdrop) backdrop.setAttribute('aria-hidden', 'true');
         window_.classList.add('is-closing');
 
@@ -312,7 +311,7 @@
     });
 
     /* ── Suggestion chips ── */
-
+    
 
     /* ── Close on Escape ── */
     document.addEventListener('keydown', function (e) {

@@ -1,0 +1,139 @@
+/* Home hero. The banner remains in its own container above the composition. */
+.practice section.hero-section {
+  padding: 0;
+  background: var(--bg);
+}
+.edition {
+  --gutter: clamp(22px, 6vw, 112px);
+  --panel-pad: clamp(20px, 3vw, 52px);
+  --lift: 0 18px 45px color-mix(in srgb, var(--brand-dark) 16%, transparent);
+  position: relative;
+  isolation: isolate;
+  color: var(--text);
+}
+.edition *, .edition *::before, .edition *::after { box-sizing: border-box; }
+.edition div, .edition figure { min-width: 0; }
+.edition.edition :is(.identity-masthead, .portrait-composition, .profile-detail) {
+  grid-area: auto;
+  order: initial;
+  justify-self: stretch;
+  align-self: auto;
+  margin: 0;
+}
+.edition.edition .portrait-composition {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  max-width: none;
+  transform: none;
+  z-index: 1;
+}
+.edition.edition .doctor-plate { margin: auto; width: 100%; max-width: 100%; }
+.edition.edition .doctor-plate img { height: 100%; width: 100%; object-fit: cover; }
+.edition-photo {
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+.edition.edition .hero-role { color: var(--brand); margin: 0 0 .42em; }
+.edition.edition .identity-masthead h1 { color: var(--text); margin: 0; text-wrap: balance; overflow-wrap: anywhere; }
+.edition.edition .profile-detail {
+  display: flex;
+  flex-flow: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+.edition.edition .profile-detail .hero-actions { order: 0; margin: 0; display: flex; }
+.edition.edition .profile-lines { margin: 0; gap: 8px; }
+.edition.edition .profile-lines p { color: var(--muted); overflow-wrap: anywhere; }
+.edition.edition .hero-stats {
+  grid-area: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.4fr;
+  align-content: center;
+  margin: 0;
+  width: 100%;
+  border: 0;
+  gap: 12px;
+}
+.edition.edition .hero-stats .hero-stat-box {
+  grid-column: auto;
+  padding: 0;
+  gap: 4px;
+  align-content: center;
+  justify-items: start;
+  text-align: start;
+  min-width: 0;
+}
+.edition.edition .hero-stat-box > span { color: var(--muted); text-align: inherit; }
+.edition.edition .hero-stat-box > strong, .edition.edition .consultation-modes strong { color: var(--brand-dark); }
+.edition.edition .consultation-modes { flex-wrap: wrap; justify-content: flex-start; }
+.edition.edition .social-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  max-width: 100%;
+}
+.edition.edition .social-links .social {
+  width: 44px;
+  height: 44px;
+  background: var(--surface);
+  color: var(--brand-dark);
+  border: 1px solid var(--border);
+}
+@media (max-width: 700px) {
+  .edition { --gutter: clamp(16px, 4.5vw, 30px); --panel-pad: clamp(16px, 4.5vw, 28px); }
+  .edition.edition .hero-stats { gap: 8px; }
+  .edition.edition .social-links { gap: 3px; }
+}
+.edition.edition .profile-lines p i { color:var(--brand); }
+.edition.edition .profile-detail .profile-lines,
+.edition.edition .profile-detail .hero-actions { flex:0 1 auto; }
+.edition.edition .profile-detail { justify-content:flex-start; }
+
+
+/* Dusk panorama with a portrait crossing the stage and its playbill. */
+.edition-theatre.edition { background:#fbf3f8; padding-bottom:clamp(25px,4vw,55px); }
+.edition-theatre.edition .stage { position:relative; display:grid; align-items:end; min-height:clamp(265px,24vw,385px); padding:40px var(--gutter) 38px 38%; }
+.edition-theatre.edition .stage::after { content:""; position:absolute; inset:0; background:linear-gradient(94deg,#39243710 4%,#2e1026ae 49%,#2d142eeb 100%); }
+.edition-theatre.edition .stage-name { z-index:1; position:relative; }
+.edition-theatre.edition .stage-name h1, .edition-theatre.edition .stage-name .hero-role { color:#fff4fb; }
+.edition-theatre.edition .playbill { display:grid; grid-template-columns:minmax(0,.76fr) minmax(0,1fr) minmax(0,.66fr); gap:clamp(24px,4vw,75px); padding:30px var(--gutter) 0; align-items:start; }
+.edition-theatre.edition .foreground { margin-top:clamp(-190px,-12vw,-105px); }
+.edition-theatre.edition .playbill-profile { display:grid; gap:20px; }
+.edition-theatre.edition .playbill-readings { padding-left:24px; }
+.edition-theatre.edition .hero-stats { grid-template-columns:1fr 1fr; row-gap:19px; }
+.edition-theatre.edition .hero-stat-box:last-child { grid-column:1/-1; }
+@media(max-width:790px){
+ .edition-theatre.edition .stage { min-height:230px; padding-left:34%; }
+ .edition-theatre.edition .playbill { grid-template-columns: .72fr 1.28fr; } .edition-theatre.edition .playbill-readings { grid-column:1/-1; padding:16px 0 0;  }
+ .edition-theatre.edition .hero-stats { grid-template-columns:1fr 1fr 1.25fr; } .edition-theatre.edition .hero-stat-box:last-child { grid-column:auto; }
+}
+@media(max-width:520px){
+ .edition-theatre.edition .stage { padding:24px var(--gutter) 66px; align-items:start; min-height:210px; }
+ .edition-theatre.edition .stage::after { background:linear-gradient(90deg,#36122edb,#36122e77); }
+ .edition-theatre.edition .playbill { gap:15px; padding-top:18px; grid-template-columns:.72fr 1.28fr; }
+ .edition-theatre.edition .foreground { margin-top:-65px; }
+ .edition-theatre.edition .social-links { gap:2px; }
+}
+@media(min-width:521px) and (max-width:790px) { .edition-theatre.edition .stage { padding-left:41%; } }
+
+/* Full hero photograph; the gradient protects type over the scene. */
+.edition-theatre.edition {
+  background-size: cover;
+  background-color: #50314d;
+  background-size: cover, max(100%, 600px) auto;
+  background-position: center, 66% max(-280px, -16vw);
+  background-repeat: no-repeat;
+}
+.edition-theatre.edition .playbill { background:linear-gradient(112deg,#fbf2f8ef,#fff7fbf5 55%,#f7edf4ec); padding-bottom:clamp(25px,4vw,55px); }
+.edition-theatre.edition { padding-bottom:0; }
+@media (max-width: 700px) {
+  .edition-theatre.edition {
+    background-position: center, 66% -52px;
+  }
+}

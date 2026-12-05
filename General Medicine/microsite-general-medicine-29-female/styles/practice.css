@@ -1,0 +1,286 @@
+/* Ocean · Instrument bench */
+:root{--brand:#2c4668;--brand-dark:#192c46;--brand-light:#dce6f0;--brand-2:#2c4668;--brand-2-dark:#192c46;--brand-2-light:#dce6f0;--accent:#87424f;--accent-dark:color-mix(in srgb,#87424f 82%,black);--accent-light:color-mix(in srgb,#87424f 8%,white);--accent-rgb:135,66,79;--button:var(--accent);--button-hover:var(--accent-dark);--bg:color-mix(in srgb,#dce6f0 17%,white);--bg-2:color-mix(in srgb,#dce6f0 38%,white);--bg-3:#dce6f0;--text:color-mix(in srgb,#192c46 70%,#232628);--muted:color-mix(in srgb,#192c46 66%,#56595c);--border:color-mix(in srgb,#2c4668 23%,white);--font-heading:'Rubik',Arial,sans-serif;--font-body:'Rubik',Arial,sans-serif;--glow:#dce6f0;--warm-light:#fff8ec;--surface:#fff}
+.practice{font-family:var(--font-body)}
+.practice .clinic-hero{position:relative;isolation:isolate;padding:clamp(32px,5vw,85px) max(5vw,calc((100vw - 1320px)/2));background-size:cover;background-position:45% 60%;background-color:var(--brand-light)}
+.practice .clinic-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(145deg,#e9f6fa5c,#ffffff18 65%,#19384066)}
+.clinic-hero .hero-plan{display:grid;grid-template-columns:1fr .98fr 1.12fr 1fr;grid-template-areas:"n n n n" "d p p s" "l p p s";gap:clamp(12px,1.65vw,27px);align-items:stretch}
+.hero-plan>div{min-width:0;position:relative}
+.clinic-hero .hero-panel{border-radius:35px;padding:clamp(17px,2.2vw,34px);color:var(--text);background:linear-gradient(150deg,#fffffff5,color-mix(in srgb,var(--brand-light) 91%,transparent));box-shadow:inset 0 1px 1px white,0 4px 0 color-mix(in srgb,var(--brand) 24%,transparent),0 18px 38px #112c3526}
+.clinic-hero .hero-mast{grid-area:n;align-self:stretch;display:grid;align-content:center}
+.clinic-hero .hero-mast h1{font:680 calc(clamp(44px,32px + 3vw,72px)*var(--type-scale))/1.04 var(--font-heading);color:var(--text);letter-spacing:-.045em;overflow-wrap:anywhere;margin:0}
+.clinic-hero .hero-role{font:550 calc(clamp(30px,2.5vw,40px)*var(--type-scale))/1.15 var(--font-heading);color:var(--brand);margin:0 0 10px}
+.clinic-hero .hero-portrait{grid-area:p;align-self:center;justify-self:center;width:min(100%,362px);padding:clamp(5px,.6vw,10px);border-radius:50%;background:linear-gradient(135deg,white,var(--brand-light) 45%,var(--brand) 90%);box-shadow:0 3px 2px #183d372e,0 20px 36px #112d3860}
+.clinic-hero .hero-portrait img{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 28%;border-radius:inherit}
+.clinic-hero .hero-details{grid-area:d;align-self:center}.clinic-hero .profile-lines p{color:var(--muted);overflow-wrap:anywhere}.clinic-hero .profile-lines i{color:var(--brand)}
+.clinic-hero .hero-actions{margin:16px 0 0}.clinic-hero .hero-actions .cta-btn{max-width:100%;white-space:normal}
+.clinic-hero .hero-readings{grid-area:s;display:grid;align-content:center}.clinic-hero .hero-stats{display:flex;align-items:start;justify-content:start;flex-wrap:wrap;gap:16px 20px}
+.clinic-hero .hero-stats .hero-stat-box{padding:0;min-width:0;margin:0;border:0;background:none;box-shadow:none}.clinic-hero .hero-stat-box strong,.clinic-hero .consultation-modes strong{color:var(--brand-dark)}.clinic-hero .hero-stat-box>span{color:var(--muted)}
+.clinic-hero .hero-social{grid-area:l;align-self:center}.clinic-hero .social-links{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;max-width:100%}.clinic-hero .social{width:44px;height:44px;background:#fff;color:var(--brand-dark);box-shadow:inset 0 1px white,0 4px 10px #24373a24}
+.practice .about-layout{align-items:center;gap:clamp(25px,5vw,90px)}.practice .practice-plate{border-radius:32px;overflow:hidden;box-shadow:var(--raised)}
+.practice .about-content{border-radius:28px;padding:clamp(18px,3vw,48px);background:linear-gradient(145deg,#fff,var(--bg));box-shadow:var(--well)}
+.practice .services-section .section-heading{max-width:1160px}.practice .services-grid{--columns:3}
+.practice .service-card{min-width:0;border-radius:32px 32px 20px 20px;padding:clamp(20px,2.1vw,35px);background:linear-gradient(292deg,#fff 5%,var(--bg-2));box-shadow:var(--raised)}
+.practice .service-card .service-icon{border-radius:16px;background:linear-gradient(145deg,#fff,var(--brand-light));color:var(--brand);box-shadow:inset 0 2px 2px white,0 3px 0 var(--border),0 8px 15px #1d333320}
+.practice .visit-guide{background:linear-gradient(130deg,var(--bg-2),var(--brand-light));}.practice .guide-object{border-radius:32px;background:radial-gradient(ellipse at 45% 27%,white 2%,var(--brand-light) 72%);box-shadow:var(--raised);overflow:hidden}
+.practice .process-section{padding:clamp(48px,6vw,96px) 0;background:var(--bg)}.process-section h2{font-size:var(--type-section-title);color:var(--text)}.process-section h3{font-size:var(--type-item-title);color:var(--brand-dark)}.process-section p{color:var(--muted);line-height:1.55}
+.process-section :is(.process-grid,.journey-grid){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,30px);margin-top:28px}
+.process-section :is(.process-step,.journey-step){padding:clamp(18px,2vw,32px);border-radius:24px;background:linear-gradient(135deg,white,var(--bg-2));box-shadow:var(--well)}
+.process-section .step-marker{display:inline-flex;align-items:center;gap:12px;color:var(--brand);border-radius:20px;padding:8px 12px;background:var(--brand-light)}
+.practice .contact-card{background:linear-gradient(130deg,#fff,var(--brand-light));border-radius:30px}.practice .contact-card,.practice .gallery-item{box-shadow:var(--raised)}
+.practice .gallery-item,.practice .gallery-item img{border-radius:22px}
+@media(min-width:901px){.practice .about-layout{grid-template-columns:.95fr 1.05fr}.practice .about-content{margin-left:-48px;position:relative;z-index:1}
+.practice .service-card:nth-child(3n+2){transform:translateY(14px)}
+}
+@media(max-width:1000px){.clinic-hero .hero-plan{grid-template-columns:1fr 1fr;grid-template-areas:"n n" "p d" "s l"}.clinic-hero .hero-portrait{max-width:280px}}
+@media(max-width:720px){.practice .clinic-hero{padding:26px max(16px,4vw)}.clinic-hero .hero-plan{grid-template-columns:minmax(0,1fr);grid-template-areas:"n" "p" "d" "l" "s";gap:13px}.clinic-hero .hero-portrait{width:min(55vw,230px)}.clinic-hero .hero-panel{padding:17px}.clinic-hero .hero-stats{gap:13px 19px}.clinic-hero .hero-social{width:100%}.clinic-hero .hero-details{display:block}.practice .about-layout{grid-template-columns:1fr;gap:20px}.practice .services-grid{--columns:2}.process-section :is(.process-grid,.journey-grid){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.practice .services-grid{--columns:1}.process-section :is(.process-grid,.journey-grid){grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.clinic-hero *,.visit-guide *{animation:none!important;transition:none!important}}
+
+@media(min-width:1001px){
+.practice .clinic-hero{--edition-pad:clamp(18px,2vw,35px)}
+
+.practice .clinic-hero .hero-mast {text-align:center;background:var(--brand-dark)}
+.practice .clinic-hero .hero-mast :is(h1,.hero-role) {color:white}
+.practice .clinic-hero .hero-readings {border-radius:55px 20px 50px 25px}
+.practice .clinic-hero .hero-social {justify-self:center;width:fit-content}
+.practice .clinic-hero .hero-plan { backdrop-filter:blur(3px);border-radius:44px;background-color:#f2fcff70;padding:var(--edition-pad);box-shadow:inset 0 2px 4px #fff,0 22px 55px #223b4d35; }
+}
+
+.practice .process-section .section-heading :is(p,.section-kicker),.practice .process-section .step-marker :is(.step-number,i){color:var(--brand-dark)}.practice .process-section .section-heading h2,.practice .process-section .process-step h3{color:var(--text)}.practice .process-section .process-step p{color:var(--muted)}
+@media(min-width:360px) and (max-width:720px){.practice .clinic-hero .hero-plan{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"n n" "p s" "d d" "l l"}.practice .clinic-hero .hero-portrait{max-width:100%;width:min(51vw,210px)}.practice .clinic-hero .hero-panel{padding:clamp(11px,3.5vw,22px)}.practice .clinic-hero .hero-actions .cta-btn{padding-inline:12px}.practice .clinic-hero .hero-role{overflow-wrap:anywhere}}
+
+@media(max-width:720px){.practice .clinic-hero .hero-actions{max-width:100%}.practice .clinic-hero .hero-actions .cta-btn{display:block;word-break:normal;overflow-wrap:normal;white-space:normal;padding:10px 8px;text-align:center}.practice .clinic-hero .hero-actions .cta-btn::after{display:none}}
+/* A single frosted profile sheet anchors the independent portrait and reading modules. */
+.practice .clinic-hero .hero-plan .hero-panel{min-width:0} .practice .clinic-hero .identity-glass{grid-area:i;display:grid;align-content:center;gap:clamp(14px,2vw,30px);padding:clamp(20px,3vw,48px);border-radius:42px 22px 42px 22px;background:linear-gradient(145deg,#fffffff5,color-mix(in srgb,var(--brand-light) 94%,transparent));box-shadow:inset 0 2px 1px white,inset -2px -2px 3px var(--border),0 14px 40px #28454d38;backdrop-filter:blur(14px)}.practice .clinic-hero .identity-glass :is(.hero-mast,.hero-details){grid-area:auto;background:transparent;box-shadow:none;padding:0;text-align:left}.practice .clinic-hero .identity-glass .hero-mast :is(h1,.hero-role),.practice .clinic-hero .identity-glass .profile-lines :is(i,p,span){color:var(--brand-dark)}.practice .clinic-hero .hero-plan{padding:0;background:transparent;box-shadow:none;backdrop-filter:none;grid-template-areas:"p p i i" "l s i i"}.practice .clinic-hero .hero-plan .hero-readings{align-self:center;padding:12px;background:transparent;box-shadow:none}.practice .clinic-hero .hero-readings .hero-stats{gap:10px}.practice .clinic-hero .hero-stats .hero-stat-box{flex:1 1 95px;padding:13px;border-radius:24px;background:linear-gradient(145deg,#fffefa,#f1f5f2f2);box-shadow:inset 0 2px white,0 6px 12px #182e382e}.practice .clinic-hero .hero-readings .hero-stat-box :is(span,strong,i){color:var(--brand-dark)}@media(max-width:1000px){.practice .clinic-hero .hero-plan{grid-template-areas:"i p" "s l";grid-template-columns:1fr 1fr}}@media(max-width:720px){.practice .clinic-hero .hero-plan{grid-template-columns:1fr;grid-template-areas:"p" "i" "s" "l"}.practice .clinic-hero .hero-readings{padding:0}.practice .clinic-hero .hero-mast{align-self:start}}
+
+/* Recompose the introduction when a complete name needs more room. */
+.practice .clinic-hero .hero-stat-box [data-practising-since]{white-space:nowrap}.practice .clinic-hero .hero-readings .hero-stats .hero-stat-box{flex-basis:110px;min-inline-size:min(100%,100px)}
+.practice .clinic-hero .hero-plan.name-room{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);grid-template-areas:"i p" "i p" "s l"}
+@media(max-width:720px){.practice .clinic-hero .hero-plan.name-room{grid-template-columns:minmax(0,1fr);grid-template-areas:"i" "p" "s" "l"}}
+
+/* The curved portrait mount follows the image at every width. */
+.practice .clinic-hero .hero-plan .hero-portrait{border-radius:26% 21% 42% 40% / 19% 21% 36% 40%}
+.practice .clinic-hero .hero-plan .hero-portrait img{border-radius:inherit}
+
+/* Practice material and contact contrast */
+.practice {
+  --material-face: radial-gradient(ellipse at 12% 0%,white 30%,var(--brand-light));
+  --material-depth: inset 0 2px 1px white,inset 0 -5px 6px #2237441b,0 9px 13px -8px var(--brand);
+  --material-radius: 34px 34px 23px 23px;
+}
+.practice .services-grid .service-card:nth-child(n),
+.practice .about-layout .about-content,
+.practice .contact-card > .contact-item {
+  background: var(--material-face);
+  border-radius: var(--material-radius);
+  box-shadow: var(--material-depth);
+}
+.practice .clinic-hero .hero-plan .hero-portrait,
+.practice .about-layout .practice-plate,
+.practice .gallery-grid .gallery-item,
+.practice .visit-guide .guide-object { box-shadow: var(--material-depth); }
+.practice .clinic-hero .hero-plan .hero-portrait, .practice .about-layout .practice-plate {
+  padding: 5px;
+  background: var(--material-face);
+}
+.practice .services-grid .service-icon, .practice .contact-card .contact-item-icon {
+  background: var(--brand-light);
+  color: var(--brand-dark);
+  border-radius: 50%;
+  box-shadow: var(--material-depth);
+}
+.practice .contact-section .contact-card {
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2px;
+  padding: clamp(10px,2.2vw,32px);
+  background: var(--brand-light);
+  border: 0;
+  border-radius: 30px;
+  box-shadow: none;
+}
+.practice .contact-section .contact-card:has(> :only-child) { grid-template-columns:minmax(0,1fr); }
+.practice .contact-card > .contact-item {
+  --contact-ink: #22303a;
+  --contact-link: #134c76;
+  --contact-link-active: #083657;
+  --contact-action: var(--brand-dark);
+  --contact-action-ink: white;
+  color: var(--contact-ink);
+  padding: clamp(20px,2.4vw,38px) !important;
+  min-width: 0;
+}
+
+.practice .contact-card .contact-item :is(h3,p,strong,span:not(.contact-item-icon)) {color:var(--contact-ink)}
+.practice .contact-card .contact-item a {color:var(--contact-link);text-underline-offset:.2em;text-decoration:underline}
+.practice .contact-card .contact-item a:is(:hover,:focus-visible) {color:var(--contact-link-active)}
+.practice .contact-card .contact-item .cta-btn,
+.practice .contact-card .contact-item .cta-btn:is(:hover,:focus-visible) {
+  color:var(--contact-action-ink);
+  background:var(--contact-action);
+  border:1px solid currentColor;
+  box-shadow:0 3px 0 #13253629;
+}
+.practice .contact-card :is(a,button):focus-visible {outline:3px solid var(--contact-link);outline-offset:3px}
+.practice .contact-card > .contact-item:first-child {border-radius:24px 12px 12px 24px}
+@media(max-width:760px) {
+  .practice .contact-section .contact-card { grid-template-columns:minmax(0,1fr); }
+  .practice .contact-card > .contact-item { gap:12px; padding:20px 16px !important; }
+}
+
+/* Foreground objects and quieter surfaces */
+.practice .clinic-hero .hero-mast,.practice .clinic-hero .hero-details {box-shadow:none}.practice .clinic-hero .hero-plan .hero-portrait {outline:2px solid var(--brand-light);outline-offset:3px}
+.practice .gallery-grid .gallery-item:nth-child(n){padding:0;box-shadow:none}.practice .about-layout .about-content{background:none;box-shadow:none}.practice .about-layout .practice-plate {outline:1px solid var(--border);outline-offset:5px}
+
+/* Measured text contrast and illustration states */
+.practice #research-papers .section-kicker { color:var(--brand-dark); }
+.practice .visit-guide .instrument-part {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+.practice .visit-guide[data-scene="0"] .part-0,
+.practice .visit-guide[data-scene="1"] .part-1,
+.practice .visit-guide[data-scene="2"] .part-2 {
+  transform: translateY(-5px) scale(1.045);
+  filter: drop-shadow(0 2px 2px color-mix(in srgb,var(--brand-dark) 25%,transparent));
+}
+@media (prefers-reduced-motion: reduce) {
+  .practice .visit-guide .instrument-part { transition:none; }
+}
+
+/* Disabled booking and consent actions */
+.practice #bookingModal .booking-submit-btn:disabled,
+.practice #consentModal .consent-agree-btn:disabled {
+  opacity: 1;
+  color: #43515d;
+  background: #edf0f3;
+  border: 1px dashed #76838e;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+.practice #consentModal .consent-agree-btn:disabled span { color: inherit; }
+
+/* Portrait-led profile */
+.practice #home .clinic-hero { --portrait-size: clamp(335px,32vw,459px); }
+.practice #home .hero-plan .hero-portrait {
+  width:min(100%,var(--portrait-size));
+  max-width:100%;
+  min-width:0;
+  justify-self:center;
+  align-self:center;
+  padding:clamp(4px,.55vw,8px);
+}
+.practice #home .hero-plan .hero-portrait img {
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:none;
+  aspect-ratio:0.94;
+  object-fit:cover;
+  object-position:50% 35%;
+}
+
+
+@media(min-width:721px) and (max-width:1150px) {
+  .practice #home .clinic-hero {--portrait-size:clamp(280px,36vw,380px);}
+  .practice #home .clinic-hero .hero-plan {grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"i p" "s l";}
+}
+@media(max-width:720px) {
+  .practice #home .clinic-hero {--portrait-size:clamp(226px,70vw,318px);}
+  .practice #home .clinic-hero .hero-plan {grid-template-columns:minmax(0,1fr);grid-template-areas:"p" "i" "s" "l";}
+  
+  
+}
+
+/* Photographic column in the service section */
+.practice #services {background:linear-gradient(100deg,var(--bg-2),var(--surface));}
+.practice #services > .container {display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(22px,3vw,44px);}
+.practice #services .section-heading {
+  --service-photo:url('../assets/philosophy.jpg');position:relative;isolation:isolate;display:grid;align-content:end;align-items:end;
+  margin:0;width:100%;max-width:none;min-width:0;
+  gap:9px;padding:clamp(22px,3.4vw,50px);
+  border-radius:40px;
+  background:var(--brand-dark);color:white;overflow:hidden;text-align:left;
+}
+.practice #services .section-heading::before {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:var(--service-shade,none),var(--service-photo);
+  background-size:cover;background-position:56% 50%;
+}
+.practice #services .section-heading > :is(div,p) {position:relative;min-width:0;margin:0;max-width:52ch;}
+.practice #services .section-heading :is(h2,p,.section-kicker) {color:inherit;}
+.practice #services .section-heading h2 {text-wrap:balance;}
+.practice #services .section-heading .section-kicker {background:transparent;border:0;padding:0;}
+.practice #services .services-grid {min-width:0;align-self:center;}
+.practice #services > .container {grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);grid-template-areas:"x c";align-items:stretch;}
+.practice #services .section-heading {grid-area:x;align-self:stretch;min-height:390px;padding-top:210px;--service-shade:linear-gradient(0deg,rgba(15,30,39,.97) 0%,rgba(15,30,39,.93) 43%,transparent 77%);}
+.practice #services .services-grid {grid-area:c;--columns:2;}
+@media(max-width:960px) {
+ .practice #services > .container {grid-template-columns:minmax(0,1fr);grid-template-areas:none;}
+ .practice #services .section-heading,.practice #services .services-grid {grid-area:auto;}
+}
+@media(max-width:660px) {
+ .practice #services .section-heading {display:grid;grid-template-areas:none;grid-template-columns:minmax(0,1fr);grid-template-rows:clamp(125px,38vw,205px) auto auto;gap:9px;padding:12px 16px 20px;min-height:0;align-items:start;align-content:start;justify-items:stretch;background:var(--brand-dark);color:white;}
+ .practice #services .section-heading::before {position:relative;grid-area:auto;grid-row:1;inset:auto;align-self:stretch;width:100%;height:auto;min-height:0;border:0;border-radius:18px 25px 15px 20px;box-shadow:none;transform:none;--service-shade:none;background-position:56% 50%;}
+ .practice #services .section-heading > :is(div,p) {grid-area:auto;width:100%;max-width:none;padding:0;background:none;border-radius:0;}
+ .practice #services .services-grid {--columns:1;}
+}
+
+/* Fit the print to its mount and align the service catalogue */
+.practice #home .hero-plan .hero-portrait {
+  aspect-ratio:auto;
+  height:fit-content;
+  line-height:0;
+}
+.practice #services .section-heading {
+  grid-template-columns:minmax(0,1fr);
+  justify-content:stretch;
+}
+.practice #services .services-grid {
+  --catalogue-gap:clamp(12px,1.4vw,22px);
+  --catalogue-columns:2;
+  display:flex;
+  justify-content:center;
+  align-items:stretch;
+  flex-wrap:wrap;
+  gap:var(--catalogue-gap);
+  width:100%;
+}
+.practice #services .services-grid .service-card:nth-child(n) {
+  flex:0 1 calc((100% - (var(--catalogue-columns) - 1) * var(--catalogue-gap)) / var(--catalogue-columns));
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  align-content:start;
+  align-items:start;
+  gap:12px clamp(12px,1.5vw,22px);
+  width:auto;
+  max-width:none;
+  margin:0;
+  min-width:0;
+  padding:clamp(18px,1.9vw,27px);
+}
+.practice #services .service-card > .service-icon,
+.practice #services .service-card > div,
+.practice #services .service-card h3,
+.practice #services .service-card p {grid-column:auto;grid-row:auto;min-width:0;}
+.practice #services .service-card > div {display:block;}
+.practice #services .service-card h3 {margin:0 0 5px;}
+.practice #services .service-card p {margin:0;}
+@media(max-width:1050px) {
+  .practice #services .services-grid {--catalogue-columns:2;}
+}
+@media(max-width:660px) {
+  .practice #services .services-grid {--catalogue-columns:1;}
+  .practice #services .services-grid .service-card:nth-child(n) {grid-template-columns:auto minmax(0,1fr);padding:18px;}
+}
+@media(min-width:721px) and (max-width:940px){.practice #home .clinic-hero .hero-plan.name-room{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"i i" "p s" "p l";}}
+
+/* Keep the keyboard shortcut concealed until focused. */
+.practice .skip-link:not(:focus) { clip-path:inset(50%); }
+
+/* Mobile art direction for the service photograph */
+@media(max-width:660px) {
+  .practice #services .section-heading { grid-template-columns:minmax(76px,.68fr) minmax(0,1.32fr);grid-template-rows:auto auto;align-items:center;gap:16px;padding:15px; }
+  .practice #services .section-heading::before { grid-column:1;grid-row:1;min-height:150px;border-radius:28px 12px 28px 12px; }
+  .practice #services .section-heading > div { grid-column:2;grid-row:1;align-self:center; }
+  .practice #services .section-heading > p { grid-column:1/-1;grid-row:2; }
+}

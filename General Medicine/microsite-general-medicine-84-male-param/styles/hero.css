@@ -1,0 +1,133 @@
+/* Home hero. The banner remains in its own container above the composition. */
+.practice section.hero-section {
+  padding: 0;
+  background: var(--bg);
+}
+.edition {
+  --gutter: clamp(22px, 6vw, 112px);
+  --panel-pad: clamp(20px, 3vw, 52px);
+  --lift: 0 18px 45px color-mix(in srgb, var(--brand-dark) 16%, transparent);
+  position: relative;
+  isolation: isolate;
+  color: var(--text);
+}
+.edition *, .edition *::before, .edition *::after { box-sizing: border-box; }
+.edition div, .edition figure { min-width: 0; }
+.edition.edition :is(.identity-masthead, .portrait-composition, .profile-detail) {
+  grid-area: auto;
+  order: initial;
+  justify-self: stretch;
+  align-self: auto;
+  margin: 0;
+}
+.edition.edition .portrait-composition {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  max-width: none;
+  transform: none;
+  z-index: 1;
+}
+.edition.edition .doctor-plate { margin: auto; width: 100%; max-width: 100%; }
+.edition.edition .doctor-plate img { height: 100%; width: 100%; object-fit: cover; }
+.edition-photo {
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+.edition.edition .hero-role { color: var(--brand); margin: 0 0 .42em; }
+.edition.edition .identity-masthead h1 { color: var(--text); margin: 0; text-wrap: balance; overflow-wrap: anywhere; }
+.edition.edition .profile-detail {
+  display: flex;
+  flex-flow: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+.edition.edition .profile-detail .hero-actions { order: 0; margin: 0; display: flex; }
+.edition.edition .profile-lines { margin: 0; gap: 8px; }
+.edition.edition .profile-lines p { color: var(--muted); overflow-wrap: anywhere; }
+.edition.edition .hero-stats {
+  grid-area: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.4fr;
+  align-content: center;
+  margin: 0;
+  width: 100%;
+  border: 0;
+  gap: 12px;
+}
+.edition.edition .hero-stats .hero-stat-box {
+  grid-column: auto;
+  padding: 0;
+  gap: 4px;
+  align-content: center;
+  justify-items: start;
+  text-align: start;
+  min-width: 0;
+}
+.edition.edition .hero-stat-box > span { color: var(--muted); text-align: inherit; }
+.edition.edition .hero-stat-box > strong, .edition.edition .consultation-modes strong { color: var(--brand-dark); }
+.edition.edition .consultation-modes { flex-wrap: wrap; justify-content: flex-start; }
+.edition.edition .social-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  max-width: 100%;
+}
+.edition.edition .social-links .social {
+  width: 44px;
+  height: 44px;
+  background: var(--surface);
+  color: var(--brand-dark);
+  border: 1px solid var(--border);
+}
+@media (max-width: 700px) {
+  .edition { --gutter: clamp(16px, 4.5vw, 30px); --panel-pad: clamp(16px, 4.5vw, 28px); }
+  .edition.edition .hero-stats { gap: 8px; }
+  .edition.edition .social-links { gap: 3px; }
+}
+.edition.edition .profile-lines p i { color:var(--brand); }
+.edition.edition .profile-detail .profile-lines,
+.edition.edition .profile-detail .hero-actions { flex:0 1 auto; }
+.edition.edition .profile-detail { justify-content:flex-start; }
+
+
+/* A mounted portrait on the endpaper faces a ruled clinical folio. */
+.edition-notebook.edition { padding:clamp(26px,4vw,68px) var(--gutter); background:linear-gradient(125deg,#70806a,#adb29a 52%,#5d6e58); }
+.edition-notebook.edition .book { display:grid; grid-template-columns: .9fr 1.1fr; padding:8px 9px 11px; background:#344c3d; border-radius:29px; box-shadow:0 28px 45px #2335225c; }
+.edition-notebook.edition .endpaper { position:relative; isolation:isolate; display:grid; align-content:center; justify-items:center; gap:22px; padding:var(--panel-pad); border-radius:21px 4px 4px 17px; background:#d7ddc6; box-shadow:inset -9px 0 13px #384b3836; }
+.edition-notebook.edition .endpaper .edition-photo { position:absolute; inset:0; border-radius:inherit; opacity:.62; }
+.edition-notebook.edition .book-mount { position:relative; padding:9px 9px 23px; background:#fffcf2; border-radius:12px; width:min(83%,300px); transform:rotate(-4deg); box-shadow:0 12px 18px #22332447; }
+.edition-notebook.edition .book-mount::before { content:""; position:absolute; top:-8px; width:32%; height:20px; left:34%; background:#c3a974bc; z-index:2; transform:rotate(4deg); }
+.edition-notebook.edition .endpaper .social-links { position:relative; justify-content:center; }
+.edition-notebook.edition .book-leaf { display:grid; align-content:center; gap:24px; padding:var(--panel-pad); border-radius:3px 20px 17px 3px; background:linear-gradient(90deg,#c9cbb8,#fffdf2 7%,#fffdf2 96%,#e8e7d5); border-bottom:4px double #c9c9b3; }
+.edition-notebook.edition .hero-stats { grid-template-columns:1fr; gap:0; }
+.edition-notebook.edition .hero-stats .hero-stat-box { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:3px 14px; padding:9px 0; }
+.edition-notebook.edition .hero-stat-box>span { order:-1; }
+@media(max-width:720px){
+ .edition-notebook.edition { padding-inline:var(--gutter); } .edition-notebook.edition .book { grid-template-columns:minmax(0,1fr); padding:5px 6px 8px; }
+ .edition-notebook.edition .endpaper { display:flex; align-items:center; justify-content:space-evenly; padding:18px; border-radius:18px 18px 3px 3px; }
+ .edition-notebook.edition .book-mount { width:clamp(102px,33vw,195px); flex:none; padding:5px 5px 13px; }
+ .edition-notebook.edition .endpaper .social-links { display:grid; grid-template-columns:repeat(2,44px); }
+ .edition-notebook.edition .book-leaf { border-radius:3px 3px 15px 15px; box-shadow:inset 0 5px 8px #434a3420; gap:17px; }
+}
+.edition-notebook.edition .hero-stats .hero-stat-box { flex-direction:row; }
+@media(max-width:720px) { .edition-notebook.edition .book-leaf .profile-detail { background:transparent; box-shadow:none; padding:0; border:0; } }
+
+/* Full hero photograph; the gradient protects type over the scene. */
+.edition-notebook.edition {
+  --hero-wash: linear-gradient(125deg,#344e361e,#45563b45);
+  background-size: cover;
+  background-position: 55% 50%;
+  background-repeat: no-repeat;
+}
+.edition-notebook.edition { padding-block:clamp(38px,5.5vw,84px); }
+@media (max-width: 700px) {
+  .edition-notebook.edition {
+    background-position: 62% center;
+  }
+}
