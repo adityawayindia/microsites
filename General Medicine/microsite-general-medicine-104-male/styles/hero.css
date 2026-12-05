@@ -1,0 +1,61 @@
+/* Heather valley — Heather Vale Medicine */
+:root{--pad:clamp(18px,3.4vw,54px);--round:31px;--brand:#72506e;--brand-dark:#423045;--brand-light:#edddeb;--bg:#fbf6fc;--accent:#335f49;--glow:#edddeb;--warm-light:#fbf6fc}
+.practice .studio-hero{position:relative;isolation:isolate;background-color:var(--bg);background-size:cover;background-position:66% center;padding:clamp(24px,4vw,70px) clamp(18px,5vw,90px);overflow:hidden}
+.practice .studio-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(75deg,color-mix(in srgb,var(--bg) 95%,transparent),color-mix(in srgb,var(--bg) 75%,transparent) 45%,transparent 89%)}
+.practice .studio-grid{max-width:1470px;margin:auto;display:grid;grid-template-columns:1fr 1.15fr;grid-template-areas:"name name" "facts face" "detail face" "social face";gap:clamp(14px,2vw,34px);align-items:center}
+.practice .studio-grid>*{min-width:0;margin:0}
+.practice .studio-grid .identity-masthead{grid-area:name;align-self:center;background:var(--bg);color:var(--text);width:fit-content;max-width:100%;padding:clamp(14px,2vw,32px);border-radius:27px 47px 31px 34px;box-shadow:var(--well)}
+.practice .studio-grid .hero-role{display:block;color:var(--brand);margin:0 0 6px}
+.practice .studio-grid .identity-masthead h1{font-size:calc(clamp(44px,32px + 3vw,72px)*var(--type-scale));line-height:1.04;letter-spacing:-.045em;color:var(--text);overflow-wrap:anywhere;text-wrap:balance;margin:0}
+.practice .studio-grid .portrait-composition{position:relative;inset:auto;grid-area:face;width:min(100%,372px);max-width:none;justify-self:center;align-self:center;transform:none;filter:drop-shadow(0 10px 13px color-mix(in srgb,var(--brand-dark) 25%,transparent))}
+.practice .studio-grid .doctor-plate{margin:0;box-sizing:border-box;width:100%;max-width:100%;aspect-ratio:1.04;padding:8px;border:0;clip-path:none;overflow:hidden;border-radius:39% 31% 41% 23% / 19% 47% 25% 51%;background:linear-gradient(116deg,#efd7ec,#fffcff 26%,var(--brand-light) 67%,var(--brand));box-shadow:inset 0 2px 2px #fffd}
+.practice .studio-grid .doctor-plate img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 27%;border-radius:inherit}
+.practice .studio-grid .profile-detail{grid-area:detail;display:grid;align-self:center;gap:14px;padding:clamp(14px,1.8vw,24px);border-radius:25px;background:var(--surface);box-shadow:var(--well)}
+.practice .studio-grid .profile-lines,.practice .studio-grid .hero-actions{margin:0}.practice .studio-grid .profile-lines i{color:var(--brand)}.practice .studio-grid .profile-lines p{color:var(--muted);overflow-wrap:anywhere}
+.practice .studio-grid .hero-stats{grid-area:facts;width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,128px),1fr));gap:14px;border:0;padding:clamp(14px,2vw,30px);background:var(--brand-light);border-radius:33px;align-self:center;box-shadow:var(--well)}
+.practice .studio-grid .hero-stat-box{padding:0;border:none;min-width:0;grid-column:auto}.practice .studio-grid .hero-stat-box :is(strong,span){color:var(--brand-dark)}.practice .consultation-modes{flex-wrap:wrap}
+.practice .studio-grid .social-links{grid-area:social;justify-self:center;max-width:100%;display:flex;flex-wrap:wrap;gap:4px;justify-content:center;background:var(--surface);padding:6px;border-radius:25px;box-shadow:var(--well)}
+.practice .studio-grid .social{height:44px;width:44px;color:var(--brand-dark);background:var(--brand-light)}
+.practice .about-section .practice-plate{overflow:hidden}.practice .visit-guide .guide-object{border-radius:var(--round);background:radial-gradient(ellipse at 48% 20%,var(--surface),var(--brand-light) 80%);box-shadow:var(--well)}
+.practice .visit-guide .guide-object svg{max-height:320px}.practice .contact-section :is(.contact-card,.contact-item,.contact-item h3,.contact-item p,.contact-item strong){color:var(--text)}.practice .contact-section .contact-card{background:var(--surface)}.practice .contact-section .contact-item a:not(.cta-btn){color:#174a7c}
+@media(min-width:901px){.practice .about-layout{grid-template-columns:1fr}.practice .practice-plate img{width:100%;max-height:290px;object-fit:cover;object-position:70% 48%}.practice .about-content{display:grid;grid-template-columns:1fr 1fr;gap:var(--pad)}.practice .services-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;background:transparent}.practice .services-grid .service-card{box-shadow:none;border:none;border-bottom:2px solid var(--border);border-radius:0;background:transparent;display:grid;align-items:center;grid-template-columns:48px 1fr}.practice .contact-card{max-width:940px;margin:auto;transform:rotate(-.35deg);border-bottom:6px solid var(--brand);box-shadow:var(--raised)}
+.practice .guide-layout{grid-template-areas:"heading object" "steps steps";grid-template-columns:1.1fr .9fr;gap:var(--pad)}.practice .guide-heading{grid-area:heading}.practice .guide-object{grid-area:object}.practice .guide-steps{grid-area:steps;grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:701px) and (max-width:1000px){.practice .studio-grid{grid-template-columns:1fr 1fr;grid-template-areas:"face name" "face detail" "facts social"}}
+@media(max-width:700px){.practice .studio-hero{padding:22px 16px 28px;background-position:68% center}.practice .studio-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"name" "face" "social" "detail" "facts";gap:16px}.practice .studio-grid .portrait-composition{width:min(78%,300px)}.practice .studio-grid .identity-masthead{justify-self:center}.practice .studio-grid .social-links{justify-self:center}.practice .studio-grid .hero-stats{grid-template-columns:repeat(auto-fit,minmax(min(100%,110px),1fr))}.practice .studio-grid .profile-detail{width:100%}.practice .about-layout,.practice .guide-layout{grid-template-columns:minmax(0,1fr)}}
+
+.practice .studio-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,var(--bg) 20%,transparent 53%);pointer-events:none}
+.practice .studio-grid .portrait-composition{border-radius:40% 24% 37% 31%;box-shadow:8px 12px 0 var(--brand-light),13px 17px 0 var(--surface)}
+.practice .studio-grid .identity-masthead{background:color-mix(in srgb,var(--surface) 93%,transparent);backdrop-filter:blur(12px);border:1px solid white}
+
+@media(min-width:901px){.practice .gallery-item{border-radius:25px 23px;overflow:hidden}.practice .faq-heading{align-self:center;padding:clamp(16px,2vw,30px);background:var(--brand-light);border-radius:31px}.practice .faq-heading :is(h2,p,span){color:var(--brand-dark)}.practice .gallery-grid{gap:22px}}
+@media(max-width:700px){.practice .studio-grid .profile-detail{box-shadow:inset 0 2px 0 white}.practice .studio-grid .identity-masthead{padding:14px 18px}}
+
+/* Section composition and small-screen reading order */
+.practice .services-section .section-heading{display:grid;grid-template-columns:1fr;justify-items:end;text-align:right;gap:12px 24px}
+.practice .services-section .section-heading p{color:var(--muted);margin:0;max-width:48ch}
+.practice .visit-guide .guide-step button{color:var(--brand-dark);border-radius:8px}.practice .visit-guide .guide-step p{color:var(--text)}.practice .visit-guide .guide-step button:focus-visible{outline:3px solid var(--brand);outline-offset:4px}
+@media(min-width:901px){.practice .gallery-grid{padding:18px;background:var(--brand-light);border-radius:var(--round)}
+.practice .faq-layout{grid-template-columns:1fr 1.4fr;gap:var(--pad)}
+.practice .faq-layout .faq-heading{grid-column:2;grid-row:1}.practice .faq-layout .faq-list{grid-column:1;grid-row:1}
+.practice .guide-step{border:none;padding:12px 16px;background:var(--surface);border-radius:20px;box-shadow:inset 5px 0 0 var(--brand-light)}
+}
+@media(max-width:700px){.practice .practice-plate img{height:132px;object-fit:cover;object-position:65% 45%}.practice .about-layout{gap:12px}
+.practice .services-section .section-heading{grid-template-columns:1fr;justify-items:start;text-align:start}
+.practice .services-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.practice .services-grid .service-card{display:flex;flex-direction:row;gap:14px;border-radius:0;box-shadow:none;border-width:0 0 1px;background:transparent}
+
+.practice .contact-card{padding:20px;border-radius:32px}.practice .faq-heading{border-radius:16px;padding:14px;background:var(--brand-light)}.practice .faq-heading :is(p,h2,span){color:var(--brand-dark)}
+}
+
+/* Preserve the intended column count and centre short final rows. */
+@media(min-width:901px){
+  .practice .services-grid{--columns:2;--column-gap:18px;display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+  .practice .services-grid .service-card{flex:0 1 calc((100% - (var(--columns) - 1) * var(--column-gap)) / var(--columns))}
+}
+
+@media(min-width:701px) and (max-width:1000px){
+  .practice .studio-grid{grid-template-columns:.94fr 1.06fr;grid-template-areas:"name name" "facts face" "detail face" "social social"}
+}
+@media(min-width:701px) and (max-width:900px){
+  .practice .about-layout{grid-template-columns:1fr;gap:20px}.practice .practice-plate img{height:160px;width:100%;object-fit:cover}.practice .about-content{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px}
+}
