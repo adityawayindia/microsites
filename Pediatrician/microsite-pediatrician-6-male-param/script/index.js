@@ -12,6 +12,23 @@ function hasFaqText(value) {
   const section = document.getElementById('faq');
   if (!section) return;
   const faqList = section.querySelector('.faq-list');
+  // Older rendered pages may contain the expanded records only on a navigation link.
+  const faqRow = faqList.querySelector('.faq-item');
+  if (faqRow?.querySelector('.faq-question span')?.textContent.trim() === '{{faqquestion}}') {
+    const records = document.querySelector('a[data-profile-faqs]:not([data-profile-faqs=""])')?.dataset.profileFaqs || '';
+    faqList.replaceChildren();
+    for (const line of records.split('\n')) {
+      const separator = line.indexOf('|');
+      if (separator < 0) continue;
+      const question = line.slice(0, separator).trim();
+      const answer = line.slice(separator + 1).trim();
+      if (!hasFaqText(question) || !hasFaqText(answer)) continue;
+      const item = faqRow.cloneNode(true);
+      item.querySelector('.faq-question span').textContent = question;
+      item.querySelector('.faq-answer p').textContent = answer;
+      faqList.append(item);
+    }
+  }
   for (const item of faqList.querySelectorAll('.faq-item')) {
     const question = item.querySelector('.faq-question span');
     const answer = item.querySelector('.faq-answer p');
@@ -129,13 +146,29 @@ function showProfileModes(online, offline) {
   const faq = document.getElementById('faq');
   const gallery = document.getElementById('gallery');
   if (gallery) {
+    const grid = gallery.querySelector('.gallery-grid');
+    const row = grid?.querySelector('.gallery-item');
+    if (row?.querySelector('img')?.dataset.gallerySrc?.trim() === '{{image}}') {
+      const sources = document.querySelector('a[data-profile-images]:not([data-profile-images=""])')?.dataset.profileImages || '';
+      grid.replaceChildren();
+      for (const value of sources.split('\n')) {
+        const src = profileValue(value);
+        if (!src) continue;
+        const item = row.cloneNode(true);
+        item.querySelector('img').dataset.gallerySrc = src;
+        grid.append(item);
+      }
+    }
     for (const item of gallery.querySelectorAll('.gallery-item')) {
       const img = item.querySelector('img');
       const src = profileValue(img?.getAttribute('data-gallery-src') || img?.getAttribute('src'));
       if (!src) item.remove();
-      else if (img.hasAttribute('data-gallery-src')) img.src = src;
+      else if (img.hasAttribute('data-gallery-src')) {
+        img.src = src;
+        img.removeAttribute('data-gallery-src');
+      }
     }
-    if (!gallery.querySelector('.gallery-item img')) {
+    if (!gallery.querySelector('.gallery-item img[src]')) {
       gallery.remove();
       document.getElementById('galleryLightbox')?.remove();
       document.querySelectorAll('a[href$="#gallery"]').forEach(link => link.remove());
@@ -144,7 +177,7 @@ function showProfileModes(online, offline) {
   for (const link of document.querySelectorAll('[data-profile-faqs], [data-profile-images]')) {
     const selector = link.hasAttribute('data-profile-faqs') ? 'faq' : 'gallery';
     const available = document.getElementById('contact-us')
-      ? (selector === 'faq' ? !!faq?.querySelector('.faq-item') : !!gallery?.querySelector('.gallery-item img'))
+      ? (selector === 'faq' ? !!faq?.querySelector('.faq-item') : !!gallery?.querySelector('.gallery-item img[src]'))
       : (selector === 'faq' ? link.dataset.profileFaqs.split('\n').some(line => {
           const parts = line.split('|'); return parts.length >= 2 && hasFaqText(parts.shift()) && hasFaqText(parts.join('|'));
         }) : link.dataset.profileImages.split('\n').some(profileValue));
