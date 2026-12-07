@@ -70,6 +70,7 @@
       --static-image-alternate-hero-bg-png: url("https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/alternate-hero-bg.png");
     }
   </style>
+  <link rel="stylesheet" href="{{path}}/styles/practice.css?v=7ff578e531">
 </head>
 <body data-micrositeid="{{micrositeId}}" data-slug="{{slug}}">
   <main class="legal-page">
@@ -217,7 +218,7 @@
             <a data-ga-event="footer_nav_link_click" data-ga-label="About" href="/{{slug}}/#about">About</a>
             <a data-ga-event="footer_nav_link_click" data-ga-label="Services" href="/{{slug}}/#services">Services</a>
             <a data-ga-event="footer_nav_link_click" data-ga-label="Contact" href="/{{slug}}/#contact-us">Contact</a>
-            <a data-ga-event="footer_nav_link_click" data-ga-label="Gallery" href="/{{slug}}/#gallery">Gallery</a>
+            <a data-ga-event="footer_nav_link_click" data-ga-label="Gallery" href="/{{slug}}/#gallery" data-profile-images="{{#images}}{{image}}&#10;{{/images}}">Gallery</a>
           </nav>
         </div>
 

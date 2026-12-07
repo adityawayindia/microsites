@@ -65,7 +65,7 @@
   />
   <link rel="stylesheet" href="{{path}}/styles/banner-module.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/css/intlTelInput.css" />
-  <link rel="stylesheet" href="{{path}}/styles/style.css" />
+  <link rel="stylesheet" href="{{path}}/styles/style.css?v=7ef4274618" />
   <link rel="stylesheet" href="{{path}}/styles/chatbot.css" id="chatbot-css" />
 
   <script type="application/ld+json">
@@ -94,6 +94,8 @@
       --static-image-alternate-hero-bg-png: url("https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/alternate-hero-bg.png");
     }
   </style>
+<link rel="stylesheet" href="{{path}}/styles/profile-myths.css">
+  <link rel="stylesheet" href="{{path}}/styles/practice.css?v=7ff578e531">
 </head>
 <body data-micrositeid="{{micrositeId}}" data-slug="{{slug}}">
 
@@ -114,25 +116,44 @@
         <a data-ga-event="nav_link_click" data-ga-label="About" href="#about">About</a>
         <a data-ga-event="nav_link_click" data-ga-label="Services" href="#services">Services</a>
         <a data-ga-event="nav_link_click" data-ga-label="Contact" href="#contact-us">Contact</a>
-        <a data-ga-event="nav_link_click" data-ga-label="Gallery" href="#gallery">Gallery</a>
-        <a data-ga-event="nav_link_click" data-ga-label="FAQ" href="#faq">FAQ</a>
-      </nav>
+        <a data-ga-event="nav_link_click" data-ga-label="Gallery" href="#gallery" data-profile-images="{{#images}}{{image}}&#10;{{/images}}">Gallery</a>
+        <a data-ga-event="nav_link_click" data-ga-label="FAQ" href="#faq" data-profile-faqs="{{#hasdoctorfaq}}{{#doctorfaq}}{{faqquestion}}|{{faqanswer}}&#10;{{/doctorfaq}}{{/hasdoctorfaq}}">FAQ</a>
+      <a href="/{{slug}}/myth-busters" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a>
+      <a class="doc-login" href="https://web.digidr.app/" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
+</nav>
 
       <div class="alt-nav-actions">
-        <button class="alt-menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mainNav">
-          <span></span><span></span><span></span>
-        </button>
-
         <a data-ga-event="book_appointment_click" data-ga-label="Navbar" href="#" class="alt-cta-btn cta-btn" id="openBookingBtn">
           <span class="cta-text-desktop">Book Appointment</span>
           <span class="cta-text-mobile">Appointment</span>
         </a>
+
+        <button class="alt-menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mainNav">
+          <span></span><span></span><span></span>
+        </button>
       </div>
     </div>
-  </header>
+<div class="profile-side-rail" data-side-rail data-with-whatsapp data-share-scope role="group" aria-label="Profile quick actions">
+ <button type="button" class="share-action" data-profile-share data-profile-url="https://digidr.app/{{slug}}" aria-label="Share profile" data-ga-event="profile_share_click">
+   <i class="fa-solid fa-share-nodes" aria-hidden="true">
+     <svg class="share-copy-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+       <path d="M6 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2"/>
+       <rect x="7" y="7" width="15" height="15" rx="3"/>
+       <path d="m10.5 14.5 2.5 2.5 5-5.5"/>
+     </svg>
+   </i>
+   <span class="share-label"><span class="share-default">Share Profile</span><span class="share-default compact-label">Share</span></span>
+ </button>
+ <a class="share-action call-action" data-profile-call data-call-code="{{code}}" data-call-phone="{{phone}}" aria-label="Call practice" data-ga-event="phone_number_click" data-ga-label="Call practice"><i class="fa-solid fa-phone" aria-hidden="true"></i><span class="share-label"><span data-disabled-label="Not Enabled">Call Doctor</span><span class="compact-label">Call</span></span></a>
+ {{#hasWhatsapp}}<a class="share-action whatsapp-share" data-profile-whatsapp href="https://wa.me/91{{whatsapp}}" target="_blank" rel="noopener noreferrer" aria-label="Message the practice on WhatsApp" data-ga-event="whatsapp_contact_click"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span class="share-label"><span data-disabled-label="Not Enabled">WhatsApp</span><span class="compact-label">WhatsApp</span></span></a>{{/hasWhatsapp}}
+ {{#noWhatsapp}}<span class="share-action whatsapp-share is-disabled" role="link" aria-disabled="true" aria-label="WhatsApp not linked" tabindex="0"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span class="share-label"><span>Not Enabled</span><span class="compact-label">WhatsApp</span></span></span>{{/noWhatsapp}}
+ <label data-profile-copy hidden>Copy profile link<input type="text" readonly aria-label="Profile link" spellcheck="false"></label><span data-profile-share-status role="status" aria-live="polite"></span>
+</div>
+</header>
 
   <!-- ====== HERO ====== -->
   <section class="alt-hero" id="home">
+    
 {{#has_banner}}
     <!-- ==========================================================================
          DIGIDR MODULAR BANNER MODULE (Hero Banner)
@@ -177,6 +198,8 @@
     </div>
     <!-- END OF MODULAR BANNER MODULE -->
 {{/has_banner}}
+    <div class="practice-hero-body">
+    <div class="practice-scene" aria-hidden="true"><img src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/practice-scene.webp" alt="" fetchpriority="high"></div>
     <div class="alt-hero-bg-pattern" aria-hidden="true"></div>
 
     <div class="container alt-hero-inner">
@@ -236,6 +259,7 @@
         {{#noWhatsapp}}<span class="alt-social-pill sp-wa is-disabled" aria-label="WhatsApp not linked" aria-disabled="true" tabindex="-1"><i class="fa-brands fa-whatsapp"></i></span>{{/noWhatsapp}}
       </div>
     </div>
+    </div>
   </section>
 
   <!-- ====== ABOUT ====== -->
@@ -255,11 +279,11 @@
           {{#has_about_section_title}}{{about_section_title}}{{/has_about_section_title}}
         {{#no_about_section_title}}Dedicated to Your Child's Health &amp; Well-Being{{/no_about_section_title}}
         </h2>
-        <p class="alt-about-qualification"><i class="fa-solid fa-graduation-cap"></i> {{awards}} &middot; {{education}}</p>
+        <p class="alt-about-qualification"><i class="fa-solid fa-graduation-cap"></i> <span data-profile-awards="{{awards}}" data-profile-education="{{education}}">{{awards}}, {{education}}</span></p>
         <!-- {{#hasFellowship}} -->
         <p class="alt-about-qualification" data-hero-fellowship><i class="fa-solid fa-award" aria-hidden="true"></i> Fellowship: {{fellowship}}</p>
         <!-- {{/hasFellowship}} -->
-        {{#hasmic}}<p class="alt-about-reg"><i class="fa-solid fa-id-card"></i> Medical Regd. No. {{mci}}</p>{{/hasmic}}
+        <p class="alt-about-reg"><i class="fa-solid fa-id-card"></i> Medical Regd. No. <span data-profile-mci>{{#hasmic}}{{mci}}{{/hasmic}}</span></p>
         <br>
         <!-- <p class="alt-about-lead">
           Providing thoughtful, evidence-based pediatric care with a child-friendly and family-first approach.
@@ -286,7 +310,7 @@
             <span class="alt-stat-lbl">Languages</span>
           </div>
           <div class="alt-stat-orb alt-stat-orb--coral">
-            <span class="alt-stat-num" data-counter>{{consultation_modes_count}}</span>
+            <span class="alt-stat-num" data-profile-mode-count>{{consultation_modes_count}}</span>
             <span class="alt-stat-lbl">Consultation modes</span>
           </div>
         </div>
@@ -531,11 +555,7 @@
         <div class="alt-contact-item acc-yellow">
           <div class="acc-icon"><i class="fa-solid fa-location-dot"></i></div>
           <h3>Clinic Address</h3>
-          <p>
-            <strong>{{clinicname}}</strong><br />
-            {{address}}<br />
-            {{district}}, {{state}} - {{pincode}}
-          </p>
+          <p data-profile-clinic="{{clinicname}}" data-street="{{address}}" data-district="{{district}}" data-city="{{city}}" data-state="{{state}}" data-pincode="{{pincode}}"><strong>{{clinicname}}</strong><br><span data-address-street>{{address}}</span><br><span data-address-locality>{{district}}, {{state}} – {{pincode}}</span></p>
         </div>
 
         <div class="alt-contact-divider"></div>
@@ -544,7 +564,7 @@
           <div class="acc-icon"><i class="fa-solid fa-phone"></i></div>
           <h3>Contact Information</h3>
           <p>
-            <a data-contact-phone data-ga-event="phone_number_click" href="tel:+{{code}}{{phone}}">+{{code}}-{{phone}}</a><br />
+            <a data-contact-phone data-ga-event="phone_number_click" href="tel:+{{code}}{{phone}}" data-local-phone="{{phone}}">+{{code}}-{{phone}}</a><br />
             <a data-contact-email data-ga-event="email_click" href="mailto:{{email}}">{{email}}</a>
           </p>
         </div>
@@ -570,7 +590,7 @@
       <div class="alt-gallery-grid">
           {{#images}}
           <figure class="alt-gallery-item gallery-item">
-              <img src="{{image}}" alt="Inside the clinic" loading="lazy" />
+              <img data-gallery-src="{{image}}" alt="Inside the clinic" loading="lazy" />
           </figure>
           {{/images}}
       </div>
@@ -587,7 +607,9 @@
   </div>
 
   <!-- ====== FAQ SECTION ====== -->
-  <section class="faq-section" id="faq">
+  {{#hasdoctorfaq}}
+<template id="doctor-faq-section">
+<section class="faq-section" id="faq">
     <div class="container">
       <div class="faq-header">
         <h2 class="faq-title">Frequently Asked Questions</h2>
@@ -597,80 +619,19 @@
       </div>
 
       <div class="faq-list">
-        <div class="faq-item is-active">
-          <button type="button" class="faq-question" aria-expanded="true">
-            <span>Which vaccines does my child need and when?</span>
-            <i class="fa-solid fa-chevron-down faq-icon" aria-hidden="true"></i>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">
-              <p>Children follow a national immunisation schedule from birth, covering diseases like polio, measles, hepatitis B and tetanus. Keep the vaccination card updated at every visit.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button type="button" class="faq-question" aria-expanded="false">
-            <span>How do I manage fever in a child?</span>
-            <i class="fa-solid fa-chevron-down faq-icon" aria-hidden="true"></i>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">
-              <p>Keep the child hydrated, dress lightly and give age appropriate fever medicine. Seek care for fever in babies under 3 months, fits, rash, or if the child is unusually drowsy.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button type="button" class="faq-question" aria-expanded="false">
-            <span>What should I feed my child for healthy growth?</span>
-            <i class="fa-solid fa-chevron-down faq-icon" aria-hidden="true"></i>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">
-              <p>Exclusive breastfeeding for the first 6 months, then iron rich and varied complementary foods. Limit sugary drinks and packaged snacks.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button type="button" class="faq-question" aria-expanded="false">
-            <span>What are the signs of dehydration in children?</span>
-            <i class="fa-solid fa-chevron-down faq-icon" aria-hidden="true"></i>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">
-              <p>Dry mouth, no tears when crying, sunken eyes and fewer wet diapers are signs. Give ORS often and seek care if the child cannot keep fluids down.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button type="button" class="faq-question" aria-expanded="false">
-            <span>How can I tell if my child is growing normally?</span>
-            <i class="fa-solid fa-chevron-down faq-icon" aria-hidden="true"></i>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">
-              <p>Weight, height and milestone tracking against growth charts shows progress. Delays in speech, walking or social response should be discussed early.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button type="button" class="faq-question" aria-expanded="false">
-            <span>How do I handle frequent colds and coughs in children?</span>
-            <i class="fa-solid fa-chevron-down faq-icon" aria-hidden="true"></i>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">
-              <p>Young children can get 6 to 8 colds a year, which is normal. Rest, fluids and saline drops help, and breathing difficulty needs prompt attention.</p>
-            </div>
-          </div>
-        </div>
-      </div>
+{{#doctorfaq}}
+        <article class="faq-item">
+          <h3><button type="button" class="faq-question">
+            <span>{{faqquestion}}</span><i class="fa-solid fa-chevron-down faq-icon" aria-hidden="true"></i>
+          </button></h3>
+          <div class="faq-answer" role="region"><div class="faq-answer-inner"><p>{{faqanswer}}</p></div></div>
+        </article>
+        {{/doctorfaq}}
+</div>
     </div>
   </section>
+</template>
+{{/hasdoctorfaq}}
 
   <!-- ====== BOOKING MODAL ====== -->
   <div class="booking-modal" id="bookingModal" aria-hidden="true" role="dialog" aria-modal="true">
@@ -867,7 +828,8 @@
             <a data-ga-event="footer_nav_link_click" data-ga-label="About" href="#about">About</a>
             <a data-ga-event="footer_nav_link_click" data-ga-label="Services" href="#services">Services</a>
             <a data-ga-event="footer_nav_link_click" data-ga-label="Contact" href="#contact-us">Contact</a>
-            <a data-ga-event="footer_nav_link_click" data-ga-label="Gallery" href="#gallery">Gallery</a>
+            <a data-ga-event="footer_nav_link_click" data-ga-label="Gallery" href="#gallery" data-profile-images="{{#images}}{{image}}&#10;{{/images}}">Gallery</a>
+<a href="/{{slug}}/myth-busters" data-ga-event="footer_nav_link_click" data-ga-label="Myth Busters">Myth Busters</a>
           </nav>
         </div>
 
@@ -897,6 +859,7 @@
   <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/js/intlTelInput.min.js"></script>
   <script src="{{path}}/script/analytics.js"></script>
   <script src="{{path}}/script/index.js"></script>
+  <script defer src="{{path}}/script/practice-motion.js?v=ec253b4780"></script>
   <script src="{{path}}/script/chatbot.js" defer></script>
 
   <!-- Same as the live sites: record this visit and show the real visitor count. -->
@@ -916,5 +879,30 @@
         .catch(err => console.error("Visitor count error:", err));
     })();
   </script>
+<script src="{{path}}/script/profile-share.js?v=dd3fe5d17b"></script>
+<aside class="myths-peek" aria-label="Pediatric Myth Busters" hidden>
+  <div class="myths-peek-head">
+    <svg class="myths-peek-art" viewBox="0 0 52 46" aria-hidden="true" focusable="false">
+      <rect x="6" y="7" width="27" height="34" rx="5" transform="rotate(-14 20 24)" fill="var(--brand-light)" stroke="currentColor"/>
+      <g transform="rotate(7 29 23)">
+        <rect x="14" y="4" width="29" height="36" rx="5" fill="currentColor"/>
+        <path class="myths-peek-mark" d="M24.5 15c.7-4.8 10-5.2 10 .8 0 3-4.8 3.3-4.8 7m0 4.5v.5" fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M18 9h3m15 26h3" stroke="white" stroke-linecap="round"/>
+      </g>
+      <path d="m45 2 .9 2.8L49 6l-3.1 1.1L45 10l-1-2.9L41 6l3-1.2Z" fill="var(--accent)"/>
+    </svg>
+    <strong>Myth or fact?</strong>
+    <button class="myths-peek-close" type="button" aria-label="Dismiss Myth Busters invitation">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8"/></svg>
+    </button>
+  </div>
+  <p class="myths-peek-question">If my child&#x27;s fever gets high, can it damage their brain?</p>
+  <a class="myths-peek-link" href="/{{slug}}/myth-busters" data-ga-event="myth_busters_card_click" data-ga-label="Floating invitation">
+    <span class="myths-peek-title"><span class="myths-peek-verb">Explore </span>Myth Busters</span>
+    <span class="myths-peek-action">See the facts</span>
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="var(--brand-light)"/><path d="M7.5 12h9m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+</aside>
+<script defer src="{{path}}/script/myths-invitation.js"></script>
 </body>
 </html>

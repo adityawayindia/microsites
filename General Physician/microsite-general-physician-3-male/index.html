@@ -56,7 +56,7 @@
     crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="stylesheet" href="./styles/banner-module.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/css/intlTelInput.css" />
-  <link rel="stylesheet" href="./styles/style.css" />
+  <link rel="stylesheet" href="./styles/style.css?v=f65308d2b4" />
   <link rel="stylesheet" href="./styles/chatbot.css" id="chatbot-css" />
 
   <script type="application/ld+json">
@@ -79,6 +79,7 @@
     }
   }
   </script>
+<link rel="stylesheet" href="./styles/profile-myths.css">
 </head>
 <body data-micrositeid="microsite-general-physician-3" data-slug="dr-rohan-verma">
 
@@ -101,6 +102,8 @@
         <a href="#contact-us" data-ga-event="nav_link_click" data-ga-label="Contact">Contact</a>
         <a href="#gallery" data-ga-event="nav_link_click" data-ga-label="Gallery">Gallery</a>
         <a href="#faq" data-ga-event="nav_link_click" data-ga-label="FAQ">FAQ</a>
+        <a href="myth-busters.html" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a>
+<a class="doc-login" href="https://web.digidr.app/" target="_blank" rel="noopener noreferrer" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
       </nav>
 
       <div class="nav-actions">
@@ -114,7 +117,22 @@
         </button>
       </div>
     </div>
-  </header>
+<div class="profile-side-rail" data-side-rail data-with-whatsapp data-share-scope role="group" aria-label="Profile quick actions">
+ <button type="button" class="share-action" data-profile-share data-profile-url="https://digidr.app/dr-rohan-verma/" aria-label="Share profile" data-ga-event="profile_share_click">
+   <i class="fa-solid fa-share-nodes" aria-hidden="true">
+     <svg class="share-copy-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+       <path d="M6 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2"/>
+       <rect x="7" y="7" width="15" height="15" rx="3"/>
+       <path d="m10.5 14.5 2.5 2.5 5-5.5"/>
+     </svg>
+   </i>
+   <span class="share-label"><span class="share-default">Share Profile</span><span class="share-default compact-label">Share</span></span>
+ </button>
+ <a class="share-action call-action" data-profile-call aria-label="Call practice" data-ga-event="phone_number_click"><i class="fa-solid fa-phone" aria-hidden="true"></i><span class="share-label"><span data-disabled-label="Not Enabled">Call Doctor</span><span class="compact-label">Call</span></span></a>
+ <a class="share-action whatsapp-share" data-profile-whatsapp href="https://wa.me/918045678901" target="_blank" rel="noopener noreferrer" aria-label="Message the practice on WhatsApp" data-ga-event="whatsapp_contact_click"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span class="share-label"><span data-disabled-label="Not Enabled">WhatsApp</span><span class="compact-label">WhatsApp</span></span></a>
+ <label data-profile-copy hidden>Copy profile link<input type="text" readonly aria-label="Profile link" spellcheck="false"></label><span data-profile-share-status role="status" aria-live="polite"></span>
+</div>
+</header>
 
   <!-- ====== HERO — warm primary-care scene (stethoscope, pills, thermometer, clipboard) with a live ECG line ====== -->
   <section class="hero-section" id="home">
@@ -165,7 +183,7 @@
           </article>
           <article class="hero-stat-box">
             <i class="fa-solid fa-stethoscope" aria-hidden="true"></i>
-            <strong class="stat-card-num">2</strong>
+            <strong class="stat-card-num" data-profile-mode-count>2</strong>
             <span>Consultation modes</span>
           </article>
         </div>
@@ -867,6 +885,7 @@ Known for a thorough diagnostic approach and empathetic consultations, Dr. Rohan
             <a href="#services" data-ga-event="footer_nav_link_click" data-ga-label="Services">Services</a>
             <a href="#contact-us" data-ga-event="footer_nav_link_click" data-ga-label="Contact">Contact</a>
             <a href="#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery">Gallery</a>
+<a href="myth-busters.html" data-ga-event="footer_nav_link_click" data-ga-label="Myth Busters">Myth Busters</a>
           </nav>
         </div>
 
@@ -915,5 +934,30 @@ Known for a thorough diagnostic approach and empathetic consultations, Dr. Rohan
         .catch(err => console.error("Visitor count error:", err));
     })();
   </script>
+<script src="./script/profile-share.js?v=dd3fe5d17b"></script>
+<aside class="myths-peek" aria-label="General Medicine Myth Busters" hidden>
+  <div class="myths-peek-head">
+    <svg class="myths-peek-art" viewBox="0 0 52 46" aria-hidden="true" focusable="false">
+      <rect x="6" y="7" width="27" height="34" rx="5" transform="rotate(-14 20 24)" fill="var(--brand-light)" stroke="currentColor"/>
+      <g transform="rotate(7 29 23)">
+        <rect x="14" y="4" width="29" height="36" rx="5" fill="currentColor"/>
+        <path class="myths-peek-mark" d="M24.5 15c.7-4.8 10-5.2 10 .8 0 3-4.8 3.3-4.8 7m0 4.5v.5" fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M18 9h3m15 26h3" stroke="white" stroke-linecap="round"/>
+      </g>
+      <path d="m45 2 .9 2.8L49 6l-3.1 1.1L45 10l-1-2.9L41 6l3-1.2Z" fill="var(--accent)"/>
+    </svg>
+    <strong>Myth or fact?</strong>
+    <button class="myths-peek-close" type="button" aria-label="Dismiss Myth Busters invitation">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8"/></svg>
+    </button>
+  </div>
+  <p class="myths-peek-question">Antibiotics make colds and flu go away faster.</p>
+  <a class="myths-peek-link" href="myth-busters.html" data-ga-event="myth_busters_card_click" data-ga-label="Floating invitation">
+    <span class="myths-peek-title"><span class="myths-peek-verb">Explore </span>Myth Busters</span>
+    <span class="myths-peek-action">See the facts</span>
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="var(--brand-light)"/><path d="M7.5 12h9m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+</aside>
+<script defer src="./script/myths-invitation.js"></script>
 </body>
 </html>

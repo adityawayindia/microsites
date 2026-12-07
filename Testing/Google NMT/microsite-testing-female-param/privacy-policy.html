@@ -212,8 +212,8 @@
           <a data-l10n-source href="/{{slug}}/#services" data-ga-event="footer_nav_link_click" data-ga-label="Services">Services</a>
           <a data-l10n-source href="/{{slug}}/#contact-us" data-ga-event="footer_nav_link_click" data-ga-label="Contact">Contact</a>
           {{#hasresearchpaper}}<a data-l10n-source href="/{{slug}}/#research-papers" data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}
-          <a data-l10n-source href="/{{slug}}/#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery" hidden data-gallery-images="{{#images}}{{image}}&#10;{{/images}}">Gallery</a>
-        {{#hasdoctorfaq}}<a data-l10n-source data-doctor-faq-link data-faq-pairs="{{#doctorfaq}}{{faqquestion}}|{{faqanswer}}&#10;{{/doctorfaq}}" href="/{{slug}}/#faq" data-ga-event="footer_nav_link_click" data-ga-label="FAQ">FAQ</a>{{/hasdoctorfaq}}
+          <a data-l10n-source href="/{{slug}}/#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery" hidden data-gallery-images="{{#images}}{{image}}&#10;{{/images}}" data-profile-images="{{#images}}{{image}}&#10;{{/images}}">Gallery</a>
+        {{#hasdoctorfaq}}<a data-l10n-source data-doctor-faq-link data-faq-pairs="{{#doctorfaq}}{{faqquestion}}|{{faqanswer}}&#10;{{/doctorfaq}}" href="/{{slug}}/#faq" data-ga-event="footer_nav_link_click" data-ga-label="FAQ" data-profile-faqs="{{#hasdoctorfaq}}{{#doctorfaq}}{{faqquestion}}|{{faqanswer}}&#10;{{/doctorfaq}}{{/hasdoctorfaq}}">FAQ</a>{{/hasdoctorfaq}}
           <a data-l10n-source href="/{{slug}}/myth-busters" data-ga-event="footer_nav_link_click" data-ga-label="Myth Busters">Myth Busters</a>
         </nav>
       </div>

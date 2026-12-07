@@ -1,16 +1,25 @@
+const parameterizedFolder = require('./parameterized-folder.cjs');
 const fs=require('fs'),path=require('path'),assert=require('assert/strict'),{execFileSync}=require('child_process');
 const results=[];
 function check(label,fn){try{results.push({label,status:'PASS',evidence:fn()});}catch(e){results.push({label,status:'FAIL',detail:e.message.slice(0,500)});}}
 function read(file){return fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n');}
-function old(file){return execFileSync('git',['show','HEAD:'+file.replaceAll('\\','/')],{encoding:'utf8',maxBuffer:8e6}).replace(/\r\n/g,'\n');}
+function old(file) {
+  const current = file.replaceAll('\\', '/');
+  let baseline = current;
+  if (current.includes('-param-assigned/') &&
+      !execFileSync('git', ['ls-tree', '--name-only', 'HEAD', '--', current], {encoding:'utf8'}).trim()) {
+    baseline = current.replace('-param-assigned/', '-param/');
+  }
+  return execFileSync('git', ['show', 'HEAD:' + baseline], {encoding:'utf8', maxBuffer:8e6}).replace(/\r\n/g, '\n');
+}
 function contrast(a,b){function lum(h){return h.slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4).reduce((s,c,i)=>s+c*[.2126,.7152,.0722][i],0);}const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);}
 for(const n of [35,36,37,38]){
  const folder=`Dentist/microsite-dentist-${n}-${n<37?'male':'female'}`;
- check(n+' source/template stylesheet parity',()=>{assert.equal(fs.readFileSync(folder+'/styles/style.css','utf8'),fs.readFileSync(folder+'-param/styles/style.css','utf8'));return folder+'/styles/style.css';});
+ check(n+' source/template stylesheet parity',()=>{assert.equal(fs.readFileSync(folder+'/styles/style.css','utf8'),fs.readFileSync(path.join(parameterizedFolder(folder),'styles/style.css'),'utf8'));return folder+'/styles/style.css';});
  const css=fs.readFileSync(folder+'/styles/style.css','utf8'),token=k=>css.match(new RegExp('--'+k+':(#[0-9a-f]{6})'))[1];
  check(n+' normal-text contrast, including worst glass base',()=>{const pairs=[['text','bg'],['muted','bg'],['muted','bg-2'],['brand','bg'],['brand','brand-light'],['#ffffff','brand'],['#ffffff','brand-dark'],['#ffffff','accent'],['#ffffff','accent-dark'],['#175b9c','bg'],['#d3eaff','brand-dark']].map(([a,b])=>({foreground:a[0]==='#'?a:token(a),background:b[0]==='#'?b:token(b)}));for(const p of pairs){p.ratio=contrast(p.foreground,p.background);assert(p.ratio>=4.5,JSON.stringify(p));}return pairs.sort((a,b)=>a.ratio-b.ratio);});
  for(const param of [false,true]){
-  const d=folder+(param?'-param':'');
+  const d=param ? parameterizedFolder(folder) : folder;
   for(const page of ['index.html','myth-busters.html','privacy-policy.html','terms-of-service.html']){
    const f=d+'/'+page,s=read(f),before=old(f);
    check(f+' CDN fonts, analytics and routes',()=>{assert(s.includes('https://fonts.googleapis.com/css2?'));assert(s.includes('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css'));assert.equal((s.match(/googletagmanager.com\/gtag\/js/g)||[]).length,1);assert(s.includes('ymqvcvdc4v'));assert(!/href="[^"\n]*(?:fonts\.css|fontawesome\.css)/.test(s));if(param)assert(!/href="(?:index|privacy-policy|terms-of-service|myth-busters)\.html/.test(s));return 'Google Fonts; pinned FA 6.7.2; single GA loader; shared Clarity project; same-doctor routes';});

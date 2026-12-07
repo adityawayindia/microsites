@@ -45,7 +45,7 @@
 <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" referrerpolicy="no-referrer" rel="stylesheet"/>
 <link href="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/css/intlTelInput.css" rel="stylesheet"/>
 <link href="{{path}}/styles/banner-module.css" rel="stylesheet"/>
-<link href="{{path}}/styles/style.css" rel="stylesheet"/>
+<link href="{{path}}/styles/style.css?v=9f48253287" rel="stylesheet"/>
 <link href="{{path}}/styles/chatbot.css" id="chatbot-css" rel="stylesheet"/>
 <link href="https://digidr.app/{{slug}}" rel="canonical"/><meta content="https://digidr.app/{{slug}}" property="og:url"/><meta content="Portrait supplied for Dr. {{full_name}}" name="twitter:image:alt"/>  <!-- Static image URLs are rendered here; external stylesheets only consume these values. -->
   <style id="static-image-urls">
@@ -53,6 +53,7 @@
       --static-image-ayurveda-hero-bg-webp: url("https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/ayurveda-hero-bg.webp");
     }
   </style>
+<link rel="stylesheet" href="{{path}}/styles/profile-myths.css">
 </head>
 <body data-clarity-mask="true" data-micrositeid="{{micrositeId}}" data-slug="{{slug}}"><a class="skip-link" href="#main-content">Skip to main content</a>
 <header class="site-header">
@@ -66,10 +67,29 @@
 <a data-ga-event="nav_link_click" data-ga-label="About" href="#about">About</a>
 <a data-ga-event="nav_link_click" data-ga-label="Services" href="#services">Services</a>
 <a data-ga-event="nav_link_click" data-ga-label="Contact" href="#contact-us">Contact</a>
-<a data-ga-event="nav_link_click" data-ga-label="Gallery" href="#gallery">Gallery</a>
-<a data-ga-event="nav_link_click" data-ga-label="FAQ" href="#faq">FAQ</a>
+<a data-ga-event="nav_link_click" data-ga-label="Gallery" href="#gallery" data-profile-images="{{#images}}{{image}}&#10;{{/images}}">Gallery</a>
+<a data-ga-event="nav_link_click" data-ga-label="FAQ" href="#faq" data-profile-faqs="{{#hasdoctorfaq}}{{#doctorfaq}}{{faqquestion}}|{{faqanswer}}&#10;{{/doctorfaq}}{{/hasdoctorfaq}}">FAQ</a>
+<a href="/{{slug}}/myth-busters" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a>
+<a class="doc-login" href="https://web.digidr.app/" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
 </nav>
 <div class="nav-actions"><a class="cta-btn" data-ga-event="book_appointment_click" data-ga-label="Navbar" href="#" id="openBookingBtn"><span class="cta-text-desktop">Book Appointment</span><span class="cta-text-mobile">Appointment</span></a></div>
+</div>
+
+<div class="profile-side-rail" data-side-rail data-with-whatsapp data-share-scope role="group" aria-label="Profile quick actions">
+ <button type="button" class="share-action" data-profile-share data-profile-url="https://digidr.app/{{slug}}" aria-label="Share profile" data-ga-event="profile_share_click">
+   <i class="fa-solid fa-share-nodes" aria-hidden="true">
+     <svg class="share-copy-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+       <path d="M6 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2"/>
+       <rect x="7" y="7" width="15" height="15" rx="3"/>
+       <path d="m10.5 14.5 2.5 2.5 5-5.5"/>
+     </svg>
+   </i>
+   <span class="share-label"><span class="share-default">Share Profile</span><span class="share-default compact-label">Share</span></span>
+ </button>
+ <a class="share-action call-action" data-profile-call data-call-code="{{code}}" data-call-phone="{{phone}}" aria-label="Call practice" data-ga-event="phone_number_click" data-ga-label="Call practice"><i class="fa-solid fa-phone" aria-hidden="true"></i><span class="share-label"><span data-disabled-label="Not Enabled">Call Doctor</span><span class="compact-label">Call</span></span></a>
+ {{#hasWhatsapp}}<a class="share-action whatsapp-share" data-profile-whatsapp href="https://wa.me/91{{whatsapp}}" target="_blank" rel="noopener noreferrer" aria-label="Message the practice on WhatsApp" data-ga-event="whatsapp_contact_click"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span class="share-label"><span data-disabled-label="Not Enabled">WhatsApp</span><span class="compact-label">WhatsApp</span></span></a>{{/hasWhatsapp}}
+ {{#noWhatsapp}}<span class="share-action whatsapp-share is-disabled" role="link" aria-disabled="true" aria-label="WhatsApp not linked" tabindex="0"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span class="share-label"><span>Not Enabled</span><span class="compact-label">WhatsApp</span></span></span>{{/noWhatsapp}}
+ <label data-profile-copy hidden>Copy profile link<input type="text" readonly aria-label="Profile link" spellcheck="false"></label><span data-profile-share-status role="status" aria-live="polite"></span>
 </div>
 </header>
 
@@ -91,11 +111,9 @@
 <p class="expert-badge"><i aria-hidden="true" class="fa-solid fa-leaf"></i> {{speciality}}</p>
 <h1 class="hero-title">Dr. {{full_name}}</h1>
 <div class="hero-profile-lines">
-<p class="hero-profile-line"><i aria-hidden="true" class="fa-solid fa-graduation-cap"></i><span>{{awards}},{{education}}</span></p>
+<p class="hero-profile-line"><i aria-hidden="true" class="fa-solid fa-graduation-cap"></i> <span data-profile-awards="{{awards}}" data-profile-education="{{education}}">{{awards}}, {{education}}</span></p>
 
-{{#hasmic}}
-<p class="hero-profile-line"><i aria-hidden="true" class="fa-solid fa-id-card"></i><span>Medical Regd. No.: {{mci}}</span></p>
-{{/hasmic}}
+<p class="hero-profile-line"><i aria-hidden="true" class="fa-solid fa-id-card"></i><span>Medical Regd. No.: <span data-profile-mci>{{#hasmic}}{{mci}}{{/hasmic}}</span></span></p>
 
 <!-- {{#hasFellowship}} --><p class="hero-profile-line hero-credentials" data-hero-fellowship=""><i aria-hidden="true" class="fa-solid fa-award"></i> Fellowship: {{fellowship}}</p><!-- {{/hasFellowship}} -->
 <p class="hero-profile-line"><i aria-hidden="true" class="fa-solid fa-language"></i><span><strong>Languages:</strong> {{languages}}</span></p>
@@ -103,7 +121,7 @@
 <div aria-label="Practice statistics" class="hero-stats-grid">
 <article class="hero-stat-box"><i aria-hidden="true" class="fa-regular fa-calendar-check"></i><strong data-counter="" data-practising-since="">{{practising_since}}</strong><span>Practising Since</span></article>
 <article class="hero-stat-box"><i aria-hidden="true" class="fa-solid fa-language"></i><strong data-counter="">{{languages_count}}</strong><span>Languages</span></article>
-<article class="hero-stat-box"><i aria-hidden="true" class="fa-solid fa-user-doctor"></i><strong data-counter="">{{consultation_modes_count}}</strong><span>Consultation Modes</span></article>
+<article class="hero-stat-box"><i aria-hidden="true" class="fa-solid fa-user-doctor"></i><strong data-profile-mode-count>{{consultation_modes_count}}</strong><span>Consultation Modes</span></article>
 </div>
 <div class="hero-actions">
 <a class="cta-btn hero-primary-btn" data-ga-event="book_appointment_click" data-ga-label="Hero" href="#">Book Appointment</a>
@@ -186,23 +204,32 @@
 <div class="contact-card">
 <div class="section-header contact-header"><p class="section-kicker"><i aria-hidden="true" class="fa-solid fa-location-dot"></i> Contact</p><h2>Plan your consultation</h2><p>{{#has_contact_us_subtitle}}{{contact_us_subtitle}}{{/has_contact_us_subtitle}}{{#no_contact_us_subtitle}}Reach the clinic directly or use the appointment form to request a suitable date and time.{{/no_contact_us_subtitle}}</p></div>
 <div class="contact-grid">
-<article class="contact-item"><span class="contact-icon"><i aria-hidden="true" class="fa-solid fa-location-dot"></i></span><div><h3>Clinic Address</h3><p>{{clinicname}}<br/>{{address}}<br/>{{district}}, {{state}} - {{pincode}}</p></div></article>
+<article class="contact-item"><span class="contact-icon"><i aria-hidden="true" class="fa-solid fa-location-dot"></i></span><div><h3>Clinic Address</h3><p data-profile-clinic="{{clinicname}}" data-street="{{address}}" data-district="{{district}}" data-city="{{city}}" data-state="{{state}}" data-pincode="{{pincode}}"><strong>{{clinicname}}</strong><br><span data-address-street>{{address}}</span><br><span data-address-locality>{{district}}, {{state}} – {{pincode}}</span></p></div></article>
 <div aria-hidden="true" class="contact-divider"></div>
-<article class="contact-item" data-contact-info><span class="contact-icon"><i aria-hidden="true" class="fa-solid fa-phone"></i></span><div><h3>Contact Details</h3><p><a data-ga-event="phone_number_click" data-ga-label="Clinic phone" href="tel:+{{code}}{{phone}}" data-contact-phone>+{{code}}-{{phone}}</a><br/><a data-ga-event="email_click" data-ga-label="Clinic email" href="mailto:{{email}}" data-contact-email>{{email}}</a></p></div></article>
+<article class="contact-item" data-contact-info><span class="contact-icon"><i aria-hidden="true" class="fa-solid fa-phone"></i></span><div><h3>Contact Details</h3><p><a data-ga-event="phone_number_click" data-ga-label="Clinic phone" href="tel:+{{code}}{{phone}}" data-contact-phone data-local-phone="{{phone}}">+{{code}}-{{phone}}</a><br/><a data-ga-event="email_click" data-ga-label="Clinic email" href="mailto:{{email}}" data-contact-email>{{email}}</a></p></div></article>
 </div>
 <div class="contact-action"><a class="cta-btn" data-ga-event="book_appointment_click" data-ga-label="Contact Section" href="#">Book Appointment</a></div>
 </div>
 </div>
 </section>
 <section class="gallery-section" id="gallery"><div class="container"><div class="section-header gallery-header"><p class="section-kicker"><i aria-hidden="true" class="fa-solid fa-camera"></i> Practice Gallery</p><h2>{{#has_gallery_section_title}}{{gallery_section_title}}{{/has_gallery_section_title}}{{#no_gallery_section_title}}Ayurveda in texture, ritual and nature.{{/no_gallery_section_title}}</h2><p>{{#has_gallery_section_subtitle}}{{gallery_section_subtitle}}{{/has_gallery_section_subtitle}}{{#no_gallery_section_subtitle}}A visual glimpse of botanical ingredients, preparation tools and Ayurvedic herbal notes.{{/no_gallery_section_subtitle}}</p></div><div class="gallery-grid">{{#images}}
-<figure aria-label="Open practice gallery photograph" class="gallery-item" role="button" tabindex="0"><img alt="{{clinicname}} practice gallery photograph" decoding="async" height="720" loading="lazy" src="{{image}}" width="960"/></figure>
+<figure aria-label="Open practice gallery photograph" class="gallery-item" role="button" tabindex="0"><img alt="{{clinicname}} practice gallery photograph" decoding="async" height="720" loading="lazy" data-gallery-src="{{image}}" width="960"/></figure>
 {{/images}}</div></div></section>
 <div aria-hidden="true" aria-label="Practice gallery image viewer" aria-modal="true" class="gallery-lightbox" id="galleryLightbox" role="dialog"><div class="gallery-lightbox-backdrop" id="galleryLightboxBackdrop"></div><figure class="gallery-lightbox-content"><img alt="Enlarged gallery image" id="galleryLightboxImage"/></figure><button aria-label="Close image" class="gallery-lightbox-close" id="galleryLightboxClose" type="button">×</button></div>
-<section class="faq-section" id="faq"><div class="container"><div class="section-header faq-header"><p class="section-kicker"><i aria-hidden="true" class="fa-regular fa-circle-question"></i> Patient Questions</p><h2>Frequently Asked Questions</h2><p>Useful information before requesting your first consultation.</p></div><div class="faq-list"><div class="faq-item is-active"><button aria-expanded="true" class="faq-question" type="button"><span>What concerns can I discuss during an Ayurvedic consultation?</span><i aria-hidden="true" class="fa-solid fa-chevron-down faq-icon"></i></button><div class="faq-answer"><div class="faq-answer-inner"><p>Patients commonly seek guidance for digestive comfort, joint and mobility concerns, sleep and stress routines, skin and hair wellness, and long term lifestyle support. The doctor reviews suitability individually and does not promise a cure.</p></div></div></div>
-<div class="faq-item"><button aria-expanded="false" class="faq-question" type="button"><span>Do I need a referral?</span><i aria-hidden="true" class="fa-solid fa-chevron-down faq-icon"></i></button><div class="faq-answer"><div class="faq-answer-inner"><p>No referral is required. You may request a clinic or online appointment directly through this website or by calling the clinic.</p></div></div></div>
-<div class="faq-item"><button aria-expanded="false" class="faq-question" type="button"><span>What should I bring to my first visit?</span><i aria-hidden="true" class="fa-solid fa-chevron-down faq-icon"></i></button><div class="faq-answer"><div class="faq-answer-inner"><p>Bring relevant test reports, a list of current medicines and supplements, previous prescriptions, and notes about your daily routine, diet and main concerns.</p></div></div></div>
-<div class="faq-item"><button aria-expanded="false" class="faq-question" type="button"><span>Can the first consultation be online?</span><i aria-hidden="true" class="fa-solid fa-chevron-down faq-icon"></i></button><div class="faq-answer"><div class="faq-answer-inner"><p>Online consultations are available. The doctor may recommend an in person examination when it is needed for safe assessment or treatment planning.</p></div></div></div>
-<div class="faq-item"><button aria-expanded="false" class="faq-question" type="button"><span>Is this clinic suitable for an emergency?</span><i aria-hidden="true" class="fa-solid fa-chevron-down faq-icon"></i></button><div class="faq-answer"><div class="faq-answer-inner"><p>No. This website and clinic appointment flow are not emergency services. Call local emergency services or go to the nearest hospital for urgent symptoms.</p></div></div></div></div></div></section>
+{{#hasdoctorfaq}}
+<template id="doctor-faq-section">
+<section class="faq-section" id="faq"><div class="container"><div class="section-header faq-header"><p class="section-kicker"><i aria-hidden="true" class="fa-regular fa-circle-question"></i> Patient Questions</p><h2>Frequently Asked Questions</h2><p>Useful information before requesting your first consultation.</p></div><div class="faq-list">
+{{#doctorfaq}}
+        <article class="faq-item">
+          <h3><button type="button" class="faq-question">
+            <span>{{faqquestion}}</span><i class="fa-solid fa-chevron-down faq-icon" aria-hidden="true"></i>
+          </button></h3>
+          <div class="faq-answer" role="region"><div class="faq-answer-inner"><p>{{faqanswer}}</p></div></div>
+        </article>
+        {{/doctorfaq}}
+</div></div></section>
+</template>
+{{/hasdoctorfaq}}
 </main>
 <div aria-hidden="true" aria-labelledby="bookingModalTitle" aria-modal="true" class="booking-modal" data-clarity-mask="true" id="bookingModal" role="dialog" tabindex="-1">
 <div class="booking-modal-backdrop" id="bookingModalBackdrop"></div>
@@ -368,8 +395,9 @@
 <nav aria-label="Footer navigation" class="footer-nav"><a data-ga-event="footer_nav_link_click" data-ga-label="About" href="#about">About</a>
 <a data-ga-event="footer_nav_link_click" data-ga-label="Services" href="#services">Services</a>
 <a data-ga-event="footer_nav_link_click" data-ga-label="Contact" href="#contact-us">Contact</a>
-<a data-ga-event="footer_nav_link_click" data-ga-label="Gallery" href="#gallery">Gallery</a>
-<a data-ga-event="footer_nav_link_click" data-ga-label="FAQ" href="#faq">FAQ</a></nav>
+<a data-ga-event="footer_nav_link_click" data-ga-label="Gallery" href="#gallery" data-profile-images="{{#images}}{{image}}&#10;{{/images}}">Gallery</a>
+<a data-ga-event="footer_nav_link_click" data-ga-label="FAQ" href="#faq" data-profile-faqs="{{#hasdoctorfaq}}{{#doctorfaq}}{{faqquestion}}|{{faqanswer}}&#10;{{/doctorfaq}}{{/hasdoctorfaq}}">FAQ</a>
+<a href="/{{slug}}/myth-busters" data-ga-event="footer_nav_link_click" data-ga-label="Myth Busters">Myth Busters</a></nav>
 <h2 class="footer-heading">Legal</h2>
 <nav aria-label="Legal links" class="footer-legal">
 <a data-ga-event="footer_nav_link_click" data-ga-label="Privacy Policy" href="/{{slug}}/privacy-policy">Privacy Policy</a>
@@ -398,6 +426,31 @@
       .catch(err => console.error("Visitor count error:", err));
   })();
 </script>
+<script src="{{path}}/script/profile-share.js?v=dd3fe5d17b"></script>
+<aside class="myths-peek" aria-label="Ayurveda Myth Busters" hidden>
+  <div class="myths-peek-head">
+    <svg class="myths-peek-art" viewBox="0 0 52 46" aria-hidden="true" focusable="false">
+      <rect x="6" y="7" width="27" height="34" rx="5" transform="rotate(-14 20 24)" fill="var(--brand-light)" stroke="currentColor"/>
+      <g transform="rotate(7 29 23)">
+        <rect x="14" y="4" width="29" height="36" rx="5" fill="currentColor"/>
+        <path class="myths-peek-mark" d="M24.5 15c.7-4.8 10-5.2 10 .8 0 3-4.8 3.3-4.8 7m0 4.5v.5" fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M18 9h3m15 26h3" stroke="white" stroke-linecap="round"/>
+      </g>
+      <path d="m45 2 .9 2.8L49 6l-3.1 1.1L45 10l-1-2.9L41 6l3-1.2Z" fill="var(--accent)"/>
+    </svg>
+    <strong>Myth or fact?</strong>
+    <button class="myths-peek-close" type="button" aria-label="Dismiss Myth Busters invitation">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8"/></svg>
+    </button>
+  </div>
+  <p class="myths-peek-question">Natural Ayurvedic remedies cannot cause side effects.</p>
+  <a class="myths-peek-link" href="/{{slug}}/myth-busters" data-ga-event="myth_busters_card_click" data-ga-label="Floating invitation">
+    <span class="myths-peek-title"><span class="myths-peek-verb">Explore </span>Myth Busters</span>
+    <span class="myths-peek-action">See the facts</span>
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="var(--brand-light)"/><path d="M7.5 12h9m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+</aside>
+<script defer src="{{path}}/script/myths-invitation.js"></script>
 </body>
 </html>
 

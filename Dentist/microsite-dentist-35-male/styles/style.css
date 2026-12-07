@@ -1576,3 +1576,34 @@ body.harbour{font-weight:450}
 }
 @media(max-width:760px){.dental-36 .examination-photo.visit-ready{transform:none}.dental-36 .visit-scene,.dental-37 .visit-scene,.dental-38 .visit-scene{height:250px}.dental-37 .about-content{padding:24px}.dental .visit-replay{margin-top:8px}}
 @media(prefers-reduced-motion:reduce){.dental .depth-card,.dental .gallery-item img,.dental .visit-step{transition:none!important;transform:none!important}}
+
+
+[data-profile-mode-count] {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+[data-profile-mode-count]:not([hidden]) {
+  font-size: clamp(15px, 1.5vw, 21px);
+  line-height: 1.25;
+}
+[data-profile-mode-count][hidden], [data-consultation-modes][hidden],
+[data-consultation-mode][hidden], [data-consultation-empty][hidden] { display: none !important; }
+
+[data-profile-mode-count] > .profile-mode-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35em;
+  font: inherit;
+  color: inherit;
+}
+[data-profile-mode-count] > .profile-mode-row > i {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-size: .85em;
+}

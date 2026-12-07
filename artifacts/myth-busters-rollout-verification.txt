@@ -1,0 +1,47 @@
+Microsite Myth Busters verification
+7 December 2026
+
+Coverage
+
+The project contains 1,225 microsite versions, including 614 parameterized versions. The 19 supplied specialty folders in 00_MythBuster matched 14 specialties represented by a microsite. Matching used the practice specialty recorded on the home page. General Physician sites identified as General Medicine use the General Medicine deck.
+
+1,108 versions have a home invitation and a specialty destination. This includes 556 parameterized versions, 22 Rays Medical versions and seven versions in the live microsites folder. The rollout added 872 destination pages and retained 236 existing destinations. The previously configured short decks retain their selections. Newly added destinations use the full supplied catalogue.
+
+Specialty                         Site versions
+General Medicine                            272
+Cardiology                                  108
+Neurology                                   105
+Pediatrics                                   93
+Ayurveda                                     88
+Radiology                                    84
+Dentistry                                    76
+Gastroenterology                             48
+Gynaecology                                  48
+ENT                                          46
+Orthopedics                                  44
+Oncology                                     43
+Homeopathy                                   31
+Urology                                      22
+
+The 117 versions awaiting an exact specialty deck are Plastic Surgery (104), Unani (6), Intensive Care (3), Nephrology (2) and Neuropsychiatry (2).
+
+Invitation and routing
+
+The design reference was General Medicine/microsite-general-medicine-110-female. The compact card stays attached to the bottom of the screen, uses practice colours, appears after the hero and has a separate dismissal control. Static destinations use myth-busters.html. Templates use /{{slug}}/myth-busters, load practice assets through {{path}} and scope deck storage by {{slug}}.
+
+Verification against the project files
+
+• Checked all 2,333 home and destination headers for the Dr Login destination and one Share, Call and WhatsApp group. Checked the country code, phone, profile slug and enabled/disabled WhatsApp template branches across all parameterized headers.
+• Checked all 1,108 integrations for home, header and footer routing, the current-page marker, invitation and deck script placement, local asset references, storage identity, privacy masking, canonical and discovery entries. Checked sitemap XML and parsed the distinct widget bundles with Node.
+• Exercised every eligible version in local Chromium. The checks scrolled past the hero, dismissed the invitation, followed its resolved destination, revealed evidence and opened the booking dialog. Compared the booking and consent markup of all 872 new destinations with their own home pages, including review controls.
+• Ran 61 responsive browser cases across 59 distinct site versions at desktop, tablet and phone widths. The checks covered invitation bounds, dismissal targets, voting, navigation, booking and sample parameterized contact destinations. The cases completed without page exceptions.
+• Compared the entries and order in all 67 distinct shipped widget bundles with the supplied catalogues. Browser checks exercised vote and undo, saving a question, and isolation between two practice storage keys.
+• Measured home header layouts across 11 widths from 375 to 1,440 CSS pixels. Rechecked affected styles, their matching counterparts and live-site headers after adjusting narrow-desktop link spacing.
+
+The checks used local assets and rendered template fixtures. Production routing, CDN delivery, analytics ingestion, live appointment submission and external app launches require a deployed environment. No deployment was performed.
+
+Four-card update, 7 December 2026
+
+Each visit to the Myth Busters page now draws four distinct cards from the practice specialty’s complete 11-card catalogue. The cards keep their original catalogue order throughout the visit. Stored votes and reading history still use the original card identifiers. This update also applies to the previously configured short decks.
+
+Checked the destination and script in all 1,108 eligible versions, including 556 templates. Compared all 63 distinct resulting bundles with their supplied specialty catalogues. For each bundle, 256 draws produced four unique cards in catalogue order and collectively included every card. In Chromium, two controlled draws per bundle produced different selections. Each selection exposed four navigation choices, four browse entries and supporting evidence for all four reveals. Vote and undo, saved questions and practice storage isolation also passed.

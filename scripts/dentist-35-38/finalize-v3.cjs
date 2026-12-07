@@ -1,3 +1,4 @@
+const parameterizedFolder = require('./parameterized-folder.cjs');
 const fs=require('fs'),path=require('path'),assert=require('assert/strict');
 const root=path.resolve('artifacts/dentist-35-38-v3');
 const read=f=>JSON.parse(fs.readFileSync(path.join(root,f),'utf8'));
@@ -12,8 +13,8 @@ for(const n of [35,36,37,38])for(const kind of ['base','param']){
 const parity=[];
 for(const n of [35,36,37,38]){
  const base=path.join('Dentist',`microsite-dentist-${n}-${n<37?'male':'female'}`);
- for(const file of ['styles/style.css','script/visit-explorer.js','script/header-fit.js','script/digidr-dentist-myths.js']){assert.equal(fs.readFileSync(path.join(base,file),'utf8'),fs.readFileSync(path.join(base+'-param',file),'utf8'));parity.push(`${n}: ${file}`);}
- for(const suffix of ['', '-param'])for(const page of ['index.html','myth-busters.html']){const html=fs.readFileSync(path.join(base+suffix,page),'utf8');assert.equal((html.match(/src="[^"]*header-fit\.js/g)||[]).length,1);if(page==='index.html')assert.equal((html.match(/src="[^"]*visit-explorer\.js/g)||[]).length,1);}
+ for(const file of ['styles/style.css','script/visit-explorer.js','script/header-fit.js','script/digidr-dentist-myths.js']){assert.equal(fs.readFileSync(path.join(base,file),'utf8'),fs.readFileSync(path.join(parameterizedFolder(base),file),'utf8'));parity.push(`${n}: ${file}`);}
+ for(const siteFolder of [base, parameterizedFolder(base)])for(const page of ['index.html','myth-busters.html']){const html=fs.readFileSync(path.join(siteFolder,page),'utf8');assert.equal((html.match(/src="[^"]*header-fit\.js/g)||[]).length,1);if(page==='index.html')assert.equal((html.match(/src="[^"]*visit-explorer\.js/g)||[]).length,1);}
 }
 summary.parityChecks=parity;
 fs.writeFileSync(path.join(root,'SUMMARY.json'),JSON.stringify(summary,null,2));

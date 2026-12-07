@@ -1,10 +1,11 @@
+const parameterizedFolder = require('./parameterized-folder.cjs');
 const fs=require("node:fs"), path=require("node:path"), os=require("node:os"), http=require("node:http"), assert=require("node:assert/strict");
 const toolsDir=path.join(os.tmpdir(),"digidr-gmed20-tools/node_modules");
 const Mustache=require(path.join(toolsDir,"mustache"));
 const {chromium}=require("C:/Users/Lenovo/AppData/Local/npm-cache/_npx/e41f203b7505f1fb/node_modules/playwright-core");
 const [num,kind,scope="all"]=process.argv.slice(2);
 if(!["35","36","37","38"].includes(num)||!["base","param"].includes(kind)) throw Error("Use 35, 36, 37 or 38; base or param");
-const param=kind==="param", name="microsite-dentist-"+num+"-"+(Number(num)<37?"male":"female"), source=path.resolve("Dentist",name), folder=source+(param?"-param":"");
+const param=kind==="param", name="microsite-dentist-"+num+"-"+(Number(num)<37?"male":"female"), source=path.resolve("Dentist",name), folder=param ? parameterizedFolder(source) : source;
 if(!fs.existsSync(path.join(folder,"index.html"))) throw Error("Site HTML not available");
 const fontRequests=[];const out=path.resolve("artifacts/dentist-35-38-v4",num+"-"+kind),results=[],errors=[],failed=[],statusErrors=[],requests=[],payloads=[],screenshots=[];
 fs.mkdirSync(out,{recursive:true});

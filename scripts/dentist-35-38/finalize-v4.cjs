@@ -1,3 +1,4 @@
+const parameterizedFolder = require('./parameterized-folder.cjs');
 const fs=require('fs'),path=require('path'),assert=require('assert/strict');
 const root=path.resolve('artifacts/dentist-35-38-v4');
 const read=f=>JSON.parse(fs.readFileSync(path.join(root,f),'utf8'));
@@ -14,8 +15,8 @@ for(const [folder,scope] of [['35-param','stress'],['37-param','typography']]){c
 summary.parity=[];
 for(const n of [35,36,37,38]){
  const base=path.join('Dentist',`microsite-dentist-${n}-${n<37?'male':'female'}`);
- for(const file of ['styles/style.css','script/visit-explorer.js','script/site-depth.js','script/header-fit.js','script/digidr-dentist-myths.js']){assert.equal(fs.readFileSync(path.join(base,file),'utf8'),fs.readFileSync(path.join(base+'-param',file),'utf8'));summary.parity.push(`${n}: ${file}`);}
- for(const suffix of ['', '-param'])for(const file of ['styles/style.css','styles/legal.css','styles/chatbot.css','index.html','myth-busters.html','privacy-policy.html','terms-of-service.html']){const source=fs.readFileSync(path.join(base+suffix,file),'utf8');assert(!/(?<!sans-)\bserif\b|Georgia|DM Serif/i.test(source),base+suffix+'/'+file);}
+ for(const file of ['styles/style.css','script/visit-explorer.js','script/site-depth.js','script/header-fit.js','script/digidr-dentist-myths.js']){assert.equal(fs.readFileSync(path.join(base,file),'utf8'),fs.readFileSync(path.join(parameterizedFolder(base),file),'utf8'));summary.parity.push(`${n}: ${file}`);}
+ for(const siteFolder of [base, parameterizedFolder(base)])for(const file of ['styles/style.css','styles/legal.css','styles/chatbot.css','index.html','myth-busters.html','privacy-policy.html','terms-of-service.html']){const source=fs.readFileSync(path.join(siteFolder,file),'utf8');assert(!/(?<!sans-)\bserif\b|Georgia|DM Serif/i.test(source),siteFolder+'/'+file);}
 }
 fs.writeFileSync(path.join(root,'SUMMARY.json'),JSON.stringify(summary,null,2));
 const checks=summary.sites.reduce((s,x)=>s+x.checks,0)+summary.extraChecks.reduce((s,x)=>s+x.checks,0),scans=summary.sites.reduce((s,x)=>s+x.axeScans,0);

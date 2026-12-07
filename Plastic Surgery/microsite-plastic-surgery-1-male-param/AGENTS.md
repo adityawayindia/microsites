@@ -2,7 +2,7 @@
 
 > **Single source of truth for this workspace.** This file states both the rules (why,
 > and the non-negotiables) and the exact numbers — grounded in what ENT-1
-> (`ENT/microsite-ent-1-female/`) actually ships today, treated as the canonical reference
+> (`ENT/microsite-ent-1-female-assigned/`) actually ships today, treated as the canonical reference
 > implementation. Where ENT-1's own code disagreed with itself, the conflict is called
 > out explicitly and resolved below; ENT-1's code has not yet been patched to match —
 > that is a separate follow-up pass. New and edited microsites should match these
@@ -1489,7 +1489,7 @@ Working order for building a new microsite from this file alone:
 ## 29. robots.txt, sitemap.xml & llms.txt (Per-Microsite Draft, Mandatory)
 
 Every microsite folder root ships three plain-text/XML files, copy-pasted from an
-existing microsite (e.g. `ENT/microsite-ent-1-female/`) and adjusted only where noted below.
+existing microsite (e.g. `ENT/microsite-ent-1-female-assigned/`) and adjusted only where noted below.
 These are **drafts**, not final production files: at 1000+ microsites there is no
 per-microsite domain — every microsite is served as a path under one shared domain
 (`digidr.app/{{slug}}/`), and `robots.txt`/`sitemap.xml`/`llms.txt` only take effect

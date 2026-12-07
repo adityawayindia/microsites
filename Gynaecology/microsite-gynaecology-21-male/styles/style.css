@@ -1482,3 +1482,34 @@ body.gyn-21{font-weight:450}
 
 .gyn-21 .hero-stats:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .gyn-21 .hero-stats > .hero-stat-box:nth-child(2):last-child { grid-column: auto; }
+
+
+[data-profile-mode-count] {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+[data-profile-mode-count]:not([hidden]) {
+  font-size: clamp(15px, 1.5vw, 21px);
+  line-height: 1.25;
+}
+[data-profile-mode-count][hidden], [data-consultation-modes][hidden],
+[data-consultation-mode][hidden], [data-consultation-empty][hidden] { display: none !important; }
+
+[data-profile-mode-count] > .profile-mode-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35em;
+  font: inherit;
+  color: inherit;
+}
+[data-profile-mode-count] > .profile-mode-row > i {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-size: .85em;
+}

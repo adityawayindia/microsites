@@ -1420,3 +1420,36 @@ main .about-title { font-size: var(--section-title-size); }
     --faq-question-size: calc(21px * var(--type-scale));
   }
 }
+
+#mainNav a.doc-login { font-weight: 800; }
+
+
+[data-profile-mode-count] {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+[data-profile-mode-count]:not([hidden]) {
+  font-size: clamp(15px, 1.5vw, 21px);
+  line-height: 1.25;
+}
+[data-profile-mode-count][hidden], [data-consultation-modes][hidden],
+[data-consultation-mode][hidden], [data-consultation-empty][hidden] { display: none !important; }
+
+[data-profile-mode-count] > .profile-mode-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35em;
+  font: inherit;
+  color: inherit;
+}
+[data-profile-mode-count] > .profile-mode-row > i {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-size: .85em;
+}

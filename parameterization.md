@@ -79,7 +79,7 @@ Rules that apply to every conversion:
 - **Page links use `{{slug}}`, no `.html`.** Every relative link to another page (nav, logo,
   footer, legal-page back button, consent modal) is `/{{slug}}/<page-name>`, e.g. `/{{slug}}`,
   `/{{slug}}/#services`, `/{{slug}}/privacy-policy`, `/{{slug}}/terms-of-service`. See §6.
-- **Hero registration line:** Render `Medical Regd. No.: {{mci}}` only when `hasmic` is enabled and `mci` contains a registration number. Omit the entire row, including its icon, from the DOM when the value is missing.
+- Keep the hero registration label visible. Wrap the number in the existing `hasmic` flag and display `NA` when the flag or number is missing.
 - **Blog:** keep the header placeholder `<a href="#">Blog</a>` with its navigation analytics. It needs no page, route or `{{#hasBlog}}` flag.
 - **Verify each template** by rendering it with sample data (long name, `15+`, `20,000+`, some
   `has*`/`no*` flags each way, some `has_`/`no_` section texts each way) and checking no `{{…}}`
@@ -133,11 +133,11 @@ Syntax: `{{var}}` for values, `{{#flag}}…{{/flag}}` for sections that show or 
   normal-text/background pairing must reach 4.5:1. Follow verification.md item 44a and record
   actual computed colours and visual evidence, not just the theme-token ratios.
 - `experience` and `totalpatient` are **strings**, e.g. `15` or `15+`.
-- In the hero, join the available qualification (`{{awards}}`) and institute (`{{education}}`) with a comma and a space. If only one is supplied, render it on its own. If both are missing, omit the whole row and icon from the DOM.
-- Keep the hero registration row inside `{{#hasmic}}…{{/hasmic}}`. Even when the flag is true, omit the row if `{{mci}}` is empty. For these hero fields, treat whitespace, unresolved template tags and missing-value markers such as `N/A` or `Not provided` as missing.
+- Join the available qualification (`{{awards}}`) and institute (`{{education}}`) with a comma and a space. Display a single supplied value on its own, or one `NA` when both are missing.
+- Put `{{#hasmic}}{{mci}}{{/hasmic}}` inside the registration row. Treat whitespace, unresolved template tags and missing-value markers such as `N/A` and `Not provided` as missing.
 - **Hero stat tiles** in order: Practising Since (`{{practising_since}}` with `data-practising-since`), Languages (`{{languages_count}}`) and Consultation Modes. Numeric values use `data-counter` (§4). The third card uses `{{consultation_modes_count}}` until the doctor's booking settings supply the mode names ([§5g](#5g-hero-consultation-modes)).
-- Always render **all three hero stat cards** and their labels. Resolve each value independently. When a parameter is absent, blank, null or an unresolved placeholder, show the literal `NA` in that card. Keep all three cards visible in the DOM even when all three values are missing.
-- For **Practising Since**, display the four-digit year from the supplied year or date, or `NA` if it contains no usable year. For **Languages** and the initial **Consultation Modes** count, use the supplied positive count. A zero count is treated as unavailable, as in Rays Medical. Once booking settings confirm both mode flags, the Consultation Modes card must show the enabled modes by name, even if the initial count was missing (§5g).
+- Keep all three hero stat cards and labels visible. Resolve the values independently. Missing Practising Since and Languages values display `NA`. Consultation Modes displays `Not Enabled` when both the count and usable booking settings are absent.
+- Display the four-digit practising year or `NA`. Use the [consultation mode rules in §5g](#5g-hero-consultation-modes) for the third card.
 - **Fellowships (placeholder `{{fellowship}}`, flag `hasFellowship`).
   Shown ONLY when the backend sends a value:** the line is `<p data-hero-fellowship>` wrapped in
   `<!-- {{#hasFellowship}} -->…<!-- {{/hasFellowship}} -->` (comment-wrapped so an unsupported
@@ -162,6 +162,7 @@ Syntax: `{{var}}` for values, `{{#flag}}…{{/flag}}` for sections that show or 
 
 - Phone pattern: `<a href="tel:+{{code}}{{phone}}">+{{code}}-{{phone}}</a>`.
 - Keep the **Clinic address** card visible. Show the available clinic name, street and locality on separate lines. Use `city` when `district` is missing, and insert commas, dashes and line breaks only between populated parts. If all address details are missing, show `NA` once in the card body.
+- In Contact, check phone and email independently. Show an unavailable phone as plain text `Phone number: NA` and an unavailable email as plain text `Email: NA`. Keep each supplied, valid contact visible and linked.
 
 ### Social links (both Facebook flags are required)
 | Flag pair | URL placeholder | Meaning |
@@ -428,7 +429,7 @@ but the scripts look for specific hooks. Template markup must keep them:
 |---|---|---|
 | 1 | Doctor name outside the FAQ | Every hardcoded name becomes `Dr. {{full_name}}`. There is no surname placeholder. |
 | 2 | FAQ section | Use only complete question and answer pairs supplied for the current doctor. Omit the section when none are available ([§5e](#5e-doctor-faqs)). |
-| 3 | Hero stat tiles | Bind the year and language count (§1). For a Consultation Modes card, use the numeric fallback and booking settings in [§5g](#5g-hero-consultation-modes). Older templates with a different third statistic retain that statistic. |
+| 3 | Hero stat tiles | Bind the year and language count (§1). For a Consultation Modes card, use the initial availability display and booking settings in [§5g](#5g-hero-consultation-modes). Older templates with a different third statistic retain that statistic. |
 | 4 | Stat counters | Every template gets the shared text-based counter (§4). |
 | 5 | Made-up social-media sections | A hand-written mock `<section id="social-media">` (static fake posts) is **commented out**, together with any nav or footer link to `#social-media`. The live Facebook-posts widget (an empty `#socialMediaTrack` that the JS fills from the DigiDr social-feed API, reading `<body data-slug>`) is a different thing and stays. |
 | 6 | Section kickers / small labels | Kept **as they are** (no placeholder exists). |
@@ -788,10 +789,21 @@ Place this block before the counter initializer in `script/index.js`. Mark the t
     const year = raw.match(/\b(?:19|20)\d{2}\b/);
     since.textContent = year && !raw.includes('{{') ? year[0] : 'NA';
   }
-  document.querySelectorAll('[data-languages-count], [data-consultation-count]').forEach((count) => {
+  document.querySelectorAll('[data-languages-count]').forEach((count) => {
     const raw = count.textContent.trim();
     if (!/^\d+$/.test(raw) || Number(raw) === 0) count.textContent = 'NA';
   });
+  const modes = document.querySelector('[data-consultation-count]');
+  if (modes) {
+    const count = modes.textContent.trim();
+    const card = modes.closest('.consultation-stat');
+    const list = card.querySelector('[data-consultation-modes]');
+    const empty = card.querySelector('[data-consultation-empty]');
+    modes.hidden = count !== '1';
+    if (count === '1') modes.textContent = '1 mode';
+    list.hidden = count !== '2';
+    empty.hidden = count === '1' || count === '2';
+  }
   var fel = document.querySelector('[data-hero-fellowship]');
   if (fel && (!fel.textContent.replace(/Fellowship:/i, "").trim() || fel.textContent.indexOf("{{") !== -1)) { fel.hidden = true; fel.style.display = "none"; }
 })();
@@ -804,7 +816,7 @@ Place this block before the counter initializer in `script/index.js`. Mark the t
 - [ ] Replace older year-handling code and any logic that hides or removes the stats group when a value is missing. Run the hero script above once before the counter initializer.
 - [ ] Append the shared counter IIFE, if its marker isn't already there.
 - [ ] Render `2012` and `2012-06-01` and verify that each settles on `2012`. Repeat with the key omitted, whitespace, an unresolved tag and `0001-01-01`. In each missing-year case, verify that the card stays visible and reads `NA` after scrolling it into view.
-- [ ] On desktop and mobile, supply all three stats, omit each parameter in turn, then omit all three together. Before any booking-settings response, verify that all three labeled cards are visible in the DOM, each missing value reads `NA`, and each supplied value still displays correctly after the counters finish. Repeat with a zero count and with an unavailable booking-settings response.
+- [ ] On desktop and mobile, supply all three stats, omit each parameter in turn, then omit all three together. Before any booking-settings response, verify that all three labeled cards are visible in the DOM, missing year and language values read `NA`, an unavailable mode reads `Not Enabled`, and each supplied value still displays correctly after the counters finish. Repeat with a zero count and with an unavailable booking-settings response.
 
 ---
 
@@ -1320,7 +1332,7 @@ the same step. Two booking IIFEs on one page both bind the form and double-submi
    available, auto-selects it via `setActiveTab()` and fires
    `window.__onAppointmentTypeChange?.(appointmentType)`; if neither is available,
    hides every `.cta-btn`. Non-OK response or fetch failure: logs a warning and keeps
-   the booking defaults (both shown). The hero retains its numeric fallback until this same request confirms both flags (§5g).
+   the booking defaults (both shown). The hero retains its initial availability display until this same request confirms both flags (§5g).
 3. **Slots** — on `preferredDateInput` `change`: `POST getslots` with `FormData`
    (`UserId`, `Date`, `Type`), populates `#preferredTime` `<option>`s from the JSON
    array (`slot.id` / `slot.label`), or shows "No Slots Available" if the array is
@@ -1375,7 +1387,7 @@ async function loadAvailableDays(type) {
             isOnlineAvailable = data.online ?? true;
             isOfflineAvailable = data.offline ?? true;
 
-            // The hero uses confirmed settings; the numeric fallback stays visible until then.
+            // The hero uses confirmed settings; the initial availability display stays visible until then.
             const card = document.querySelector(".consultation-stat");
             if (card && typeof data.online === "boolean" && typeof data.offline === "boolean") {
                 const modes = card.querySelector("[data-consultation-modes]");
@@ -2065,7 +2077,7 @@ with the consent check.
             isOnlineAvailable = data.online ?? true;
             isOfflineAvailable = data.offline ?? true;
 
-            // The hero uses confirmed settings; the numeric fallback stays visible until then.
+            // The hero uses confirmed settings; the initial availability display stays visible until then.
             const card = document.querySelector(".consultation-stat");
             if (card && typeof data.online === "boolean" && typeof data.offline === "boolean") {
                 const modes = card.querySelector("[data-consultation-modes]");
@@ -3237,7 +3249,7 @@ Repeat with `{"hasresearchpaper":false,"researchpaper":[]}` and with the flag tr
 | `{{faqquestion}}` | Display the FAQ question as plain text. |
 | `{{faqanswer}}` | Display the FAQ answer as plain text. |
 
-Trim and filter incomplete records before computing the flag. Use the same flag for any existing FAQ navigation shortcuts. Keep the site's FAQ styling and section heading. The template below keeps the section outside the page DOM until the initializer finds a complete pair, including when a true flag arrives with an empty list.
+Trim and filter incomplete records before computing the flag. Remove the FAQ section and every FAQ navigation link from the DOM when no complete question-and-answer pair remains, even if `hasdoctorfaq` is true. On secondary pages, evaluate the same doctor's FAQ records to decide whether to keep a shortcut. Keep the site's FAQ styling and section heading. The template below keeps the section outside the page DOM until the initializer finds a complete pair, including when a true flag arrives with an empty list.
 
 ```html
 {{#hasdoctorfaq}}
@@ -3672,7 +3684,7 @@ Use the same settings as the booking modal. The template supplies the current do
 | Input | Use |
 |---|---|
 | `{{userid}}` | Render on the existing booking form as `data-userid="{{userid}}"`. Its availability handler reads `form.dataset.userid` and requests `GET /api/Patient_Appointment/getappointment?userid=<userid>` on the existing `API_BASE`. |
-| `{{consultation_modes_count}}` | Initial numeric value in the third stat card while availability is loading. Also used if the doctor ID is missing, the request fails, or the response lacks a complete boolean pair. A count of one cannot identify the enabled mode. |
+| `{{consultation_modes_count}}` | Initial availability while the booking settings load. Two indicates **Online / Offline**. One displays **1 mode** until the enabled mode can be identified. A missing, invalid or zero count displays **Not Enabled**. |
 | `online`, `offline` | JSON booleans returned by the booking endpoint. `online` corresponds to Online Consultation and `offline` to Clinic Visit. These fields come from the response; no new Mustache flags are needed. |
 
 Use this markup inside the hero stats group with the [A.3a styles](AGENTS.md#a3a-consultation-modes-card).
@@ -3680,7 +3692,7 @@ Use this markup inside the hero stats group with the [A.3a styles](AGENTS.md#a3a
 ```html
 <article class="hero-stat-box consultation-stat">
   <i class="fa-solid fa-laptop-medical" aria-hidden="true"></i>
-  <strong class="stat-card-num" data-counter data-consultation-count>{{consultation_modes_count}}</strong>
+  <strong class="stat-card-num" data-consultation-count>{{consultation_modes_count}}</strong>
   <ul class="consultation-modes" data-consultation-modes aria-label="Available consultation modes" hidden>
     <li data-consultation-mode="online"><i class="fa-solid fa-video" aria-hidden="true"></i><strong>Online</strong></li>
     <li data-consultation-mode="offline"><i class="fa-solid fa-house-medical" aria-hidden="true"></i><strong>Offline</strong></li>
@@ -3690,7 +3702,7 @@ Use this markup inside the hero stats group with the [A.3a styles](AGENTS.md#a3a
 </article>
 ```
 
-Use the existing availability handler in §4b (piece 2) or §4c(C). Update the value inside the visible **Consultation Modes** card using the current doctor's response, as in `cardiology-male-param`. Each enabled mode gets its own labeled row and icon.
+Use the existing availability handler in §4b (piece 2) or §4c(C). Update the value inside the visible **Consultation Modes** card using the current doctor's response, as in `microsite-aditya-ruia-param-assigned`. Each enabled mode gets its own labeled row and icon.
 
 | `online` | `offline` | What the card displays |
 |---|---|---|
@@ -3699,9 +3711,9 @@ Use the existing availability handler in §4b (piece 2) or §4c(C). Update the v
 | `true` | `true` | **Online** first, then **Offline** on the next row |
 | `false` | `false` | **Not Enabled** |
 
-These four confirmed states replace any initial count or `NA`. While settings are loading, or if the doctor ID is missing, the request fails, or either flag is missing or non-boolean, keep the supplied positive count or `NA` visible.
+A complete boolean pair supersedes the initial display. If the request fails or either flag is missing, keep the template fallback above.
 
-For example, render `{"userid":"42","consultation_modes_count":1}` and return `{"online":false,"offline":true}` for that doctor. The hero should switch from **1** to **Offline**. See the [consultation modes verification cases](verification.md#consultation-modes-card).
+For example, a count of one displays **1 mode** until the same doctor's booking response supplies `{"online":false,"offline":true}`. The card then displays **Offline**. See the [consultation modes verification cases](verification.md#consultation-modes-card).
 
 ---
 
@@ -3834,7 +3846,7 @@ For each `<Specialty>/microsite-*/` folder:
 - [ ] Hero: `{{profile}}`, the available parts of `{{awards}}` and `{{education}}`, `{{#hasmic}}{{mci}}`,
       `{{languages}}`, the stat tiles (§1 "Hero stat tiles"). Optional fellowship line:
       `{{#hasFellowship}}Fellowship: {{fellowship}}{{/hasFellowship}}` (comment-wrapped, §1).
-- [ ] Test qualification alone, institute alone and both missing. Verify the separators and confirm the empty row is absent from the DOM. With `hasmic` true and `mci` empty, verify the registration row and icon are absent.
+- [ ] Test qualification alone, institute alone and both missing. Verify that both missing produce exactly one `NA`. Check that missing or disabled registration shows `NA`.
 - [ ] Banner block wrapped in `{{#has_banner}}` with the banner fields.
 - [ ] About: title and subtitle has_/no_ pairs, `{{introduction}}`.
 - [ ] About contrast: render a long multi-paragraph introduction, including nested wrappers,
@@ -3853,8 +3865,8 @@ For each `<Specialty>/microsite-*/` folder:
 - [ ] Render a partial clinic address, then omit every address field. Confirm the card shows only the supplied details in the first case and remains visible with `NA` in the second.
 - [ ] Gallery (§5h): bind `{{image}}` inside `{{#images}}`. Verify one image, mixed entries and an empty list. For empty data, confirm that the gallery, lightbox and Gallery links are absent from the rendered DOM on every applicable page.
 - [ ] Render the YouTube list (§5f) with zero, one, three, four and six playable videos. Check section removal, the optional channel, first-three display, expansion, collapse and playback.
-- [ ] Render the doctor FAQ loop (§5e) with one complete pair, mixed pairs and no data. Verify the exact supplied text and confirm the empty section is absent from the DOM.
-- [ ] Start with the consultation count omitted. Verify that the visible card changes from `NA` to the §5g label(s) for each of the four confirmed booking configurations. With a failed or incomplete response, verify that a supplied count stays visible and a missing count stays `NA`.
+- [ ] Render the doctor FAQ loop (§5e) with one complete pair, mixed pairs and no data. Verify the exact supplied text and confirm the empty FAQ section and all its navigation links are absent from the DOM.
+- [ ] Omit the consultation count and verify the initial `Not Enabled` changes to the §5g labels for each confirmed booking configuration. Repeat with a count of one and a failed or incomplete response. The card should retain `1 mode`.
 - [ ] Kickers: leave unchanged.
 - [ ] `<body data-micrositeid="{{micrositeId}}" data-slug="{{slug}}">` and the booking
       form data attributes.

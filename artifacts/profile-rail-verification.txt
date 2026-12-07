@@ -1,0 +1,16 @@
+Profile quick-action rail verification
+7 December 2026
+
+Coverage
+21 assigned folders, 11 matching source folders, eight live-microsite folders, 28 Rays Medical folders and both Aditya Ruia folders. All 70 home pages and both Myth Busters pages passed. A separate markup check covered 140 legal pages.
+
+Local browser checks
+Playwright ran Chromium against each page's local HTML, CSS and JavaScript. Parameterized pages received fixture values for the doctor, asset base, profile slug and contact fields. External requests were intercepted.
+
+At 1440 x 900 the rail touched the right edge and was centered vertically. At 375 x 812 and 812 x 375 with a coarse pointer, the three controls formed a labeled strip. Each control had at least a 44 x 44 CSS pixel target and passed a center-point hit test. Placement remained stable on scroll. The open booking overlay took precedence over the rail.
+
+Each page exposed one header group and loaded one versioned rail script. The tests exercised native-share success, cancellation, clipboard fallback and manual selection with Escape returning focus to Share. A separate timing check verified the copied message and indicator cleared after two seconds. Native sharing and clipboard access were simulated with browser API substitutes.
+
+Enabled Call and WhatsApp links matched their respective fixture or source contact. Clicks produced one corresponding analytics event. Disabled contacts retained keyboard focus and had no destination or tracking event. The shared template and script also passed seven contact fixtures, including distinct numbers, missing country code, disabled WhatsApp, malformed digits and zero-filled placeholders. Three unavailable or unsafe profile URLs produced the unavailable message.
+
+Checks ran locally. Production asset delivery, the operating system's share sheet, telephone calls and WhatsApp app launches were outside this code-level verification.

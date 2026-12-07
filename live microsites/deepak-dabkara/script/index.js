@@ -1,3 +1,121 @@
+function profileValue(value) {
+  const text = (value || '').trim();
+  return /\{\{|\}\}|%7b%7b|^(?:n\s*\/?\s*a|none|null|undefined|not (?:provided|available|specified|supplied|listed|enabled)|(?:clinic address )?to be configured|clinic address available on registration|0+|[-–—.,\s]+)$/i.test(text) ? '' : text;
+}
+
+function showProfileModes(online, offline) {
+  if (typeof online !== 'boolean' || typeof offline !== 'boolean') return;
+  const count = document.querySelector('[data-profile-mode-count]');
+  if (!count) return;
+  const card = count.parentElement;
+  const list = card.querySelector('[data-consultation-modes]');
+  if (list) {
+    list.querySelector('[data-consultation-mode="online"]').hidden = !online;
+    list.querySelector('[data-consultation-mode="offline"]').hidden = !offline;
+    list.hidden = !online && !offline;
+    card.querySelector('[data-consultation-empty]').hidden = online || offline;
+    count.hidden = true;
+  } else {
+    count.replaceChildren();
+    for (const [enabled, label, glyph] of [[online, 'Online', 'fa-video'], [offline, 'Offline', 'fa-house-medical']]) {
+      if (!enabled) continue;
+      const row = document.createElement('span');
+      row.className = 'profile-mode-row';
+      const icon = document.createElement('i');
+      icon.className = 'fa-solid ' + glyph;
+      icon.setAttribute('aria-hidden', 'true');
+      row.append(icon, document.createTextNode(label));
+      if (count.childNodes.length) count.append(' ');
+      count.append(row);
+    }
+    if (!count.childNodes.length) count.textContent = 'Not Enabled';
+  }
+}
+
+(function renderProfileFields() {
+  const qualification = document.querySelector('[data-profile-awards]');
+  if (qualification) {
+    qualification.textContent = [qualification.dataset.profileAwards, qualification.dataset.profileEducation]
+      .map(profileValue).filter(Boolean).join(', ') || 'NA';
+  }
+  const registration = document.querySelector('[data-profile-mci]');
+  if (registration) registration.textContent = profileValue(registration.textContent) || 'NA';
+  const since = document.querySelector('[data-practising-since]');
+  if (since) {
+    const year = profileValue(since.textContent).match(/\b(?:19|20)\d{2}\b/);
+    since.textContent = year ? year[0] : 'NA';
+    if (!year) since.removeAttribute('data-counter');
+  }
+  const modes = document.querySelector('[data-profile-mode-count]');
+  if (modes) {
+    const count = profileValue(modes.textContent);
+    if (count === '2') showProfileModes(true, true);
+    else modes.textContent = count === '1' ? '1 mode' : 'Not Enabled';
+  }
+
+  const address = document.querySelector('[data-profile-clinic]');
+  if (address) {
+    const {profileClinic, street, district, city, state, pincode} = address.dataset;
+    const locality = [profileValue(district) || profileValue(city), profileValue(state)].filter(Boolean).join(', ');
+    const region = [locality, profileValue(pincode)].filter(Boolean).join(' – ');
+    for (const [selector, value] of [['strong', profileValue(profileClinic)], ['[data-address-street]', profileValue(street)], ['[data-address-locality]', region]]) {
+      const part = address.querySelector(selector);
+      if (value) part.textContent = value;
+      else {
+        if (part.nextElementSibling?.matches('br')) part.nextElementSibling.remove();
+        part.remove();
+      }
+    }
+    if (address.lastElementChild?.matches('br')) address.lastElementChild.remove();
+    if (!address.textContent.trim()) address.textContent = 'NA';
+  }
+  const phone = document.querySelector('#contact-us [data-local-phone]');
+  if (phone && !/^[\dXx]{6,15}$/.test(profileValue(phone.dataset.localPhone).replace(/[\s().+-]/g, ''))) {
+    phone.replaceWith('Phone number: NA');
+    document.querySelectorAll('[data-contact-phone-cta]').forEach(link => link.remove());
+  }
+  const email = document.querySelector('#contact-us [data-contact-email]');
+  if (email && !/^[^\s@{}]+@[^\s@{}]+\.[^\s@{}]+$/.test(profileValue(email.textContent))) email.replaceWith('Email: NA');
+})();
+
+(function filterProfileSections() {
+  const faqTemplate = document.getElementById('doctor-faq-section');
+  const faq = faqTemplate?.content.querySelector('#faq') || document.getElementById('faq');
+  if (faq) {
+    for (const row of faq.querySelectorAll('.faq-item')) {
+      if (![row.querySelector('.faq-question span'), row.querySelector('.faq-answer p')].every(el => profileValue(el?.textContent))) row.remove();
+    }
+    if (!faq.querySelector('.faq-item')) {
+      (faqTemplate || faq).remove();
+      document.querySelectorAll('a[href$="#faq"]').forEach(link => link.remove());
+    }
+  }
+  const gallery = document.getElementById('gallery');
+  if (gallery) {
+    for (const item of gallery.querySelectorAll('.gallery-item')) {
+      const img = item.querySelector('img');
+      const src = profileValue(img?.getAttribute('data-gallery-src') || img?.getAttribute('src'));
+      if (!src) item.remove();
+      else if (img.hasAttribute('data-gallery-src')) img.src = src;
+    }
+    if (!gallery.querySelector('.gallery-item img')) {
+      gallery.remove();
+      document.getElementById('galleryLightbox')?.remove();
+      document.querySelectorAll('a[href$="#gallery"]').forEach(link => link.remove());
+    } else gallery.hidden = false;
+  }
+  for (const link of document.querySelectorAll('[data-profile-faqs], [data-profile-images]')) {
+    const selector = link.hasAttribute('data-profile-faqs') ? 'faq' : 'gallery';
+    const available = document.getElementById('contact-us')
+      ? (selector === 'faq' ? !!faq?.querySelector('.faq-item') : !!gallery?.querySelector('.gallery-item img'))
+      : (selector === 'faq' ? link.dataset.profileFaqs.split('\n').some(line => {
+          const parts = line.split('|'); return parts.length >= 2 && profileValue(parts.shift()) && profileValue(parts.join('|'));
+        }) : link.dataset.profileImages.split('\n').some(profileValue));
+    if (!available) link.remove();
+    else link.hidden = false;
+  }
+})();
+
 const API_BASE = "https://digidrapi.digidr.app";
 //const API_BASE = "https://localhost:7088";
 async function compressImage(file) {
@@ -548,6 +666,7 @@ initPhonePlugin();
             }
 
             const data = await response.json();
+            if (profileValue(document.querySelector('#bookingForm')?.dataset.userid)) showProfileModes(data?.online, data?.offline);
 
             isOnlineAvailable = data.online ?? true;
             isOfflineAvailable = data.offline ?? true;
@@ -1780,4 +1899,233 @@ initPhonePlugin();
     var m = el.textContent.match(/(?:19|20)d{2}/);
     if (m) el.textContent = m[0];
   });
+})();
+
+(function initResearchPapers() {
+  const section = document.getElementById('research-papers');
+  const shortcuts = document.querySelectorAll('[data-paper-titles]');
+  const hasText = value => value.replace(/\{\{[^{}]*\}\}/g, '').trim().length > 0;
+
+  if (section) {
+    for (const item of section.querySelectorAll('.research-item')) {
+      if (!hasText(item.querySelector('h3').textContent)) {
+        item.remove();
+        continue;
+      }
+      for (const value of item.querySelectorAll('[data-paper-value]')) {
+        if (!hasText(value.textContent)) value.parentElement.remove();
+      }
+      const link = item.querySelector('.research-link');
+      if (link) {
+        const raw = link.getAttribute('href') || '';
+        try {
+          const url = new URL(raw);
+          if (!['https:', 'http:'].includes(url.protocol) || /[{}]/.test(raw)) link.remove();
+        } catch {
+          link.remove();
+        }
+      }
+      for (const row of item.querySelectorAll('.research-meta, .research-card-bottom')) {
+        if (!row.childElementCount) row.remove();
+      }
+    }
+    if (!section.querySelector('.research-item')) {
+      section.remove();
+      shortcuts.forEach(link => link.remove());
+      return;
+    }
+    section.hidden = false;
+    const header = document.querySelector('header');
+    if (header) {
+      const updateAnchorOffset = () => {
+        const pageInset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+        section.style.scrollMarginTop = Math.max(0, header.offsetHeight + 12 - pageInset) + 'px';
+      };
+      updateAnchorOffset();
+      new ResizeObserver(updateAnchorOffset).observe(header);
+    }
+    if (window.location.hash === '#research-papers') {
+      const revealTarget = () => requestAnimationFrame(() => section.scrollIntoView({ behavior: 'instant', block: 'start' }));
+      if (document.readyState === 'complete') revealTarget();
+      else window.addEventListener('load', revealTarget, { once: true });
+    }
+  }
+  for (const link of shortcuts) {
+    if (hasText(link.dataset.paperTitles)) link.hidden = false;
+    else link.remove();
+  }
+})();
+
+(function initHeartVideos() {
+  const section = document.getElementById('heart-videos');
+  if (!section) return;
+  const list = section.querySelector('.video-list');
+  const channelHosts = ['youtube.com', 'www.youtube.com', 'm.youtube.com'];
+  const embedHosts = [...channelHosts, 'www.youtube-nocookie.com', 'youtube-nocookie.com'];
+  const idPattern = /^[\w-]{11}$/;
+
+  function publicUrl(value) {
+    if (!value || /[{}]|%7[bd]/i.test(value)) return null;
+    try {
+      const url = new URL(value);
+      return url.protocol === 'https:' && !url.username && !url.password ? url : null;
+    } catch { return null; }
+  }
+  function youtubeId(url) {
+    if (!url || url.port) return '';
+    const path = url.pathname.replace(/\/$/, '');
+    let id;
+    if (url.hostname === 'youtu.be' || url.hostname === 'www.youtu.be') id = path.slice(1);
+    else if (embedHosts.includes(url.hostname)) {
+      if (path === '/watch') id = url.searchParams.get('v');
+      else if (path === '/playlist') id = 'videoseries';
+      else id = path.match(/^\/(?:embed|shorts|live)\/([\w-]{11})$/)?.[1];
+    }
+    if (!idPattern.test(id || '') || (id === 'videoseries' && !url.searchParams.get('list'))) return '';
+    return id;
+  }
+
+  const channel = section.querySelector('.video-channel-link');
+  if (channel) {
+    const url = publicUrl(channel.getAttribute('href'));
+    if (!url || url.port || !channelHosts.includes(url.hostname)) channel.remove();
+  }
+
+  let validCount = 0;
+  for (const widget of list.querySelectorAll('.video-widget')) {
+    const frame = widget.querySelector('.video-embed').content.querySelector('iframe');
+    const poster = widget.querySelector('.video-poster');
+    const watch = publicUrl(poster.getAttribute('href'));
+    const embed = publicUrl(frame.getAttribute('src'));
+    const embedId = embed?.pathname.startsWith('/embed/') && embedHosts.includes(embed.hostname) ? youtubeId(embed) : '';
+    const watchId = youtubeId(watch);
+    const suppliedId = (widget.dataset.videoId || '').trim();
+    const id = idPattern.test(suppliedId) && suppliedId !== 'videoseries' ? suppliedId : embedId || watchId;
+    if (!id || validCount === 6) { widget.remove(); continue; }
+    validCount++;
+    widget.dataset.videoId = id;
+
+    // Keep matching publisher URLs verbatim, including their player options.
+    const playlist = (id === embedId && embed.searchParams.get('list')) || (id === watchId && watch.searchParams.get('list'));
+    if (watchId !== id) {
+      const destination = new URL(id === 'videoseries' ? 'https://www.youtube.com/playlist' : 'https://www.youtube.com/watch');
+      if (id !== 'videoseries') destination.searchParams.set('v', id);
+      if (playlist) destination.searchParams.set('list', playlist);
+      poster.href = destination.href;
+    }
+    if (embedId !== id) {
+      const player = new URL('https://www.youtube-nocookie.com/embed/' + id);
+      player.searchParams.set('autoplay', '1');
+      player.searchParams.set('playsinline', '1');
+      if (playlist) player.searchParams.set('list', playlist);
+      if (watchId === id) {
+        const start = watch.searchParams.get('start') || watch.searchParams.get('t');
+        if (/^\d+s?$/.test(start || '')) player.searchParams.set('start', start.replace(/s$/, ''));
+      }
+      frame.src = player.href;
+    }
+
+    const title = frame.title.trim();
+    frame.title = title && !title.includes('{{') ? title : 'YouTube video';
+    widget.querySelector('h3').textContent = frame.title;
+    for (const field of widget.querySelectorAll('.video-date, .video-description')) {
+      if (!field.textContent.trim() || field.textContent.includes('{{')) field.remove();
+    }
+    const action = poster.dataset.playLabel?.trim();
+    const label = action && !action.includes('{{') ? action : 'Play video';
+    poster.setAttribute('aria-label', label + ' — ' + frame.title);
+    poster.dataset.gaLabel = frame.title;
+
+    const thumbnail = poster.querySelector('.video-thumbnail');
+    const supplied = publicUrl(thumbnail.dataset.src || thumbnail.getAttribute('src'));
+    const fallback = id === 'videoseries' ? '' : 'https://i.ytimg.com/vi/' + id + '/mqdefault.jpg';
+    thumbnail.removeAttribute('data-src');
+    thumbnail.addEventListener('error', () => {
+      if (fallback && thumbnail.src !== fallback) thumbnail.src = fallback;
+      else thumbnail.remove();
+    });
+    if (supplied || fallback) thumbnail.src = supplied?.href || fallback;
+    else thumbnail.remove();
+  }
+  if (!list.childElementCount) { section.remove(); return; }
+  let activeVideo;
+  const extraVideos = Array.from(list.children).slice(3);
+  if (extraVideos.length) {
+    const toggle = section.querySelector('.video-toggle');
+    for (const card of extraVideos) card.hidden = true;
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      const expand = toggle.getAttribute('aria-expanded') === 'false';
+      for (const card of extraVideos) card.hidden = !expand;
+      toggle.setAttribute('aria-expanded', String(expand));
+      toggle.textContent = expand ? 'View less' : 'View more';
+      if (expand) {
+        extraVideos[0].querySelector('.video-poster').focus();
+      } else if (activeVideo?.frame.closest('[hidden]')) {
+        activeVideo.frame.replaceWith(activeVideo.poster);
+        activeVideo = null;
+      }
+    });
+  }
+  section.hidden = false;
+
+  // File previews use the thumbnail's watch link because YouTube embeds require an HTTP referrer.
+  if (!['http:', 'https:'].includes(location.protocol)) return;
+  list.addEventListener('click', event => {
+    const poster = event.target.closest('.video-poster');
+    if (!poster || event.defaultPrevented || event.button !== 0 ||
+        event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const template = poster.parentElement.querySelector('.video-embed');
+    const frame = template.content.firstElementChild.cloneNode(true);
+    event.preventDefault();
+    if (activeVideo) activeVideo.frame.replaceWith(activeVideo.poster);
+    poster.replaceWith(frame);
+    frame.focus({ preventScroll: true });
+    activeVideo = { frame, poster };
+  });
+})();
+
+
+
+(function () {
+  const template = document.getElementById("doctor-faq-section");
+  if (!template) return;
+  const faqList = template.content.querySelector(".faq-list");
+
+  faqList.querySelectorAll(".faq-item").forEach(item => {
+    const question = item.querySelector(".faq-question span").textContent.trim();
+    const answer = item.querySelector(".faq-answer p").textContent.trim();
+    if ([question, answer].some(value => !value || /^\{\{\s*(?:faqquestion|faqanswer)\s*\}\}$/.test(value))) item.remove();
+  });
+  if (!faqList.firstElementChild) {
+    template.remove();
+    return;
+  }
+
+  function setExpanded(item, expanded) {
+    item.classList.toggle("is-active", expanded);
+    item.querySelector(".faq-question").setAttribute("aria-expanded", String(expanded));
+    item.querySelector(".faq-answer").setAttribute("aria-hidden", String(!expanded));
+  }
+
+  faqList.querySelectorAll(".faq-item").forEach((item, index) => {
+    const button = item.querySelector(".faq-question");
+    const answer = item.querySelector(".faq-answer");
+    button.id = "question-" + index;
+    answer.id = "answer-" + index;
+    button.setAttribute("aria-controls", answer.id);
+    answer.setAttribute("aria-labelledby", button.id);
+    setExpanded(item, index === 0);
+  });
+
+  faqList.addEventListener("click", event => {
+    const button = event.target.closest(".faq-question");
+    if (!button) return;
+    const item = button.closest(".faq-item");
+    const openItem = faqList.querySelector(".is-active");
+    if (openItem && openItem !== item) setExpanded(openItem, false);
+    setExpanded(item, item !== openItem);
+    window.trackEvent?.(item !== openItem ? 'faq_open' : 'faq_close', { question_position: [...faqList.children].indexOf(item) + 1 });
+  });
+  template.replaceWith(template.content);
 })();

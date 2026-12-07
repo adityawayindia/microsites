@@ -52,7 +52,7 @@
   <link rel="stylesheet" href="{{path}}/styles/icons.css" />
   <link rel="stylesheet" href="{{path}}/styles/banner-module.css" />
   <link rel="stylesheet" href="{{path}}/styles/phone.css" />
-  <link rel="stylesheet" href="{{path}}/styles/style.css" />
+  <link rel="stylesheet" href="{{path}}/styles/style.css?v=4d8502cfc5" />
   <link rel="stylesheet" href="{{path}}/styles/chatbot.css" id="chatbot-css" />
 
   <script type="application/ld+json">
@@ -102,8 +102,9 @@
         <a href="#about" data-ga-event="nav_link_click" data-ga-label="About">About</a>
         <a href="#services" data-ga-event="nav_link_click" data-ga-label="Services">Procedures</a>
         <a href="#contact-us" data-ga-event="nav_link_click" data-ga-label="Contact">Contact</a>
-        <a href="#gallery" data-ga-event="nav_link_click" data-ga-label="Gallery">Gallery</a>
-        <a href="#faq" data-ga-event="nav_link_click" data-ga-label="FAQ">FAQ</a>
+        <a href="#gallery" data-ga-event="nav_link_click" data-ga-label="Gallery" data-profile-images="{{#images}}{{image}}&#10;{{/images}}">Gallery</a>
+        <a href="#faq" data-ga-event="nav_link_click" data-ga-label="FAQ" data-profile-faqs="{{#hasdoctorfaq}}{{#doctorfaq}}{{faqquestion}}|{{faqanswer}}&#10;{{/doctorfaq}}{{/hasdoctorfaq}}">FAQ</a>
+        <a class="doc-login" href="https://web.digidr.app/" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
       </nav>
 
       <div class="nav-actions">
@@ -117,7 +118,23 @@
         </button>
       </div>
     </div>
-  </header>
+<div class="profile-side-rail" data-side-rail data-with-whatsapp data-share-scope role="group" aria-label="Profile quick actions">
+ <button type="button" class="share-action" data-profile-share data-profile-url="https://digidr.app/{{slug}}" aria-label="Share profile" data-ga-event="profile_share_click">
+   <i class="fa-solid fa-share-nodes" aria-hidden="true">
+     <svg class="share-copy-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+       <path d="M6 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2"/>
+       <rect x="7" y="7" width="15" height="15" rx="3"/>
+       <path d="m10.5 14.5 2.5 2.5 5-5.5"/>
+     </svg>
+   </i>
+   <span class="share-label"><span class="share-default">Share Profile</span><span class="share-default compact-label">Share</span></span>
+ </button>
+ <a class="share-action call-action" data-profile-call data-call-code="{{code}}" data-call-phone="{{phone}}" aria-label="Call practice" data-ga-event="phone_number_click" data-ga-label="Call practice"><i class="fa-solid fa-phone" aria-hidden="true"></i><span class="share-label"><span data-disabled-label="Not Enabled">Call Doctor</span><span class="compact-label">Call</span></span></a>
+ {{#hasWhatsapp}}<a class="share-action whatsapp-share" data-profile-whatsapp href="https://wa.me/91{{whatsapp}}" target="_blank" rel="noopener noreferrer" aria-label="Message the practice on WhatsApp" data-ga-event="whatsapp_contact_click"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span class="share-label"><span data-disabled-label="Not Enabled">WhatsApp</span><span class="compact-label">WhatsApp</span></span></a>{{/hasWhatsapp}}
+ {{#noWhatsapp}}<span class="share-action whatsapp-share is-disabled" role="link" aria-disabled="true" aria-label="WhatsApp not linked" tabindex="0"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span class="share-label"><span>Not Enabled</span><span class="compact-label">WhatsApp</span></span></span>{{/noWhatsapp}}
+ <label data-profile-copy hidden>Copy profile link<input type="text" readonly aria-label="Profile link" spellcheck="false"></label><span data-profile-share-status role="status" aria-live="polite"></span>
+</div>
+</header>
 
   <!-- Hero -->
   <main id="main-content">
@@ -176,10 +193,8 @@
         </p>
 
         <h1 class="hero-title">Dr. {{full_name}}</h1>
-        <p class="hero-credentials"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> {{awards}}, {{education}}</p>
-        {{#hasmic}}
-        <p class="hero-reg-id"><i class="fa-solid fa-id-card" aria-hidden="true"></i> Medical Regd. No.: {{mci}}</p>
-        {{/hasmic}}
+        <p class="hero-credentials"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> <span data-profile-awards="{{awards}}" data-profile-education="{{education}}">{{awards}}, {{education}}</span></p>
+        <p class="hero-reg-id"><i class="fa-solid fa-id-card" aria-hidden="true"></i> Medical Regd. No.: <span data-profile-mci>{{#hasmic}}{{mci}}{{/hasmic}}</span></p>
         <!-- {{#hasFellowship}} -->
         <p class="hero-credentials" data-hero-fellowship><i class="fa-solid fa-award" aria-hidden="true"></i> Fellowship: {{fellowship}}</p>
         <!-- {{/hasFellowship}} -->
@@ -199,7 +214,7 @@
           </article>
           <article class="hero-stat-box">
             <i class="fa-solid fa-star" aria-hidden="true"></i>
-            <strong class="stat-card-num" data-counter>{{consultation_modes_count}}</strong>
+            <strong class="stat-card-num" data-profile-mode-count>{{consultation_modes_count}}</strong>
             <span>Consultation modes</span>
           </article>
         </div>
@@ -510,11 +525,7 @@
           <div class="contact-item">
             <div class="contact-item-icon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></div>
             <h3>Address</h3>
-            <p>
-              <strong>{{clinicname}}</strong><br />
-              {{address}}<br />
-              {{district}}, {{state}} - {{pincode}}
-            </p>
+            <p data-profile-clinic="{{clinicname}}" data-street="{{address}}" data-district="{{district}}" data-city="{{city}}" data-state="{{state}}" data-pincode="{{pincode}}"><strong>{{clinicname}}</strong><br><span data-address-street>{{address}}</span><br><span data-address-locality>{{district}}, {{state}} – {{pincode}}</span></p>
           </div>
 
           <div class="contact-divider"></div>
@@ -523,7 +534,7 @@
             <div class="contact-item-icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></div>
             <h3>Contact Information</h3>
             <p>
-              <a href="tel:+{{code}}{{phone}}" data-contact-phone data-ga-event="phone_number_click" data-ga-label="Contact">+{{code}}-{{phone}}</a><br />
+              <a href="tel:+{{code}}{{phone}}" data-contact-phone data-ga-event="phone_number_click" data-ga-label="Contact" data-local-phone="{{phone}}">+{{code}}-{{phone}}</a><br />
               <a href="mailto:{{email}}" data-contact-email data-ga-event="email_click" data-ga-label="Contact">{{email}}</a>
             </p>
           </div>
@@ -553,7 +564,7 @@
       <div class="gallery-grid">
         {{#images}}
         <button type="button" class="gallery-item" aria-label="Enlarge practice photograph">
-          <img src="{{image}}" alt="Gallery image" loading="lazy" />
+          <img data-gallery-src="{{image}}" alt="Gallery image" loading="lazy" />
         </button>
         {{/images}}
       </div>
@@ -570,7 +581,9 @@
   </div>
 
   <!-- ====== FAQ SECTION ====== -->
-  <section class="faq-section" id="faq">
+  {{#hasdoctorfaq}}
+<template id="doctor-faq-section">
+<section class="faq-section" id="faq">
     <div class="container">
       <div class="faq-header"><span class="section-kicker">Patient questions</span>
         <h2 class="faq-title">Frequently Asked Questions</h2>
@@ -580,80 +593,19 @@
       </div>
 
       <div class="faq-list">
-        <div class="faq-item is-active">
-          <button type="button" class="faq-question" aria-expanded="true">
-            <span>What is reconstructive surgery and who needs it?</span>
-            <i class="fa-solid fa-chevron-down faq-icon" aria-hidden="true"></i>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">
-              <p>It restores form and function after injury, burns, cancer surgery or birth differences. It is aimed at repair, not only appearance.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button type="button" class="faq-question" aria-expanded="false">
-            <span>How are burns scars treated?</span>
-            <i class="fa-solid fa-chevron-down faq-icon" aria-hidden="true"></i>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">
-              <p>Pressure garments, silicone, laser and surgical revision can improve scars. Early care soon after a burn makes a major difference.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button type="button" class="faq-question" aria-expanded="false">
-            <span>What should I know before cosmetic surgery?</span>
-            <i class="fa-solid fa-chevron-down faq-icon" aria-hidden="true"></i>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">
-              <p>Set realistic goals, understand risks and recovery time, and make sure you are medically fit. Never rush the decision.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button type="button" class="faq-question" aria-expanded="false">
-            <span>How are cleft lip and palate corrected?</span>
-            <i class="fa-solid fa-chevron-down faq-icon" aria-hidden="true"></i>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">
-              <p>Staged surgeries in infancy and childhood repair the lip and palate. With speech therapy and follow up, most children do very well.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button type="button" class="faq-question" aria-expanded="false">
-            <span>What are the options for treating keloids and stretch marks?</span>
-            <i class="fa-solid fa-chevron-down faq-icon" aria-hidden="true"></i>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">
-              <p>Steroid injections, silicone, laser and surgery help keloids. Stretch marks fade with creams, microneedling and laser, though not completely.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button type="button" class="faq-question" aria-expanded="false">
-            <span>How long is recovery after plastic surgery?</span>
-            <i class="fa-solid fa-chevron-down faq-icon" aria-hidden="true"></i>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">
-              <p>It varies by procedure, from a few days to several weeks. Following wound care, rest and follow up instructions gives the best result.</p>
-            </div>
-          </div>
-        </div>
-      </div>
+{{#doctorfaq}}
+        <article class="faq-item">
+          <h3><button type="button" class="faq-question">
+            <span>{{faqquestion}}</span><i class="fa-solid fa-chevron-down faq-icon" aria-hidden="true"></i>
+          </button></h3>
+          <div class="faq-answer" role="region"><div class="faq-answer-inner"><p>{{faqanswer}}</p></div></div>
+        </article>
+        {{/doctorfaq}}
+</div>
     </div>
   </section>
+</template>
+{{/hasdoctorfaq}}
 
   <!-- ====== BOOKING MODAL ====== -->
   </main>
@@ -858,8 +810,8 @@
             <a href="/{{slug}}/#about" data-ga-event="footer_nav_link_click" data-ga-label="About">About</a>
             <a href="/{{slug}}/#services" data-ga-event="footer_nav_link_click" data-ga-label="Services">Services</a>
             <a href="/{{slug}}/#contact-us" data-ga-event="footer_nav_link_click" data-ga-label="Contact">Contact</a>
-            <a href="/{{slug}}/#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery">Gallery</a>
-            <a href="/{{slug}}/#faq" data-ga-event="footer_nav_link_click" data-ga-label="FAQ">FAQ</a>
+            <a href="/{{slug}}/#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery" data-profile-images="{{#images}}{{image}}&#10;{{/images}}">Gallery</a>
+            <a href="/{{slug}}/#faq" data-ga-event="footer_nav_link_click" data-ga-label="FAQ" data-profile-faqs="{{#hasdoctorfaq}}{{#doctorfaq}}{{faqquestion}}|{{faqanswer}}&#10;{{/doctorfaq}}{{/hasdoctorfaq}}">FAQ</a>
           </nav>
         </div>
 
@@ -886,5 +838,6 @@
   <script src="{{path}}/script/index.js"></script>
   <script src="{{path}}/script/chatbot.js" defer></script>
   
+<script src="{{path}}/script/profile-share.js?v=dd3fe5d17b"></script>
 </body>
 </html>

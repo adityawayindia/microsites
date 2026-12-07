@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="./styles/icons.css">
 <link rel="stylesheet" href="./styles/phone.css">
 <link rel="stylesheet" href="./styles/banner-module.css">
-<link rel="stylesheet" href="./styles/style.css">
+<link rel="stylesheet" href="./styles/style.css?v=61ef4b4db5">
 <link rel="stylesheet" href="./styles/chatbot.css" id="chatbot-css">
 <!-- Set the practice's GA4 property here when assigned. -->
 <meta name="ga4-measurement-id" content="">
@@ -41,6 +41,7 @@
 </script>
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","ymqvcvdc4v");if(typeof clarity==='function'){clarity('set','microsite','demo-urology-3');clarity('set','specialty','urology');}</script>
 <script type="application/ld+json" data-physician-profile>{"@context":"https://schema.org","@type":"Physician","name":"Dr. Nikhil Menon","image":"assets/portrait.webp","url":"https://digidr.app/demo-urology-3/","medicalSpecialty":"https://schema.org/Urologic","address":{"@type":"PostalAddress","streetAddress":"Consultation Suite 13, Medical Centre","addressLocality":"Kochi","addressRegion":"Kerala","postalCode":"682001","addressCountry":"IN"}}</script>
+<link rel="stylesheet" href="./styles/profile-myths.css">
 </head>
 <body class="tide" data-micrositeid="" data-slug="">
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -61,6 +62,8 @@
 <a href="#contact-us" data-ga-event="nav_link_click" data-ga-label="Contact">Contact</a>
 <a href="#gallery" data-ga-event="nav_link_click" data-ga-label="Gallery">Gallery</a>
 <a href="#faq" data-ga-event="nav_link_click" data-ga-label="FAQ">FAQ</a>
+<a href="myth-busters.html" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a>
+<a class="doc-login" href="https://web.digidr.app/" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
 </nav>
 <div class="nav-actions">
 <button class="cta-btn" type="button" id="openBookingBtn" data-ga-event="book_appointment_click" data-ga-label="Navbar">
@@ -76,6 +79,22 @@
 </span>
 </button>
 </div>
+</div>
+
+<div class="profile-side-rail" data-side-rail data-with-whatsapp data-share-scope role="group" aria-label="Profile quick actions">
+ <button type="button" class="share-action" data-profile-share data-profile-url="https://digidr.app/demo-urology-3/" aria-label="Share profile" data-ga-event="profile_share_click">
+   <i class="fa-solid fa-share-nodes" aria-hidden="true">
+     <svg class="share-copy-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+       <path d="M6 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2"/>
+       <rect x="7" y="7" width="15" height="15" rx="3"/>
+       <path d="m10.5 14.5 2.5 2.5 5-5.5"/>
+     </svg>
+   </i>
+   <span class="share-label"><span class="share-default">Share Profile</span><span class="share-default compact-label">Share</span></span>
+ </button>
+ <a class="share-action call-action" data-profile-call aria-label="Call practice" data-ga-event="phone_number_click"><i class="fa-solid fa-phone" aria-hidden="true"></i><span class="share-label"><span data-disabled-label="Not Enabled">Call Doctor</span><span class="compact-label">Call</span></span></a>
+ <span class="share-action whatsapp-share is-disabled" role="link" aria-disabled="true" aria-label="WhatsApp not linked" tabindex="0"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span class="share-label"><span>Not Enabled</span><span class="compact-label">WhatsApp</span></span></span>
+ <label data-profile-copy hidden>Copy profile link<input type="text" readonly aria-label="Profile link" spellcheck="false"></label><span data-profile-share-status role="status" aria-live="polite"></span>
 </div>
 </header>
 <main id="main-content">
@@ -135,7 +154,7 @@
 <div class="hero-stat-box">
 <i class="fa-solid fa-laptop-medical" aria-hidden="true">
 </i>
-<strong data-counter>2</strong>
+<strong data-profile-mode-count>2</strong>
 <span>Consultation Modes</span>
 </div>
 </div>
@@ -402,11 +421,7 @@
 </span>
 <div>
 <h3>Get in touch</h3>
-<p>
-<a href="tel:+91" data-contact-phone data-ga-event="phone_number_click">+91-</a>
-<br>
-<a href="mailto:" data-contact-email data-ga-event="email_click"></a>
-</p>
+<p>Phone number: NA<br>Email: NA</p>
 <button class="cta-btn" type="button" data-ga-event="book_appointment_click" data-ga-label="Contact">Book Appointment</button>
 </div>
 </div>
@@ -780,6 +795,7 @@
           <a href="index.html#contact-us" data-ga-event="footer_nav_link_click" data-ga-label="Contact">Contact</a>
           <a href="index.html#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery">Gallery</a>
         <a href="index.html#faq" data-ga-event="footer_nav_link_click" data-ga-label="FAQ">FAQ</a>
+<a href="myth-busters.html" data-ga-event="footer_nav_link_click" data-ga-label="Myth Busters">Myth Busters</a>
 </nav>
       </div>
 
@@ -819,5 +835,30 @@
 <script src="./script/chatbot.js">
 </script>
 
+<script src="./script/profile-share.js?v=dd3fe5d17b"></script>
+<aside class="myths-peek" aria-label="Urology Myth Busters" hidden>
+  <div class="myths-peek-head">
+    <svg class="myths-peek-art" viewBox="0 0 52 46" aria-hidden="true" focusable="false">
+      <rect x="6" y="7" width="27" height="34" rx="5" transform="rotate(-14 20 24)" fill="var(--brand-light)" stroke="currentColor"/>
+      <g transform="rotate(7 29 23)">
+        <rect x="14" y="4" width="29" height="36" rx="5" fill="currentColor"/>
+        <path class="myths-peek-mark" d="M24.5 15c.7-4.8 10-5.2 10 .8 0 3-4.8 3.3-4.8 7m0 4.5v.5" fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M18 9h3m15 26h3" stroke="white" stroke-linecap="round"/>
+      </g>
+      <path d="m45 2 .9 2.8L49 6l-3.1 1.1L45 10l-1-2.9L41 6l3-1.2Z" fill="var(--accent)"/>
+    </svg>
+    <strong>Myth or fact?</strong>
+    <button class="myths-peek-close" type="button" aria-label="Dismiss Myth Busters invitation">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8"/></svg>
+    </button>
+  </div>
+  <p class="myths-peek-question">Blood in urine is harmless if there is no pain.</p>
+  <a class="myths-peek-link" href="myth-busters.html" data-ga-event="myth_busters_card_click" data-ga-label="Floating invitation">
+    <span class="myths-peek-title"><span class="myths-peek-verb">Explore </span>Myth Busters</span>
+    <span class="myths-peek-action">See the facts</span>
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="var(--brand-light)"/><path d="M7.5 12h9m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+</aside>
+<script defer src="./script/myths-invitation.js"></script>
 </body>
 </html>

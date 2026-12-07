@@ -90,7 +90,7 @@ than copying `1200px` blindly.
 
 ### 0.1 Global Body Text Rule
 
-Use the `cardiology-male` responsive font sizes for every new or edited microsite, including the source and rendered `-param` pages. Each practice chooses its own typefaces, weights, colours and layouts. Apply the scale to text sizes throughout the home page, legal pages, optional sections, booking and consent dialogs, confirmation states and chatbot. Preserve readable line heights, natural wrapping, AA contrast and the existing touch-target dimensions. In component examples, nominal icon-font glyph sizes also use the multiplier. The icon boxes retain their stated dimensions. [Cardiology reference stylesheet](cardiology-male/styles/style.css)
+Use the `microsite-aditya-ruia` responsive font sizes for every new or edited microsite, including the source and rendered `-param` pages. Each practice chooses its own typefaces, weights, colours and layouts. Apply the scale to text sizes throughout the home page, legal pages, optional sections, booking and consent dialogs, confirmation states and chatbot. Preserve readable line heights, natural wrapping, AA contrast and the existing touch-target dimensions. In component examples, nominal icon-font glyph sizes also use the multiplier. The icon boxes retain their stated dimensions. [Cardiology reference stylesheet](microsite-aditya-ruia/styles/style.css)
 
 Set `--type-scale: .855` once on `:root` (§1). Multiply each base font size by it once, including the whole expression for fluid sizes and the size slot of a `font` shorthand. An inherited size or a token that already includes the multiplier is ready to use. Leave layout dimensions, spacing, browser zoom and image sizes independent of this multiplier.
 
@@ -127,7 +127,7 @@ The middle column gives **base CSS sizes before multiplication by .855**. Use th
 | Chat footer | 16px, 14px at ≥769px | 13.68px, 11.97px |
 | Legal page title / content subheadings | 36px / 22px, subheadings 19px at ≤768px | 30.78 / 18.81px, subheadings 16.245px on phones and tablets |
 
-For a role outside the table, use the corresponding component in the cardiology reference at the same viewport. Verify the computed size and inspect the result with the site's own font and content. [Legal styles](cardiology-male/styles/legal.css) · [Chatbot styles](cardiology-male/styles/chatbot.css)
+For a role outside the table, use the corresponding component in the cardiology reference at the same viewport. Verify the computed size and inspect the result with the site's own font and content. [Legal styles](microsite-aditya-ruia/styles/legal.css) · [Chatbot styles](microsite-aditya-ruia/styles/chatbot.css)
 
 ---
 

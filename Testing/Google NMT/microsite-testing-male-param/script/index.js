@@ -1,3 +1,121 @@
+function profileValue(value) {
+  const text = (value || '').trim();
+  return /\{\{|\}\}|%7b%7b|^(?:n\s*\/?\s*a|none|null|undefined|not (?:provided|available|specified|supplied|listed|enabled)|(?:clinic address )?to be configured|clinic address available on registration|0+|[-–—.,\s]+)$/i.test(text) ? '' : text;
+}
+
+function showProfileModes(online, offline) {
+  if (typeof online !== 'boolean' || typeof offline !== 'boolean') return;
+  const count = document.querySelector('[data-profile-mode-count]');
+  if (!count) return;
+  const card = count.parentElement;
+  const list = card.querySelector('[data-consultation-modes]');
+  if (list) {
+    list.querySelector('[data-consultation-mode="online"]').hidden = !online;
+    list.querySelector('[data-consultation-mode="offline"]').hidden = !offline;
+    list.hidden = !online && !offline;
+    card.querySelector('[data-consultation-empty]').hidden = online || offline;
+    count.hidden = true;
+  } else {
+    count.replaceChildren();
+    for (const [enabled, label, glyph] of [[online, 'Online', 'fa-video'], [offline, 'Offline', 'fa-house-medical']]) {
+      if (!enabled) continue;
+      const row = document.createElement('span');
+      row.className = 'profile-mode-row';
+      const icon = document.createElement('i');
+      icon.className = 'fa-solid ' + glyph;
+      icon.setAttribute('aria-hidden', 'true');
+      row.append(icon, document.createTextNode(label));
+      if (count.childNodes.length) count.append(' ');
+      count.append(row);
+    }
+    if (!count.childNodes.length) count.textContent = 'Not Enabled';
+  }
+}
+
+(function renderProfileFields() {
+  const qualification = document.querySelector('[data-profile-awards]');
+  if (qualification) {
+    qualification.textContent = [qualification.dataset.profileAwards, qualification.dataset.profileEducation]
+      .map(profileValue).filter(Boolean).join(', ') || 'NA';
+  }
+  const registration = document.querySelector('[data-profile-mci]');
+  if (registration) registration.textContent = profileValue(registration.textContent) || 'NA';
+  const since = document.querySelector('[data-practising-since]');
+  if (since) {
+    const year = profileValue(since.textContent).match(/\b(?:19|20)\d{2}\b/);
+    since.textContent = year ? year[0] : 'NA';
+    if (!year) since.removeAttribute('data-counter');
+  }
+  const modes = document.querySelector('[data-profile-mode-count]');
+  if (modes) {
+    const count = profileValue(modes.textContent);
+    if (count === '2') showProfileModes(true, true);
+    else modes.textContent = count === '1' ? '1 mode' : 'Not Enabled';
+  }
+
+  const address = document.querySelector('[data-profile-clinic]');
+  if (address) {
+    const {profileClinic, street, district, city, state, pincode} = address.dataset;
+    const locality = [profileValue(district) || profileValue(city), profileValue(state)].filter(Boolean).join(', ');
+    const region = [locality, profileValue(pincode)].filter(Boolean).join(' – ');
+    for (const [selector, value] of [['strong', profileValue(profileClinic)], ['[data-address-street]', profileValue(street)], ['[data-address-locality]', region]]) {
+      const part = address.querySelector(selector);
+      if (value) part.textContent = value;
+      else {
+        if (part.nextElementSibling?.matches('br')) part.nextElementSibling.remove();
+        part.remove();
+      }
+    }
+    if (address.lastElementChild?.matches('br')) address.lastElementChild.remove();
+    if (!address.textContent.trim()) address.textContent = 'NA';
+  }
+  const phone = document.querySelector('#contact-us [data-local-phone]');
+  if (phone && !/^[\dXx]{6,15}$/.test(profileValue(phone.dataset.localPhone).replace(/[\s().+-]/g, ''))) {
+    phone.replaceWith('Phone number: NA');
+    document.querySelectorAll('[data-contact-phone-cta]').forEach(link => link.remove());
+  }
+  const email = document.querySelector('#contact-us [data-contact-email]');
+  if (email && !/^[^\s@{}]+@[^\s@{}]+\.[^\s@{}]+$/.test(profileValue(email.textContent))) email.replaceWith('Email: NA');
+})();
+
+(function filterProfileSections() {
+  const faqTemplate = document.getElementById('doctor-faq-section');
+  const faq = faqTemplate?.content.querySelector('#faq') || document.getElementById('faq');
+  if (faq) {
+    for (const row of faq.querySelectorAll('.faq-item')) {
+      if (![row.querySelector('.faq-question span'), row.querySelector('.faq-answer p')].every(el => profileValue(el?.textContent))) row.remove();
+    }
+    if (!faq.querySelector('.faq-item')) {
+      (faqTemplate || faq).remove();
+      document.querySelectorAll('a[href$="#faq"]').forEach(link => link.remove());
+    }
+  }
+  const gallery = document.getElementById('gallery');
+  if (gallery) {
+    for (const item of gallery.querySelectorAll('.gallery-item')) {
+      const img = item.querySelector('img');
+      const src = profileValue(img?.getAttribute('data-gallery-src') || img?.getAttribute('src'));
+      if (!src) item.remove();
+      else if (img.hasAttribute('data-gallery-src')) img.src = src;
+    }
+    if (!gallery.querySelector('.gallery-item img')) {
+      gallery.remove();
+      document.getElementById('galleryLightbox')?.remove();
+      document.querySelectorAll('a[href$="#gallery"]').forEach(link => link.remove());
+    } else gallery.hidden = false;
+  }
+  for (const link of document.querySelectorAll('[data-profile-faqs], [data-profile-images]')) {
+    const selector = link.hasAttribute('data-profile-faqs') ? 'faq' : 'gallery';
+    const available = document.getElementById('contact-us')
+      ? (selector === 'faq' ? !!faq?.querySelector('.faq-item') : !!gallery?.querySelector('.gallery-item img'))
+      : (selector === 'faq' ? link.dataset.profileFaqs.split('\n').some(line => {
+          const parts = line.split('|'); return parts.length >= 2 && profileValue(parts.shift()) && profileValue(parts.join('|'));
+        }) : link.dataset.profileImages.split('\n').some(profileValue));
+    if (!available) link.remove();
+    else link.hidden = false;
+  }
+})();
+
 const API_BASE = "https://digidrapi.digidr.app";
 //const API_BASE = "https://localhost:7088";
 async function compressImage(file) {
@@ -324,6 +442,7 @@ initPhonePlugin();
             }
 
             const data = await response.json();
+            if (profileValue(document.querySelector('#bookingForm')?.dataset.userid)) showProfileModes(data?.online, data?.offline);
 
             isOnlineAvailable = data.online ?? true;
             isOfflineAvailable = data.offline ?? true;
@@ -1814,4 +1933,48 @@ if(incomingSectionHash && performance.getEntriesByType('navigation')[0]?.type !=
     };
   }
   window.addEventListener("resize", debounce(function () { initReadMore(); }, 200));
+})();
+
+
+(function () {
+  const template = document.getElementById("doctor-faq-section");
+  if (!template) return;
+  const faqList = template.content.querySelector(".faq-list");
+
+  faqList.querySelectorAll(".faq-item").forEach(item => {
+    const question = item.querySelector(".faq-question span").textContent.trim();
+    const answer = item.querySelector(".faq-answer p").textContent.trim();
+    if ([question, answer].some(value => !value || /^\{\{\s*(?:faqquestion|faqanswer)\s*\}\}$/.test(value))) item.remove();
+  });
+  if (!faqList.firstElementChild) {
+    template.remove();
+    return;
+  }
+
+  function setExpanded(item, expanded) {
+    item.classList.toggle("is-active", expanded);
+    item.querySelector(".faq-question").setAttribute("aria-expanded", String(expanded));
+    item.querySelector(".faq-answer").setAttribute("aria-hidden", String(!expanded));
+  }
+
+  faqList.querySelectorAll(".faq-item").forEach((item, index) => {
+    const button = item.querySelector(".faq-question");
+    const answer = item.querySelector(".faq-answer");
+    button.id = "question-" + index;
+    answer.id = "answer-" + index;
+    button.setAttribute("aria-controls", answer.id);
+    answer.setAttribute("aria-labelledby", button.id);
+    setExpanded(item, index === 0);
+  });
+
+  faqList.addEventListener("click", event => {
+    const button = event.target.closest(".faq-question");
+    if (!button) return;
+    const item = button.closest(".faq-item");
+    const openItem = faqList.querySelector(".is-active");
+    if (openItem && openItem !== item) setExpanded(openItem, false);
+    setExpanded(item, item !== openItem);
+    window.trackEvent?.(item !== openItem ? 'faq_open' : 'faq_close', { question_position: [...faqList.children].indexOf(item) + 1 });
+  });
+  template.replaceWith(template.content);
 })();

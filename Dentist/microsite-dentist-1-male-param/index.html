@@ -59,7 +59,7 @@
           referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="{{path}}/styles/banner-module.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/css/intlTelInput.css" />
-  <link rel="stylesheet" href="{{path}}/styles/style.css" />
+  <link rel="stylesheet" href="{{path}}/styles/style.css?v=736987cec6" />
   <link rel="stylesheet" href="{{path}}/styles/chatbot.css" id="chatbot-css" />
   <script type="application/ld+json">
   {
@@ -81,6 +81,7 @@
     }
   }
   </script>
+<link rel="stylesheet" href="{{path}}/styles/profile-myths.css">
 </head>
 <body data-micrositeid="{{micrositeId}}" data-slug="{{slug}}">
   <header class="site-header">
@@ -102,9 +103,11 @@
           <a href="#about" data-ga-event="nav_link_click" data-ga-label="About">About</a>
           <a href="#services" data-ga-event="nav_link_click" data-ga-label="Services">Services</a>
           <a href="#contact-us" data-ga-event="nav_link_click" data-ga-label="Contact">Contact</a>
-          <a href="#gallery" data-ga-event="nav_link_click" data-ga-label="Gallery">Gallery</a>
-          <a href="#faq" data-ga-event="nav_link_click" data-ga-label="FAQ">FAQ</a>
-      </nav>
+          <a href="#gallery" data-ga-event="nav_link_click" data-ga-label="Gallery" data-profile-images="{{#images}}{{image}}&#10;{{/images}}">Gallery</a>
+          <a href="#faq" data-ga-event="nav_link_click" data-ga-label="FAQ" data-profile-faqs="{{#hasdoctorfaq}}{{#doctorfaq}}{{faqquestion}}|{{faqanswer}}&#10;{{/doctorfaq}}{{/hasdoctorfaq}}">FAQ</a>
+      <a href="/{{slug}}/myth-busters" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a>
+      <a class="doc-login" href="https://web.digidr.app/" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
+</nav>
 
       <div class="navbar-actions">
         <button
@@ -125,7 +128,23 @@
         </a>
       </div>
     </div>
-  </header>
+<div class="profile-side-rail" data-side-rail data-with-whatsapp data-share-scope role="group" aria-label="Profile quick actions">
+ <button type="button" class="share-action" data-profile-share data-profile-url="https://digidr.app/{{slug}}" aria-label="Share profile" data-ga-event="profile_share_click">
+   <i class="fa-solid fa-share-nodes" aria-hidden="true">
+     <svg class="share-copy-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+       <path d="M6 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2"/>
+       <rect x="7" y="7" width="15" height="15" rx="3"/>
+       <path d="m10.5 14.5 2.5 2.5 5-5.5"/>
+     </svg>
+   </i>
+   <span class="share-label"><span class="share-default">Share Profile</span><span class="share-default compact-label">Share</span></span>
+ </button>
+ <a class="share-action call-action" data-profile-call data-call-code="{{code}}" data-call-phone="{{phone}}" aria-label="Call practice" data-ga-event="phone_number_click" data-ga-label="Call practice"><i class="fa-solid fa-phone" aria-hidden="true"></i><span class="share-label"><span data-disabled-label="Not Enabled">Call Doctor</span><span class="compact-label">Call</span></span></a>
+ {{#hasWhatsapp}}<a class="share-action whatsapp-share" data-profile-whatsapp href="https://wa.me/91{{whatsapp}}" target="_blank" rel="noopener noreferrer" aria-label="Message the practice on WhatsApp" data-ga-event="whatsapp_contact_click"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span class="share-label"><span data-disabled-label="Not Enabled">WhatsApp</span><span class="compact-label">WhatsApp</span></span></a>{{/hasWhatsapp}}
+ {{#noWhatsapp}}<span class="share-action whatsapp-share is-disabled" role="link" aria-disabled="true" aria-label="WhatsApp not linked" tabindex="0"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span class="share-label"><span>Not Enabled</span><span class="compact-label">WhatsApp</span></span></span>{{/noWhatsapp}}
+ <label data-profile-copy hidden>Copy profile link<input type="text" readonly aria-label="Profile link" spellcheck="false"></label><span data-profile-share-status role="status" aria-live="polite"></span>
+</div>
+</header>
 
   <section class="hero-section">
     <!-- ==========================================================================
@@ -194,10 +213,8 @@
             </div>
 
             <h1 class="hero-title">Dr. {{full_name}}</h1>
-            <p class="hero-subtitle"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> <strong>{{awards}},{{education}}</strong></p>
-            {{#hasmic}}
-            <p class="mic"><i class="fa-solid fa-id-card" aria-hidden="true"></i> <strong>Medical Regd. No.:</strong> {{mci}}</p>
-            {{/hasmic}}
+            <p class="hero-subtitle"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> <span data-profile-awards="{{awards}}" data-profile-education="{{education}}">{{awards}}, {{education}}</span></p>
+            <p class="mic"><i class="fa-solid fa-id-card" aria-hidden="true"></i> <strong>Medical Regd. No.:</strong> <span data-profile-mci>{{#hasmic}}{{mci}}{{/hasmic}}</span></p>
             <!-- {{#hasFellowship}} -->
             <p class="hero-subtitle hero-credentials" data-hero-fellowship><i class="fa-solid fa-award" aria-hidden="true"></i> Fellowship: {{fellowship}}</p>
             <!-- {{/hasFellowship}} -->
@@ -205,7 +222,7 @@
             <ul class="hero-highlights">
                 <li><strong data-counter data-practising-since>{{practising_since}}</strong> Practising since</li>
                 <li><strong data-counter>{{languages_count}}</strong> Languages</li>
-                <li><strong data-counter>{{consultation_modes_count}}</strong> Consultation modes</li>
+                <li><strong data-profile-mode-count>{{consultation_modes_count}}</strong> Consultation modes</li>
             </ul>
 
             <p class="languages">
@@ -522,11 +539,7 @@
             </div>
             <div>
               <h3>Hospital/Clinic Address</h3>
-              <p>
-                  <strong>{{clinicname}},</strong><br />
-                  {{address}}<br />
-                  {{district}}, {{state}} - {{pincode}}
-              </p>
+              <p data-profile-clinic="{{clinicname}}" data-street="{{address}}" data-district="{{district}}" data-city="{{city}}" data-state="{{state}}" data-pincode="{{pincode}}"><strong>{{clinicname}}</strong><br><span data-address-street>{{address}}</span><br><span data-address-locality>{{district}}, {{state}} – {{pincode}}</span></p>
             </div>
           </article>
 
@@ -537,7 +550,7 @@
             <div>
               <h3>Reach Us</h3>
               <p>
-                  <a data-contact-phone data-ga-event="phone_number_click" href="tel:+{{code}}{{phone}}">+{{code}}-{{phone}}</a><br />
+                  <a data-contact-phone data-ga-event="phone_number_click" href="tel:+{{code}}{{phone}}" data-local-phone="{{phone}}">+{{code}}-{{phone}}</a><br />
                   <a data-contact-email data-ga-event="email_click" href="mailto:{{email}}">{{email}}</a>
               </p>
             </div>
@@ -568,7 +581,7 @@
       <div class="gallery-grid">
           {{#images}}
           <figure class="gallery-item">
-              <img src="{{image}}" alt="Dental clinic gallery image" loading="lazy" />
+              <img data-gallery-src="{{image}}" alt="Dental clinic gallery image" loading="lazy" />
           </figure>
           {{/images}}
       </div>
@@ -586,7 +599,9 @@
   </div>
 
   <!-- ====== FAQ SECTION ====== -->
-  <section class="faq-section" id="faq">
+  {{#hasdoctorfaq}}
+<template id="doctor-faq-section">
+<section class="faq-section" id="faq">
     <div class="container">
       <div class="faq-header">
         <h2 class="faq-title">Frequently Asked Questions</h2>
@@ -596,80 +611,19 @@
       </div>
 
       <div class="faq-list">
-        <div class="faq-item is-active">
-          <button type="button" class="faq-question" aria-expanded="true">
-            <span>What are tooth coloured fillings?</span>
-            <i class="fa-solid fa-chevron-down faq-icon" aria-hidden="true"></i>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">
-              <p>They are composite materials that match your natural tooth shade and bond to it. They restore teeth neatly with minimal drilling.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button type="button" class="faq-question" aria-expanded="false">
-            <span>Is it safe to have dental treatment during pregnancy?</span>
-            <i class="fa-solid fa-chevron-down faq-icon" aria-hidden="true"></i>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">
-              <p>Routine care is safe, especially in the second trimester. Healthy gums also support a healthy pregnancy.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button type="button" class="faq-question" aria-expanded="false">
-            <span>What are braces retainers for?</span>
-            <i class="fa-solid fa-chevron-down faq-icon" aria-hidden="true"></i>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">
-              <p>Retainers hold teeth in their new position after braces. Wearing them as advised prevents teeth from shifting back.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button type="button" class="faq-question" aria-expanded="false">
-            <span>How does diabetes affect oral health?</span>
-            <i class="fa-solid fa-chevron-down faq-icon" aria-hidden="true"></i>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">
-              <p>High sugar raises the risk of gum disease and dry mouth, and gum infection can in turn make sugar harder to control. Good oral care supports both.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button type="button" class="faq-question" aria-expanded="false">
-            <span>What is a dental scaling and polishing?</span>
-            <i class="fa-solid fa-chevron-down faq-icon" aria-hidden="true"></i>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">
-              <p>It removes plaque and tartar from teeth and gum lines and smooths the surface. It keeps gums healthy and teeth cleaner.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button type="button" class="faq-question" aria-expanded="false">
-            <span>How can I care for dentures?</span>
-            <i class="fa-solid fa-chevron-down faq-icon" aria-hidden="true"></i>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">
-              <p>Clean them daily, soak them overnight and handle them gently. Check fit regularly, since gums change shape over time.</p>
-            </div>
-          </div>
-        </div>
-      </div>
+{{#doctorfaq}}
+        <article class="faq-item">
+          <h3><button type="button" class="faq-question">
+            <span>{{faqquestion}}</span><i class="fa-solid fa-chevron-down faq-icon" aria-hidden="true"></i>
+          </button></h3>
+          <div class="faq-answer" role="region"><div class="faq-answer-inner"><p>{{faqanswer}}</p></div></div>
+        </article>
+        {{/doctorfaq}}
+</div>
     </div>
   </section>
+</template>
+{{/hasdoctorfaq}}
 
   <div class="booking-modal" id="bookingModal" aria-hidden="true" role="dialog" aria-modal="true">
     <div class="booking-modal-backdrop" id="bookingModalBackdrop"></div>
@@ -884,8 +838,9 @@
             <a href="#about" data-ga-event="footer_nav_link_click" data-ga-label="About">About</a>
             <a href="#services" data-ga-event="footer_nav_link_click" data-ga-label="Services">Services</a>
             <a href="#contact-us" data-ga-event="footer_nav_link_click" data-ga-label="Contact">Contact</a>
-            <a href="#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery">Gallery</a>
-            <a href="#faq" data-ga-event="footer_nav_link_click" data-ga-label="FAQ">FAQ</a>
+            <a href="#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery" data-profile-images="{{#images}}{{image}}&#10;{{/images}}">Gallery</a>
+            <a href="#faq" data-ga-event="footer_nav_link_click" data-ga-label="FAQ" data-profile-faqs="{{#hasdoctorfaq}}{{#doctorfaq}}{{faqquestion}}|{{faqanswer}}&#10;{{/doctorfaq}}{{/hasdoctorfaq}}">FAQ</a>
+<a href="/{{slug}}/myth-busters" data-ga-event="footer_nav_link_click" data-ga-label="Myth Busters">Myth Busters</a>
           </nav>
         </div>
 
@@ -934,6 +889,31 @@
         .catch(err => console.error("Visitor count error:", err));
     })();
   </script>
+<script src="{{path}}/script/profile-share.js?v=dd3fe5d17b"></script>
+<aside class="myths-peek" aria-label="Dental Myth Busters" hidden>
+  <div class="myths-peek-head">
+    <svg class="myths-peek-art" viewBox="0 0 52 46" aria-hidden="true" focusable="false">
+      <rect x="6" y="7" width="27" height="34" rx="5" transform="rotate(-14 20 24)" fill="var(--brand-light)" stroke="currentColor"/>
+      <g transform="rotate(7 29 23)">
+        <rect x="14" y="4" width="29" height="36" rx="5" fill="currentColor"/>
+        <path class="myths-peek-mark" d="M24.5 15c.7-4.8 10-5.2 10 .8 0 3-4.8 3.3-4.8 7m0 4.5v.5" fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M18 9h3m15 26h3" stroke="white" stroke-linecap="round"/>
+      </g>
+      <path d="m45 2 .9 2.8L49 6l-3.1 1.1L45 10l-1-2.9L41 6l3-1.2Z" fill="var(--accent)"/>
+    </svg>
+    <strong>Myth or fact?</strong>
+    <button class="myths-peek-close" type="button" aria-label="Dismiss Myth Busters invitation">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8"/></svg>
+    </button>
+  </div>
+  <p class="myths-peek-question">Scaling loosens teeth. Why would I pay to make them weaker?</p>
+  <a class="myths-peek-link" href="/{{slug}}/myth-busters" data-ga-event="myth_busters_card_click" data-ga-label="Floating invitation">
+    <span class="myths-peek-title"><span class="myths-peek-verb">Explore </span>Myth Busters</span>
+    <span class="myths-peek-action">See the facts</span>
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="var(--brand-light)"/><path d="M7.5 12h9m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+</aside>
+<script defer src="{{path}}/script/myths-invitation.js"></script>
 </body>
 </html>
 

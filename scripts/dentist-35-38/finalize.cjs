@@ -1,3 +1,4 @@
+const parameterizedFolder = require('./parameterized-folder.cjs');
 const fs=require('fs'),path=require('path'),assert=require('assert');
 const root=path.resolve('artifacts/dentist-35-38'),read=f=>JSON.parse(fs.readFileSync(path.join(root,f),'utf8'));
 const stat=read('static-audit.json'),summary={date:'2026-12-04',staticChecks:stat.length,sites:[],limitations:['Local synthetic API fixtures; no production booking or delivery test.','CDN fonts loaded from localhost; production-origin CORS, storage assets and cache behavior still require deployment checks.','Headless Chrome responsive viewports; no physical phone keyboard, native share sheet, Safari, Firefox or actual browser zoom test.','No Lighthouse score or field performance measurement.']};
@@ -7,7 +8,9 @@ for(const n of [35,36,37,38])for(const kind of ['base','param']){
  const reports=scopes.map(scope=>({scope,...read(folder+'/browser-'+scope+'.json')}));
  const fails=reports.flatMap(r=>r.results.filter(x=>x.status!=='PASS').map(x=>({scope:r.scope,...x})));assert(!fails.length,JSON.stringify(fails));
  const fonts=read(folder+'/font-sizes.json'),axe=read(folder+'/a11y-states.json');assert(!fonts.mismatches.length);assert(axe.every(r=>!r.violations.length));
- const site='microsite-dentist-'+n+'-'+(n<37?'male':'female')+(kind==='param'?'-param':'');assert(!fs.existsSync(path.join('Dentist',site,'verification')));
+ const site='microsite-dentist-'+n+'-'+(n<37?'male':'female');
+ const source=path.join('Dentist',site);
+ assert(!fs.existsSync(path.join(kind==='param' ? parameterizedFolder(source) : source,'verification')));
  summary.sites.push({folder,scopes,checks:reports.reduce((s,r)=>s+r.results.length,0),fontMeasurements:fonts.cases.length,fontMismatches:fonts.mismatches.length,axeStates:axe.length,axeViolations:axe.reduce((s,r)=>s+r.violations.length,0),pageViewportCaptures:24,verificationFolderAbsent:true});
 }
 fs.writeFileSync(path.join(root,'SUMMARY.json'),JSON.stringify(summary,null,2));

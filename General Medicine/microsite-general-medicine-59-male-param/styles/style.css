@@ -1544,3 +1544,34 @@ body.harbour{font-weight:450}
 
 @media(min-width:901px){.practice .gallery-section .section-heading{border-left:8px solid var(--brand);padding-left:24px}.practice .gallery-item{clip-path:polygon(0 0,100% 0,100% 85%,91% 100%,0 100%)}.practice .faq-layout{display:block}.practice .faq-list{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:0 42px;align-items:start}}
 .practice .footer-inner{border-inline-start:2px solid #ffffff55;padding-left:28px}
+
+
+[data-profile-mode-count] {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+[data-profile-mode-count]:not([hidden]) {
+  font-size: clamp(15px, 1.5vw, 21px);
+  line-height: 1.25;
+}
+[data-profile-mode-count][hidden], [data-consultation-modes][hidden],
+[data-consultation-mode][hidden], [data-consultation-empty][hidden] { display: none !important; }
+
+[data-profile-mode-count] > .profile-mode-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35em;
+  font: inherit;
+  color: inherit;
+}
+[data-profile-mode-count] > .profile-mode-row > i {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-size: .85em;
+}

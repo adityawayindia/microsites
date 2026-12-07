@@ -71,6 +71,7 @@
       --static-image-journey-bg-jpg: url("https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/journey-bg.jpg");
     }
   </style>
+  <link rel="stylesheet" href="{{path}}/styles/practice.css?v=b4340b2ce6">
 </head>
 <body data-micrositeid="{{micrositeId}}" data-slug="{{slug}}">
   <main class="legal-page">
@@ -267,7 +268,7 @@
             <a data-ga-event="footer_nav_link_click" data-ga-label="About" href="/{{slug}}/#about">About</a>
             <a data-ga-event="footer_nav_link_click" data-ga-label="Services" href="/{{slug}}/#services">Services</a>
             <a data-ga-event="footer_nav_link_click" data-ga-label="Contact" href="/{{slug}}/#contact-us">Contact</a>
-            <a data-ga-event="footer_nav_link_click" data-ga-label="Gallery" href="/{{slug}}/#gallery">Gallery</a>
+            <a data-ga-event="footer_nav_link_click" data-ga-label="Gallery" href="/{{slug}}/#gallery" data-profile-images="{{#images}}{{image}}&#10;{{/images}}">Gallery</a>
           </nav>
         </div>
 

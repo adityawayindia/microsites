@@ -1,3 +1,4 @@
+const parameterizedFolder = require('./parameterized-folder.cjs');
 const fs=require('fs'),path=require('path'),crypto=require('crypto');
 const papers=[
  {title:'Oral diseases: a global public health challenge',year:'2019',journal:'The Lancet',authors:'Marco A. Peres et al.',link:'https://pubmed.ncbi.nlm.nih.gov/31327369/'},
@@ -12,7 +13,7 @@ const escape=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<
 function install(){
  for(const n of [35,36,37,38]){
   const folder=path.join('Dentist',`microsite-dentist-${n}-${n<37?'male':'female'}`);
-  const param=fs.readFileSync(folder+'-param/script/index.js','utf8');
+  const param=fs.readFileSync(path.join(parameterizedFolder(folder),'script/index.js'),'utf8');
   const start=param.indexOf('(function initHeartVideos()');
   if(start<0)throw Error('Shared video initializer missing');
   const end=param.indexOf('})();',start)+5;

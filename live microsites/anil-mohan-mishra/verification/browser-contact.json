@@ -1,0 +1,177 @@
+{
+  "date": "2026-12-03",
+  "variant": "param",
+  "browser": "Google Chrome headless via Playwright",
+  "fixture": "Synthetic Mustache fields and a source-only synthetic doctor ID in the interaction run; API reads/writes, chat and Facebook SDK intercepted. No bookings sent to a practice. Third-party font/style libraries loaded normally.",
+  "screenshots": [
+    "contact-320.jpg",
+    "contact-375.jpg",
+    "contact-768.jpg",
+    "contact-1024.jpg",
+    "contact-1440.jpg",
+    "contact-1900.jpg",
+    "contact-long-320.jpg",
+    "contact-long-768.jpg",
+    "contact-long-1440.jpg",
+    "contact-missing-320.jpg",
+    "contact-missing-768.jpg",
+    "contact-missing-1440.jpg"
+  ],
+  "results": [
+    {
+      "check": "Contact layout and booking action 320",
+      "status": "PASS",
+      "evidence": {
+        "width": 320,
+        "documentWidth": 320,
+        "overflow": [],
+        "heading": "26.505px",
+        "body": "15.39px"
+      }
+    },
+    {
+      "check": "Contact layout and booking action 375",
+      "status": "PASS",
+      "evidence": {
+        "width": 375,
+        "documentWidth": 375,
+        "overflow": [],
+        "heading": "26.505px",
+        "body": "15.39px"
+      }
+    },
+    {
+      "check": "Contact layout and booking action 768",
+      "status": "PASS",
+      "evidence": {
+        "width": 768,
+        "documentWidth": 768,
+        "overflow": [],
+        "heading": "32.49px",
+        "body": "15.39px"
+      }
+    },
+    {
+      "check": "Contact layout and booking action 1024",
+      "status": "PASS",
+      "evidence": {
+        "width": 1024,
+        "documentWidth": 1024,
+        "overflow": [],
+        "heading": "32.49px",
+        "body": "15.39px"
+      }
+    },
+    {
+      "check": "Contact layout and booking action 1440",
+      "status": "PASS",
+      "evidence": {
+        "width": 1440,
+        "documentWidth": 1440,
+        "overflow": [],
+        "heading": "32.49px",
+        "body": "15.39px"
+      }
+    },
+    {
+      "check": "Contact layout and booking action 1900",
+      "status": "PASS",
+      "evidence": {
+        "width": 1900,
+        "documentWidth": 1900,
+        "overflow": [],
+        "heading": "32.49px",
+        "body": "15.39px"
+      }
+    },
+    {
+      "check": "Contact accessibility 375",
+      "status": "PASS",
+      "evidence": {
+        "passes": 5,
+        "violations": []
+      }
+    },
+    {
+      "check": "Contact accessibility 1440",
+      "status": "PASS",
+      "evidence": {
+        "passes": 5,
+        "violations": []
+      }
+    },
+    {
+      "check": "Contact long metadata and booking",
+      "status": "PASS",
+      "evidence": "Contact content wraps and appointment action stays available"
+    },
+    {
+      "check": "Contact missing metadata and booking",
+      "status": "PASS",
+      "evidence": "Contact content wraps and appointment action stays available"
+    },
+    {
+      "check": "No browser errors, missing files or failed requests",
+      "status": "PASS",
+      "evidence": {
+        "errors": 0,
+        "failed": 0,
+        "badResponses": 0
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "badResponses": [],
+  "apiRequests": [
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getavailabledays"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getappointment"
+    },
+    {
+      "method": "POST",
+      "path": "/api/Microsite/qa-gynaecology-22/visit"
+    },
+    {
+      "method": "GET",
+      "path": "/api/MicrositeSocialFeed/qa-gynaecology-22"
+    },
+    {
+      "method": "POST",
+      "path": "/api/Microsite/qa-gynaecology-22/visit"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getavailabledays"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getappointment"
+    },
+    {
+      "method": "GET",
+      "path": "/api/MicrositeSocialFeed/qa-gynaecology-22"
+    },
+    {
+      "method": "POST",
+      "path": "/api/Microsite/qa-gynaecology-22/visit"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getavailabledays"
+    },
+    {
+      "method": "GET",
+      "path": "/api/Patient_Appointment/getappointment"
+    },
+    {
+      "method": "GET",
+      "path": "/api/MicrositeSocialFeed/qa-gynaecology-22"
+    }
+  ],
+  "submittedPayloads": []
+}

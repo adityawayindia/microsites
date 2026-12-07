@@ -1,3 +1,4 @@
+const parameterizedFolder = require('./parameterized-folder.cjs');
 const fs=require('fs'),path=require('path'),crypto=require('crypto');
 const root=path.resolve('.'),here=__dirname;
 const configs={
@@ -54,7 +55,7 @@ for(const [n,c] of Object.entries(configs)){
  css+=composition.replaceAll('@media(max-width:640px)','@media(max-width:760px)')+'\n'+fs.readFileSync(path.join(here,'finish.css'),'utf8')+'\n'+fs.readFileSync(path.join(here,'visit-explorer.css'),'utf8');
  css+='\n'+fs.readFileSync(path.join(here,'header-fit.css'),'utf8')+'\n'+fs.readFileSync(path.join(here,'depth.css'),'utf8');
  for(const param of [false,true]){
-  const dest=source+(param?'-param':'');fs.writeFileSync(path.join(dest,'styles/style.css'),css);
+  const dest=param ? parameterizedFolder(source) : source;fs.writeFileSync(path.join(dest,'styles/style.css'),css);
   const styleVersion=crypto.createHash('sha256').update(css).digest('hex').slice(0,8);
   const invitationFile=path.join(dest,'styles/gastro-myths.css');
   const invitationBase=fs.readFileSync(invitationFile,'utf8').split('/* Compact invitation with a bottom-attached browser-status buffer. */')[0].trimEnd();

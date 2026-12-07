@@ -57,7 +57,7 @@
     crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="stylesheet" href="styles/banner-module.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/css/intlTelInput.css" />
-  <link rel="stylesheet" href="styles/style.css" />
+  <link rel="stylesheet" href="styles/style.css?v=ee223af662" />
   <link rel="stylesheet" href="styles/chatbot.css" id="chatbot-css" />
 
   <script type="application/ld+json">
@@ -80,6 +80,8 @@
     }
   }
   </script>
+<link rel="stylesheet" href="./styles/profile-myths.css">
+  <link rel="stylesheet" href="./styles/practice.css?v=887bc74b3f">
 </head>
 <body data-micrositeid="microsite-pediatrician-3" data-slug="microsite-pediatrician-3">
 
@@ -103,7 +105,9 @@
         <a data-ga-event="nav_link_click" data-ga-label="Gallery" href="#gallery">Gallery</a>
         <a data-ga-event="nav_link_click" data-ga-label="FAQ" href="#faq">FAQ</a>
         
-      </nav>
+      <a href="myth-busters.html" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a>
+      <a class="doc-login" href="https://web.digidr.app/" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
+</nav>
 
       <div class="peds2-nav-actions">
         <a data-ga-event="book_appointment_click" data-ga-label="Navbar" href="#" class="peds2-cta-btn cta-btn" id="openBookingBtn">
@@ -116,10 +120,26 @@
         </button>
       </div>
     </div>
-  </header>
+<div class="profile-side-rail" data-side-rail data-with-whatsapp data-share-scope role="group" aria-label="Profile quick actions">
+ <button type="button" class="share-action" data-profile-share data-profile-url="https://digidr.app/microsite-pediatrician-3/" aria-label="Share profile" data-ga-event="profile_share_click">
+   <i class="fa-solid fa-share-nodes" aria-hidden="true">
+     <svg class="share-copy-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+       <path d="M6 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2"/>
+       <rect x="7" y="7" width="15" height="15" rx="3"/>
+       <path d="m10.5 14.5 2.5 2.5 5-5.5"/>
+     </svg>
+   </i>
+   <span class="share-label"><span class="share-default">Share Profile</span><span class="share-default compact-label">Share</span></span>
+ </button>
+ <a class="share-action call-action" data-profile-call aria-label="Call practice" data-ga-event="phone_number_click"><i class="fa-solid fa-phone" aria-hidden="true"></i><span class="share-label"><span data-disabled-label="Not Enabled">Call Doctor</span><span class="compact-label">Call</span></span></a>
+ <span class="share-action whatsapp-share is-disabled" role="link" aria-disabled="true" aria-label="WhatsApp not linked" tabindex="0"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span class="share-label"><span>Not Enabled</span><span class="compact-label">WhatsApp</span></span></span>
+ <label data-profile-copy hidden>Copy profile link<input type="text" readonly aria-label="Profile link" spellcheck="false"></label><span data-profile-share-status role="status" aria-live="polite"></span>
+</div>
+</header>
 
   <!-- ====== HERO — asymmetric portrait-blob layout ====== -->
   <section class="peds2-hero" id="home">
+    
     <!-- ==========================================================================
          DIGIDR MODULAR BANNER MODULE (Hero Banner)
          ==========================================================================
@@ -165,6 +185,8 @@
     
     <!-- END OF MODULAR BANNER MODULE -->
 
+    <div class="practice-hero-body">
+    <div class="practice-scene" aria-hidden="true"><img src="./assets/practice-scene.webp" alt="" fetchpriority="high"></div>
     <div class="peds2-hero-blob-bg" aria-hidden="true"></div>
     <div class="peds2-hero-toys" aria-hidden="true">
       <span>🧸</span><span>🎈</span><span>🦆</span><span>🧩</span>
@@ -242,10 +264,11 @@
         </div>
         <div class="peds2-stat-divider" aria-hidden="true"></div>
         <div class="peds2-stat-item">
-          <span class="peds2-stat-num">2</span>
+          <span class="peds2-stat-num" data-profile-mode-count>2</span>
           <span class="peds2-stat-lbl">Consultation modes</span>
         </div>
       </div>
+    </div>
     </div>
   </section>
 
@@ -597,27 +620,27 @@
       <div class="peds2-gallery-grid">
           
           <figure class="gallery-item peds2-gallery-item">
-              <img src="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=600&q=80" alt="Inside the clinic" loading="lazy" />
+              <img src="./assets/clinic-examination.webp" alt="Pediatric examination room with a low examination couch" loading="lazy" decoding="async" />
           </figure>
           
           <figure class="gallery-item peds2-gallery-item">
-              <img src="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=600&q=80" alt="Inside the clinic" loading="lazy" />
+              <img src="./assets/gallery-pediatric-kit.webp" alt="Stethoscope and otoscope on a sage surface" loading="lazy" decoding="async" />
           </figure>
           
           <figure class="gallery-item peds2-gallery-item">
-              <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=600&q=80" alt="Inside the clinic" loading="lazy" />
+              <img src="./assets/gallery-development-play.webp" alt="Wooden stacking rings and blocks for developmental play" loading="lazy" decoding="async" />
           </figure>
           
           <figure class="gallery-item peds2-gallery-item">
-              <img src="https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=600&q=80" alt="Inside the clinic" loading="lazy" />
+              <img src="./assets/gallery-growth-notes.webp" alt="Growth notebook, measuring tape and baby booties" loading="lazy" decoding="async" />
           </figure>
           
           <figure class="gallery-item peds2-gallery-item">
-              <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=600&q=80" alt="Inside the clinic" loading="lazy" />
+              <img src="./assets/family-consultation.webp" alt="A child and parent in conversation with a clinician" loading="lazy" decoding="async" />
           </figure>
           
           <figure class="gallery-item peds2-gallery-item">
-              <img src="https://images.unsplash.com/photo-1596464716127-f2a82984de30?auto=format&fit=crop&w=600&q=80" alt="Inside the clinic" loading="lazy" />
+              <img src="./assets/clinic-waiting.webp" alt="Child-sized chairs in a sunlit waiting room" loading="lazy" decoding="async" />
           </figure>
           
       </div>
@@ -933,6 +956,7 @@
             <a data-ga-event="footer_nav_link_click" data-ga-label="Services" href="#services">Services</a>
             <a data-ga-event="footer_nav_link_click" data-ga-label="Contact" href="#contact-us">Contact</a>
             <a data-ga-event="footer_nav_link_click" data-ga-label="Gallery" href="#gallery">Gallery</a>
+<a href="myth-busters.html" data-ga-event="footer_nav_link_click" data-ga-label="Myth Busters">Myth Busters</a>
           </nav>
         </div>
 
@@ -962,6 +986,7 @@
   <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/js/intlTelInput.min.js"></script>
   <script src="script/analytics.js"></script>
   <script src="script/index.js"></script>
+  <script defer src="script/practice-motion.js?v=ec253b4780"></script>
   <script src="script/chatbot.js" defer></script>
 
   <!-- Same as the live sites: record this visit and show the real visitor count. -->
@@ -981,5 +1006,30 @@
         .catch(err => console.error("Visitor count error:", err));
     })();
   </script>
+<script src="./script/profile-share.js?v=dd3fe5d17b"></script>
+<aside class="myths-peek" aria-label="Pediatric Myth Busters" hidden>
+  <div class="myths-peek-head">
+    <svg class="myths-peek-art" viewBox="0 0 52 46" aria-hidden="true" focusable="false">
+      <rect x="6" y="7" width="27" height="34" rx="5" transform="rotate(-14 20 24)" fill="var(--brand-light)" stroke="currentColor"/>
+      <g transform="rotate(7 29 23)">
+        <rect x="14" y="4" width="29" height="36" rx="5" fill="currentColor"/>
+        <path class="myths-peek-mark" d="M24.5 15c.7-4.8 10-5.2 10 .8 0 3-4.8 3.3-4.8 7m0 4.5v.5" fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M18 9h3m15 26h3" stroke="white" stroke-linecap="round"/>
+      </g>
+      <path d="m45 2 .9 2.8L49 6l-3.1 1.1L45 10l-1-2.9L41 6l3-1.2Z" fill="var(--accent)"/>
+    </svg>
+    <strong>Myth or fact?</strong>
+    <button class="myths-peek-close" type="button" aria-label="Dismiss Myth Busters invitation">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8"/></svg>
+    </button>
+  </div>
+  <p class="myths-peek-question">If my child&#x27;s fever gets high, can it damage their brain?</p>
+  <a class="myths-peek-link" href="myth-busters.html" data-ga-event="myth_busters_card_click" data-ga-label="Floating invitation">
+    <span class="myths-peek-title"><span class="myths-peek-verb">Explore </span>Myth Busters</span>
+    <span class="myths-peek-action">See the facts</span>
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="var(--brand-light)"/><path d="M7.5 12h9m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+</aside>
+<script defer src="./script/myths-invitation.js"></script>
 </body>
 </html>

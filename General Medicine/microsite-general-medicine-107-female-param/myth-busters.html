@@ -4,18 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>General Medicine Myth Busters | Dr. {{full_name}}</title>
-<meta name="description" content="Explore 11 illustrated general medicine myths, reveal the evidence and save questions for your next consultation.">
+<meta name="description" content="Explore 4 illustrated general medicine myths, reveal the evidence and save questions for your next consultation.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://digidr.app/{{slug}}/myth-busters">
 <meta property="og:type" content="website">
 <meta property="og:title" content="General Medicine Myth Busters | Dr. {{full_name}}">
-<meta property="og:description" content="Explore 11 illustrated general medicine myths, reveal the evidence and save questions for your next consultation.">
+<meta property="og:description" content="Explore 4 illustrated general medicine myths, reveal the evidence and save questions for your next consultation.">
 <meta property="og:url" content="https://digidr.app/{{slug}}/myth-busters">
 <meta property="og:image" content="{{ogimage}}" />
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="General Medicine Myth Busters | Dr. {{full_name}}">
-<meta name="twitter:description" content="Explore 11 illustrated general medicine myths, reveal the evidence and save questions for your next consultation.">
+<meta name="twitter:description" content="Explore 4 illustrated general medicine myths, reveal the evidence and save questions for your next consultation.">
 <meta name="twitter:image" content="{{ogimage}}" />
 <meta name="theme-color" content="#7c4544">
 <link rel="icon" type="image/svg+xml" href="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/favicon.svg">
@@ -388,8 +388,8 @@
           <a href="/{{slug}}/#services" data-ga-event="footer_nav_link_click" data-ga-label="Services">Services</a>
           <a href="/{{slug}}/#contact-us" data-ga-event="footer_nav_link_click" data-ga-label="Contact">Contact</a>
           {{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}
-          <a href="/{{slug}}/#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery" hidden data-gallery-images="{{#images}}{{image}}&#10;{{/images}}">Gallery</a>
-        {{#hasdoctorfaq}}<a data-doctor-faq-link data-faq-pairs="{{#doctorfaq}}{{faqquestion}}|{{faqanswer}}&#10;{{/doctorfaq}}" href="/{{slug}}/#faq" data-ga-event="footer_nav_link_click" data-ga-label="FAQ">FAQ</a>{{/hasdoctorfaq}}
+          <a href="/{{slug}}/#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery" hidden data-gallery-images="{{#images}}{{image}}&#10;{{/images}}" data-profile-images="{{#images}}{{image}}&#10;{{/images}}">Gallery</a>
+        {{#hasdoctorfaq}}<a data-doctor-faq-link data-faq-pairs="{{#doctorfaq}}{{faqquestion}}|{{faqanswer}}&#10;{{/doctorfaq}}" href="/{{slug}}/#faq" data-ga-event="footer_nav_link_click" data-ga-label="FAQ" data-profile-faqs="{{#hasdoctorfaq}}{{#doctorfaq}}{{faqquestion}}|{{faqanswer}}&#10;{{/doctorfaq}}{{/hasdoctorfaq}}">FAQ</a>{{/hasdoctorfaq}}
           <a href="/{{slug}}/myth-busters" data-ga-event="footer_nav_link_click" data-ga-label="Myth Busters">Myth Busters</a>
         </nav>
       </div>
@@ -442,7 +442,7 @@
       .catch(err => console.error("Visitor count error:", err));
   })();
 </script>
-<script src="{{path}}/script/profile-share.js">
+<script src="{{path}}/script/profile-share.js?v=dd3fe5d17b">
 </script>
 <script defer src="{{path}}/script/header-fit.js"></script>
 </body>

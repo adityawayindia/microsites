@@ -1,0 +1,1695 @@
+function profileValue(value) {
+  const text = (value || '').trim();
+  return /\{\{|\}\}|%7b%7b|^(?:n\s*\/?\s*a|none|null|undefined|not (?:provided|available|specified|supplied|listed|enabled)|(?:clinic address )?to be configured|clinic address available on registration|0+|[-–—.,\s]+)$/i.test(text) ? '' : text;
+}
+
+function showProfileModes(online, offline) {
+  if (typeof online !== 'boolean' || typeof offline !== 'boolean') return;
+  const count = document.querySelector('[data-profile-mode-count]');
+  if (!count) return;
+  const card = count.parentElement;
+  const list = card.querySelector('[data-consultation-modes]');
+  if (list) {
+    list.querySelector('[data-consultation-mode="online"]').hidden = !online;
+    list.querySelector('[data-consultation-mode="offline"]').hidden = !offline;
+    list.hidden = !online && !offline;
+    card.querySelector('[data-consultation-empty]').hidden = online || offline;
+    count.hidden = true;
+  } else {
+    count.replaceChildren();
+    for (const [enabled, label, glyph] of [[online, 'Online', 'fa-video'], [offline, 'Offline', 'fa-house-medical']]) {
+      if (!enabled) continue;
+      const row = document.createElement('span');
+      row.className = 'profile-mode-row';
+      const icon = document.createElement('i');
+      icon.className = 'fa-solid ' + glyph;
+      icon.setAttribute('aria-hidden', 'true');
+      row.append(icon, document.createTextNode(label));
+      if (count.childNodes.length) count.append(' ');
+      count.append(row);
+    }
+    if (!count.childNodes.length) count.textContent = 'Not Enabled';
+  }
+}
+
+(function renderProfileFields() {
+  const qualification = document.querySelector('[data-profile-awards]');
+  if (qualification) {
+    qualification.textContent = [qualification.dataset.profileAwards, qualification.dataset.profileEducation]
+      .map(profileValue).filter(Boolean).join(', ') || 'NA';
+  }
+  const registration = document.querySelector('[data-profile-mci]');
+  if (registration) registration.textContent = profileValue(registration.textContent) || 'NA';
+  const since = document.querySelector('[data-practising-since]');
+  if (since) {
+    const year = profileValue(since.textContent).match(/\b(?:19|20)\d{2}\b/);
+    since.textContent = year ? year[0] : 'NA';
+    if (!year) since.removeAttribute('data-counter');
+  }
+  const modes = document.querySelector('[data-profile-mode-count]');
+  if (modes) {
+    const count = profileValue(modes.textContent);
+    if (count === '2') showProfileModes(true, true);
+    else modes.textContent = count === '1' ? '1 mode' : 'Not Enabled';
+  }
+
+  const address = document.querySelector('[data-profile-clinic]');
+  if (address) {
+    const {profileClinic, street, district, city, state, pincode} = address.dataset;
+    const locality = [profileValue(district) || profileValue(city), profileValue(state)].filter(Boolean).join(', ');
+    const region = [locality, profileValue(pincode)].filter(Boolean).join(' – ');
+    for (const [selector, value] of [['strong', profileValue(profileClinic)], ['[data-address-street]', profileValue(street)], ['[data-address-locality]', region]]) {
+      const part = address.querySelector(selector);
+      if (value) part.textContent = value;
+      else {
+        if (part.nextElementSibling?.matches('br')) part.nextElementSibling.remove();
+        part.remove();
+      }
+    }
+    if (address.lastElementChild?.matches('br')) address.lastElementChild.remove();
+    if (!address.textContent.trim()) address.textContent = 'NA';
+  }
+  const phone = document.querySelector('#contact-us [data-local-phone]');
+  if (phone && !/^[\dXx]{6,15}$/.test(profileValue(phone.dataset.localPhone).replace(/[\s().+-]/g, ''))) {
+    phone.replaceWith('Phone number: NA');
+    document.querySelectorAll('[data-contact-phone-cta]').forEach(link => link.remove());
+  }
+  const email = document.querySelector('#contact-us [data-contact-email]');
+  if (email && !/^[^\s@{}]+@[^\s@{}]+\.[^\s@{}]+$/.test(profileValue(email.textContent))) email.replaceWith('Email: NA');
+})();
+
+(function filterProfileSections() {
+  const faqTemplate = document.getElementById('doctor-faq-section');
+  const faq = faqTemplate?.content.querySelector('#faq') || document.getElementById('faq');
+  if (faq) {
+    for (const row of faq.querySelectorAll('.faq-item')) {
+      if (![row.querySelector('.faq-question span'), row.querySelector('.faq-answer p')].every(el => profileValue(el?.textContent))) row.remove();
+    }
+    if (!faq.querySelector('.faq-item')) {
+      (faqTemplate || faq).remove();
+      document.querySelectorAll('a[href$="#faq"]').forEach(link => link.remove());
+    }
+  }
+  const gallery = document.getElementById('gallery');
+  if (gallery) {
+    for (const item of gallery.querySelectorAll('.gallery-item')) {
+      const img = item.querySelector('img');
+      const src = profileValue(img?.getAttribute('data-gallery-src') || img?.getAttribute('src'));
+      if (!src) item.remove();
+      else if (img.hasAttribute('data-gallery-src')) img.src = src;
+    }
+    if (!gallery.querySelector('.gallery-item img')) {
+      gallery.remove();
+      document.getElementById('galleryLightbox')?.remove();
+      document.querySelectorAll('a[href$="#gallery"]').forEach(link => link.remove());
+    } else gallery.hidden = false;
+  }
+  for (const link of document.querySelectorAll('[data-profile-faqs], [data-profile-images]')) {
+    const selector = link.hasAttribute('data-profile-faqs') ? 'faq' : 'gallery';
+    const available = document.getElementById('contact-us')
+      ? (selector === 'faq' ? !!faq?.querySelector('.faq-item') : !!gallery?.querySelector('.gallery-item img'))
+      : (selector === 'faq' ? link.dataset.profileFaqs.split('\n').some(line => {
+          const parts = line.split('|'); return parts.length >= 2 && profileValue(parts.shift()) && profileValue(parts.join('|'));
+        }) : link.dataset.profileImages.split('\n').some(profileValue));
+    if (!available) link.remove();
+    else link.hidden = false;
+  }
+})();
+
+// GA4 tracking lives in script/analytics.js (window.trackEvent + the
+// data-ga-event click delegation). Loaded before this file on every page.
+
+const API_BASE = "https://digidrapi.digidr.app";
+
+// Always start fresh on load/refresh: reset scroll position and strip any
+// URL hash left over from in-page nav so a reload never resumes mid-page.
+if ("scrollRestoration" in history) {
+  history.scrollRestoration = "manual";
+}
+
+if (window.location.hash && window.location.hash !== "#research-papers") {
+  history.replaceState(null, "", window.location.pathname + window.location.search);
+}
+
+window.scrollTo(0, 0);
+
+// Intercept in-page anchor links so clicking them scrolls smoothly without
+// writing a hash into the URL (which would otherwise persist across refresh).
+document.addEventListener("click", (event) => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link) return;
+
+  const hash = link.getAttribute("href");
+  if (!hash || hash === "#") return;
+
+  const targetEl = document.querySelector(hash);
+  if (!targetEl) return;
+
+  event.preventDefault();
+  targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
+
+if (menuToggle && mainNav) {
+  menuToggle.addEventListener("click", () => {
+    const isOpen = mainNav.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  document.addEventListener("click", (event) => {
+    const target = event.target;
+    if (!(target instanceof Node)) return;
+
+    const clickedInsideNav = mainNav.contains(target);
+    const clickedToggle = menuToggle.contains(target);
+
+    if (!clickedInsideNav && !clickedToggle && mainNav.classList.contains("open")) {
+      mainNav.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  mainNav.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      mainNav.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    });
+  });
+}
+
+// In-page anchor links: smooth-scroll without writing #section to the address bar,
+// and close the mobile menu once a nav link is chosen.
+document.addEventListener("click", (event) => {
+    const link = event.target instanceof Element ? event.target.closest('a[href^="#"]') : null;
+    if (!link) return;
+    const hash = link.getAttribute("href");
+    if (!hash || hash.length < 2) return;
+    let section = null;
+    try { section = document.querySelector(hash); } catch (e) { return; }
+    if (!section) return;
+
+    event.preventDefault();
+    if (menuToggle && mainNav && mainNav.classList.contains("open")) {
+        mainNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+    }
+    section.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+// Gallery Lightbox
+(function () {
+  const lightbox = document.getElementById("galleryLightbox");
+  const lightboxImage = document.getElementById("galleryLightboxImage");
+  const closeBtn = document.getElementById("galleryLightboxClose");
+  const backdrop = document.getElementById("galleryLightboxBackdrop");
+  const galleryImages = document.querySelectorAll(".gallery-item img");
+
+  if (!lightbox || !lightboxImage || galleryImages.length === 0) return;
+
+  // Create prev and next buttons dynamically if not present
+  let prevBtn = document.getElementById("galleryLightboxPrev");
+  let nextBtn = document.getElementById("galleryLightboxNext");
+  if (!prevBtn) {
+    prevBtn = document.createElement("button");
+    prevBtn.id = "galleryLightboxPrev";
+    prevBtn.className = "gallery-lightbox-nav gallery-lightbox-prev";
+    prevBtn.setAttribute("aria-label", "Previous image");
+    prevBtn.innerHTML = "&lsaquo;";
+    lightbox.appendChild(prevBtn);
+  }
+  if (!nextBtn) {
+    nextBtn = document.createElement("button");
+    nextBtn.id = "galleryLightboxNext";
+    nextBtn.className = "gallery-lightbox-nav gallery-lightbox-next";
+    nextBtn.setAttribute("aria-label", "Next image");
+    nextBtn.innerHTML = "&rsaquo;";
+    lightbox.appendChild(nextBtn);
+  }
+
+  let currentIdx = -1;
+
+  function openLightbox(index) {
+    currentIdx = index;
+    const img = galleryImages[currentIdx];
+    if (img) {
+      lightboxImage.src = img.src;
+      lightboxImage.alt = img.alt || "Enlarged gallery image";
+      lightbox.classList.add("is-open");
+      lightbox.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove("is-open");
+    lightbox.setAttribute("aria-hidden", "true");
+    lightboxImage.src = "";
+    document.body.style.overflow = "";
+    currentIdx = -1;
+  }
+
+  function showPrev() {
+    if (currentIdx > 0) {
+      openLightbox(currentIdx - 1);
+    } else {
+      openLightbox(galleryImages.length - 1);
+    }
+  }
+
+  function showNext() {
+    if (currentIdx < galleryImages.length - 1) {
+      openLightbox(currentIdx + 1);
+    } else {
+      openLightbox(0);
+    }
+  }
+
+  galleryImages.forEach((img, idx) => {
+    img.style.cursor = "zoom-in";
+    img.addEventListener("click", () => openLightbox(idx));
+  });
+
+  if (closeBtn) closeBtn.addEventListener("click", closeLightbox);
+  if (backdrop) backdrop.addEventListener("click", closeLightbox);
+  if (prevBtn) prevBtn.addEventListener("click", (e) => { e.stopPropagation(); showPrev(); });
+  if (nextBtn) nextBtn.addEventListener("click", (e) => { e.stopPropagation(); showNext(); });
+
+  document.addEventListener("keydown", (event) => {
+    if (!lightbox.classList.contains("is-open")) return;
+    if (event.key === "Escape") {
+      closeLightbox();
+    } else if (event.key === "ArrowLeft") {
+      showPrev();
+    } else if (event.key === "ArrowRight") {
+      showNext();
+    }
+  });
+})();
+
+// Social Media Carousel
+(function () {
+  const track = document.getElementById("socialMediaTrack");
+  const carousel = document.getElementById("socialMediaCarousel");
+  const dotsContainer = document.getElementById("socialCarouselDots");
+  const prevBtn = document.querySelector(".social-carousel-prev");
+  const nextBtn = document.querySelector(".social-carousel-next");
+  const cards = track ? track.querySelectorAll(".social-post-card") : [];
+  const totalCards = cards.length;
+
+  if (!track || totalCards === 0) return;
+
+  const AUTO_INTERVAL = 5000;
+  let currentIndex = 0;
+  let autoTimer = null;
+  let touchStartX = 0;
+  let touchEndX = 0;
+
+  function getCardsPerView() {
+    const w = window.innerWidth;
+    if (w <= 640) return 1;
+    if (w <= 900) return 2;
+    return 3;
+  }
+
+  function getMaxIndex() {
+    return Math.max(0, totalCards - getCardsPerView());
+  }
+
+  function goTo(index) {
+    currentIndex = Math.max(0, Math.min(index, getMaxIndex()));
+    const targetCard = cards[currentIndex];
+    const offset = targetCard ? -targetCard.offsetLeft : 0;
+    track.style.transform = `translateX(${offset}px)`;
+    updateDots();
+    resetAutoPlay();
+  }
+
+  function updateDots() {
+    if (!dotsContainer) return;
+    dotsContainer.innerHTML = "";
+    const maxIndex = getMaxIndex();
+    for (let i = 0; i <= maxIndex; i++) {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "carousel-dot" + (i === currentIndex ? " active" : "");
+      dot.setAttribute("aria-label", `Go to slide ${i + 1}`);
+      dot.addEventListener("click", () => goTo(i));
+      dotsContainer.appendChild(dot);
+    }
+  }
+
+  function resetAutoPlay() {
+    if (autoTimer) clearInterval(autoTimer);
+    autoTimer = setInterval(() => {
+      const max = getMaxIndex();
+      if (currentIndex >= max) {
+        goTo(0);
+      } else {
+        goTo(currentIndex + 1);
+      }
+    }, AUTO_INTERVAL);
+  }
+
+  function stopAutoPlay() {
+    if (autoTimer) {
+      clearInterval(autoTimer);
+      autoTimer = null;
+    }
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener("click", () => goTo(currentIndex - 1));
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener("click", () => goTo(currentIndex + 1));
+  }
+
+  const carouselWrap = carousel?.closest(".social-media-carousel-wrap");
+  const touchTarget = carouselWrap || carousel || track;
+
+  touchTarget.addEventListener("touchstart", (e) => {
+    touchStartX = e.changedTouches[0].screenX;
+    stopAutoPlay();
+  }, { passive: true });
+
+  touchTarget.addEventListener("touchend", (e) => {
+    touchEndX = e.changedTouches[0].screenX;
+    const diff = touchStartX - touchEndX;
+    if (Math.abs(diff) > 50) {
+      if (diff > 0) goTo(currentIndex + 1);
+      else goTo(currentIndex - 1);
+    }
+    resetAutoPlay();
+  }, { passive: true });
+
+  touchTarget.addEventListener("mousedown", () => stopAutoPlay());
+  touchTarget.addEventListener("mouseup", () => resetAutoPlay());
+  touchTarget.addEventListener("mouseleave", () => resetAutoPlay());
+
+  window.addEventListener("resize", () => {
+    goTo(Math.min(currentIndex, getMaxIndex()));
+    updateDots();
+  });
+
+  goTo(0);
+  updateDots();
+})();
+
+// Booking Modal & Form Validation
+(function () {
+  const modal = document.getElementById("bookingModal");
+  const dialog = modal?.querySelector(".booking-modal-dialog");
+  const backdrop = document.getElementById("bookingModalBackdrop");
+  const closeBtn = document.getElementById("bookingModalClose");
+  const form = document.getElementById("bookingForm");
+  const bookingLoader = document.getElementById("bookingLoader");
+
+    // Consent checkbox logic
+    const consentCheckbox = document.getElementById("consentCheckbox");
+    const submitBtnEl = document.getElementById("submitBtn") || form.querySelector(".booking-submit-btn");
+
+    if (consentCheckbox && submitBtnEl) {
+        submitBtnEl.disabled = !consentCheckbox.checked;
+
+        consentCheckbox.addEventListener("change", (event) => {
+            submitBtnEl.disabled = !consentCheckbox.checked;
+            // Programmatic syncs from the consent modal are reported by that
+            // flow's own events — don't log them as user checkbox clicks.
+            if (!event.isTrusted) return;
+            window.trackEvent("consent_checkbox_click", { checked: consentCheckbox.checked });
+        });
+
+        // Intercept disabled property sets to respect consent checkbox state
+        const descriptor = Object.getOwnPropertyDescriptor(HTMLButtonElement.prototype, 'disabled');
+        if (descriptor) {
+            Object.defineProperty(submitBtnEl, 'disabled', {
+                get() {
+                    return descriptor.get.call(this);
+                },
+                set(val) {
+                    if (!val && !consentCheckbox.checked) {
+                        descriptor.set.call(this, true);
+                    } else {
+                        descriptor.set.call(this, val);
+                    }
+                },
+                configurable: true
+            });
+        }
+    }
+
+  const clinicTab = document.getElementById("clinicVisitTab");
+  const onlineTab = document.getElementById("onlineConsultTab");
+  const openTriggers = document.querySelectorAll(".cta-btn");
+
+  if (!modal || !dialog || !form) return;
+
+  const doctorId = form.dataset.userid;
+  const clinicName = form.dataset.clinicname;
+  const clinicAddress = form.dataset.address;
+  const clinicDistrict = form.dataset.district;
+  const clinicState = form.dataset.state;
+  const clinicPincode = form.dataset.pincode;
+
+  let appointmentType = "offline";
+  let isOnlineAvailable = true;
+  let isOfflineAvailable = true;
+  let compressedFile = null;
+
+  // Appointment section
+  (async () => {
+    try {
+
+      const response = await fetch(`${API_BASE}/api/Patient_Appointment/getappointment?userid=${doctorId}`);
+
+      if (!response.ok) {
+        console.warn(`Appointment API returned ${response.status}, using defaults`);
+        return;
+      }
+
+      const data = await response.json();
+            if (profileValue(document.querySelector('#bookingForm')?.dataset.userid)) showProfileModes(data?.online, data?.offline);
+
+      isOnlineAvailable = data.online ?? true;
+      isOfflineAvailable = data.offline ?? true;
+
+      // hide online tab
+      if (!isOnlineAvailable && onlineTab) {
+        onlineTab.style.display = "none";
+      }
+
+      // hide offline tab
+      if (!isOfflineAvailable && clinicTab) {
+        clinicTab.style.display = "none";
+      }
+
+      // auto select available tab
+      if (isOnlineAvailable && !isOfflineAvailable) {
+        appointmentType = "online";
+        setActiveTab("online");
+        window.__onAppointmentTypeChange?.(appointmentType);
+      }
+
+      if (isOfflineAvailable && !isOnlineAvailable) {
+        appointmentType = "offline";
+        setActiveTab("clinic");
+        window.__onAppointmentTypeChange?.(appointmentType);
+      }
+
+      // Hide all book appointment buttons if both are unavailable
+      if (!isOnlineAvailable && !isOfflineAvailable) {
+        document.querySelectorAll(".cta-btn").forEach(btn => {
+          btn.style.display = "none";
+        });
+      }
+
+    } catch (err) {
+      console.warn("Failed to fetch appointment availability:", err.message);
+      // Keep defaults if API fails - don't break the page
+    }
+  })();
+
+  function setBodyScroll(disable) {
+    document.body.style.overflow = disable ? "hidden" : "";
+  }
+
+  function openModal() {
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    setBodyScroll(true);
+    form.fullName?.focus();
+  }
+
+  function closeModal() {
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    setBodyScroll(false);
+  }
+
+  openTriggers.forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      openModal();
+    });
+  });
+
+  closeBtn?.addEventListener("click", closeModal);
+  backdrop?.addEventListener("click", closeModal);
+
+  /* ---- Patient Consent modal --------------------------------------------
+     Swaps places with the booking modal: opening it hides the booking form
+     (entered data is preserved, the form is never reset) and closing it or
+     clicking "I Agree" brings the booking form straight back. */
+  const consentModal = document.getElementById("consentModal");
+  const consentClose = document.getElementById("consentModalClose");
+  const consentBackdrop = document.getElementById("consentModalBackdrop");
+  const consentAgree = document.getElementById("consentAgreeBtn");
+  const consentFooter = document.getElementById("consentModalFooter");
+  const consentDialog = consentModal?.querySelector(".consent-modal-dialog");
+
+  // GA4 + Clarity helper for the consent flow. Mirrors the shape used by the
+  // delegated data-ga-event tracker, which can't cover these (the Agree button
+  // starts disabled, and open/scroll/close aren't clicks on a tagged element).
+  function trackConsentEvent(eventName, params) {
+    if (typeof gtag === "function") {
+      gtag("event", eventName, {
+        page_path: window.location.pathname,
+        ...params,
+      });
+    }
+    if (typeof trackClarityEvent === "function") {
+      trackClarityEvent(eventName);
+    } else if (typeof clarity === "function") {
+      clarity("event", eventName);
+    }
+  }
+
+  // Button label always reads "I Agree" — only its disabled state changes.
+  // The "Please read the full notice to continue" hint carries the instruction.
+  // The dialog itself is the scroller (overflow-y: auto); the body is static.
+  function markAsRead() {
+    if (!consentAgree) return;
+    consentAgree.disabled = false;
+    consentFooter?.classList.add("is-read");
+    trackConsentEvent("consent_scrolled_to_bottom");
+  }
+
+  function checkScrolledToBottom() {
+    if (!consentDialog || !consentAgree || !consentAgree.disabled) return;
+    const remaining =
+      consentDialog.scrollHeight - consentDialog.scrollTop - consentDialog.clientHeight;
+    // 8px slack absorbs sub-pixel rounding and zoom levels.
+    if (remaining <= 8) markAsRead();
+  }
+
+  function resetConsentGate() {
+    if (!consentAgree) return;
+    consentAgree.disabled = true;
+    consentFooter?.classList.remove("is-read");
+  }
+
+  function openConsentModal() {
+    if (!consentModal) return;
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    consentModal.classList.add("is-open");
+    consentModal.setAttribute("aria-hidden", "false");
+    setBodyScroll(true);
+    resetConsentGate();
+    if (consentDialog) consentDialog.scrollTop = 0;
+    // If the notice is short enough to need no scrolling, unlock immediately.
+    requestAnimationFrame(checkScrolledToBottom);
+    consentClose?.focus();
+    trackConsentEvent("consent_modal_open");
+  }
+
+  function closeConsentModal(agreed, method) {
+    if (!consentModal) return;
+    // Captured before the gate resets, so we can see whether people who
+    // dismissed the notice had actually read to the end.
+    const hadRead = consentAgree ? !consentAgree.disabled : false;
+    consentModal.classList.remove("is-open");
+    consentModal.setAttribute("aria-hidden", "true");
+    trackConsentEvent(agreed ? "consent_agreed" : "consent_dismissed", {
+      method: method || "unknown",
+      scrolled_to_bottom: hadRead,
+    });
+    if (consentCheckbox) {
+      // Consent is granted only via "I Agree" — any other exit leaves it unticked.
+      consentCheckbox.checked = !!agreed;
+      consentCheckbox.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    // Return to the appointment form with all entered data intact.
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    setBodyScroll(true);
+    consentCheckbox?.focus();
+  }
+
+  // Ticking the checkbox opens the notice; it only stays ticked after "I Agree".
+  consentCheckbox?.addEventListener("click", (event) => {
+    if (!consentModal) return;
+    if (consentCheckbox.checked) {
+      event.preventDefault();
+      consentCheckbox.checked = false;
+      openConsentModal();
+    }
+  });
+
+  consentDialog?.addEventListener("scroll", checkScrolledToBottom, { passive: true });
+  window.addEventListener("resize", checkScrolledToBottom);
+  consentClose?.addEventListener("click", () => closeConsentModal(false, "close_button"));
+  consentBackdrop?.addEventListener("click", () => closeConsentModal(false, "backdrop"));
+  consentAgree?.addEventListener("click", () => closeConsentModal(true, "agree_button"));
+
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    // Consent modal sits on top of the booking form — it closes first.
+    if (consentModal?.classList.contains("is-open")) {
+      closeConsentModal(false, "escape_key");
+    } else if (modal.classList.contains("is-open")) {
+      closeModal();
+    }
+  });
+
+  function setActiveTab(active) {
+    if (!clinicTab || !onlineTab) return;
+    if (active === "clinic") {
+      clinicTab.classList.add("is-active");
+      onlineTab.classList.remove("is-active");
+      clinicTab.setAttribute("aria-selected", "true");
+      onlineTab.setAttribute("aria-selected", "false");
+    } else {
+      clinicTab.classList.remove("is-active");
+      onlineTab.classList.add("is-active");
+      clinicTab.setAttribute("aria-selected", "false");
+      onlineTab.setAttribute("aria-selected", "true");
+    }
+  }
+
+  clinicTab?.addEventListener("click", () => {
+    setActiveTab("clinic");
+    appointmentType = "offline";
+    window.__onAppointmentTypeChange?.(appointmentType);
+  });
+  // Telemedicine note: hover (mouse) or tap (touch) the info icon; Esc / outside tap closes.
+  const infoIcon = document.getElementById("onlineConsultInfo");
+  const infoTip = document.getElementById("onlineConsultTip");
+  function toggleInfoTip(show) {
+    if (!infoIcon || !infoTip) return;
+    infoTip.hidden = !show;
+    infoIcon.classList.toggle("is-open", show);
+  }
+  infoIcon?.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") toggleInfoTip(true); });
+  infoIcon?.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") toggleInfoTip(false); });
+  infoIcon?.addEventListener("click", () => toggleInfoTip(infoTip.hidden));
+  document.addEventListener("click", (e) => { if (!infoIcon?.contains(e.target)) toggleInfoTip(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") toggleInfoTip(false); });
+
+  onlineTab?.addEventListener("click", () => {
+    setActiveTab("online");
+    appointmentType = "online";
+    window.__onAppointmentTypeChange?.(appointmentType);
+  });
+
+  const fieldValidators = {
+    fullName(value) {
+      if (!value) return "Please enter your full name.";
+      if (value.length < 3) return "Name should be at least 3 characters.";
+      if (!/^[A-Za-z\s.'-]+$/.test(value)) return "Name should contain only letters.";
+      return "";
+    },
+    email(value) {
+      if (!value) return "Please enter your email address.";
+      if (!validateEmail(value)) return "Please enter a valid email address.";
+      return "";
+    },
+    phone(value) {
+      if (!value) return "Please enter your phone number.";
+      if (!iti || !phoneUtilsReady) return "";
+      if (!iti.isValidNumber()) return getPhoneErrorMessage(iti.getValidationError());
+      return "";
+    },
+    preferredDate(value) {
+      if (!value) return "Please select a preferred date.";
+      if (!validateDateNotPast(value)) return "Date cannot be in the past.";
+      return "";
+    },
+    preferredTime(value) {
+      if (!value) return "Please select a time slot.";
+      return "";
+    },
+    reason(value) {
+      if (!value || value.length < 10) {
+        return "Please provide a brief description (min 10 characters).";
+      }
+      return "";
+    },
+    report(file) {
+      if (!file) return "";
+      const allowedTypes = ["application/pdf", "image/jpeg", "image/png"];
+      const maxFileSizeInBytes = 5 * 1024 * 1024;
+      if (!allowedTypes.includes(file.type)) {
+        return "Only JPEG, PNG, or PDF files are allowed.";
+      }
+      if (file.size > maxFileSizeInBytes) {
+        return "File size should be less than 5 MB.";
+      }
+      return "";
+    },
+  };
+
+  function markFieldState(name, hasError) {
+    const field = form[name];
+    const fieldElement = Array.isArray(field) ? field[0] : field;
+    if (!fieldElement) return;
+    fieldElement.classList.toggle("is-invalid", hasError);
+    fieldElement.setAttribute("aria-invalid", hasError ? "true" : "false");
+    if (name === "preferredDate") {
+      const displayField = document.getElementById("preferredDateText");
+      if (displayField) {
+        displayField.classList.toggle("is-invalid", hasError);
+        displayField.setAttribute("aria-invalid", hasError ? "true" : "false");
+      }
+    }
+  }
+
+  function showError(name, message) {
+    const errorEl = form.querySelector(`.booking-error[data-error-for="${name}"]`);
+    if (errorEl) {
+      errorEl.textContent = message || "";
+    }
+    markFieldState(name, Boolean(message));
+  }
+
+  function clearErrors() {
+    form.querySelectorAll(".booking-error").forEach((el) => {
+      el.textContent = "";
+    });
+    ["fullName", "email", "phone", "preferredDate", "preferredTime", "reason", "report"].forEach((name) =>
+      markFieldState(name, false)
+    );
+  }
+
+  function validateEmail(value) {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(value);
+  }
+
+  let iti = null;
+  let phoneUtilsReady = false;
+
+  function getPhoneErrorMessage(errorCode) {
+    if (!window.intlTelInput) return "Please enter a valid phone number.";
+    const { VALIDATION_ERROR } = window.intlTelInput;
+    switch (errorCode) {
+      case VALIDATION_ERROR.INVALID_COUNTRY_CODE: return "Invalid country code.";
+      case VALIDATION_ERROR.TOO_SHORT: return "Phone number is too short.";
+      case VALIDATION_ERROR.TOO_LONG: return "Phone number is too long.";
+      default: return "Please enter a valid phone number.";
+    }
+  }
+
+  function initPhonePlugin() {
+    const phoneInputEl = form.phone;
+    if (!phoneInputEl || !window.intlTelInput) return;
+
+    iti = window.intlTelInput(phoneInputEl, {
+      initialCountry: "in",
+      countryOrder: ["in"],
+      separateDialCode: true,
+      loadUtils: () => import("https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/js/utils.js"),
+    });
+
+    iti.promise.then(() => { phoneUtilsReady = true; }).catch(() => {});
+
+    phoneInputEl.addEventListener("countrychange", () => {
+      if (phoneInputEl.value.trim()) validateField("phone");
+    });
+
+    form.addEventListener("reset", () => {
+      iti?.setNumber("");
+      iti?.setSelectedCountry("in");
+    });
+  }
+
+  function setDateConstraints() {
+    const dateInput = form.preferredDate;
+    if (!dateInput) return;
+    const today = new Date();
+    const yyyy = today.getFullYear();
+    const mm = String(today.getMonth() + 1).padStart(2, "0");
+    const dd = String(today.getDate()).padStart(2, "0");
+    dateInput.min = `${yyyy}-${mm}-${dd}`;
+  }
+
+  function validateField(name) {
+    if (!fieldValidators[name]) return true;
+
+    const value = name === "report" ? form.report.files[0] : form[name].value.trim();
+    const message = fieldValidators[name](value);
+    showError(name, message);
+    return !message;
+  }
+
+  function bindRealtimeValidation() {
+    const textFields = ["fullName", "email", "phone", "reason"];
+    textFields.forEach((name) => {
+      const field = form[name];
+      if (!field) return;
+      field.addEventListener("input", () => validateField(name));
+      field.addEventListener("blur", () => validateField(name));
+    });
+
+    ["preferredDate", "preferredTime", "report"].forEach((name) => {
+      const field = form[name];
+      if (!field) return;
+      field.addEventListener("change", () => validateField(name));
+    });
+
+    if (form.report) {
+      form.report.addEventListener("change", () => {
+        const file = form.report.files[0] || null;
+        compressedFile = file;
+        renderReportPreview(file);
+
+        if (file) {
+          window.trackEvent("report_uploaded");
+        }
+      });
+    }
+
+    const removeBtn = document.getElementById("reportPreviewRemove");
+    if (removeBtn) {
+      removeBtn.addEventListener("click", () => {
+        form.report.value = "";
+        compressedFile = null;
+        renderReportPreview(null);
+        validateField("report");
+      });
+    }
+  }
+
+  function formatFileSize(bytes) {
+    if (bytes < 1024) return `${bytes} B`;
+    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  }
+
+  function renderReportPreview(file) {
+    const preview = document.getElementById("reportPreview");
+    const thumb = document.getElementById("reportPreviewThumb");
+    const icon = document.getElementById("reportPreviewIcon");
+    const nameEl = document.getElementById("reportPreviewName");
+    const sizeEl = document.getElementById("reportPreviewSize");
+    if (!preview || !thumb || !icon || !nameEl || !sizeEl) return;
+
+    if (thumb.src && thumb.src.startsWith("blob:")) {
+      URL.revokeObjectURL(thumb.src);
+    }
+
+    if (!file) {
+      preview.classList.remove("is-visible");
+      thumb.hidden = true;
+      thumb.src = "";
+      icon.hidden = true;
+      return;
+    }
+
+    nameEl.textContent = file.name;
+    sizeEl.textContent = formatFileSize(file.size);
+
+    if (file.type.startsWith("image/")) {
+      thumb.src = URL.createObjectURL(file);
+      thumb.alt = file.name;
+      thumb.hidden = false;
+      icon.hidden = true;
+    } else {
+      thumb.hidden = true;
+      thumb.src = "";
+      icon.hidden = false;
+    }
+
+    preview.classList.add("is-visible");
+  }
+
+  function setA11yAttributes() {
+    form.querySelectorAll(".booking-error").forEach((errorEl) => {
+      const fieldName = errorEl.getAttribute("data-error-for");
+      if (!fieldName) return;
+      const errorId = `booking-error-${fieldName}`;
+      errorEl.id = errorId;
+      errorEl.setAttribute("aria-live", "polite");
+      const field = form[fieldName];
+      const fieldElement = Array.isArray(field) ? field[0] : field;
+      if (fieldElement) {
+        fieldElement.setAttribute("aria-describedby", errorId);
+      }
+    });
+  }
+
+  form.fullName?.addEventListener("input", () => {
+    const el = form.fullName;
+    const sanitized = el.value.replace(/[^A-Za-z\s.'-]/g, "");
+    if (sanitized !== el.value) el.value = sanitized;
+  });
+
+  initPhonePlugin();
+  setDateConstraints();
+  bindRealtimeValidation();
+  setA11yAttributes();
+
+  const preferredDateInput = form.preferredDate;
+  const preferredTimeSelect = form.preferredTime;
+
+  //Slots section
+  preferredDateInput?.addEventListener("change", async () => {
+
+    const selectedDate = preferredDateInput.value;
+
+    if (!selectedDate) return;
+
+    try {
+
+      const formData = new FormData();
+
+      formData.append("UserId", doctorId);
+      formData.append("Date", selectedDate);
+      formData.append("Type", appointmentType);
+
+      const response = await fetch(`${API_BASE}/api/Patient_Appointment/getslots`, {
+        method: "POST",
+        body: formData
+      });
+      console.log(response);
+
+      const slots = await response.json();
+
+      preferredTimeSelect.innerHTML =
+        `<option value="">Select Time Slot</option>`;
+
+      if (!slots || slots.length === 0) {
+
+        preferredTimeSelect.innerHTML =
+          `<option value="">No Slots Available</option>`;
+
+        return;
+      }
+
+      slots.forEach(slot => {
+        preferredTimeSelect.innerHTML +=
+          `<option value="${slot.id}" data-label="${slot.label}">${slot.label}</option>`;
+      });
+
+    } catch (err) {
+
+      console.error(err);
+
+    }
+  });
+
+  // Custom modern date picker (replaces native browser calendar)
+  (function initDatePicker() {
+    const trigger = document.getElementById("preferredDateText");
+    const hiddenInput = document.getElementById("preferredDate");
+    const field = document.getElementById("preferredDateField");
+    const calendar = document.getElementById("preferredDateCalendar");
+    if (!trigger || !hiddenInput || !field || !calendar) return;
+
+    const titleEl = calendar.querySelector("[data-cal-title]");
+    const gridEl = calendar.querySelector("[data-cal-grid]");
+    const prevBtn = calendar.querySelector("[data-cal-prev]");
+    const nextBtn = calendar.querySelector("[data-cal-next]");
+    const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    let viewDate = new Date(today.getFullYear(), today.getMonth(), 1);
+    let selectedDate = null;
+
+    //Available days section
+    const doctorId = form.dataset.userid;
+    let availableDays = null;
+
+    async function loadAvailableDays(type) {
+      try {
+        const res = await fetch(`${API_BASE}/api/Patient_Appointment/getavailabledays?userid=${doctorId}&type=${type}`);
+        const days = await res.json();
+        availableDays = new Set((days || []).map(d => d.toLowerCase()));
+      } catch (err) {
+        console.warn("Failed to load available days:", err.message);
+        availableDays = null;
+      }
+      render();
+    }
+
+    // booking-modal IIFE calls this whenever the clinic/online tab changes
+    window.__onAppointmentTypeChange = loadAvailableDays;
+    loadAvailableDays("offline");
+
+    function pad(n) { return String(n).padStart(2, "0"); }
+    function formatISO(d) { return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
+    function formatDisplay(d) { return `${pad(d.getDate())} ${monthNames[d.getMonth()].slice(0, 3)} ${d.getFullYear()}`; }
+    function isSameDay(a, b) {
+      return a && b && a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+    }
+
+    function render() {
+      if (!titleEl || !gridEl) return;
+      titleEl.textContent = `${monthNames[viewDate.getMonth()]} ${viewDate.getFullYear()}`;
+      gridEl.innerHTML = "";
+
+      const firstDay = new Date(viewDate.getFullYear(), viewDate.getMonth(), 1);
+      const startOffset = firstDay.getDay();
+      const daysInMonth = new Date(viewDate.getFullYear(), viewDate.getMonth() + 1, 0).getDate();
+
+      for (let i = 0; i < startOffset; i++) {
+        const spacer = document.createElement("span");
+        spacer.className = "booking-calendar-day booking-calendar-day--empty";
+        gridEl.appendChild(spacer);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const cellDate = new Date(viewDate.getFullYear(), viewDate.getMonth(), day);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "booking-calendar-day";
+        btn.textContent = String(day);
+
+        const dayName = cellDate.toLocaleDateString("en-US", { weekday: "long" }).toLowerCase();
+        const isUnconfiguredDay = availableDays && availableDays.size > 0 && !availableDays.has(dayName);
+
+        if (cellDate < today || isUnconfiguredDay) {
+          btn.disabled = true;
+          btn.classList.add("is-disabled");
+        }
+        if (isSameDay(cellDate, today)) btn.classList.add("is-today");
+        if (isSameDay(cellDate, selectedDate)) btn.classList.add("is-selected");
+
+        btn.addEventListener("click", () => {
+          selectedDate = cellDate;
+          hiddenInput.value = formatISO(cellDate);
+          trigger.value = formatDisplay(cellDate);
+          hiddenInput.dispatchEvent(new Event("change", { bubbles: true }));
+          close();
+        });
+
+        gridEl.appendChild(btn);
+      }
+    }
+
+    function open() {
+      calendar.hidden = false;
+      field.classList.add("is-open");
+      render();
+      document.addEventListener("click", onOutsideClick);
+    }
+
+    function close() {
+      calendar.hidden = true;
+      field.classList.remove("is-open");
+      document.removeEventListener("click", onOutsideClick);
+    }
+
+    function onOutsideClick(event) {
+      if (!field.contains(event.target)) close();
+    }
+
+    trigger.addEventListener("click", () => {
+      calendar.hidden ? open() : close();
+    });
+
+    prevBtn?.addEventListener("click", (event) => {
+      event.stopPropagation();
+      viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() - 1, 1);
+      render();
+    });
+
+    nextBtn?.addEventListener("click", (event) => {
+      event.stopPropagation();
+      viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() + 1, 1);
+      render();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !calendar.hidden) close();
+    });
+
+    form.addEventListener("reset", () => {
+      selectedDate = null;
+      trigger.value = "";
+      hiddenInput.value = "";
+      viewDate = new Date(today.getFullYear(), today.getMonth(), 1);
+      close();
+    });
+  })();
+
+  window.addEventListener("resize", setDateConstraints);
+
+  form.addEventListener("reset", () => {
+    clearErrors();
+    setDateConstraints();
+  });
+
+  let isSubmitting = false;
+
+  //Patient appointment section
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (isSubmitting) return;
+    clearErrors();
+
+    if (iti) {
+      try { await iti.promise; } catch (e) {}
+    }
+
+    const fieldsToValidate = ["fullName", "email", "phone", "preferredDate", "preferredTime", "reason", "report"];
+    const invalidFields = fieldsToValidate.filter((name) => !validateField(name));
+    let isValid = invalidFields.length === 0;
+
+    // Bug fix: the form has `novalidate`, so the native `required` on the
+    // consent checkbox was never enforced and nothing here checked it —
+    // users could submit without consenting. Now actually validated.
+    const consentGiven = form.consentCheckbox.checked;
+    if (!consentGiven) {
+      showError("consentCheckbox", "Please provide consent to proceed.");
+      isValid = false;
+    }
+
+    if (!isValid) {
+      const firstInvalid = form[invalidFields[0] || "consentCheckbox"];
+      const firstInvalidElement = Array.isArray(firstInvalid) ? firstInvalid[0] : firstInvalid;
+      firstInvalidElement?.focus();
+      return;
+    }
+
+    const fullName = form.fullName.value.trim();
+    const email = form.email.value.trim();
+    const phone = form.phone.value.trim();
+    const preferredDate = form.preferredDate.value;
+    const preferredTime = form.preferredTime.value;
+    const selectedTimeOption = preferredTimeSelect.selectedOptions[0];
+    const preferredTimeLabel = selectedTimeOption ? selectedTimeOption.dataset.label : "";
+    const reason = form.reason.value.trim();
+
+    isSubmitting = true;
+    submitBtnEl.disabled = true;
+    submitBtnEl.style.display = "none";
+    bookingLoader?.setAttribute("aria-hidden", "false");
+
+    try {
+      const formData = new FormData();
+
+      formData.append("DoctorId", doctorId);
+      formData.append("FullName", fullName);
+      formData.append("Phone", phone);
+      formData.append("Email", email);
+      formData.append("Date", preferredDate);
+      formData.append("Type", appointmentType);
+
+      const dayName = new Date(preferredDate).toLocaleDateString("en-US", { weekday: "long" });
+
+      formData.append("Day", dayName);
+      formData.append("SlotId", preferredTime);
+      formData.append("Time", preferredTimeLabel);
+      formData.append("Reason", reason);
+
+      // Use compressed file if available
+      if (compressedFile) {
+        formData.append("Upload", compressedFile);
+      }
+
+      const response = await fetch(`${API_BASE}/api/Patient_Appointment/patient_appointment`, {
+        method: "POST",
+        body: formData
+      });
+
+      let result;
+      let rawText = await response.text();
+
+      try {
+        result = JSON.parse(rawText);
+      } catch {
+        result = null;
+      }
+
+      const appointmentTypeResult = result?.data?.type ?? result?.type; // API now nests details under `data`
+      const addressMessage = result?.message;
+
+      if (appointmentTypeResult === "online") {
+        const meetLink = result?.data?.meetLink ?? result?.meetLink;
+        const msg = meetLink
+          ? `Your appointment is confirmed.<br/><br/>Please join 5 minutes before your scheduled time. Check your email for details.`
+          : "Your online consultation has been booked successfully.";
+        showBookingPopup(msg, true);
+        window.__trackBookingSuccess?.("online");
+      } else if (appointmentTypeResult === "offline") {
+        const locationHtml = `
+        <strong>Appointment Location:</strong><br/>
+        ${clinicName || ""}<br/>
+        ${clinicAddress || ""}<br/>
+        ${clinicDistrict || ""}${clinicState ? ", " + clinicState : ""}${clinicPincode ? " – " + clinicPincode : ""}
+    `;
+        const msg = `Hello ${fullName},<br/><br/>
+    Your Appointment is Confirmed!<br/><br/>
+    ${locationHtml}<br/><br/>
+    Confirmation details have been sent to your registered email<br/>
+    Please arrive 15 minutes before your scheduled appointment to complete any necessary check-in.
+`;
+        showBookingPopup(msg, true);
+        window.__trackBookingSuccess?.("offline");
+      } else if (!response.ok) {
+        showBookingPopup(addressMessage || "Something went wrong while booking your appointment.", false);
+        return;
+      }
+
+      form.reset();
+      renderReportPreview(null);
+      clearErrors();
+      compressedFile = null;
+      closeModal();
+
+      window.trackEvent("booking_submitted", { appointment_type: appointmentType === "online" ? "online" : "clinic" });
+
+    } catch (err) {
+      console.error(err);
+      showBookingPopup("Something went wrong.", false);
+
+    } finally {
+      isSubmitting = false;
+      submitBtnEl.disabled = false;
+      submitBtnEl.style.display = "block";
+      bookingLoader?.setAttribute("aria-hidden", "true");
+    }
+  });
+
+  function showBookingPopup(message, success = true) {
+    document.getElementById("bookingPopup")?.remove();
+
+    const overlay = document.createElement("div");
+    overlay.id = "bookingPopup";
+    overlay.className = "booking-popup-overlay";
+    overlay.innerHTML = `
+      <div class="booking-popup${success ? "" : " is-error"}">
+        <div class="booking-popup-icon"><i class="fa-solid ${success ? "fa-circle-check" : "fa-circle-xmark"}"></i></div>
+        <h2>${success ? "Success" : "Error"}</h2>
+        <p>${message}</p>
+        <button type="button" class="booking-popup-ok">OK</button>
+      </div>`;
+
+    document.body.appendChild(overlay);
+    const remove = () => overlay.remove();
+    overlay.querySelector(".booking-popup-ok").addEventListener("click", remove);
+    overlay.addEventListener("click", (e) => { if (e.target === overlay) remove(); });
+  }
+  function validateDateNotPast(value) {
+    if (!value) return false;
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const chosen = new Date(value);
+    return chosen >= today;
+  }
+})();
+
+(function () {
+  function checkTruncation(wrap) {
+    var btn = wrap.querySelector(".read-more-btn");
+    var content = wrap.querySelector(".read-more-content");
+    if (!btn || !content) return;
+
+    if (wrap.classList.contains("is-expanded")) { btn.style.display = ""; return; }
+    var isTruncated = content.scrollHeight > content.clientHeight + 2;
+    btn.style.display = isTruncated ? "" : "none";
+  }
+
+  function bindToggle(wrap) {
+    var btn = wrap.querySelector(".read-more-btn");
+    var label = btn && btn.querySelector("span");
+    if (!btn || btn.dataset.bound) return;
+    btn.dataset.bound = "true";
+    btn.addEventListener("click", function () {
+      var expanded = wrap.classList.toggle("is-expanded");
+      btn.setAttribute("aria-expanded", expanded ? "true" : "false");
+      if (label) label.textContent = expanded ? "Read Less" : "Read More";
+    });
+  }
+
+  function initReadMore(root) {
+    (root || document).querySelectorAll(".read-more-wrap").forEach(function (wrap) {
+      bindToggle(wrap);
+      checkTruncation(wrap);
+    });
+  }
+
+  window.DigiDrReadMore = { init: initReadMore, check: checkTruncation };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () { initReadMore(); });
+  } else {
+    initReadMore();
+  }
+
+  function debounce(fn, wait) {
+    var t;
+    return function () {
+      clearTimeout(t);
+      t = setTimeout(fn, wait);
+    };
+  }
+
+  window.addEventListener("resize", debounce(function () { initReadMore(); }, 200));
+})();
+
+/* FAQ accordion — universal .faq-item / .faq-question / .faq-answer */
+(function () {
+  var faqList = document.querySelector(".faq-list");
+  if (!faqList) return;
+
+  faqList.addEventListener("click", function (e) {
+    var btn = e.target.closest(".faq-question");
+    if (!btn) return;
+
+    var item = btn.closest(".faq-item");
+    var isActive = item.classList.contains("is-active");
+
+    faqList.querySelectorAll(".faq-item.is-active").forEach(function (openItem) {
+      if (openItem !== item) {
+        openItem.classList.remove("is-active");
+        openItem.querySelector(".faq-question").setAttribute("aria-expanded", "false");
+      }
+    });
+
+    item.classList.toggle("is-active", !isActive);
+    btn.setAttribute("aria-expanded", String(!isActive));
+  });
+})();
+
+// DigiDr Stat Counter
+// Counts each [data-counter] element up from 0 to the number in its own text
+// (e.g. "15", "15+", "20k+", "20,000+"), keeping the suffix and commas.
+// The real value is in the HTML, so it shows without JS; text that doesn't
+// start with a number is left alone. Runs once, when the stat scrolls into
+// view. With prefers-reduced-motion the final value is shown straight away.
+(function () {
+  var els = document.querySelectorAll("[data-counter]");
+  if (!els.length) return;
+
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduceMotion || !("IntersectionObserver" in window)) return;
+
+  var DURATION = 1600;
+
+  function parse(el) {
+    var text = el.textContent.trim();
+    var match = text.match(/^(\d[\d,]*(?:\.\d+)?)(.*)$/);
+    if (!match) return null;
+    var numText = match[1];
+    var target = parseFloat(numText.replace(/,/g, ""));
+    if (!isFinite(target)) return null;
+    return {
+      target: target,
+      suffix: match[2],
+      commas: numText.indexOf(",") !== -1,
+      decimals: (numText.split(".")[1] || "").length,
+      original: text
+    };
+  }
+
+  function format(value, info) {
+    var text = info.decimals ? value.toFixed(info.decimals) : String(Math.round(value));
+    if (info.commas) {
+      var parts = text.split(".");
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      text = parts.join(".");
+    }
+    return text + info.suffix;
+  }
+
+  function animate(el, info) {
+    var start = null;
+    function step(now) {
+      if (start === null) start = now;
+      var progress = Math.min((now - start) / DURATION, 1);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = progress < 1 ? format(info.target * eased, info) : info.original;
+      if (progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      observer.unobserve(entry.target);
+      animate(entry.target, entry.target.__digidrCounter);
+    });
+  }, { threshold: 0.4 });
+
+  els.forEach(function (el) {
+    var info = parse(el);
+    if (!info) return;
+    el.__digidrCounter = info;
+    el.textContent = format(0, info);
+    observer.observe(el);
+  });
+})();
+
+// Keep the clinic address and both contact rows visible when a value is missing.
+(function renderContactDetails() {
+  const info = document.querySelector('[data-contact-info]');
+  if (!info) return;
+
+  const phone = info.querySelector('[data-contact-phone]');
+  const phoneDigits = phone ? phone.textContent.split('-').slice(1).join('').replace(/[^\dXx]/g, '') : '';
+  if (phoneDigits.length < 6) {
+    if (phone) phone.replaceWith('Phone number: NA');
+    document.querySelectorAll('[data-contact-phone-cta]').forEach((btn) => btn.remove());
+  }
+
+  const email = info.querySelector('[data-contact-email]');
+  if (email && !/^[^\s@{}]+@[^\s@{}]+\.[^\s@{}]+$/.test(email.textContent.trim())) {
+    email.replaceWith('Email: NA');
+  }
+})();
+
+/* Hero: show only the year in "Practising since"; hide the fellowship line when empty */
+(function () {
+  document.querySelectorAll("[data-practising-since]").forEach(function (el) {
+    var m = el.textContent.match(/(?:19|20)\d{2}/);
+    if (m) el.textContent = m[0];
+  });
+  var fel = document.querySelector("[data-hero-fellowship]");
+  if (fel && (!fel.textContent.replace(/Fellowship:/i, "").trim() || fel.textContent.indexOf("{{") !== -1)) { fel.hidden = true; fel.style.display = "none"; }
+})();
+
+(function initResearchPapers() {
+  const section = document.getElementById('research-papers');
+  const shortcuts = document.querySelectorAll('[data-paper-titles]');
+  const hasText = value => value.replace(/\{\{[^{}]*\}\}/g, '').trim().length > 0;
+
+  if (section) {
+    for (const item of section.querySelectorAll('.research-item')) {
+      if (!hasText(item.querySelector('h3').textContent)) {
+        item.remove();
+        continue;
+      }
+      for (const value of item.querySelectorAll('[data-paper-value]')) {
+        if (!hasText(value.textContent)) value.parentElement.remove();
+      }
+      const link = item.querySelector('.research-link');
+      if (link) {
+        const raw = link.getAttribute('href') || '';
+        try {
+          const url = new URL(raw);
+          if (!['https:', 'http:'].includes(url.protocol) || /[{}]/.test(raw)) link.remove();
+        } catch {
+          link.remove();
+        }
+      }
+      for (const row of item.querySelectorAll('.research-meta, .research-card-bottom')) {
+        if (!row.childElementCount) row.remove();
+      }
+    }
+    if (!section.querySelector('.research-item')) {
+      section.remove();
+      shortcuts.forEach(link => link.remove());
+      return;
+    }
+    section.hidden = false;
+    const header = document.querySelector('header');
+    if (header) {
+      const updateAnchorOffset = () => {
+        const pageInset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+        section.style.scrollMarginTop = Math.max(0, header.offsetHeight + 12 - pageInset) + 'px';
+      };
+      updateAnchorOffset();
+      new ResizeObserver(updateAnchorOffset).observe(header);
+    }
+    if (window.location.hash === '#research-papers') {
+      const revealTarget = () => requestAnimationFrame(() => section.scrollIntoView({ behavior: 'instant', block: 'start' }));
+      if (document.readyState === 'complete') revealTarget();
+      else window.addEventListener('load', revealTarget, { once: true });
+    }
+  }
+  for (const link of shortcuts) {
+    if (hasText(link.dataset.paperTitles)) link.hidden = false;
+    else link.remove();
+  }
+})();
+
+(function initHeartVideos() {
+  const section = document.getElementById('heart-videos');
+  if (!section) return;
+  const list = section.querySelector('.video-list');
+  const channelHosts = ['youtube.com', 'www.youtube.com', 'm.youtube.com'];
+  const embedHosts = [...channelHosts, 'www.youtube-nocookie.com', 'youtube-nocookie.com'];
+  const idPattern = /^[\w-]{11}$/;
+
+  function publicUrl(value) {
+    if (!value || /[{}]|%7[bd]/i.test(value)) return null;
+    try {
+      const url = new URL(value);
+      return url.protocol === 'https:' && !url.username && !url.password ? url : null;
+    } catch { return null; }
+  }
+  function youtubeId(url) {
+    if (!url || url.port) return '';
+    const path = url.pathname.replace(/\/$/, '');
+    let id;
+    if (url.hostname === 'youtu.be' || url.hostname === 'www.youtu.be') id = path.slice(1);
+    else if (embedHosts.includes(url.hostname)) {
+      if (path === '/watch') id = url.searchParams.get('v');
+      else if (path === '/playlist') id = 'videoseries';
+      else id = path.match(/^\/(?:embed|shorts|live)\/([\w-]{11})$/)?.[1];
+    }
+    if (!idPattern.test(id || '') || (id === 'videoseries' && !url.searchParams.get('list'))) return '';
+    return id;
+  }
+
+  const channel = section.querySelector('.video-channel-link');
+  if (channel) {
+    const url = publicUrl(channel.getAttribute('href'));
+    if (!url || url.port || !channelHosts.includes(url.hostname)) channel.remove();
+  }
+
+  let validCount = 0;
+  for (const widget of list.querySelectorAll('.video-widget')) {
+    const frame = widget.querySelector('.video-embed').content.querySelector('iframe');
+    const poster = widget.querySelector('.video-poster');
+    const watch = publicUrl(poster.getAttribute('href'));
+    const embed = publicUrl(frame.getAttribute('src'));
+    const embedId = embed?.pathname.startsWith('/embed/') && embedHosts.includes(embed.hostname) ? youtubeId(embed) : '';
+    const watchId = youtubeId(watch);
+    const suppliedId = (widget.dataset.videoId || '').trim();
+    const id = idPattern.test(suppliedId) && suppliedId !== 'videoseries' ? suppliedId : embedId || watchId;
+    if (!id || validCount === 6) { widget.remove(); continue; }
+    validCount++;
+    widget.dataset.videoId = id;
+
+    // Keep matching publisher URLs verbatim, including their player options.
+    const playlist = (id === embedId && embed.searchParams.get('list')) || (id === watchId && watch.searchParams.get('list'));
+    if (watchId !== id) {
+      const destination = new URL(id === 'videoseries' ? 'https://www.youtube.com/playlist' : 'https://www.youtube.com/watch');
+      if (id !== 'videoseries') destination.searchParams.set('v', id);
+      if (playlist) destination.searchParams.set('list', playlist);
+      poster.href = destination.href;
+    }
+    if (embedId !== id) {
+      const player = new URL('https://www.youtube-nocookie.com/embed/' + id);
+      player.searchParams.set('autoplay', '1');
+      player.searchParams.set('playsinline', '1');
+      if (playlist) player.searchParams.set('list', playlist);
+      if (watchId === id) {
+        const start = watch.searchParams.get('start') || watch.searchParams.get('t');
+        if (/^\d+s?$/.test(start || '')) player.searchParams.set('start', start.replace(/s$/, ''));
+      }
+      frame.src = player.href;
+    }
+
+    const title = frame.title.trim();
+    frame.title = title && !title.includes('{{') ? title : 'YouTube video';
+    widget.querySelector('h3').textContent = frame.title;
+    for (const field of widget.querySelectorAll('.video-date, .video-description')) {
+      if (!field.textContent.trim() || field.textContent.includes('{{')) field.remove();
+    }
+    const action = poster.dataset.playLabel?.trim();
+    const label = action && !action.includes('{{') ? action : 'Play video';
+    poster.setAttribute('aria-label', label + ' — ' + frame.title);
+    poster.dataset.gaLabel = frame.title;
+
+    const thumbnail = poster.querySelector('.video-thumbnail');
+    const supplied = publicUrl(thumbnail.dataset.src || thumbnail.getAttribute('src'));
+    const fallback = id === 'videoseries' ? '' : 'https://i.ytimg.com/vi/' + id + '/mqdefault.jpg';
+    thumbnail.removeAttribute('data-src');
+    thumbnail.addEventListener('error', () => {
+      if (fallback && thumbnail.src !== fallback) thumbnail.src = fallback;
+      else thumbnail.remove();
+    });
+    if (supplied || fallback) thumbnail.src = supplied?.href || fallback;
+    else thumbnail.remove();
+  }
+  if (!list.childElementCount) { section.remove(); return; }
+  let activeVideo;
+  const extraVideos = Array.from(list.children).slice(3);
+  if (extraVideos.length) {
+    const toggle = section.querySelector('.video-toggle');
+    for (const card of extraVideos) card.hidden = true;
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      const expand = toggle.getAttribute('aria-expanded') === 'false';
+      for (const card of extraVideos) card.hidden = !expand;
+      toggle.setAttribute('aria-expanded', String(expand));
+      toggle.textContent = expand ? 'View less' : 'View more';
+      if (expand) {
+        extraVideos[0].querySelector('.video-poster').focus();
+      } else if (activeVideo?.frame.closest('[hidden]')) {
+        activeVideo.frame.replaceWith(activeVideo.poster);
+        activeVideo = null;
+      }
+    });
+  }
+  section.hidden = false;
+
+  // File previews use the thumbnail's watch link because YouTube embeds require an HTTP referrer.
+  if (!['http:', 'https:'].includes(location.protocol)) return;
+  list.addEventListener('click', event => {
+    const poster = event.target.closest('.video-poster');
+    if (!poster || event.defaultPrevented || event.button !== 0 ||
+        event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const template = poster.parentElement.querySelector('.video-embed');
+    const frame = template.content.firstElementChild.cloneNode(true);
+    event.preventDefault();
+    if (activeVideo) activeVideo.frame.replaceWith(activeVideo.poster);
+    poster.replaceWith(frame);
+    frame.focus({ preventScroll: true });
+    activeVideo = { frame, poster };
+  });
+})();
+
+
+
+(function () {
+  const template = document.getElementById("doctor-faq-section");
+  if (!template) return;
+  const faqList = template.content.querySelector(".faq-list");
+
+  faqList.querySelectorAll(".faq-item").forEach(item => {
+    const question = item.querySelector(".faq-question span").textContent.trim();
+    const answer = item.querySelector(".faq-answer p").textContent.trim();
+    if ([question, answer].some(value => !value || /^\{\{\s*(?:faqquestion|faqanswer)\s*\}\}$/.test(value))) item.remove();
+  });
+  if (!faqList.firstElementChild) {
+    template.remove();
+    return;
+  }
+
+  function setExpanded(item, expanded) {
+    item.classList.toggle("is-active", expanded);
+    item.querySelector(".faq-question").setAttribute("aria-expanded", String(expanded));
+    item.querySelector(".faq-answer").setAttribute("aria-hidden", String(!expanded));
+  }
+
+  faqList.querySelectorAll(".faq-item").forEach((item, index) => {
+    const button = item.querySelector(".faq-question");
+    const answer = item.querySelector(".faq-answer");
+    button.id = "question-" + index;
+    answer.id = "answer-" + index;
+    button.setAttribute("aria-controls", answer.id);
+    answer.setAttribute("aria-labelledby", button.id);
+    setExpanded(item, index === 0);
+  });
+
+  faqList.addEventListener("click", event => {
+    const button = event.target.closest(".faq-question");
+    if (!button) return;
+    const item = button.closest(".faq-item");
+    const openItem = faqList.querySelector(".is-active");
+    if (openItem && openItem !== item) setExpanded(openItem, false);
+    setExpanded(item, item !== openItem);
+    window.trackEvent?.(item !== openItem ? 'faq_open' : 'faq_close', { question_position: [...faqList.children].indexOf(item) + 1 });
+  });
+  template.replaceWith(template.content);
+})();

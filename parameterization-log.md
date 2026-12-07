@@ -16,7 +16,7 @@ parameterization.md.
 ### Done (20)
 | Template folder | Notes |
 |---|---|
-| `Ayurvedic/microsite-ayurvedic-1-male-param` | |
+| `Ayurvedic/microsite-ayurvedic-1-male-param-assigned` | |
 | `Ayurvedic/microsite-ayurvedic-2-male-param` | |
 | `Cardiology/microsite-cardiology-1-male-param` | |
 | `Gastroenterology/microsite-gastroenterology-1-male-param` | |
