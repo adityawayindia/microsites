@@ -197,28 +197,9 @@ footer {
 }
 
 #home .hero-content {
-  position: relative;
-  isolation: isolate;
   grid-area: 1/2;
   text-align: left;
   min-width: 0;
-}
-
-#home .hero-toys {
-  position: absolute;
-  z-index: -1;
-  pointer-events: none;
-  inset: 0 0 auto auto;
-  width: clamp(92px, 39%, 256px);
-  height: auto;
-  opacity: .56;
-}
-
-@media (max-width: 960px) {
-  #home .hero-toys {
-    width: min(28%, 126px);
-    opacity: .36;
-  }
 }
 
 #home .hero-stats-grid {
