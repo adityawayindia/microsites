@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Dr. {{full_name}} | {{speciality}} — Care for growing families</title><meta name="description" content="Pediatric care with Dr. {{full_name}}: newborn visits, childhood health, growth reviews and online consultations."><meta name="robots" content="index, follow"><link rel="canonical" href="https://digidr.app/{{slug}}/"><meta property="og:type" content="website"><meta property="og:site_name" content="Dr. {{full_name}}"><meta property="og:title" content="Dr. {{full_name}} | {{speciality}} — Care for growing families"><meta property="og:description" content="Pediatric care with Dr. {{full_name}}: newborn visits, childhood health, growth reviews and online consultations."><meta property="og:url" content="https://digidr.app/{{slug}}/"><meta property="og:image" content="{{ogimage}}" /><meta property="og:image:alt" content="Dr. {{full_name}}, {{speciality}}"><meta property="og:locale" content="en_IN"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Dr. {{full_name}} | {{speciality}} — Care for growing families"><meta name="twitter:description" content="Pediatric care with Dr. {{full_name}}: newborn visits, childhood health, growth reviews and online consultations."><meta name="twitter:image" content="{{ogimage}}" /><meta name="theme-color" content="#174d48"><link rel="icon" type="image/svg+xml" href="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer"><link rel="stylesheet" href="{{path}}/styles/banner-module.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/css/intlTelInput.css"><link rel="stylesheet" href="{{path}}/styles/style.css"><link rel="stylesheet" href="{{path}}/styles/chatbot.css" id="chatbot-css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer"><link rel="stylesheet" href="{{path}}/styles/banner-module.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/css/intlTelInput.css"><link rel="stylesheet" href="{{path}}/styles/style.css?v=6262bafbd1"><link rel="stylesheet" href="{{path}}/styles/chatbot.css" id="chatbot-css">
 <!-- GA4 placeholder retained at the owner's request; replace before deployment. -->
 <script async src="https://www.googletagmanager.com/gtag/js?id={{googleanalyticsid}}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','{{googleanalyticsid}}');</script>
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,'clarity','script','ymqvcvdc4v');clarity('set','microsite','{{slug}}');clarity('set','specialty','pediatrician');</script>
@@ -24,6 +24,8 @@
     "addressCountry": "IN"
   }
 }</script>
+<link rel="stylesheet" href="{{path}}/styles/profile-myths.css">
+  <link rel="stylesheet" href="{{path}}/styles/practice.css?v=56a9c020af">
 </head>
 <body data-micrositeid="{{micrositeId}}" data-slug="{{slug}}"><a class="skip-link" href="#main-content">Skip to content</a>
 <header class="site-header">
@@ -42,9 +44,11 @@
       <a href="/{{slug}}/#about" data-ga-event="nav_link_click" data-ga-label="About">About</a>
       <a href="/{{slug}}/#services" data-ga-event="nav_link_click" data-ga-label="Services">Services</a>
       <a href="/{{slug}}/#contact-us" data-ga-event="nav_link_click" data-ga-label="Contact">Contact</a>
-      <a href="/{{slug}}/#gallery" data-ga-event="nav_link_click" data-ga-label="Gallery">Gallery</a>
-      <a href="/{{slug}}/#faq" data-ga-event="nav_link_click" data-ga-label="FAQ">FAQ</a>
-    </nav>
+      <a href="/{{slug}}/#gallery" data-ga-event="nav_link_click" data-ga-label="Gallery" data-profile-images="{{#images}}{{image}}&#10;{{/images}}">Gallery</a>
+      <a href="/{{slug}}/#faq" data-ga-event="nav_link_click" data-ga-label="FAQ" data-profile-faqs="{{#hasdoctorfaq}}{{#doctorfaq}}{{faqquestion}}|{{faqanswer}}&#10;{{/doctorfaq}}{{/hasdoctorfaq}}">FAQ</a>
+    <a href="/{{slug}}/myth-busters" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a>
+    <a class="doc-login" href="https://web.digidr.app/" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
+</nav>
 
     <div class="nav-actions">
       <a href="#" class="cta-btn" id="openBookingBtn" data-ga-event="book_appointment_click" data-ga-label="Navbar">
@@ -56,9 +60,27 @@
       </button>
     </div>
   </div>
+
+<div class="profile-side-rail" data-side-rail data-with-whatsapp data-share-scope role="group" aria-label="Profile quick actions">
+ <button type="button" class="share-action" data-profile-share data-profile-url="https://digidr.app/{{slug}}" aria-label="Share profile" data-ga-event="profile_share_click">
+   <i class="fa-solid fa-share-nodes" aria-hidden="true">
+     <svg class="share-copy-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+       <path d="M6 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2"/>
+       <rect x="7" y="7" width="15" height="15" rx="3"/>
+       <path d="m10.5 14.5 2.5 2.5 5-5.5"/>
+     </svg>
+   </i>
+   <span class="share-label"><span class="share-default">Share Profile</span><span class="share-default compact-label">Share</span></span>
+ </button>
+ <a class="share-action call-action" data-profile-call data-call-code="{{code}}" data-call-phone="{{phone}}" aria-label="Call practice" data-ga-event="phone_number_click" data-ga-label="Call practice"><i class="fa-solid fa-phone" aria-hidden="true"></i><span class="share-label"><span data-disabled-label="Not Enabled">Call Doctor</span><span class="compact-label">Call</span></span></a>
+ {{#hasWhatsapp}}<a class="share-action whatsapp-share" data-profile-whatsapp href="https://wa.me/91{{whatsapp}}" target="_blank" rel="noopener noreferrer" aria-label="Message the practice on WhatsApp" data-ga-event="whatsapp_contact_click"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span class="share-label"><span data-disabled-label="Not Enabled">WhatsApp</span><span class="compact-label">WhatsApp</span></span></a>{{/hasWhatsapp}}
+ {{#noWhatsapp}}<span class="share-action whatsapp-share is-disabled" role="link" aria-disabled="true" aria-label="WhatsApp not linked" tabindex="0"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span class="share-label"><span>Not Enabled</span><span class="compact-label">WhatsApp</span></span></span>{{/noWhatsapp}}
+ <label data-profile-copy hidden>Copy profile link<input type="text" readonly aria-label="Profile link" spellcheck="false"></label><span data-profile-share-status role="status" aria-live="polite"></span>
+</div>
 </header>
 <main id="main-content">
 <section class="hero-section" id="home">
+    
   <!-- Optional promotional banner: inactive until a campaign is configured. -->
   {{#has_banner}}
 <div
@@ -85,11 +107,30 @@
   </div>
 </div>
 {{/has_banner}}
-  <div class="hero-pattern" aria-hidden="true"><svg viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M1050 80q80-100 160 0m-140 0q60-75 120 0m-100 0q40-50 80 0"/><path d="M120 590c50-100 170-20 210-110s140-20 180-100" stroke-dasharray="5 14"/><path d="m710 95 10 24 25 2-19 17 5 25-21-13-22 13 6-25-19-17 25-2z"/><path d="M1300 500v80m-40-40h80"/><circle cx="90" cy="170" r="35"/><circle cx="1390" cy="310" r="16"/></g></svg></div>
+  <div class="practice-hero-body">
+    <div class="practice-scene" aria-hidden="true"><img src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/practice-scene.webp" alt="" fetchpriority="high"></div>
+    <div class="hero-pattern" aria-hidden="true"><svg viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M1050 80q80-100 160 0m-140 0q60-75 120 0m-100 0q40-50 80 0"/><path d="M120 590c50-100 170-20 210-110s140-20 180-100" stroke-dasharray="5 14"/><path d="m710 95 10 24 25 2-19 17 5 25-21-13-22 13 6-25-19-17 25-2z"/><path d="M1300 500v80m-40-40h80"/><circle cx="90" cy="170" r="35"/><circle cx="1390" cy="310" r="16"/></g></svg></div>
   <div class="container hero-layout">
-    <div class="hero-content"><span class="section-kicker"><i class="fa-solid fa-seedling" aria-hidden="true"></i> Little steps. Healthy beginnings.</span><h1>Dr. {{full_name}}</h1><span class="hero-role">{{speciality}}</span><p class="hero-credentials"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> {{awards}},{{education}}</p>{{#hasmic}}<p class="hero-reg"><i class="fa-solid fa-id-card" aria-hidden="true"></i> Medical Regd. No.: {{mci}}</p>{{/hasmic}}<!-- {{#hasFellowship}} --><p class="hero-credentials" data-hero-fellowship><i class="fa-solid fa-award" aria-hidden="true"></i> Fellowship: {{fellowship}}</p><!-- {{/hasFellowship}} --><p class="languages"><i class="fa-solid fa-language" aria-hidden="true"></i> {{languages}}</p><h2 class="hero-message">Growing up,<br> <em>together.</em></h2><p class="hero-description">From first smiles to new school days, thoughtful pediatric care that makes room for every child — and every parent’s questions.</p>
+    <div class="hero-content"><span class="section-kicker"><i class="fa-solid fa-seedling" aria-hidden="true"></i> Little steps. Healthy beginnings.</span><h1>Dr. {{full_name}}</h1><span class="hero-role">{{speciality}}</span><p class="hero-credentials"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> <span data-profile-awards="{{awards}}" data-profile-education="{{education}}">{{awards}}, {{education}}</span></p><p class="hero-reg"><i class="fa-solid fa-id-card" aria-hidden="true"></i> Medical Regd. No.: <span data-profile-mci>{{#hasmic}}{{mci}}{{/hasmic}}</span></p><!-- {{#hasFellowship}} --><p class="hero-credentials" data-hero-fellowship><i class="fa-solid fa-award" aria-hidden="true"></i> Fellowship: {{fellowship}}</p><!-- {{/hasFellowship}} --><p class="languages"><i class="fa-solid fa-language" aria-hidden="true"></i> {{languages}}</p><svg class="hero-toys" viewBox="0 0 240 198" aria-hidden="true" focusable="false" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8">
+      <g transform="rotate(12 146 58)" stroke="#67836b">
+        <path d="m144 10 34 23-22 49-41-38z" fill="#e6eadb"/>
+        <path d="m144 10 12 72m-41-38 63-11m-22 49q28 12 11 31t17 22"/>
+        <path d="m162 94-5-5-3 8 9-3 6 5 1-9z" fill="#e9c999"/>
+      </g>
+      <g transform="rotate(-9 64 133)" stroke="#947758">
+        <path d="m31 118 34-11 30 13-34 12z" fill="#f0ddb5"/>
+        <path d="m31 118 30 14v35l-30-14z" fill="#f6e7c7"/>
+        <path d="m61 132 34-12v35l-34 12z" fill="#d7c7aa"/>
+        <path d="m40 145 6-13 6 19m-10-10 8 4"/>
+      </g>
+      <g transform="rotate(16 177 163)" stroke="#7d9197">
+        <circle cx="177" cy="163" r="20" fill="#dce8e8"/>
+        <path d="M158 160q17-14 34-9m-33 20q21 0 36-15m-16-13q-9 17-4 39"/>
+      </g>
+      <path d="M47 62h8m-4-4v8m143 27h6m-3-3v6" stroke="#ac9773"/>
+    </svg>
     <div class="hero-actions"><button type="button" class="cta-btn primary-btn" data-ga-event="book_appointment_click" data-ga-label="Hero">Book Appointment <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button><a class="hero-text-link" href="/{{slug}}/#services">Explore care <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a></div>
-    <div class="hero-stats-grid"><article class="hero-stat-box"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i><strong data-counter data-practising-since>{{practising_since}}</strong><span>Practising since</span></article><article class="hero-stat-box"><i class="fa-solid fa-language" aria-hidden="true"></i><strong data-counter>{{languages_count}}</strong><span>Languages</span></article><article class="hero-stat-box"><i class="fa-solid fa-comments" aria-hidden="true"></i><strong data-counter>{{consultation_modes_count}}</strong><span>Consultation modes</span></article></div><div class="social-links" aria-label="Social media links">{{#hasFacebook}}<a href="{{facebook}}" class="social" aria-label="Facebook Profile" data-tooltip="Facebook Profile" target="_blank" rel="noopener noreferrer" data-ga-event="hero_social_link_click" data-ga-label="Facebook Profile"><i class="fa-brands fa-facebook" aria-hidden="true"></i></a>{{/hasFacebook}}{{#noFacebook}}<span class="social is-disabled" aria-label="Facebook Profile not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0"><i class="fa-brands fa-facebook" aria-hidden="true"></i></span>{{/noFacebook}}
+    <div class="hero-stats-grid"><article class="hero-stat-box"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i><strong data-counter data-practising-since>{{practising_since}}</strong><span>Practising since</span></article><article class="hero-stat-box"><i class="fa-solid fa-language" aria-hidden="true"></i><strong data-counter>{{languages_count}}</strong><span>Languages</span></article><article class="hero-stat-box"><i class="fa-solid fa-comments" aria-hidden="true"></i><strong data-profile-mode-count>{{consultation_modes_count}}</strong><span>Consultation modes</span></article></div><div class="social-links" aria-label="Social media links">{{#hasFacebook}}<a href="{{facebook}}" class="social" aria-label="Facebook Profile" data-tooltip="Facebook Profile" target="_blank" rel="noopener noreferrer" data-ga-event="hero_social_link_click" data-ga-label="Facebook Profile"><i class="fa-brands fa-facebook" aria-hidden="true"></i></a>{{/hasFacebook}}{{#noFacebook}}<span class="social is-disabled" aria-label="Facebook Profile not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0"><i class="fa-brands fa-facebook" aria-hidden="true"></i></span>{{/noFacebook}}
 {{#hasFacebookPage}}<a href="{{facebookpage}}" class="social" aria-label="Facebook Page" data-tooltip="Facebook Page" target="_blank" rel="noopener noreferrer" data-ga-event="hero_social_link_click" data-ga-label="Facebook Page"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>{{/hasFacebookPage}}{{#noFacebookPage}}<span class="social is-disabled" aria-label="Facebook Page not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></span>{{/noFacebookPage}}
 {{#hasInstagram}}<a href="{{instagram}}" class="social" aria-label="Instagram" data-tooltip="Instagram" target="_blank" rel="noopener noreferrer" data-ga-event="hero_social_link_click" data-ga-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>{{/hasInstagram}}{{#noInstagram}}<span class="social is-disabled" aria-label="Instagram not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0"><i class="fa-brands fa-instagram" aria-hidden="true"></i></span>{{/noInstagram}}
 {{#hasTwitter}}<a href="{{twitter}}" class="social" aria-label="X" data-tooltip="X" target="_blank" rel="noopener noreferrer" data-ga-event="hero_social_link_click" data-ga-label="X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>{{/hasTwitter}}{{#noTwitter}}<span class="social is-disabled" aria-label="X not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></span>{{/noTwitter}}
@@ -99,7 +140,8 @@
 {{#hasYoutube}}<a href="{{youtube}}" class="social" aria-label="YouTube" data-tooltip="YouTube" target="_blank" rel="noopener noreferrer" data-ga-event="hero_social_link_click" data-ga-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>{{/hasYoutube}}{{#noYoutube}}<span class="social is-disabled" aria-label="YouTube not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0"><i class="fa-brands fa-youtube" aria-hidden="true"></i></span>{{/noYoutube}}</div></div>
     <div class="hero-visual"><div class="portrait-halo" aria-hidden="true"></div><div class="hero-portrait"><img src="{{profile}}" width="900" height="1200" alt="Dr. {{full_name}}, male pediatrician" fetchpriority="high" /></div><div class="portrait-caption"><i class="fa-solid fa-child-reaching" aria-hidden="true"></i><span>Pediatric care</span></div><span class="floating-icon floating-cloud" aria-hidden="true"><i class="fa-solid fa-cloud"></i></span><span class="floating-icon floating-star" aria-hidden="true"><i class="fa-solid fa-star"></i></span></div>
   </div>
-</section>
+    </div>
+  </section>
 <section class="about-section" id="about"><div class="container about-layout"><div class="about-aside"><div class="about-photo"><img src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/family-consultation.jpg" alt="A father and his child talking with a male pediatrician" width="1000" height="750" loading="lazy" /></div><div class="photo-note"><i class="fa-solid fa-heart" aria-hidden="true"></i><span>A little listening goes a long way.</span></div></div><div class="about-content"><span class="section-kicker">Meet your pediatrician</span><h2 class="about-title">{{#has_about_section_title}}{{about_section_title}}{{/has_about_section_title}}{{#no_about_section_title}}A familiar face.<br>A thoughtful approach.{{/no_about_section_title}}</h2><p class="about-lede">{{#has_about_section_subtitle}}{{about_section_subtitle}}{{/has_about_section_subtitle}}{{#no_about_section_subtitle}}Every child has their own story. Their care should make space for it.{{/no_about_section_subtitle}}</p><div class="about-story-new read-more-wrap"><div class="read-more-content"><p>{{introduction}}</p></div><button class="read-more-btn" type="button" aria-expanded="false" data-ga-event="read_more_click"><span>Read More</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button></div></div></div></section>
 <section class="services-section" id="services"><div class="container"><div class="section-heading services-header"><div><span class="section-kicker">Care at every stage</span><h2 class="services-title">{{#has_service_section_title}}{{service_section_title}}{{/has_service_section_title}}{{#no_service_section_title}}For the everyday.<br>And the growing-up days.{{/no_service_section_title}}</h2></div><p class="services-subtitle">{{#has_service_section_subtitle}}{{service_section_subtitle}}{{/has_service_section_subtitle}}{{#no_service_section_subtitle}}A range of pediatric services, with your child’s comfort and your family’s questions at the centre.{{/no_service_section_subtitle}}</p></div><div class="services-grid">{{#services}}<article class="service-card"><div class="service-card-top"><span class="service-icon"><i class="fa-solid fa-child-reaching" aria-hidden="true"></i></span></div><h3>{{title}}</h3><p>{{description}}</p></article>{{/services}}</div></div></section>
 <section class="social-media-section" id="social-media">
@@ -135,14 +177,22 @@
 <article class="process-step"><div class="step-marker"><span class="step-number">02</span><i class="fa-solid fa-stethoscope" aria-hidden="true"></i></div><h3>{{#has_process_section_step_body_text_2}}{{process_section_step_body_text_2}}{{/has_process_section_step_body_text_2}}{{#no_process_section_step_body_text_2}}A conversation & assessment{{/no_process_section_step_body_text_2}}</h3><p>{{#has_process_section_step_body_subtext_2}}{{process_section_step_body_subtext_2}}{{/has_process_section_step_body_subtext_2}}{{#no_process_section_step_body_subtext_2}}Share your child’s concerns, history and records with the pediatrician.{{/no_process_section_step_body_subtext_2}}</p></article>
 <article class="process-step"><div class="step-marker"><span class="step-number">03</span><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i></div><h3>{{#has_process_section_step_body_text_3}}{{process_section_step_body_text_3}}{{/has_process_section_step_body_text_3}}{{#no_process_section_step_body_text_3}}A plan you understand{{/no_process_section_step_body_text_3}}</h3><p>{{#has_process_section_step_body_subtext_3}}{{process_section_step_body_subtext_3}}{{/has_process_section_step_body_subtext_3}}{{#no_process_section_step_body_subtext_3}}Discuss the assessment and an individual care plan in clear, practical language.{{/no_process_section_step_body_subtext_3}}</p></article>
 <article class="process-step"><div class="step-marker"><span class="step-number">04</span><i class="fa-solid fa-seedling" aria-hidden="true"></i></div><h3>{{#has_process_section_step_body_text_4}}{{process_section_step_body_text_4}}{{/has_process_section_step_body_text_4}}{{#no_process_section_step_body_text_4}}Follow-up & growing well{{/no_process_section_step_body_text_4}}</h3><p>{{#has_process_section_step_body_subtext_4}}{{process_section_step_body_subtext_4}}{{/has_process_section_step_body_subtext_4}}{{#no_process_section_step_body_subtext_4}}Review progress and arrange follow-up as your child’s needs change.{{/no_process_section_step_body_subtext_4}}</p></article></div></div></section>
-<section class="contact-section" id="contact-us"><div class="container"><div class="section-heading"><div><span class="section-kicker">Let’s make a little progress</span><h2>Your next visit starts here.</h2></div><p class="contact-subtitle">{{#has_contact_us_subtitle}}{{contact_us_subtitle}}{{/has_contact_us_subtitle}}{{#no_contact_us_subtitle}}Find the clinic, get in touch, or choose a time to talk.{{/no_contact_us_subtitle}}</p></div><div class="contact-card" data-contact-card><div class="contact-item" data-contact-keep><span class="contact-item-icon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span><div><h3>Visit the clinic</h3><p><strong>{{clinicname}}</strong><br>{{address}}<br>{{district}}, {{state}} - {{pincode}}</p></div></div><div class="contact-divider" aria-hidden="true"></div><div class="contact-item" data-contact-info><span class="contact-item-icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></span><div><h3>Get in touch</h3><p><a href="tel:+{{code}}{{phone}}" data-contact-phone data-ga-event="phone_number_click">+{{code}}-{{phone}}</a><br><a href="mailto:{{email}}" data-contact-email data-ga-event="email_click">{{email}}</a></p><button type="button" class="cta-btn" data-ga-event="book_appointment_click" data-ga-label="Contact">Book Appointment <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></div></div></div></div></section>
-<section class="gallery-section" id="gallery"><div class="container"><div class="section-heading"><div><span class="section-kicker">A welcoming space</span><h2 class="gallery-title">{{#has_gallery_section_title}}{{gallery_section_title}}{{/has_gallery_section_title}}{{#no_gallery_section_title}}Room for little discoveries.{{/no_gallery_section_title}}</h2></div><p class="gallery-subtitle">{{#has_gallery_section_subtitle}}{{gallery_section_subtitle}}{{/has_gallery_section_subtitle}}{{#no_gallery_section_subtitle}}A glimpse of a child-friendly setting, designed for calmer visits.{{/no_gallery_section_subtitle}}</p></div><div class="gallery-grid">{{#images}}<figure class="gallery-item"><img src="{{image}}" alt="Pediatric practice gallery image" width="1000" height="750" loading="lazy" tabindex="0" role="button" aria-label="Enlarge practice gallery image" /></figure>{{/images}}</div></div></section>
-<section class="faq-section" id="faq"><div class="container faq-layout"><div class="faq-heading"><span class="section-kicker">A few helpful answers</span><h2>Frequently<br> asked questions.</h2><p>For the questions that come before the appointment.</p><div class="faq-decoration" aria-hidden="true"><i class="fa-solid fa-comments"></i></div></div><div class="faq-list"><article class="faq-item is-active"><h3><button type="button" class="faq-question" aria-expanded="true" aria-controls="faq-answer-1" id="faq-question-1"><span>How can I tell if my child has a vision problem?</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button></h3><div class="faq-answer" id="faq-answer-1" role="region" aria-labelledby="faq-question-1"><div class="faq-answer-inner"><p>Squinting, sitting close to the TV, headaches and eye rubbing are clues. Vision screening in early years prevents a lazy eye.</p></div></div></article>
-<article class="faq-item"><h3><button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-2" id="faq-question-2"><span>How should I care for a newborn's umbilical cord?</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button></h3><div class="faq-answer" id="faq-answer-2" role="region" aria-labelledby="faq-question-2"><div class="faq-answer-inner"><p>Keep it clean and dry, and let it fall off on its own in 1 to 2 weeks. Redness, pus or a bad smell needs a check.</p></div></div></article>
-<article class="faq-item"><h3><button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-3" id="faq-question-3"><span>What is colic and how can I soothe my baby?</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button></h3><div class="faq-answer" id="faq-answer-3" role="region" aria-labelledby="faq-question-3"><div class="faq-answer-inner"><p>Colic is long episodes of crying in a healthy baby in the first months. Holding, gentle rocking and burping help, and it passes by about 4 months.</p></div></div></article>
-<article class="faq-item"><h3><button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-4" id="faq-question-4"><span>How do I protect my child from dengue?</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button></h3><div class="faq-answer" id="faq-answer-4" role="region" aria-labelledby="faq-question-4"><div class="faq-answer-inner"><p>Prevent mosquito breeding by emptying standing water, and use nets and full sleeves. Persistent fever with vomiting or rash needs a doctor visit.</p></div></div></article>
-<article class="faq-item"><h3><button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-5" id="faq-question-5"><span>How should I handle toddler tantrums?</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button></h3><div class="faq-answer" id="faq-answer-5" role="region" aria-labelledby="faq-question-5"><div class="faq-answer-inner"><p>Stay calm, keep the child safe and avoid giving in. Praise good behaviour and help them name feelings.</p></div></div></article>
-<article class="faq-item"><h3><button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-6" id="faq-question-6"><span>Why do babies need tummy time?</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button></h3><div class="faq-answer" id="faq-answer-6" role="region" aria-labelledby="faq-question-6"><div class="faq-answer-inner"><p>It builds neck, shoulder and back strength for rolling and crawling. Start with a few minutes while the baby is awake and supervised.</p></div></div></article></div></div></section>
+<section class="contact-section" id="contact-us"><div class="container"><div class="section-heading"><div><span class="section-kicker">Let’s make a little progress</span><h2>Your next visit starts here.</h2></div><p class="contact-subtitle">{{#has_contact_us_subtitle}}{{contact_us_subtitle}}{{/has_contact_us_subtitle}}{{#no_contact_us_subtitle}}Find the clinic, get in touch, or choose a time to talk.{{/no_contact_us_subtitle}}</p></div><div class="contact-card" data-contact-card><div class="contact-item" data-contact-keep><span class="contact-item-icon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span><div><h3>Visit the clinic</h3><p data-profile-clinic="{{clinicname}}" data-street="{{address}}" data-district="{{district}}" data-city="{{city}}" data-state="{{state}}" data-pincode="{{pincode}}"><strong>{{clinicname}}</strong><br><span data-address-street>{{address}}</span><br><span data-address-locality>{{district}}, {{state}} – {{pincode}}</span></p></div></div><div class="contact-divider" aria-hidden="true"></div><div class="contact-item" data-contact-info><span class="contact-item-icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></span><div><h3>Get in touch</h3><p><a href="tel:+{{code}}{{phone}}" data-contact-phone data-ga-event="phone_number_click" data-local-phone="{{phone}}">+{{code}}-{{phone}}</a><br><a href="mailto:{{email}}" data-contact-email data-ga-event="email_click">{{email}}</a></p><button type="button" class="cta-btn" data-ga-event="book_appointment_click" data-ga-label="Contact">Book Appointment <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></div></div></div></div></section>
+<section class="gallery-section" id="gallery"><div class="container"><div class="section-heading"><div><span class="section-kicker">A welcoming space</span><h2 class="gallery-title">{{#has_gallery_section_title}}{{gallery_section_title}}{{/has_gallery_section_title}}{{#no_gallery_section_title}}Room for little discoveries.{{/no_gallery_section_title}}</h2></div><p class="gallery-subtitle">{{#has_gallery_section_subtitle}}{{gallery_section_subtitle}}{{/has_gallery_section_subtitle}}{{#no_gallery_section_subtitle}}A glimpse of a child-friendly setting, designed for calmer visits.{{/no_gallery_section_subtitle}}</p></div><div class="gallery-grid">{{#images}}<figure class="gallery-item"><img data-gallery-src="{{image}}" alt="Pediatric practice gallery image" width="1000" height="750" loading="lazy" tabindex="0" role="button" aria-label="Enlarge practice gallery image" /></figure>{{/images}}</div></div></section>
+{{#hasdoctorfaq}}
+<template id="doctor-faq-section">
+<section class="faq-section" id="faq"><div class="container faq-layout"><div class="faq-heading"><span class="section-kicker">A few helpful answers</span><h2>Frequently<br> asked questions.</h2><p>For the questions that come before the appointment.</p><div class="faq-decoration" aria-hidden="true"><i class="fa-solid fa-comments"></i></div></div><div class="faq-list">
+{{#doctorfaq}}
+        <article class="faq-item">
+          <h3><button type="button" class="faq-question">
+            <span>{{faqquestion}}</span><i class="fa-solid fa-chevron-down faq-icon" aria-hidden="true"></i>
+          </button></h3>
+          <div class="faq-answer" role="region"><div class="faq-answer-inner"><p>{{faqanswer}}</p></div></div>
+        </article>
+        {{/doctorfaq}}
+</div></div></section>
+</template>
+{{/hasdoctorfaq}}
 </main>
 <div class="gallery-lightbox" id="galleryLightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Practice gallery"><div class="gallery-lightbox-backdrop" id="galleryLightboxBackdrop"></div><figure class="gallery-lightbox-content"><img src="" alt="" id="galleryLightboxImage" /></figure><button class="gallery-lightbox-close" id="galleryLightboxClose" aria-label="Close image">&times;</button></div>
 <div class="booking-modal" id="bookingModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Book an appointment">
@@ -324,8 +374,9 @@
           <a href="/{{slug}}/#about" data-ga-event="footer_nav_link_click" data-ga-label="About">About</a>
           <a href="/{{slug}}/#services" data-ga-event="footer_nav_link_click" data-ga-label="Services">Services</a>
           <a href="/{{slug}}/#contact-us" data-ga-event="footer_nav_link_click" data-ga-label="Contact">Contact</a>
-          <a href="/{{slug}}/#faq" data-ga-event="footer_nav_link_click" data-ga-label="FAQ">FAQ</a>
-          <a href="/{{slug}}/#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery">Gallery</a>
+          <a href="/{{slug}}/#faq" data-ga-event="footer_nav_link_click" data-ga-label="FAQ" data-profile-faqs="{{#hasdoctorfaq}}{{#doctorfaq}}{{faqquestion}}|{{faqanswer}}&#10;{{/doctorfaq}}{{/hasdoctorfaq}}">FAQ</a>
+          <a href="/{{slug}}/#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery" data-profile-images="{{#images}}{{image}}&#10;{{/images}}">Gallery</a>
+<a href="/{{slug}}/myth-busters" data-ga-event="footer_nav_link_click" data-ga-label="Myth Busters">Myth Busters</a>
         </nav>
       </div>
 
@@ -351,7 +402,8 @@
   
   <p class="footer-disclaimer">Information, not advice. Content on this site is for general public awareness. It is not medical advice, does not create a doctor–patient relationship and does not replace a consultation.<br>In an emergency, call 112 or go to the nearest hospital.</p>
 </footer>
-<script src="{{path}}/script/banner-module.js"></script><script src="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/js/intlTelInput.min.js"></script><script src="{{path}}/script/analytics.js"></script><script src="{{path}}/script/index.js"></script><script src="{{path}}/script/chatbot.js" defer></script>
+<script src="{{path}}/script/banner-module.js"></script><script src="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/js/intlTelInput.min.js"></script><script src="{{path}}/script/analytics.js"></script><script src="{{path}}/script/index.js"></script>
+  <script defer src="{{path}}/script/practice-motion.js?v=ec253b4780"></script><script src="{{path}}/script/chatbot.js" defer></script>
 <script>
   (function () {
     const micrositeId = document.body.dataset.micrositeid;
@@ -368,5 +420,30 @@
       .catch(err => console.error("Visitor count error:", err));
   })();
 </script>
+<script src="{{path}}/script/profile-share.js?v=dd3fe5d17b"></script>
+<aside class="myths-peek" aria-label="Pediatric Myth Busters" hidden>
+  <div class="myths-peek-head">
+    <svg class="myths-peek-art" viewBox="0 0 52 46" aria-hidden="true" focusable="false">
+      <rect x="6" y="7" width="27" height="34" rx="5" transform="rotate(-14 20 24)" fill="var(--brand-light)" stroke="currentColor"/>
+      <g transform="rotate(7 29 23)">
+        <rect x="14" y="4" width="29" height="36" rx="5" fill="currentColor"/>
+        <path class="myths-peek-mark" d="M24.5 15c.7-4.8 10-5.2 10 .8 0 3-4.8 3.3-4.8 7m0 4.5v.5" fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M18 9h3m15 26h3" stroke="white" stroke-linecap="round"/>
+      </g>
+      <path d="m45 2 .9 2.8L49 6l-3.1 1.1L45 10l-1-2.9L41 6l3-1.2Z" fill="var(--accent)"/>
+    </svg>
+    <strong>Myth or fact?</strong>
+    <button class="myths-peek-close" type="button" aria-label="Dismiss Myth Busters invitation">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8"/></svg>
+    </button>
+  </div>
+  <p class="myths-peek-question">If my child&#x27;s fever gets high, can it damage their brain?</p>
+  <a class="myths-peek-link" href="/{{slug}}/myth-busters" data-ga-event="myth_busters_card_click" data-ga-label="Floating invitation">
+    <span class="myths-peek-title"><span class="myths-peek-verb">Explore </span>Myth Busters</span>
+    <span class="myths-peek-action">See the facts</span>
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="var(--brand-light)"/><path d="M7.5 12h9m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+</aside>
+<script defer src="{{path}}/script/myths-invitation.js"></script>
 </body>
 </html>
