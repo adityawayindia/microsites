@@ -3,6 +3,53 @@ function profileValue(value) {
   return /\{\{|\}\}|%7b%7b|^(?:n\s*\/?\s*a|none|null|undefined|not (?:provided|available|specified|supplied|listed|enabled)|(?:clinic address )?to be configured|clinic address available on registration|0+|[-–—.,\s]+)$/i.test(text) ? '' : text;
 }
 
+function hasFaqText(value) {
+  const text = value?.trim();
+  return Boolean(text && !/^\{\{\s*(?:faqquestion|faqanswer)\s*\}\}$/.test(text));
+}
+
+(function initializeDoctorFaq() {
+  const section = document.getElementById('faq');
+  if (!section) return;
+  const faqList = section.querySelector('.faq-list');
+  for (const item of faqList.querySelectorAll('.faq-item')) {
+    const question = item.querySelector('.faq-question span');
+    const answer = item.querySelector('.faq-answer p');
+    if (!hasFaqText(question?.textContent) || !hasFaqText(answer?.textContent)) item.remove();
+  }
+  if (!faqList.firstElementChild) {
+    section.remove();
+    document.querySelectorAll('a[href$="#faq"]').forEach(link => link.remove());
+    return;
+  }
+
+  function setExpanded(item, expanded) {
+    item.classList.toggle("is-active", expanded);
+    item.querySelector(".faq-question").setAttribute("aria-expanded", String(expanded));
+    item.querySelector(".faq-answer").setAttribute("aria-hidden", String(!expanded));
+  }
+
+  faqList.querySelectorAll(".faq-item").forEach((item, index) => {
+    const button = item.querySelector(".faq-question");
+    const answer = item.querySelector(".faq-answer");
+    button.id = "question-" + index;
+    answer.id = "answer-" + index;
+    button.setAttribute("aria-controls", answer.id);
+    answer.setAttribute("aria-labelledby", button.id);
+    setExpanded(item, index === 0);
+  });
+
+  faqList.addEventListener("click", event => {
+    const button = event.target.closest(".faq-question");
+    if (!button) return;
+    const item = button.closest(".faq-item");
+    const openItem = faqList.querySelector(".is-active");
+    if (openItem && openItem !== item) setExpanded(openItem, false);
+    setExpanded(item, item !== openItem);
+    window.trackEvent?.(item !== openItem ? 'faq_open' : 'faq_close', { question_position: [...faqList.children].indexOf(item) + 1 });
+  });
+})();
+
 function showProfileModes(online, offline) {
   if (typeof online !== 'boolean' || typeof offline !== 'boolean') return;
   const count = document.querySelector('[data-profile-mode-count]');
@@ -79,17 +126,7 @@ function showProfileModes(online, offline) {
 })();
 
 (function filterProfileSections() {
-  const faqTemplate = document.getElementById('doctor-faq-section');
-  const faq = faqTemplate?.content.querySelector('#faq') || document.getElementById('faq');
-  if (faq) {
-    for (const row of faq.querySelectorAll('.faq-item')) {
-      if (![row.querySelector('.faq-question span'), row.querySelector('.faq-answer p')].every(el => profileValue(el?.textContent))) row.remove();
-    }
-    if (!faq.querySelector('.faq-item')) {
-      (faqTemplate || faq).remove();
-      document.querySelectorAll('a[href$="#faq"]').forEach(link => link.remove());
-    }
-  }
+  const faq = document.getElementById('faq');
   const gallery = document.getElementById('gallery');
   if (gallery) {
     for (const item of gallery.querySelectorAll('.gallery-item')) {
@@ -109,7 +146,7 @@ function showProfileModes(online, offline) {
     const available = document.getElementById('contact-us')
       ? (selector === 'faq' ? !!faq?.querySelector('.faq-item') : !!gallery?.querySelector('.gallery-item img'))
       : (selector === 'faq' ? link.dataset.profileFaqs.split('\n').some(line => {
-          const parts = line.split('|'); return parts.length >= 2 && profileValue(parts.shift()) && profileValue(parts.join('|'));
+          const parts = line.split('|'); return parts.length >= 2 && hasFaqText(parts.shift()) && hasFaqText(parts.join('|'));
         }) : link.dataset.profileImages.split('\n').some(profileValue));
     if (!available) link.remove();
     else link.hidden = false;
@@ -1321,30 +1358,6 @@ initPhonePlugin();
   });
 })();
 
-/* FAQ accordion — universal .faq-item / .faq-question / .faq-answer */
-(function () {
-  var faqList = document.querySelector(".faq-list");
-  if (!faqList) return;
-
-  faqList.addEventListener("click", function (e) {
-    var btn = e.target.closest(".faq-question");
-    if (!btn) return;
-
-    var item = btn.closest(".faq-item");
-    var isActive = item.classList.contains("is-active");
-
-    faqList.querySelectorAll(".faq-item.is-active").forEach(function (openItem) {
-      if (openItem !== item) {
-        openItem.classList.remove("is-active");
-        openItem.querySelector(".faq-question").setAttribute("aria-expanded", "false");
-      }
-    });
-
-    item.classList.toggle("is-active", !isActive);
-    btn.setAttribute("aria-expanded", String(!isActive));
-  });
-})();
-
 /* Hero: show only the year in "Practising since"; hide the fellowship line when empty */
 (function () {
   var since = document.querySelector('[data-practising-since]');
@@ -1890,48 +1903,4 @@ window.__trackBookingSuccess = function (type) {
     review.classList.add('is-open');review.setAttribute('aria-hidden','false');
   },true);
   document.getElementById('confirmBooking').addEventListener('click',()=>{confirmed=true;closeReview();form.requestSubmit();});
-})();
-
-
-(function () {
-  const template = document.getElementById("doctor-faq-section");
-  if (!template) return;
-  const faqList = template.content.querySelector(".faq-list");
-
-  faqList.querySelectorAll(".faq-item").forEach(item => {
-    const question = item.querySelector(".faq-question span").textContent.trim();
-    const answer = item.querySelector(".faq-answer p").textContent.trim();
-    if ([question, answer].some(value => !value || /^\{\{\s*(?:faqquestion|faqanswer)\s*\}\}$/.test(value))) item.remove();
-  });
-  if (!faqList.firstElementChild) {
-    template.remove();
-    return;
-  }
-
-  function setExpanded(item, expanded) {
-    item.classList.toggle("is-active", expanded);
-    item.querySelector(".faq-question").setAttribute("aria-expanded", String(expanded));
-    item.querySelector(".faq-answer").setAttribute("aria-hidden", String(!expanded));
-  }
-
-  faqList.querySelectorAll(".faq-item").forEach((item, index) => {
-    const button = item.querySelector(".faq-question");
-    const answer = item.querySelector(".faq-answer");
-    button.id = "question-" + index;
-    answer.id = "answer-" + index;
-    button.setAttribute("aria-controls", answer.id);
-    answer.setAttribute("aria-labelledby", button.id);
-    setExpanded(item, index === 0);
-  });
-
-  faqList.addEventListener("click", event => {
-    const button = event.target.closest(".faq-question");
-    if (!button) return;
-    const item = button.closest(".faq-item");
-    const openItem = faqList.querySelector(".is-active");
-    if (openItem && openItem !== item) setExpanded(openItem, false);
-    setExpanded(item, item !== openItem);
-    window.trackEvent?.(item !== openItem ? 'faq_open' : 'faq_close', { question_position: [...faqList.children].indexOf(item) + 1 });
-  });
-  template.replaceWith(template.content);
 })();

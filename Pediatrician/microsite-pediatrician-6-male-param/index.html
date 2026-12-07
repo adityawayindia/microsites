@@ -163,7 +163,6 @@
 <section class="contact-section" id="contact-us"><div class="container"><div class="section-heading"><div><span class="section-kicker">Let’s make a little progress</span><h2>Your next visit starts here.</h2></div><p class="contact-subtitle">{{#has_contact_us_subtitle}}{{contact_us_subtitle}}{{/has_contact_us_subtitle}}{{#no_contact_us_subtitle}}Find the clinic, get in touch, or choose a time to talk.{{/no_contact_us_subtitle}}</p></div><div class="contact-card" data-contact-card><div class="contact-item" data-contact-keep><span class="contact-item-icon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span><div><h3>Visit the clinic</h3><p data-profile-clinic="{{clinicname}}" data-street="{{address}}" data-district="{{district}}" data-city="{{city}}" data-state="{{state}}" data-pincode="{{pincode}}"><strong>{{clinicname}}</strong><br><span data-address-street>{{address}}</span><br><span data-address-locality>{{district}}, {{state}} – {{pincode}}</span></p></div></div><div class="contact-divider" aria-hidden="true"></div><div class="contact-item" data-contact-info><span class="contact-item-icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></span><div><h3>Get in touch</h3><p><a href="tel:+{{code}}{{phone}}" data-contact-phone data-ga-event="phone_number_click" data-local-phone="{{phone}}">+{{code}}-{{phone}}</a><br><a href="mailto:{{email}}" data-contact-email data-ga-event="email_click">{{email}}</a></p><button type="button" class="cta-btn" data-ga-event="book_appointment_click" data-ga-label="Contact">Book Appointment <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></div></div></div></div></section>
 <section class="gallery-section" id="gallery"><div class="container"><div class="section-heading"><div><span class="section-kicker">A welcoming space</span><h2 class="gallery-title">{{#has_gallery_section_title}}{{gallery_section_title}}{{/has_gallery_section_title}}{{#no_gallery_section_title}}Room for little discoveries.{{/no_gallery_section_title}}</h2></div><p class="gallery-subtitle">{{#has_gallery_section_subtitle}}{{gallery_section_subtitle}}{{/has_gallery_section_subtitle}}{{#no_gallery_section_subtitle}}A glimpse of a child-friendly setting, designed for calmer visits.{{/no_gallery_section_subtitle}}</p></div><div class="gallery-grid">{{#images}}<figure class="gallery-item"><img data-gallery-src="{{image}}" alt="Pediatric practice gallery image" width="1000" height="750" loading="lazy" tabindex="0" role="button" aria-label="Enlarge practice gallery image" /></figure>{{/images}}</div></div></section>
 {{#hasdoctorfaq}}
-<template id="doctor-faq-section">
 <section class="faq-section" id="faq"><div class="container faq-layout"><div class="faq-heading"><span class="section-kicker">A few helpful answers</span><h2>Frequently<br> asked questions.</h2><p>For the questions that come before the appointment.</p><div class="faq-decoration" aria-hidden="true"><i class="fa-solid fa-comments"></i></div></div><div class="faq-list">
 {{#doctorfaq}}
         <article class="faq-item">
@@ -174,7 +173,6 @@
         </article>
         {{/doctorfaq}}
 </div></div></section>
-</template>
 {{/hasdoctorfaq}}
 </main>
 <div class="gallery-lightbox" id="galleryLightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Practice gallery"><div class="gallery-lightbox-backdrop" id="galleryLightboxBackdrop"></div><figure class="gallery-lightbox-content"><img src="" alt="" id="galleryLightboxImage" /></figure><button class="gallery-lightbox-close" id="galleryLightboxClose" aria-label="Close image">&times;</button></div>
@@ -385,7 +383,7 @@
   
   <p class="footer-disclaimer">Information, not advice. Content on this site is for general public awareness. It is not medical advice, does not create a doctor–patient relationship and does not replace a consultation.<br>In an emergency, call 112 or go to the nearest hospital.</p>
 </footer>
-<script src="{{path}}/script/banner-module.js"></script><script src="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/js/intlTelInput.min.js"></script><script src="{{path}}/script/analytics.js"></script><script src="{{path}}/script/index.js"></script>
+<script src="{{path}}/script/banner-module.js"></script><script src="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/js/intlTelInput.min.js"></script><script src="{{path}}/script/analytics.js"></script><script src="{{path}}/script/index.js?v=8306e612f5"></script>
   <script defer src="{{path}}/script/practice-motion.js?v=ec253b4780"></script><script src="{{path}}/script/chatbot.js" defer></script>
 <script>
   (function () {
