@@ -1,0 +1,88 @@
+/* museum mount: preserve the existing grid, portrait cut and typefaces. */
+:root {
+  --relief-ink:#423627;
+  --relief-tint:#efecea;
+  --mount-edge:color-mix(in srgb,#5a452b 33%,transparent);
+  --relief-shadow:color-mix(in srgb,#423627 23%,transparent);
+  --procedure-surface:linear-gradient(110deg,var(--surface) 45%,color-mix(in srgb,#efecea 33%,white));
+  --procedure-alt:linear-gradient(115deg,color-mix(in srgb,#f1eff3 69%,white),var(--surface));
+  --relief-card:0 0 0 1px var(--border-light),0 12px 24px -15px var(--relief-shadow);
+  --contact-depth:inset 0 1px 0 rgb(255 255 255 / .15),0 10px 22px -15px var(--relief-shadow);
+  --mount-x:-3px; --relief-time:650ms;
+}
+/* Optical depth follows this practice's existing frame, section order and palette. */
+#home .hero-visual { isolation:isolate; }
+#home .hero-portrait {
+  box-shadow: 0 1px 0 rgb(255 255 255 / .55) inset, 0 14px 26px -17px var(--relief-shadow);
+}
+#home .hero-visual:has(.hero-portrait) {
+  filter:drop-shadow(var(--mount-x) 5px 0 var(--mount-edge)) drop-shadow(0 13px 13px var(--relief-shadow));
+}
+#home .hero-stat-box {
+  box-shadow:inset 0 1px 0 rgb(255 255 255 / .16), 0 2px 0 var(--mount-edge);
+}
+#home .hero-stat-box > strong { white-space:normal; }
+#home .hero-stat-box [data-practising-since] { white-space:nowrap; }
+.site-header { box-shadow:0 1px 0 var(--border-light),0 5px 20px -15px var(--relief-shadow); }
+#services .service-card {
+  border-color:var(--border-light);
+  box-shadow:inset 0 1px 0 rgb(255 255 255 / .65),var(--relief-card);
+  background:var(--procedure-surface); color:var(--text);
+}
+#services .service-card h3 { color:var(--relief-ink); }
+#services .service-card p { color:var(--text); }
+#services .service-card:nth-child(3n + 2) { background:var(--procedure-alt); }
+#services .service-card .service-icon {
+  color:var(--relief-ink); background:var(--relief-tint);
+  box-shadow:inset 0 1px 0 rgb(255 255 255 / .9),0 2px 0 var(--mount-edge);
+}
+#services .service-icon i { color:inherit; }
+.philosophy-visual { filter:drop-shadow(0 8px 8px var(--relief-shadow)); }
+.process-section .process-step {
+  background:var(--surface); box-shadow:inset 0 1px 0 rgb(255 255 255 / .9),var(--relief-card);
+  color:var(--text);
+}
+.process-section .process-step :is(h3,p) {color:var(--text);}
+.process-section .process-step:nth-child(4n + 1) { background:var(--procedure-alt); }
+#contact-us .contact-card { box-shadow:var(--contact-depth); }
+.faq-section .faq-item.is-active { background:var(--procedure-alt); box-shadow:inset 3px 0 var(--relief-ink); }
+.faq-section .faq-item.is-active :is(.faq-question,.faq-answer p) { color:var(--text); }
+.blog-detail-article {box-shadow:var(--relief-card);}
+.gallery-section .gallery-item {box-shadow:var(--relief-card);}
+/* The doctor name can wrap and the compact menu remains available. */
+.site-header .brand-name,.site-header .brand-role {white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;max-width:none;line-clamp:unset;-webkit-line-clamp:unset;}
+.site-header .brand-text,.site-header .brand {min-width:0;}
+.site-header .brand-role {display:block;}
+@media (max-width:640px) {
+ #home .hero-visual:has(.hero-portrait){filter:drop-shadow(2px 3px 0 var(--mount-edge)) drop-shadow(0 6px 6px var(--relief-shadow));}
+}
+@media (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){
+ .gallery-item:is(:hover,:focus-visible) {box-shadow:0 9px 18px -9px var(--relief-shadow);}
+}
+@media(forced-colors:active) {.hero-stat-box,.service-card,.process-step,.contact-card,.faq-item {border:1px solid CanvasText;}}
+
+#home .hero-content :is(.hero-credentials,.hero-reg-id,.languages) :is(span,strong) {color:inherit;}
+.site-header #openBookingBtn:focus-visible {outline:3px solid var(--brand-dark);outline-offset:3px;box-shadow:0 0 0 3px white;}
+.skip-link:not(:focus) {clip-path:inset(50%);pointer-events:none;}
+
+#contact-us .contact-card {
+
+  border-radius:var(--card-radius);
+  background:linear-gradient(110deg,color-mix(in srgb,var(--brand-dark) 83%,var(--brand-2)),var(--brand-dark) 80%);
+  color:white;
+}
+#contact-us .contact-card :is(.contact-header h2,.contact-header p,.contact-item h3,.contact-item p,.contact-item a){color:white;}
+#contact-us .contact-card .cta-btn {background:var(--surface);color:var(--brand-dark);border-color:var(--surface);}
+.process-section .process-step:nth-child(2n){background:var(--procedure-alt)}
+#services .service-card .service-icon{border-radius:50%;box-shadow:inset 0 0 0 3px rgb(255 255 255 / .55),0 2px 0 var(--mount-edge);}
+
+/* Reserve a readable row for the inline consent message. */
+.booking-modal .booking-consent-field {
+  display:grid !important;
+  grid-template-columns:auto minmax(0,1fr);
+  align-items:start;
+  gap:4px 10px;
+}
+.booking-consent-field input[type="checkbox"] { margin-top:2px; }
+.booking-consent-field .booking-error { grid-column:2; margin:0; }
+.booking-consent-field .booking-error:empty { display:none; }

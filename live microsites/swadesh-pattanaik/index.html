@@ -107,9 +107,9 @@
 <a data-ga-event="nav_link_click" data-ga-label="Contact" href="#contact-us">Contact</a>
 {{#hasresearchpaper}}<a href="#research-papers" data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}" hidden data-ga-event="nav_link_click" data-ga-label="Research">Research</a>{{/hasresearchpaper}}
 <span class="nav-research-unavailable" role="link" aria-disabled="true">Research</span>
-<a data-ga-event="nav_link_click" data-ga-label="About" href="#about">About</a>
-<a data-ga-event="nav_link_click" data-ga-label="Gallery" href="#gallery" data-profile-images="">Gallery</a>
-<a data-ga-event="nav_link_click" data-ga-label="FAQ" href="#faq" data-profile-faqs="">FAQ</a>
+
+
+
 <a href="/{{slug}}/myth-busters" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a>
 <a class="doc-login" href="https://web.digidr.app/" target="_blank" rel="noopener noreferrer" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
 </nav>
@@ -140,14 +140,14 @@
 <main id="main" tabindex="-1">
 <!-- ====== HERO ====== -->
 <section class="hero-section" id="home">
-{{#has_banner}}<div aria-label="Clinic announcement banner" class="digidr-banner-module single-image-banner-section" data-banner-active="true" data-banner-alt="{{banner_alt}}" data-banner-end="{{banner_end}}" data-banner-href="#" data-banner-src="{{banner_src}}" data-banner-src-mobile="{{banner_src_mobile}}" data-banner-start="{{banner_start}}" id="digidrBannerModule">
+{{#has_banner}}<div aria-label="Clinic announcement banner" class="digidr-banner-module single-image-banner-section" data-banner-active="true" data-banner-alt="{{banner_alt}}" data-banner-end="{{banner_end}}" data-banner-src="{{banner_src}}" data-banner-src-mobile="{{banner_src_mobile}}" data-banner-start="{{banner_start}}" id="digidrBannerModule">
 <div class="container digidr-banner-container single-image-banner-container">
-<a aria-label="Clinic announcement banner" class="digidr-banner-link" id="digidrBannerLink">
+<div>
 <div class="digidr-banner-wrap single-image-banner-wrap"><picture>
 <source media="(max-width: 768px)" srcset="{{banner_src_mobile}}"/>
 <img alt="{{banner_alt}}" class="digidr-banner-img single-image-banner-img" id="digidrBannerImg" loading="eager" src="{{banner_src}}"/>
 </picture></div>
-</a>
+</div>
 </div>
 </div>{{/has_banner}}
 <div class="container hero-layout">

@@ -136,6 +136,7 @@ Run this console check on each rendered parameterized rail page with both valid 
    standalone and `-param` sites. Unique specialty wording or a custom hero design does not
    exempt these blocks. Preserve the doctor's name, specialty, profile details, statistics, social links and appointment action.
    **Inspect the large portrait in its designated Hero or About section.** At each viewport check that the doctor's face is immediately recognisable, in focus and free of cropping through the face, distortion, badges or overlapping controls. It must have real visual prominence on phones as well as desktops. Fail an avatar-sized main portrait, a portrait hidden on mobile or a duplicate large profile in both sections. Record the section, displayed dimensions and screenshot. Header and footer avatars are separate.
+    **Measure the hero kicker above the doctor's name (AGENTS.md §4).** On the source and rendered template, check 12.825px at 375px and 640px, and 13.68px at 641px, 768px and 1440px, with weight 600. Verify a long specialty wraps inside its surface, reads against the actual background at 4.5:1 or better, and leaves the name visually dominant.
 6a. **Profile-image badges stay short and compact (AGENTS.md §4).** If present, use one
     brief factual label (2–3 words) with an optional small icon, at **15.39px**. FAIL long
     slogans, stacked heading-and-description blocks, or wide text banners. Inspect the
@@ -404,6 +405,13 @@ gallery counts and run the additional grid stress checks below.
 13. The Gallery displays real images with meaningful alt text and accessible lightbox triggers. Check for unwanted captions or overlays. Test 4, 5, 6 and 7 images on desktop, tablet and phone. Inspect the crops and reading order, open the first and last images, navigate with the arrow keys and close with Escape. Below-the-fold images use lazy loading. In a rendered template verify the images belong to the current doctor.
 
 ## J. FAQ
+
+### Gallery and FAQ live rendering
+
+- Inspect the assembled parameterized homepage template before substitution, including the header and footer. Count one `{{#images}}` opening tag inside `#gallery` and one `{{#doctorfaq}}` opening tag inside `#faq`. Count tags in attributes and HTML comments too, since they reach the server renderer.
+- At release, open a public doctor profile with known gallery and FAQ records. Compare the **HTML response** with the supplied records. Each valid image URL must appear in a gallery item and each complete question and answer in an FAQ item, in order. Literal `{{image}}`, `{{faqquestion}}` or `{{faqanswer}}` in those items is a failure even if a footer link has the correct data.
+- In the initialized page, verify the counts and content again, open a gallery image and expand an FAQ answer. Check each homepage footer shortcut against its own section. Repeat with gallery-only, FAQ-only and empty data in the rendered fixtures. Inspect the desktop header and the expanded mobile menu for unintended About, Gallery or FAQ links.
+
 14. Check the standalone demo’s specialty FAQs against AGENTS.md §39. For a parameterized site, render the following fixtures and inspect the DOM after initialization.
 
     | Supplied data | Expected result |
@@ -582,12 +590,15 @@ gallery counts and run the additional grid stress checks below.
     |---|---:|---:|---:|
     | Hero doctor name | 37.62 | 47.0592 | 61.56 |
     | Main section heading | 26.505 | 32.49 | 32.49 |
-    | Body, navigation links, badges | 15.39 | 15.39 | 15.39 |
+    | Body, navigation links, profile-image badges | 15.39 | 15.39 | 15.39 |
+    | Hero kicker above the doctor's name | 12.825 | 13.68 | 13.68 |
     | Publication title | 17.955 | 18.81 | 18.81 |
     | YouTube card title | 18 | 18 | 22 |
     | Booking input and chatbot input | 13.68 | 13.68 | 13.68 |
     | Legal content subheading | 16.245 | 16.245 | 18.81 |
     | Bottom footer disclaimer | 11.97 | 11.97 | 11.97 |
+
+    Inspect a biography, service description, open FAQ answer and legal paragraph on the source and rendered template. Each ordinary passage should compute to weight 500. Confirm the body font's 500 face loads from the CDN, inline emphasis is distinguishable, and longer paragraphs wrap without clipping.
 
     Cover the header and footer, hero specialty and stats, CTA labels, cards and FAQs, populated optional sections, booking validation, consent, confirmation, open chatbot and legal pages. Inspect wrapping, clipping, legibility and tap targets with the practice's own fonts. Flag an unscaled or double-scaled role even if the root declares the correct multiplier.
 48. Card h3/h4 headings are visibly bolder and larger than the card body text everywhere (services,

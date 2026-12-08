@@ -94,7 +94,7 @@ Use the `microsite-aditya-ruia` responsive font sizes for every new or edited mi
 
 Set `--type-scale: .855` once on `:root` (§1). Multiply each base font size by it once, including the whole expression for fluid sizes and the size slot of a `font` shorthand. An inherited size or a token that already includes the multiplier is ready to use. Leave layout dimensions, spacing, browser zoom and image sizes independent of this multiplier.
 
-Body paragraphs, ordinary links and list items use an 18px base and **render at 15.39px**. This includes profile facts, section kickers, badge text, normal navigation, and footer links and copyright. The bottom footer disclaimer and its nested text and links render at **11.97px** at every width. Buttons, headings, form controls and widgets use their own roles below. Give kickers a visual treatment suited to the practice and let long labels wrap.
+Body paragraphs, ordinary links and list items use an 18px base and **render at 15.39px**. Use **500 (medium)** for ordinary reading text, including service descriptions, biographies, FAQ answers and legal prose. Load the 500 weight of the body font from the CDN and preserve stronger inline emphasis. Profile facts, ordinary section kickers, profile-image badges, navigation and footer links also use the body size. The hero kicker has its own smaller size below. The bottom footer disclaimer and its nested text and links render at **11.97px** at every width. Buttons, headings, form controls and widgets use their own roles below.
 
 ### 0.2 Typography Size Reference (all font-sizes, in one place)
 
@@ -102,7 +102,8 @@ The middle column gives **base CSS sizes before multiplication by .855**. Use th
 
 | Text role | Base CSS size | Rendered size |
 |---|---|---|
-| Body, metadata, badges, kickers, stat labels, navigation, Read More, footer links | 18px | 15.39px |
+| Body, metadata, profile-image badges, ordinary section kickers, stat labels, navigation, Read More, footer links | 18px | 15.39px |
+| Hero kicker above the doctor's name | 16px, 15px at ≤640px, weight 600 | 13.68px, 12.825px on phones |
 | Doctor name in the hero | `clamp(44px, 32px + 3vw, 72px)` | 37.62px at 375px, 47.0592px at 768px, 61.56px at 1440px |
 | Hero specialty heading | `clamp(30px, 2.5vw, 40px)` | 25.65px at 375px, 30.78px at 1440px |
 | Hero stat numbers | 36px, 30px at ≤640px | 30.78px, 25.65px |
@@ -274,6 +275,8 @@ The main header shows **Services → Contact → Research → Mythbuster → Blo
 | Dr Login | `https://web.digidr.app/`. Give this link a heavier weight than the neighbouring links in both desktop and mobile navigation. |
 | Book Appointment | Primary `#openBookingBtn` booking trigger. Follow the existing appointment-availability rules. |
 
+Keep About, Gallery and FAQ out of the desktop header and mobile menu. Their sections retain their anchor IDs. Footer shortcuts for Gallery and FAQ follow the rendered availability of each section.
+
 On a secondary page, qualify the three section URLs with the home page of the same doctor. Footer shortcuts have their own inventory. See [A.2 for the header markup](#a2-header).
 
 The measurements below illustrate one header. Fit the doctor's complete name, navigation and actions to the site's own composition.
@@ -387,6 +390,8 @@ Use [Appendix A.2a](#a2a-quick-action-rail) for the markup, CSS and JavaScript. 
 
 ## 4. Hero Section
 
+**Keep the hero kicker compact.** When the specialty appears as a short label above the doctor's name, style it with the §0.2 hero kicker size and the body's semibold face. Use content-sized padding and let a long specialty wrap. The doctor's name should lead the hierarchy on phones and desktops. Use the larger specialty heading size only for a separate heading.
+
 **No extra promotional heading or descriptive paragraph.** Do not add a slogan heading
 such as “Growing up, together.” or a supporting marketing paragraph such as “From first
 smiles to new school days…”. These are not required hero elements and must be omitted,
@@ -434,6 +439,8 @@ Keep the doctor's biography in About and provide an appropriate line length for 
 ---
 
 ## 6. Services Section
+
+**Avoid plain divider grids.** For services, consultations and similar sections, avoid the pattern of equal columns on a single flat background, each marked by a long hairline and the same icon. Use the content to guide the composition. For example, when services follow stages of care, group them into preparation, procedure and recovery, and give each group a distinct visual cue that also works when stacked on a phone. Preserve the configured service order. Use dividers sparingly where they help readers follow a group.
 
 Keep each service's heading, description and specialty icon together within Services. Choose the presentation for the practice. A typographic list, illustrated groups or a grid can all work. Make each heading clear and check uneven totals and long descriptions on wide and narrow screens. §23 includes one optional grid implementation.
 
@@ -491,6 +498,8 @@ only so existing cross-references (§N) stay stable. Parameterized builds must n
 ---
 
 ## 10. Practice Gallery
+
+On a parameterized homepage, use exactly one `{{#images}}` loop, inside `#gallery`. The homepage footer checks the rendered thumbnails. Repeating the loop in a shortcut can leave the gallery empty on the live profile. See [conditional gallery markup](parameterization.md#5h-conditional-gallery).
 
 **Default gallery count: three images.** New microsites ship with exactly three
 selected gallery images unless another count is explicitly requested. Use three
@@ -824,6 +833,7 @@ specialty (§6; parameterization.md §1 "Loops"):
 |---|---|---|---|
 | `microsite-ayurvedic` | Ayurvedic Medicine | `ayurvedic` | `fa-leaf` |
 | `microsite-cardiology` | Cardiology | `cardiology` | `fa-heart-pulse` |
+| `microsite-cardiothoracic-surgery` | Cardiothoracic Surgery | `cardiothoracic-surgery` | `fa-heart-pulse` |
 | `microsite-dentist` | Dentistry | `dentist` | `fa-tooth` |
 | `microsite-ent` | ENT (Ear, Nose & Throat) | `ent` | `fa-ear-listen` |
 | `microsite-gastroenterology` | Gastroenterology | `gastroenterology` | `fa-pills` |
@@ -2171,7 +2181,9 @@ also flags commented-out sections, but does not verify rendered accordion behavi
 
 **Doctor FAQs in parameterized sites.** Gate the entire section with `{{#hasdoctorfaq}}` and render one accordion item per complete `{{#doctorfaq}}` record, in backend order. Display `{{faqquestion}}` and `{{faqanswer}}` as escaped plain text. A single complete pair is sufficient. When the flag is false or missing, or there are zero complete pairs, omit the section and any links to it. The source demo’s FAQs are for that demo only. See the [template and accordion initializer](parameterization.md#5e-doctor-faqs).
 
-**Section placement and FAQ design.** Keep each specialty topic in its own section and each FAQ pair in `#faq`. Link to the rendered section whenever it is available. Design the FAQ heading, groups, widths and surfaces to fit the site. Each question must operate its own accessible answer panel, with a clear expanded state and a sensible reading order on phones.
+Use exactly one `{{#doctorfaq}}` loop on the parameterized homepage, inside `#faq`. Determine whether to show a homepage footer shortcut from the complete FAQ items rendered there.
+
+**Section placement and FAQ design.** Keep each specialty topic in its own section and each FAQ pair in `#faq`. Design the FAQ heading, groups, widths and surfaces to fit the site. Each question must operate its own accessible answer panel, with a clear expanded state and a sensible reading order on phones.
 
 **Choosing static specialty sections.** Care Philosophy and Consultation Journey are defaults.
 Keep or redesign either one, or replace either or both with one or more static sections. A

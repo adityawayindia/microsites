@@ -83,14 +83,11 @@
       </button>
 
       <nav class="nav-links" id="mainNav" aria-label="Main Navigation">
-        
         <a href="#services">Services</a>
         <a href="#contact-us">Contact</a>
 {{#hasresearchpaper}}<a href="#research-papers" data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}" hidden data-ga-event="nav_link_click" data-ga-label="Research">Research</a>{{/hasresearchpaper}}
 <span class="nav-research-unavailable" role="link" aria-disabled="true">Research</span>
-<a href="#about">About</a>
-        <a href="#gallery" data-profile-images="">Gallery</a>
-        <a href="#faq" data-profile-faqs="">FAQ</a>
+
         <a href="/{{slug}}/myth-busters" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a>
 <a class="doc-login" href="https://web.digidr.app/" target="_blank" rel="noopener noreferrer" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
       </nav>
@@ -126,19 +123,17 @@
                    1. Server-Side Rendering (PHP/Node/Python):
              - Update 'data-banner-src' or <img> 'src' attribute dynamically.
              - Set 'data-banner-active="false"' to hide banner if no active image.
-             - Set 'data-banner-href="URL"' to turn image into a clickable link.
           2. Programmatic Client API:
-            - Call DigiDrBanner.setBanner({ src: '...', href: '...', active: true })
+            - Call DigiDrBanner.setBanner({ src: '...', active: true })
             - Or DigiDrBanner.loadFromEndpoint('/api/v1/banner');
          ========================================================================== -->
     {{#has_banner}}
     <div class="digidr-banner-module single-image-banner-section" id="digidrBannerModule"
       aria-label="Main Clinic Banner" data-banner-active="true" data-banner-start="{{banner_start}}"
       data-banner-end="{{banner_end}}" data-banner-src="{{banner_src}}"
-      data-banner-src-mobile="{{banner_src_mobile}}" data-banner-alt="{{banner_alt}}"
-      data-banner-href="#">
+      data-banner-src-mobile="{{banner_src_mobile}}" data-banner-alt="{{banner_alt}}">
       <div class="container digidr-banner-container single-image-banner-container">
-        <a href="#" class="digidr-banner-link" id="digidrBannerLink" aria-label="Clinic Promo Banner">
+        <div>
           <div class="digidr-banner-wrap single-image-banner-wrap">
             <picture>
               <source media="(max-width: 768px)" srcset="{{banner_src_mobile}}" />
@@ -146,7 +141,7 @@
                 class="digidr-banner-img single-image-banner-img" id="digidrBannerImg" loading="eager" />
             </picture>
           </div>
-        </a>
+        </div>
       </div>
     </div>
     {{/has_banner}}

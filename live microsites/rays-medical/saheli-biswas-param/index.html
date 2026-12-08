@@ -74,9 +74,9 @@
 <a href="/{{slug}}/#contact-us" data-ga-event="nav_link_click" data-ga-label="Contact">Contact</a>
 {{#hasresearchpaper}}<a href="#research-papers" data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}" hidden data-ga-event="nav_link_click" data-ga-label="Research">Research</a>{{/hasresearchpaper}}
 <span class="nav-research-unavailable" role="link" aria-disabled="true">Research</span>
-<a href="/{{slug}}/#about" data-ga-event="nav_link_click" data-ga-label="About">About</a>
-<a href="/{{slug}}/#gallery" data-ga-event="nav_link_click" data-ga-label="Gallery" data-profile-images="">Gallery</a>
-<a href="/{{slug}}/#faq" data-ga-event="nav_link_click" data-ga-label="FAQ" data-profile-faqs="">FAQ</a>
+
+
+
 <a href="/{{slug}}/myth-busters" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a>
 <a class="doc-login" href="https://web.digidr.app/" target="_blank" rel="noopener noreferrer" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a></nav>
 <div class="nav-actions">
@@ -122,17 +122,16 @@
   data-banner-src="{{banner_src}}"
   data-banner-src-mobile="{{banner_src_mobile}}"
   data-banner-alt="{{banner_alt}}"
-  data-banner-href="/{{slug}}/#contact-us"
 >
   <div class="container digidr-banner-container single-image-banner-container">
-    <a href="/{{slug}}/#contact-us" class="digidr-banner-link" id="digidrBannerLink" aria-label="Clinic Promo Banner">
+    <div>
       <div class="digidr-banner-wrap single-image-banner-wrap">
         <picture>
           <source media="(max-width: 768px)" srcset="{{banner_src_mobile}}" />
           <img src="{{banner_src}}" alt="{{banner_alt}}" class="digidr-banner-img single-image-banner-img" id="digidrBannerImg" loading="eager" />
         </picture>
       </div>
-    </a>
+    </div>
   </div>
 </div>{{/has_banner}}<div class="hero-backdrop" aria-hidden="true">
 <img src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/hero-wellness.webp" alt="" width="1600" height="900" decoding="async" />

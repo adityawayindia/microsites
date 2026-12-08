@@ -660,6 +660,7 @@ lowercase-hyphenated slug and an icon added here (and in AGENTS.md §20) in the 
 |---|---|---|---|
 | `microsite-ayurvedic` | Ayurvedic Medicine | `ayurvedic` | `fa-leaf` |
 | `microsite-cardiology` | Cardiology | `cardiology` | `fa-heart-pulse` |
+| `microsite-cardiothoracic-surgery` | Cardiothoracic Surgery | `cardiothoracic-surgery` | `fa-heart-pulse` |
 | `microsite-dentist` | Dentistry | `dentist` | `fa-tooth` |
 | `microsite-ent` | ENT (Ear, Nose & Throat) | `ent` | `fa-ear-listen` |
 | `microsite-gastroenterology` | Gastroenterology | `gastroenterology` | `fa-pills` |
@@ -3240,6 +3241,8 @@ Repeat with `{"hasresearchpaper":false,"researchpaper":[]}` and with the flag tr
 
 ## 5e. Doctor FAQs
 
+On the homepage, place the single `{{#doctorfaq}}` loop inside `#faq`. A second copy in a navigation or footer attribute can cause the live renderer to expand the shortcut data and leave literal placeholders in the accordion. The initializer then discards those rows. After FAQ initialization, show the homepage footer shortcut only if `#faq .faq-item` exists. A secondary page without the FAQ section can use the current doctor's complete pairs to decide whether its footer links back to the section.
+
 | Parameter | Description |
 |---|---|
 | `{{#hasdoctorfaq}}` | Start the FAQ section if FAQs are available. |
@@ -3743,13 +3746,13 @@ Keep the section and its navigation links hidden until the rendered list has bee
 </section>
 ```
 
-A home-page footer can read availability from `#gallery`. A shared footer also carries the doctor’s image list in `data-gallery-images`, with a newline between entries, so the same shortcut works on secondary pages. Choose the appropriate footer example below. The main header follows AGENTS.md §3.
+On the homepage, place the single `{{#images}}` loop inside `#gallery`. Read the homepage footer shortcut's availability from the rendered thumbnails. Repeating the list in a link attribute can leave `{{image}}` unresolved in the section, causing the initializer to remove the gallery. On secondary pages without a gallery section, the footer can carry the image list in `data-gallery-images` to decide whether to link back. Keep these two footer variants separate even when they share a layout.
 
 ```html
 <!-- Home-page footer -->
 <a href="#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery" hidden>Gallery</a>
 
-<!-- Shared footer -->
+<!-- Secondary-page footer only -->
 <a href="/{{slug}}/#gallery" data-gallery-images="{{#images}}{{image}}&#10;{{/images}}"
    data-ga-event="footer_nav_link_click" data-ga-label="Gallery" hidden>Gallery</a>
 ```
@@ -3866,6 +3869,7 @@ For each `<Specialty>/microsite-*/` folder:
 - [ ] Gallery (§5h): bind `{{image}}` inside `{{#images}}`. Verify one image, mixed entries and an empty list. For empty data, confirm that the gallery, lightbox and Gallery links are absent from the rendered DOM on every applicable page.
 - [ ] Render the YouTube list (§5f) with zero, one, three, four and six playable videos. Check section removal, the optional channel, first-three display, expansion, collapse and playback.
 - [ ] Render the doctor FAQ loop (§5e) with one complete pair, mixed pairs and no data. Verify the exact supplied text and confirm the empty FAQ section and all its navigation links are absent from the DOM.
+- [ ] Count the opening `{{#images}}` and `{{#doctorfaq}}` tags in the assembled homepage template, including any shared footer. Each occurs exactly once, inside its owning section. Run the [live rendering check](verification.md#gallery-and-faq-live-rendering).
 - [ ] Omit the consultation count and verify the initial `Not Enabled` changes to the §5g labels for each confirmed booking configuration. Repeat with a count of one and a failed or incomplete response. The card should retain `1 mode`.
 - [ ] Kickers: leave unchanged.
 - [ ] `<body data-micrositeid="{{micrositeId}}" data-slug="{{slug}}">` and the booking

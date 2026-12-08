@@ -33,17 +33,16 @@
   data-banner-src="{{banner_src}}"
   data-banner-src-mobile="{{banner_src_mobile}}"
   data-banner-alt="{{banner_alt}}"
-  data-banner-href="/{{slug}}/#contact-us"
 >
   <div class="container digidr-banner-container single-image-banner-container">
-    <a href="/{{slug}}/#contact-us" class="digidr-banner-link" id="digidrBannerLink" aria-label="Clinic Promo Banner">
+    <div>
       <div class="digidr-banner-wrap single-image-banner-wrap">
         <picture>
           <source media="(max-width: 768px)" srcset="{{banner_src_mobile}}" />
           <img src="{{banner_src}}" alt="{{banner_alt}}" class="digidr-banner-img single-image-banner-img" id="digidrBannerImg" loading="eager" />
         </picture>
       </div>
-    </a>
+    </div>
   </div>
 </div>{{/has_banner}}<div class="hero-backdrop" aria-hidden="true"><img src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/hero-physician.jpg" alt="" width="1600" height="900" decoding="async" /></div><div class="container hero-layout"><div class="hero-content"><span class="hero-role"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i> {{speciality}}</span><h1>Dr. {{full_name}}</h1><p class="hero-credentials"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> <span data-profile-awards="{{awards}}" data-profile-education="{{education}}">{{awards}}, {{education}}</span></p><p class="hero-reg"><i class="fa-solid fa-id-card" aria-hidden="true"></i> Medical Regd. No.: <span data-profile-mci>{{#hasmic}}{{mci}}{{/hasmic}}</span></p><!-- {{#hasFellowship}} --><p class="hero-credentials" data-hero-fellowship><i class="fa-solid fa-award" aria-hidden="true"></i> Fellowship: {{fellowship}}</p><!-- {{/hasFellowship}} --><p class="languages"><i class="fa-solid fa-language" aria-hidden="true"></i> {{languages}}</p><div class="hero-stats"><div class="hero-stat-box"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i><strong data-counter data-practising-since>{{practising_since}}</strong><span>Practising Since</span></div><div class="hero-stat-box"><i class="fa-solid fa-language" aria-hidden="true"></i><strong data-counter>{{languages_count}}</strong><span>Languages</span></div><div class="hero-stat-box"><i class="fa-solid fa-laptop-medical" aria-hidden="true"></i><strong data-profile-mode-count>{{consultation_modes_count}}</strong><span>Consultation Modes</span></div></div><div class="hero-actions"><button type="button" class="cta-btn" data-ga-event="book_appointment_click" data-ga-label="Hero">Book Appointment <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></div><div class="social-links" aria-label="Social media links">{{#hasFacebook}}<a href="{{facebook}}" class="social" aria-label="Facebook Profile" data-tooltip="Facebook Profile" target="_blank" rel="noopener noreferrer" data-ga-event="hero_social_link_click" data-ga-label="Facebook Profile"><i class="fa-brands fa-facebook" aria-hidden="true"></i></a>{{/hasFacebook}}{{#noFacebook}}<span class="social is-disabled" aria-label="Facebook Profile not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link"><i class="fa-brands fa-facebook" aria-hidden="true"></i></span>{{/noFacebook}}
 {{#hasFacebookPage}}<a href="{{facebookpage}}" class="social" aria-label="Facebook Page" data-tooltip="Facebook Page" target="_blank" rel="noopener noreferrer" data-ga-event="hero_social_link_click" data-ga-label="Facebook Page"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>{{/hasFacebookPage}}{{#noFacebookPage}}<span class="social is-disabled" aria-label="Facebook Page not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></span>{{/noFacebookPage}}

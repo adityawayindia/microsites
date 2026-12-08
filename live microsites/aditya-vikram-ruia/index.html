@@ -42,9 +42,9 @@
 <a href="#contact-us" data-ga-event="nav_link_click" data-ga-label="Contact">Contact</a>
 {{#hasresearchpaper}}<a href="#research-papers" data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}" hidden data-ga-event="nav_link_click" data-ga-label="Research">Research</a>{{/hasresearchpaper}}
 <span class="nav-research-unavailable" role="link" aria-disabled="true">Research</span>
-<a href="#about" data-ga-event="nav_link_click" data-ga-label="About">About</a>
 
-<a href="#gallery" data-ga-event="nav_link_click" data-ga-label="Gallery" hidden data-profile-images="">Gallery</a>
+
+
 <a href="/{{slug}}/myth-busters" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a>
 <a class="doc-login" href="https://web.digidr.app/" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
 <!-- <a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a> -->
@@ -80,17 +80,16 @@
   data-banner-src="{{banner_src}}"
   data-banner-src-mobile="{{banner_src_mobile}}"
   data-banner-alt="{{banner_alt}}"
-  data-banner-href="#contact-us"
 >
   <div class="container digidr-banner-container single-image-banner-container">
-    <a href="#contact-us" class="digidr-banner-link" id="digidrBannerLink" aria-label="Clinic Promo Banner">
+    <div>
       <div class="digidr-banner-wrap single-image-banner-wrap">
         <picture>
           <source media="(max-width: 768px)" srcset="{{banner_src_mobile}}" />
           <img src="{{banner_src}}" alt="{{banner_alt}}" class="digidr-banner-img single-image-banner-img" id="digidrBannerImg" loading="eager" />
         </picture>
       </div>
-    </a>
+    </div>
   </div>
 </div>{{/has_banner}}
 <div class="container hero-masthead"><div class="hero-identity"><h1>Dr. {{full_name}}</h1></div><div class="hero-social" data-share-scope><div class="social-links" aria-label="Social media links">{{#hasFacebook}}<a href="{{facebook}}" class="social" aria-label="Facebook Profile" data-tooltip="Facebook Profile" target="_blank" rel="noopener noreferrer" data-ga-event="hero_social_link_click" data-ga-label="Facebook Profile"><i class="fa-brands fa-facebook" aria-hidden="true"></i></a>{{/hasFacebook}}{{#noFacebook}}<span class="social is-disabled" aria-label="Facebook Profile not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link"><i class="fa-brands fa-facebook" aria-hidden="true"></i></span>{{/noFacebook}}
