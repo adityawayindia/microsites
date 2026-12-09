@@ -49,6 +49,7 @@
       --static-image-lifeline-bg-png: url("https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/Lifeline BG.png");
     }
   </style>
+  <link rel="stylesheet" href="{{path}}/styles/publications-videos.css">
 </head>
 <body data-micrositeid="{{micrositeId}}" data-slug="{{slug}}">
   <main class="legal-page">
@@ -152,6 +153,7 @@
         <a href="/{{slug}}/#about">About</a>
         <a href="/{{slug}}/#services">Services</a>
         <a href="/{{slug}}/#contact-us">Contact</a>
+        {{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}
       </nav>
 
       <div class="footer-social-wrap">
@@ -197,5 +199,7 @@
   <script src="{{path}}/script/analytics.js"></script>
   <script src="{{path}}/script/index.js"></script>
   <script src="{{path}}/script/chatbot.js" defer></script>
+<template id="publication-shortcut-records">{{#hasresearchpaper}}{{#researchpaper}}<span>{{title}}</span>{{/researchpaper}}{{/hasresearchpaper}}</template>
+  <script src="{{path}}/script/publications-videos.js"></script>
 </body>
 </html>

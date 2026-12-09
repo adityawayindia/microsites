@@ -8,6 +8,7 @@
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,'clarity','script','ymqvcvdc4v');clarity('set','microsite','{{slug}}');clarity('set','specialty','pediatrician');</script>
 
   <link rel="stylesheet" href="{{path}}/styles/practice.css?v=fff05ea414">
+  <link rel="stylesheet" href="{{path}}/styles/publications-videos.css">
 </head>
 <body data-micrositeid="{{micrositeId}}" data-slug="{{slug}}"><a class="skip-link" href="#main-content">Skip to content</a>
 <main class="legal-page" id="main-content"><section class="blog-detail-section legal-section"><div class="container"><article class="blog-detail-article legal-article"><a href="/{{slug}}/" class="blog-detail-back-link"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Home</a><p class="blog-detail-meta legal-meta">Legal Information</p><h1 class="blog-detail-title legal-title">Privacy Policy</h1><p class="legal-lead">We respect patient privacy and handle personal information with care, transparency, and appropriate safeguards.</p><p class="legal-effective-date"><strong>Effective Date:</strong> {{date}}</p><div class="blog-detail-content"><p>This Privacy Policy explains how personal information is collected, used, stored, and protected when you use this website and its consultation and appointment services.</p>
@@ -80,6 +81,7 @@
           <a href="/{{slug}}/#about" data-ga-event="footer_nav_link_click" data-ga-label="About">About</a>
           <a href="/{{slug}}/#services" data-ga-event="footer_nav_link_click" data-ga-label="Services">Services</a>
           <a href="/{{slug}}/#contact-us" data-ga-event="footer_nav_link_click" data-ga-label="Contact">Contact</a>
+        {{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}
           <a href="/{{slug}}/#faq" data-ga-event="footer_nav_link_click" data-ga-label="FAQ" data-profile-faqs="{{#hasdoctorfaq}}{{#doctorfaq}}{{faqquestion}}|{{faqanswer}}&#10;{{/doctorfaq}}{{/hasdoctorfaq}}">FAQ</a>
           <a href="/{{slug}}/#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery" data-profile-images="{{#images}}{{image}}&#10;{{/images}}">Gallery</a>
         </nav>
@@ -124,5 +126,7 @@
       .catch(err => console.error("Visitor count error:", err));
   })();
 </script>
+<template id="publication-shortcut-records">{{#hasresearchpaper}}{{#researchpaper}}<span>{{title}}</span>{{/researchpaper}}{{/hasresearchpaper}}</template>
+  <script src="{{path}}/script/publications-videos.js"></script>
 </body>
 </html>

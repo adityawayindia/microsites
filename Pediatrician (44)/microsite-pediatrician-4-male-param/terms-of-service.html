@@ -72,6 +72,7 @@
     }
   </style>
   <link rel="stylesheet" href="{{path}}/styles/practice.css?v=b4340b2ce6">
+  <link rel="stylesheet" href="{{path}}/styles/publications-videos.css">
 </head>
 <body data-micrositeid="{{micrositeId}}" data-slug="{{slug}}">
   <main class="legal-page">
@@ -219,6 +220,7 @@
             <a data-ga-event="footer_nav_link_click" data-ga-label="About" href="/{{slug}}/#about">About</a>
             <a data-ga-event="footer_nav_link_click" data-ga-label="Services" href="/{{slug}}/#services">Services</a>
             <a data-ga-event="footer_nav_link_click" data-ga-label="Contact" href="/{{slug}}/#contact-us">Contact</a>
+        {{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}
             <a data-ga-event="footer_nav_link_click" data-ga-label="Gallery" href="/{{slug}}/#gallery" data-profile-images="{{#images}}{{image}}&#10;{{/images}}">Gallery</a>
           </nav>
         </div>
@@ -266,5 +268,7 @@
         .catch(err => console.error("Visitor count error:", err));
     })();
   </script>
+<template id="publication-shortcut-records">{{#hasresearchpaper}}{{#researchpaper}}<span>{{title}}</span>{{/researchpaper}}{{/hasresearchpaper}}</template>
+  <script src="{{path}}/script/publications-videos.js"></script>
 </body>
 </html>

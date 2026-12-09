@@ -81,6 +81,7 @@
   }
   </script>
 <link rel="stylesheet" href="{{path}}/styles/profile-myths.css">
+  <link rel="stylesheet" href="{{path}}/styles/publications-videos.css">
 </head>
 <body data-micrositeid="{{micrositeId}}" data-slug="{{slug}}">
 
@@ -98,13 +99,15 @@
       </a>
 
       <nav class="nav-links" id="mainNav" aria-label="Main Navigation">
-        <a href="#about" data-ga-event="nav_link_click" data-ga-label="About">About</a>
+        
         <a href="#services" data-ga-event="nav_link_click" data-ga-label="Services">Services</a>
         <a href="#contact-us" data-ga-event="nav_link_click" data-ga-label="Contact">Contact</a>
-        <a href="#gallery" data-ga-event="nav_link_click" data-ga-label="Gallery" data-profile-images="{{#images}}{{image}}&#10;{{/images}}">Gallery</a>
-        <a href="#faq" data-ga-event="nav_link_click" data-ga-label="FAQ" data-profile-faqs="{{#hasdoctorfaq}}{{#doctorfaq}}{{faqquestion}}|{{faqanswer}}&#10;{{/doctorfaq}}{{/hasdoctorfaq}}">FAQ</a>
+        {{#hasresearchpaper}}<a href="#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}<span class="nav-research-unavailable" data-publication-unavailable role="link" aria-disabled="true">Research</span>
+        
+        
         <a href="/{{slug}}/myth-busters" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a>
-<a class="doc-login" href="https://web.digidr.app/" target="_blank" rel="noopener noreferrer" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
+<a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a>
+        <a class="doc-login" href="https://web.digidr.app/" target="_blank" rel="noopener noreferrer" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
       </nav>
 
       <div class="nav-actions">
@@ -525,6 +528,78 @@
     </div>
   </section>
 
+{{#hasresearchpaper}}
+<section class="research-section" id="research-papers" aria-labelledby="research-title" hidden>
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-kicker">Publications</span>
+      <h2 id="research-title">Research &amp; Articles</h2>
+    </div>
+    <ol class="research-list" role="list">
+      {{#researchpaper}}
+      <li class="research-item">
+        <article class="research-card">
+          <div class="research-marker" aria-hidden="true"><i class="fa-solid fa-book-open"></i></div>
+          <div class="research-content">
+            <div class="research-meta">
+              <span class="research-year"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <span data-paper-value>{{year}}</span></span>
+              <p class="research-journal"><strong>Journal:</strong> <span data-paper-value>{{journal}}</span></p>
+            </div>
+            <h3>{{title}}</h3>
+            <div class="research-card-bottom">
+              <p class="research-coauthor"><strong>Co-author:</strong> <span data-paper-value>{{coauthor}}</span></p>
+              <a class="research-link" href="{{link}}" target="_blank" rel="noopener noreferrer"
+                 aria-label="View {{title}} (opens in a new tab)"
+                 data-ga-event="research_publication_click" data-ga-label="{{title}}">View <i class="fa-solid fa-book-open" aria-hidden="true"></i></a>
+            </div>
+          </div>
+        </article>
+      </li>
+      {{/researchpaper}}
+    </ol>
+  </div>
+</section>
+{{/hasresearchpaper}}
+
+{{#hasdoctoryoutube}}
+<section class="heart-videos" id="heart-videos" aria-labelledby="heart-videos-title" hidden>
+  <div class="container">
+    <div class="video-heading">
+      <h2 id="heart-videos-title">Videos</h2>
+      {{#hasyoutubechannel}}<a class="video-channel-link" data-ga-event="youtube_channel_click" href="{{youtubechannelurl}}" target="_blank" rel="noopener noreferrer"><img src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/youtube-play.svg" alt="" width="22" height="15">Visit YT Channel</a>{{/hasyoutubechannel}}
+    </div>
+    <ul class="video-list" id="heart-video-list" role="list">
+      {{#doctoryoutube}}
+      <li class="video-widget" data-video-id="{{youtubevideoid}}">
+        <div class="video-screen">
+          <template class="video-embed">
+            <iframe src="{{youtubeembedurl}}"
+                    title="{{youtubetitle}}"
+                    loading="lazy"
+                    style="width:100%; aspect-ratio:16/9; border:0;"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen></iframe>
+          </template>
+          <a class="video-poster" href="{{youtubelink}}" target="_blank" rel="noopener noreferrer" data-play-label="{{youtubelinkname}}" data-ga-event="youtube_video_click">
+            <img class="video-thumbnail" data-src="{{youtubethumbnail}}" alt="" width="320" height="180" loading="lazy">
+            <img class="video-logo" src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/youtube-play.svg" alt="" width="160" height="110">
+          </a>
+        </div>
+        <div class="video-caption">
+          <small class="video-date">{{youtubepublisheddate}}</small>
+          <h3>{{youtubetitle}}</h3>
+          <p class="video-description">{{youtubedescription}}</p>
+        </div>
+      </li>
+      {{/doctoryoutube}}
+    </ul>
+    <button type="button" class="video-toggle" aria-controls="heart-video-list" aria-expanded="false" hidden>View more</button>
+  </div>
+</section>
+{{/hasdoctoryoutube}}
+
+
   <!-- ====== GALLERY ====== -->
   <section class="gallery-section" id="gallery">
     <div class="container">
@@ -776,6 +851,7 @@
             <a href="#about" data-ga-event="footer_nav_link_click" data-ga-label="About">About</a>
             <a href="#services" data-ga-event="footer_nav_link_click" data-ga-label="Services">Services</a>
             <a href="#contact-us" data-ga-event="footer_nav_link_click" data-ga-label="Contact">Contact</a>
+        {{#hasresearchpaper}}<a href="#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}
             <a href="#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery" data-profile-images="{{#images}}{{image}}&#10;{{/images}}">Gallery</a>
             <a href="#faq" data-ga-event="footer_nav_link_click" data-ga-label="FAQ" data-profile-faqs="{{#hasdoctorfaq}}{{#doctorfaq}}{{faqquestion}}|{{faqanswer}}&#10;{{/doctorfaq}}{{/hasdoctorfaq}}">FAQ</a>
 <a href="/{{slug}}/myth-busters" data-ga-event="footer_nav_link_click" data-ga-label="Myth Busters">Myth Busters</a>
@@ -807,6 +883,7 @@
   <script src="{{path}}/script/banner-module.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/js/intlTelInput.min.js"></script>
   <script src="{{path}}/script/analytics.js"></script>
+  <script src="{{path}}/script/publications-videos.js"></script>
   <script src="{{path}}/script/index.js"></script>
   <script src="{{path}}/script/chatbot.js" defer></script>
   <script>
@@ -850,5 +927,6 @@
   </a>
 </aside>
 <script defer src="{{path}}/script/myths-invitation.js"></script>
+  
 </body>
 </html>

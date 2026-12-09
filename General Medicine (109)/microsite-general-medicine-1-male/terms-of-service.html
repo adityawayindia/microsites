@@ -42,6 +42,7 @@
     <link rel="stylesheet" href="styles/style.css" />
     <link rel="stylesheet" href="styles/legal.css" />
   <link rel="stylesheet" href="styles/chatbot.css" id="chatbot-css" />
+  <link rel="stylesheet" href="styles/publications-videos.css">
 </head>
 <body data-micrositeid="microsite-general-medicine-1">
   <main class="legal-page">
@@ -145,6 +146,7 @@
         <a href="index.html#about">About</a>
         <a href="index.html#services">Services</a>
         <a href="index.html#contact-us">Contact</a>
+        <a href="index.html#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>
       </nav>
       <div class="footer-social-wrap">
         <span class="footer-social-label">Follow me on:</span>
@@ -195,6 +197,8 @@
         .catch(err => console.error("Visitor count error:", err));
     })();
   </script>
+<template id="publication-shortcut-records"><span>Decision aids for people facing health treatment or screening decisions</span></template>
+  <script src="script/publications-videos.js"></script>
 </body>
 </html>
 

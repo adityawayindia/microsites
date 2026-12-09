@@ -36,6 +36,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Physician","name":"Dr. Karan Malhotra","image":"assets/dr-karan-malhotra.jpg","url":"https://digidr.app/dr-karan-malhotra/","medicalSpecialty":"General Medicine","telephone":"+919876543210","address":{"@type":"PostalAddress","streetAddress":"112 Civil Lines","addressLocality":"Jaipur","addressRegion":"Rajasthan","postalCode":"302006","addressCountry":"IN"}}</script>
 <link rel="stylesheet" href="./styles/materials.css">
 <link rel="stylesheet" href="./styles/practice.css">
+  <link rel="stylesheet" href="styles/publications-videos.css">
 </head>
 <body class="practice lagoon" data-micrositeid="microsite-general-medicine-3" data-slug="">
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -53,8 +54,9 @@
 <nav class="nav-links" id="mainNav" aria-label="Main navigation">
 <a href="#services" data-ga-event="nav_link_click" data-ga-label="Services">Services</a>
 <a href="#contact-us" data-ga-event="nav_link_click" data-ga-label="Contact">Contact</a>
+        <a href="#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="nav_link_click" data-ga-label="Research" hidden>Research</a><span class="nav-research-unavailable" data-publication-unavailable role="link" aria-disabled="true">Research</span>
 
-<span class="nav-unavailable nav-research-unavailable" role="link" aria-disabled="true" aria-label="Research, no publications available" title="No publications available" tabindex="0">Research</span>
+
 <a href="myth-busters.html" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a>
 <a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a>
 <a class="doc-login" href="https://web.digidr.app/" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
@@ -481,6 +483,71 @@
 </div>
 </section>
 
+<section class="research-section" id="research-papers" aria-labelledby="research-title" hidden>
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-kicker">Independent reading</span>
+      <h2 id="research-title">Research &amp; Articles</h2>
+    </div>
+    <ol class="research-list" role="list">
+      <li class="research-item">
+        <article class="research-card">
+          <div class="research-marker" aria-hidden="true"><i class="fa-solid fa-book-open"></i></div>
+          <div class="research-content">
+            <div class="research-meta">
+              <span class="research-year"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <span data-paper-value>2024</span></span>
+              <p class="research-journal"><strong>Journal:</strong> <span data-paper-value>Cochrane Database Syst Rev</span></p>
+            </div>
+            <h3>Decision aids for people facing health treatment or screening decisions</h3>
+            <div class="research-card-bottom">
+              <p class="research-coauthor"><strong>Authors:</strong> <span data-paper-value>Stacey D et al.</span></p>
+              <a class="research-link" href="https:&#x2F;&#x2F;pubmed.ncbi.nlm.nih.gov&#x2F;38284415&#x2F;" target="_blank" rel="noopener noreferrer"
+                 aria-label="View Decision aids for people facing health treatment or screening decisions (opens in a new tab)"
+                 data-ga-event="research_publication_click" data-ga-label="Decision aids for people facing health treatment or screening decisions">View <i class="fa-solid fa-book-open" aria-hidden="true"></i></a>
+            </div>
+          </div>
+        </article>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="heart-videos" id="heart-videos" aria-labelledby="heart-videos-title" hidden>
+  <div class="container">
+    <div class="video-heading">
+      <h2 id="heart-videos-title">Videos</h2>
+      
+    </div>
+    <ul class="video-list" id="heart-video-list" role="list">
+      <li class="video-widget" data-video-id="9aP2KpIrP10">
+        <div class="video-screen">
+          <template class="video-embed">
+            <iframe src="https:&#x2F;&#x2F;www.youtube-nocookie.com&#x2F;embed&#x2F;9aP2KpIrP10?autoplay&#x3D;1&amp;playsinline&#x3D;1"
+                    title="Ask 3 Questions"
+                    loading="lazy"
+                    style="width:100%; aspect-ratio:16/9; border:0;"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen></iframe>
+          </template>
+          <a class="video-poster" href="https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v&#x3D;9aP2KpIrP10" target="_blank" rel="noopener noreferrer" data-play-label="Play video" data-ga-event="youtube_video_click">
+            <img class="video-thumbnail" data-src="https:&#x2F;&#x2F;i.ytimg.com&#x2F;vi&#x2F;9aP2KpIrP10&#x2F;hqdefault.jpg" alt="" width="320" height="180" loading="lazy">
+            <img class="video-logo" src="assets/youtube-play.svg" alt="" width="160" height="110">
+          </a>
+        </div>
+        <div class="video-caption">
+          <small class="video-date"></small>
+          <h3>Ask 3 Questions</h3>
+          <p class="video-description">North Bristol NHS Trust</p>
+        </div>
+      </li>
+    </ul>
+    <button type="button" class="video-toggle" aria-controls="heart-video-list" aria-expanded="false" hidden>View more</button>
+  </div>
+</section>
+
+
+
 
 <section hidden class="gallery-section" id="gallery">
 <div class="container">
@@ -854,6 +921,7 @@
           <a href="index.html#about" data-ga-event="footer_nav_link_click" data-ga-label="About">About</a>
           <a href="index.html#services" data-ga-event="footer_nav_link_click" data-ga-label="Services">Services</a>
           <a href="index.html#contact-us" data-ga-event="footer_nav_link_click" data-ga-label="Contact">Contact</a>
+        <a href="#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>
           
           <a href="index.html#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery" hidden data-gallery-images="assets/gallery-1.jpg&#10;assets/gallery-2.jpg&#10;assets/gallery-3.jpg&#10;assets/gallery-4.jpg&#10;assets/gallery-5.jpg&#10;assets/gallery-6.jpg&#10;">Gallery</a>
         <a data-doctor-faq-link data-faq-pairs="How does malaria present and how is it treated?|Fever with chills and sweating that comes in cycles is typical. A rapid blood test confirms it, and a full course of antimalarial medicine cures it.&#10;What does BMI tell me about my health?|BMI relates weight to height and helps flag overweight and underweight. For Indians, a BMI above 23 already raises risk, and waist size gives extra insight.&#10;What is fatty liver and can I reverse it?|Fat builds up in the liver, often due to weight gain, diabetes or alcohol. Weight loss, exercise and cutting sugar and fried food can clear it in many people.&#10;What are the early signs of kidney disease?|Foamy urine, swelling of feet or face, tiredness and rising blood pressure can be early signs. Simple urine and creatinine tests catch it before major damage.&#10;How much sleep do adults really need?|Most adults need 7 to 8 hours. Regular poor sleep raises the risk of diabetes, high blood pressure and low mood, so a fixed bedtime routine pays off.&#10;How can I avoid food poisoning?|Eat freshly cooked food, store leftovers cold and wash fruits and vegetables well. Be careful with street food during monsoon and use clean water for ice.&#10;" href="index.html#faq" data-ga-event="footer_nav_link_click" data-ga-label="FAQ">FAQ</a>
@@ -914,7 +982,8 @@
 <script src="./script/analytics.js">
 </script>
 <script defer src="./script/myths-invitation.js"></script>
-<script src="./script/index.js">
+<script src="script/publications-videos.js"></script>
+  <script src="./script/index.js">
 </script>
 <script src="./script/banner-module.js">
 </script>
@@ -941,5 +1010,6 @@
 <script defer src="./script/header-fit.js"></script>
 <script defer src="./script/visit-guide.js"></script>
 <script defer src="./script/hero-name.js"></script>
+  
 </body>
 </html>

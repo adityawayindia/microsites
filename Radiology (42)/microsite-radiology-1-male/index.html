@@ -81,6 +81,7 @@
   }
   </script>
 <link rel="stylesheet" href="./styles/profile-myths.css">
+  <link rel="stylesheet" href="styles/publications-videos.css">
 </head>
 <body data-micrositeid="microsite-radiology-1" data-slug="dhara-sharma">
 
@@ -98,14 +99,16 @@
       </a>
 
       <nav class="nav-links" id="mainNav" aria-label="Main Navigation">
-        <a href="#about">About</a>
+        
         <a href="#services">Services</a>
         <a href="#contact-us">Contact</a>
-        <a href="#gallery">Gallery</a>
+        <a href="#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="nav_link_click" data-ga-label="Research" hidden>Research</a><span class="nav-research-unavailable" data-publication-unavailable role="link" aria-disabled="true">Research</span>
+        
         <!-- <a href="#faq">FAQ</a> -->
         
       <a href="myth-busters.html" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a>
-      <a class="doc-login" href="https://web.digidr.app/" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
+      <a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a>
+        <a class="doc-login" href="https://web.digidr.app/" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
 </nav>
 
       <div class="nav-actions">
@@ -548,6 +551,71 @@
     </div>
   </section>
 
+<section class="research-section" id="research-papers" aria-labelledby="research-title" hidden>
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-kicker">Independent reading</span>
+      <h2 id="research-title">Research &amp; Articles</h2>
+    </div>
+    <ol class="research-list" role="list">
+      <li class="research-item">
+        <article class="research-card">
+          <div class="research-marker" aria-hidden="true"><i class="fa-solid fa-book-open"></i></div>
+          <div class="research-content">
+            <div class="research-meta">
+              
+              <p class="research-journal"><strong>Publisher:</strong> <span data-paper-value>RadiologyInfo.org</span></p>
+            </div>
+            <h3>Magnetic Resonance Imaging (MRI) of the Body</h3>
+            <div class="research-card-bottom">
+              
+              <a class="research-link" href="https:&#x2F;&#x2F;www.radiologyinfo.org&#x2F;en&#x2F;info&#x2F;bodymr" target="_blank" rel="noopener noreferrer"
+                 aria-label="View Magnetic Resonance Imaging (MRI) of the Body (opens in a new tab)"
+                 data-ga-event="research_publication_click" data-ga-label="Magnetic Resonance Imaging (MRI) of the Body">View <i class="fa-solid fa-book-open" aria-hidden="true"></i></a>
+            </div>
+          </div>
+        </article>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="heart-videos" id="heart-videos" aria-labelledby="heart-videos-title" hidden>
+  <div class="container">
+    <div class="video-heading">
+      <h2 id="heart-videos-title">Videos</h2>
+      
+    </div>
+    <ul class="video-list" id="heart-video-list" role="list">
+      <li class="video-widget" data-video-id="CLdLgMqVBrI">
+        <div class="video-screen">
+          <template class="video-embed">
+            <iframe src="https:&#x2F;&#x2F;www.youtube-nocookie.com&#x2F;embed&#x2F;CLdLgMqVBrI?autoplay&#x3D;1&amp;playsinline&#x3D;1"
+                    title="I am having an MRI: what to expect?"
+                    loading="lazy"
+                    style="width:100%; aspect-ratio:16/9; border:0;"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen></iframe>
+          </template>
+          <a class="video-poster" href="https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v&#x3D;CLdLgMqVBrI" target="_blank" rel="noopener noreferrer" data-play-label="Play video" data-ga-event="youtube_video_click">
+            <img class="video-thumbnail" data-src="https:&#x2F;&#x2F;i.ytimg.com&#x2F;vi&#x2F;CLdLgMqVBrI&#x2F;hqdefault.jpg" alt="" width="320" height="180" loading="lazy">
+            <img class="video-logo" src="assets/youtube-play.svg" alt="" width="160" height="110">
+          </a>
+        </div>
+        <div class="video-caption">
+          <small class="video-date"></small>
+          <h3>I am having an MRI: what to expect?</h3>
+          <p class="video-description">Nottingham University Hospitals NHS Trust</p>
+        </div>
+      </li>
+    </ul>
+    <button type="button" class="video-toggle" aria-controls="heart-video-list" aria-expanded="false" hidden>View more</button>
+  </div>
+</section>
+
+
+
   <!-- ====== GALLERY ====== -->
   <section class="gallery-section" id="gallery">
     <div class="container">
@@ -881,6 +949,7 @@
             <a href="#about">About</a>
             <a href="#services">Services</a>
             <a href="#contact-us">Contact</a>
+        <a href="#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>
             <a href="#gallery">Gallery</a>
 <a href="myth-busters.html" data-ga-event="footer_nav_link_click" data-ga-label="Myth Busters">Myth Busters</a>
             <!-- <a href="#faq">FAQ</a> -->
@@ -911,6 +980,7 @@
   <script src="script/banner-module.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/js/intlTelInput.min.js"></script>
   <script src="script/analytics.js"></script>
+  <script src="script/publications-videos.js"></script>
   <script src="script/index.js"></script>
   <script src="script/chatbot.js" defer></script>
 
@@ -956,5 +1026,6 @@
   </a>
 </aside>
 <script defer src="./script/myths-invitation.js"></script>
+  
 </body>
 </html>

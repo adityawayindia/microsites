@@ -369,7 +369,7 @@ initPhonePlugin();
     if (!modal || !dialog || !form) return;
 
     const consentCheckbox = document.getElementById("consentCheckbox");
-    const submitBtnEl = document.getElementById("submitBtn") || form.querySelector(".booking-submit-btn");
+    const submitBtnEl = document.getElementById("submitBtn") || form?.querySelector(".booking-submit-btn");
 
     if (consentCheckbox && submitBtnEl) {
         submitBtnEl.disabled = !consentCheckbox.checked;

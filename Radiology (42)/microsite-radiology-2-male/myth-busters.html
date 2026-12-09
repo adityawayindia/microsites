@@ -81,6 +81,7 @@
   }
   </script>
 <link rel="stylesheet" href="./styles/profile-myths.css">
+  <link rel="stylesheet" href="styles/publications-videos.css">
 </head>
 <body data-micrositeid="microsite-radiology-2" data-slug="dhara-sharma">
 
@@ -98,14 +99,16 @@
       </a>
 
       <nav class="nav-links" id="mainNav" aria-label="Main Navigation">
-        <a href="index.html#about">About</a>
+        
         <a href="index.html#services">Services</a>
         <a href="index.html#contact-us">Contact</a>
-        <a href="index.html#gallery">Gallery</a>
+        <a href="index.html#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="nav_link_click" data-ga-label="Research" hidden>Research</a><span class="nav-research-unavailable" data-publication-unavailable role="link" aria-disabled="true">Research</span>
+        
         <!-- <a href="index.html#faq">FAQ</a> -->
         
       <a aria-current="page" href="myth-busters.html" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a>
-      <a class="doc-login" href="https://web.digidr.app/" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
+      <a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a>
+        <a class="doc-login" href="https://web.digidr.app/" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
 </nav>
 
       <div class="nav-actions">
@@ -450,6 +453,7 @@
             <a href="index.html#about">About</a>
             <a href="index.html#services">Services</a>
             <a href="index.html#contact-us">Contact</a>
+        <a href="index.html#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>
             <a href="index.html#gallery">Gallery</a>
 <a href="myth-busters.html" data-ga-event="footer_nav_link_click" data-ga-label="Myth Busters">Myth Busters</a>
             <!-- <a href="index.html#faq">FAQ</a> -->
@@ -503,5 +507,7 @@
 <script src="./script/profile-share.js?v=dd3fe5d17b"></script>
 <script defer src="./script/myths-events.js"></script>
 <script defer src="./script/digidr-radiology-myths.js"></script>
+<template id="publication-shortcut-records"><span>Magnetic Resonance Imaging (MRI) of the Body</span></template>
+  <script src="script/publications-videos.js"></script>
 </body>
 </html>

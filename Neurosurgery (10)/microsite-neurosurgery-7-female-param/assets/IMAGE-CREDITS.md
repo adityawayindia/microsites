@@ -1,0 +1,36 @@
+# Image credits
+
+{
+  "specialty": "Neurosurgery",
+  "variant": 7,
+  "created": "2026-12-09",
+  "creator": "Original artwork commissioned for the DigiDr microsite collection",
+  "hero": {
+    "file": "hero.webp",
+    "origin": "Original vector-modeled relief rendered for this project; no third-party source image",
+    "description": "Studio relief of nerve branches rendered as a freestanding ribbon sculpture with layered material, directional lighting and a wide architectural setting.",
+    "colors": {
+      "primaryHue": 38,
+      "secondaryHue": 124,
+      "backdrop": "#e8e2d9",
+      "sculpture": "#bf9c5f",
+      "detail": "#7bd581"
+    },
+    "sha256": "6c1991105460b7437cd732a9cfc85cd58d2459b692e36f5c005a324e65b56999"
+  },
+  "detail": {
+    "file": "detail.webp",
+    "origin": "Original vector-modeled relief rendered for this project; no third-party source image",
+    "description": "Studio relief of cortical contour studies with layered material, directional lighting and a close crop.",
+    "colors": {
+      "primaryHue": 38,
+      "secondaryHue": 124,
+      "backdrop": "#e8e2d9",
+      "sculpture": "#bf9c5f",
+      "detail": "#7bd581"
+    },
+    "sha256": "09d3b2df86c5f776fd0cf3ba0e98e8be0f19e4c7382d3ad2a965cf26a75dc037"
+  }
+}
+
+Profile and gallery images come from the practice record.

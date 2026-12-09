@@ -58,6 +58,7 @@
 }
 </script>
 <meta content="https://digidr.app/{{slug}}/myth-busters" property="og:url"/><meta content="Dr. {{full_name}}" property="og:site_name"/><link rel="stylesheet" href="{{path}}/styles/profile-myths.css">
+  <link rel="stylesheet" href="{{path}}/styles/publications-videos.css">
 </head>
 <body data-micrositeid="{{micrositeId}}" data-slug="{{slug}}">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -71,13 +72,15 @@
 <span class="brand-role">{{speciality}}</span></span>
 </a>
 <nav aria-label="Main navigation" class="nav-links" id="mainNav">
-<a data-ga-event="nav_link_click" data-ga-label="About" href="/{{slug}}/#about">About</a>
+
 <a data-ga-event="nav_link_click" data-ga-label="Services" href="/{{slug}}/#services">Services</a>
 <a data-ga-event="nav_link_click" data-ga-label="Contact" href="/{{slug}}/#contact-us">Contact</a>
-<a data-ga-event="nav_link_click" data-ga-label="Gallery" href="/{{slug}}/#gallery" data-profile-images="{{#images}}{{image}}&#10;{{/images}}">Gallery</a>
-<a data-ga-event="nav_link_click" data-ga-label="FAQ" href="/{{slug}}/#faq" data-profile-faqs="{{#hasdoctorfaq}}{{#doctorfaq}}{{faqquestion}}|{{faqanswer}}&#10;{{/doctorfaq}}{{/hasdoctorfaq}}">FAQ</a>
+        {{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}<span class="nav-research-unavailable" data-publication-unavailable role="link" aria-disabled="true">Research</span>
+
+
 <a aria-current="page" href="/{{slug}}/myth-busters" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a>
-<a class="doc-login" href="https://web.digidr.app/" target="_blank" rel="noopener noreferrer" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
+<a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a>
+        <a class="doc-login" href="https://web.digidr.app/" target="_blank" rel="noopener noreferrer" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
 </nav>
 <div class="nav-actions">
 <a class="cta-btn" data-ga-event="book_appointment_click" data-ga-label="Navbar" href="#" id="openBookingBtn">
@@ -317,6 +320,7 @@
 <a data-ga-event="footer_nav_link_click" data-ga-label="About" href="/{{slug}}/#about">About</a>
 <a data-ga-event="footer_nav_link_click" data-ga-label="Services" href="/{{slug}}/#services">Services</a>
 <a data-ga-event="footer_nav_link_click" data-ga-label="Contact" href="/{{slug}}/#contact-us">Contact</a>
+        {{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}
 <a data-ga-event="footer_nav_link_click" data-ga-label="Gallery" href="/{{slug}}/#gallery" data-profile-images="{{#images}}{{image}}&#10;{{/images}}">Gallery</a>
 <a data-ga-event="footer_nav_link_click" data-ga-label="FAQ" href="/{{slug}}/#faq" data-profile-faqs="{{#hasdoctorfaq}}{{#doctorfaq}}{{faqquestion}}|{{faqanswer}}&#10;{{/doctorfaq}}{{/hasdoctorfaq}}">FAQ</a>
 <a href="/{{slug}}/myth-busters" data-ga-event="footer_nav_link_click" data-ga-label="Myth Busters">Myth Busters</a>
@@ -366,5 +370,7 @@
 <script src="{{path}}/script/profile-share.js?v=dd3fe5d17b"></script>
 <script defer src="{{path}}/script/myths-events.js"></script>
 <script defer src="{{path}}/script/digidr-homeopathy-myths.js"></script>
+<template id="publication-shortcut-records">{{#hasresearchpaper}}{{#researchpaper}}<span>{{title}}</span>{{/researchpaper}}{{/hasresearchpaper}}</template>
+  <script src="{{path}}/script/publications-videos.js"></script>
 </body>
 </html>

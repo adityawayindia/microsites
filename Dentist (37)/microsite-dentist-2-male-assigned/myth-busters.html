@@ -62,6 +62,7 @@
   <link rel="stylesheet" href="./styles/chatbot.css" id="chatbot-css" />
 <link rel="canonical" href="myth-busters.html">
 <link rel="stylesheet" href="./styles/profile-myths.css">
+  <link rel="stylesheet" href="styles/publications-videos.css">
 </head>
 <body>
   <header class="site-header">
@@ -80,13 +81,15 @@
       </a>
 
       <nav class="nav-links" id="mainNav" aria-label="Main Navigation">
-          <a href="index.html#about">About</a>
+          
           <a href="index.html#services">Services</a>
           <a href="index.html#contact-us">Contact</a>
-          <a href="index.html#gallery">Gallery</a>
-          <a href="index.html#faq">FAQ</a>
+        <a href="index.html#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="nav_link_click" data-ga-label="Research" hidden>Research</a><span class="nav-research-unavailable" data-publication-unavailable role="link" aria-disabled="true">Research</span>
+          
+          
           <a aria-current="page" href="myth-busters.html" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a>
-<a class="doc-login" href="https://web.digidr.app/" target="_blank" rel="noopener noreferrer" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
+<a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a>
+        <a class="doc-login" href="https://web.digidr.app/" target="_blank" rel="noopener noreferrer" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
       </nav>
 
       <div class="navbar-actions">
@@ -347,6 +350,7 @@
             <a href="index.html#about">About</a>
             <a href="index.html#services">Services</a>
             <a href="index.html#contact-us">Contact</a>
+        <a href="index.html#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>
             <a href="index.html#gallery">Gallery</a>
             <a href="index.html#faq">FAQ</a>
 <a href="myth-busters.html" data-ga-event="footer_nav_link_click" data-ga-label="Myth Busters">Myth Busters</a>
@@ -384,6 +388,8 @@
 <script src="./script/profile-share.js?v=dd3fe5d17b"></script>
 <script defer src="./script/myths-events.js"></script>
 <script defer src="./script/digidr-dentist-myths.js"></script>
+<template id="publication-shortcut-records"><span>Fluoride toothpastes of different concentrations for preventing dental caries</span></template>
+  <script src="script/publications-videos.js"></script>
 </body>
 </html>
 

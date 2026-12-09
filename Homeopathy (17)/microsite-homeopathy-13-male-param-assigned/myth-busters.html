@@ -88,6 +88,7 @@
     }
   </style>
 <link rel="stylesheet" href="{{path}}/styles/profile-myths.css">
+  <link rel="stylesheet" href="{{path}}/styles/publications-videos.css">
 </head>
 <body data-clarity-mask="true" data-micrositeid="{{micrositeId}}" data-slug="{{slug}}">
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -102,13 +103,15 @@
 </span>
 </a>
 <nav aria-label="Main Navigation" class="nav-links" id="mainNav">
-<a data-ga-event="nav_link_click" data-ga-label="About" href="/{{slug}}/#about">About</a>
+
 <a data-ga-event="nav_link_click" data-ga-label="Services" href="/{{slug}}/#services">Services</a>
 <a data-ga-event="nav_link_click" data-ga-label="Contact" href="/{{slug}}/#contact-us">Contact</a>
-<a data-ga-event="nav_link_click" data-ga-label="Gallery" href="/{{slug}}/#gallery" data-profile-images="{{#images}}{{image}}&#10;{{/images}}">Gallery</a>
-<a data-ga-event="nav_link_click" data-ga-label="FAQ" href="/{{slug}}/#faq" data-profile-faqs="{{#hasdoctorfaq}}{{#doctorfaq}}{{faqquestion}}|{{faqanswer}}&#10;{{/doctorfaq}}{{/hasdoctorfaq}}">FAQ</a>
+        {{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}<span class="nav-research-unavailable" data-publication-unavailable role="link" aria-disabled="true">Research</span>
+
+
 <a aria-current="page" href="/{{slug}}/myth-busters" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a>
-<a class="doc-login" href="https://web.digidr.app/" target="_blank" rel="noopener noreferrer" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
+<a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a>
+        <a class="doc-login" href="https://web.digidr.app/" target="_blank" rel="noopener noreferrer" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
 </nav>
 <div class="nav-actions">
 <a class="cta-btn" data-ga-event="book_appointment_click" data-ga-label="Navbar" href="#" id="openBookingBtn">
@@ -323,7 +326,8 @@
 {{#hasYoutube}}<a aria-label="YouTube" class="footer-social-icon" data-ga-event="footer_social_link_click" data-ga-label="YouTube" data-tooltip="YouTube" href="{{youtube}}" rel="noopener noreferrer" target="_blank"><i aria-hidden="true" class="fa-brands fa-youtube"></i></a>{{/hasYoutube}}
 {{#noYoutube}}<span aria-disabled="true" aria-label="YouTube not linked" class="footer-social-icon is-disabled" data-tooltip="Not Enabled" tabindex="-1"><i aria-hidden="true" class="fa-brands fa-youtube"></i></span>{{/noYoutube}}
 </div></div></div>
-<div class="footer-right-col"><div class="footer-links-group"><h4>Quick Links</h4><nav aria-label="Quick links" class="footer-nav"><a data-ga-event="footer_nav_link_click" data-ga-label="About" href="/{{slug}}/#about">About</a><a data-ga-event="footer_nav_link_click" data-ga-label="Services" href="/{{slug}}/#services">Services</a><a data-ga-event="footer_nav_link_click" data-ga-label="Contact" href="/{{slug}}/#contact-us">Contact</a><a data-ga-event="footer_nav_link_click" data-ga-label="Gallery" href="/{{slug}}/#gallery" data-profile-images="{{#images}}{{image}}&#10;{{/images}}">Gallery</a><a data-ga-event="footer_nav_link_click" data-ga-label="FAQ" href="/{{slug}}/#faq" data-profile-faqs="{{#hasdoctorfaq}}{{#doctorfaq}}{{faqquestion}}|{{faqanswer}}&#10;{{/doctorfaq}}{{/hasdoctorfaq}}">FAQ</a>
+<div class="footer-right-col"><div class="footer-links-group"><h4>Quick Links</h4><nav aria-label="Quick links" class="footer-nav"><a data-ga-event="footer_nav_link_click" data-ga-label="About" href="/{{slug}}/#about">About</a><a data-ga-event="footer_nav_link_click" data-ga-label="Services" href="/{{slug}}/#services">Services</a><a data-ga-event="footer_nav_link_click" data-ga-label="Contact" href="/{{slug}}/#contact-us">Contact</a>
+        {{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}<a data-ga-event="footer_nav_link_click" data-ga-label="Gallery" href="/{{slug}}/#gallery" data-profile-images="{{#images}}{{image}}&#10;{{/images}}">Gallery</a><a data-ga-event="footer_nav_link_click" data-ga-label="FAQ" href="/{{slug}}/#faq" data-profile-faqs="{{#hasdoctorfaq}}{{#doctorfaq}}{{faqquestion}}|{{faqanswer}}&#10;{{/doctorfaq}}{{/hasdoctorfaq}}">FAQ</a>
 <a href="/{{slug}}/myth-busters" data-ga-event="footer_nav_link_click" data-ga-label="Myth Busters">Myth Busters</a></nav></div><div class="footer-links-group"><h4>Legal</h4><nav aria-label="Legal" class="footer-nav"><a data-ga-event="footer_nav_link_click" data-ga-label="Privacy Policy" href="/{{slug}}/privacy-policy">Privacy Policy</a><a data-ga-event="footer_nav_link_click" data-ga-label="Terms of Service" href="/{{slug}}/terms-of-service">Terms of Service</a></nav></div><div class="footer-visitor-badge" role="status"><i aria-hidden="true" class="fa-solid fa-users footer-visitor-badge-icon"></i><span class="footer-visitor-badge-label">No. of Visitor:</span><strong class="footer-visitor-badge-count" id="visitorCount">0</strong></div></div>
 </div><div class="footer-bottom-row"><p>© 2026 Dr. {{full_name}}. <span class="footer-rights">All rights reserved.</span></p></div><p class="footer-disclaimer">Information, not advice. Content on this site is for general public awareness. It is not medical advice, does not create a doctor–patient relationship and does not replace a consultation.<br/>In an emergency, call 112 or go to the nearest hospital.</p></footer>
 <script defer="" src="{{path}}/script/banner-module.js"></script>
@@ -351,5 +355,7 @@
 <script src="{{path}}/script/profile-share.js?v=dd3fe5d17b"></script>
 <script defer src="{{path}}/script/myths-events.js"></script>
 <script defer src="{{path}}/script/digidr-homeopathy-myths.js"></script>
+<template id="publication-shortcut-records">{{#hasresearchpaper}}{{#researchpaper}}<span>{{title}}</span>{{/researchpaper}}{{/hasresearchpaper}}</template>
+  <script src="{{path}}/script/publications-videos.js"></script>
 </body>
 </html>
