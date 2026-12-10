@@ -75,7 +75,9 @@ These files provide translation functionality; the inherited drafts still requir
 
 ## Local verification
 
-`qa/run.cjs` renders three doctor fixtures with Mustache and checks real Chromium language switching, legal routes, identity isolation, custom content, phone layouts, booking and chat. API requests use local fixtures and never create appointments or send chat messages. It saves screenshots and results under ignored `qa/artifacts/`.
+The [microsite verification report](qa/verification.md) covers both practice previews and both rendered templates. It records responsive layouts, component checks and the limits of local verification.
+
+`qa/run.cjs` renders all four male template pages for four doctor fixtures. Chromium checks the research shortcuts, publication filtering, translated video controls, keyboard playback, language switching, identity isolation, booking and chat. The long-name fixture exercises ten widths from 320 to 1900 CSS pixels. Booking and chat use local API responses. Screenshots and machine-readable results are saved under `qa/artifacts/`.
 
 ```powershell
 node "Testing/Google NMT/qa/run.cjs"

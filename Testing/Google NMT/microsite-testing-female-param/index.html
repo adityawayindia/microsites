@@ -22,6 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Spectral:wght@400;500;600&amp;display=swap">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 <link rel="stylesheet" href="{{path}}/styles/phone.css">
 <link rel="stylesheet" href="{{path}}/styles/banner-module.css">
@@ -774,8 +775,8 @@
           <a data-l10n-source href="/{{slug}}/#services" data-ga-event="footer_nav_link_click" data-ga-label="Services">Services</a>
           <a data-l10n-source href="/{{slug}}/#contact-us" data-ga-event="footer_nav_link_click" data-ga-label="Contact">Contact</a>
           {{#hasresearchpaper}}<a data-l10n-source href="/{{slug}}/#research-papers" data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}
-          <a data-l10n-source href="/{{slug}}/#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery" hidden data-gallery-images="{{#images}}{{image}}&#10;{{/images}}" data-profile-images="{{#images}}{{image}}&#10;{{/images}}">Gallery</a>
-        {{#hasdoctorfaq}}<a data-l10n-source data-doctor-faq-link data-faq-pairs="{{#doctorfaq}}{{faqquestion}}|{{faqanswer}}&#10;{{/doctorfaq}}" href="/{{slug}}/#faq" data-ga-event="footer_nav_link_click" data-ga-label="FAQ" data-profile-faqs="{{#hasdoctorfaq}}{{#doctorfaq}}{{faqquestion}}|{{faqanswer}}&#10;{{/doctorfaq}}{{/hasdoctorfaq}}">FAQ</a>{{/hasdoctorfaq}}
+          <a data-l10n-source href="/{{slug}}/#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery" hidden data-profile-images="">Gallery</a>
+        {{#hasdoctorfaq}}<a data-l10n-source data-doctor-faq-link href="/{{slug}}/#faq" data-ga-event="footer_nav_link_click" data-ga-label="FAQ" data-profile-faqs="">FAQ</a>{{/hasdoctorfaq}}
           <a data-l10n-source href="/{{slug}}/myth-busters" data-ga-event="footer_nav_link_click" data-ga-label="Myth Busters">Myth Busters</a>
         </nav>
       </div>

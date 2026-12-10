@@ -76,9 +76,9 @@
         '</div>' +
 
         /* FAB */
-        '<button class="chatbot-fab" id="chatbotFab" data-l10n-aria-label="chatbot.open_assistant" aria-label="Open Assistant" aria-expanded="false" aria-controls="chatbotWindow">' +
+        '<button class="chatbot-fab" id="chatbotFab" aria-labelledby="chatbotFabLabel chatbotBadge" aria-expanded="false" aria-controls="chatbotWindow">' +
         '<img class="chatbot-fab-logo" src="' + BOT_ICON + '" alt="" aria-hidden="true">' +
-        '<span class="chatbot-fab-text" data-l10n="chatbot.ask_doctor">Ask Doctor</span>' +
+        '<span class="chatbot-fab-text" id="chatbotFabLabel" data-l10n="chatbot.ask_doctor">Ask Doctor</span> ' +
         '<span class="chatbot-badge" id="chatbotBadge" data-l10n-aria-label="chatbot.1_new_message" aria-label="1 new message">1</span>' +
         '</button>' +
 
@@ -183,7 +183,10 @@
         }
 
         /* Hide badge */
-        if (badge) badge.style.display = 'none';
+        if (badge) {
+            badge.style.display = 'none';
+            fab.setAttribute('aria-labelledby', 'chatbotFabLabel');
+        }
 
         /* Focus input after animation */
         setTimeout(function () { inputEl.focus(); }, 330);
@@ -221,7 +224,6 @@
         wrap.classList.remove('is-kb-open');
         kbBaseHeight = 0;
         fab.setAttribute('aria-expanded', 'false');
-        fab.setAttribute('aria-label', window.micrositeLanguage.message('chatbot', 'Open Assistant'));
         if (backdrop) backdrop.setAttribute('aria-hidden', 'true');
         window_.classList.add('is-closing');
 

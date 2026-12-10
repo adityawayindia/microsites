@@ -66,3 +66,21 @@
   .fernwood .hero-stats .consultation-stat-label { width: auto; }
 }
 
+
+/* Reading and identity roles use the same scale across pages and languages. */
+body, main p, main li { font-weight: 500; }
+.site-header .brand-name { max-width: none; white-space: normal; overflow-wrap: anywhere; overflow: visible; }
+.hero-section .hero-role, .hero-section .hero-role span {
+  font: 600 calc(16px * var(--type-scale))/1.45 var(--font-body);
+  color: var(--brand);
+}
+.hero-section :is(.hero-credentials, .hero-reg, .languages),
+.hero-section :is(.hero-credentials, .hero-reg, .languages) span {
+  font-size: calc(18px * var(--type-scale)); font-weight: 600;
+}
+footer .footer-disclaimer, footer .footer-disclaimer * { font-size: calc(14px * var(--type-scale)); }
+@media (max-width: 640px) {
+  .hero-section .hero-role, .hero-section .hero-role span { font-size: calc(15px * var(--type-scale)); }
+}
+
+.fernwood .hero-stats .consultation-modes { display: grid; grid-template-columns: 1fr; }

@@ -9,27 +9,11 @@ function showProfileModes(online, offline) {
   if (!count) return;
   const card = count.parentElement;
   const list = card.querySelector('[data-consultation-modes]');
-  if (list) {
-    list.querySelector('[data-consultation-mode="online"]').hidden = !online;
-    list.querySelector('[data-consultation-mode="offline"]').hidden = !offline;
-    list.hidden = !online && !offline;
-    card.querySelector('[data-consultation-empty]').hidden = online || offline;
-    count.hidden = true;
-  } else {
-    count.replaceChildren();
-    for (const [enabled, label, glyph] of [[online, 'Online', 'fa-video'], [offline, 'Offline', 'fa-house-medical']]) {
-      if (!enabled) continue;
-      const row = document.createElement('span');
-      row.className = 'profile-mode-row';
-      const icon = document.createElement('i');
-      icon.className = 'fa-solid ' + glyph;
-      icon.setAttribute('aria-hidden', 'true');
-      row.append(icon, document.createTextNode(label));
-      if (count.childNodes.length) count.append(' ');
-      count.append(row);
-    }
-    if (!count.childNodes.length) count.textContent = 'Not Enabled';
-  }
+  list.querySelector('[data-consultation-mode="online"]').hidden = !online;
+  list.querySelector('[data-consultation-mode="offline"]').hidden = !offline;
+  list.hidden = !online && !offline;
+  card.querySelector('[data-consultation-empty]').hidden = online || offline;
+  count.hidden = true;
 }
 
 (function renderProfileFields() {
@@ -50,7 +34,8 @@ function showProfileModes(online, offline) {
   if (modes) {
     const count = profileValue(modes.textContent);
     if (count === '2') showProfileModes(true, true);
-    else modes.textContent = count === '1' ? '1 mode' : 'Not Enabled';
+    else if (count === '1') modes.textContent = '1 mode';
+    else showProfileModes(false, false);
   }
 
   const address = document.querySelector('[data-profile-clinic]');
@@ -434,6 +419,8 @@ initPhonePlugin();
     (async () => {
         try {
 
+            if (!profileValue(doctorId)) return;
+
             const response = await fetch(`${API_BASE}/api/Patient_Appointment/getappointment?userid=${doctorId}`);
 
             if (!response.ok) {
@@ -442,10 +429,11 @@ initPhonePlugin();
             }
 
             const data = await response.json();
-            if (profileValue(document.querySelector('#bookingForm')?.dataset.userid)) showProfileModes(data?.online, data?.offline);
+            if (typeof data?.online !== 'boolean' || typeof data.offline !== 'boolean') return;
+            showProfileModes(data.online, data.offline);
 
-            isOnlineAvailable = data.online ?? true;
-            isOfflineAvailable = data.offline ?? true;
+            isOnlineAvailable = data.online;
+            isOfflineAvailable = data.offline;
 
             // hide online tab
             if (!isOnlineAvailable && onlineTab) {
@@ -1077,70 +1065,29 @@ initPhonePlugin();
         const popup = document.createElement("div");
 
         popup.id = "customPopup";
+        popup.className = "confirmation-backdrop";
 
+        popup.dataset.result = success ? "success" : "error";
         popup.innerHTML = `
-    <div style="
-        position:fixed;
-        top:0;
-        left:0;
-        width:100%;
-        height:100%;
-        background:rgba(0,0,0,.5);
-        display:flex;
-        justify-content:center;
-        align-items:center;
-        z-index:999999;
-    ">
-        <div style="
-            background:#fff;
-            width:800px;
-            max-width:90%;
-            border-radius:12px;
-            padding:30px;
-            text-align:center;
-            box-shadow:0 10px 30px rgba(0,0,0,.3);
-            animation:popupScale .25s ease;
-            font-family:Arial,sans-serif;
-        ">
+        <div class="confirmation-dialog">
 
-            <div style="
-                font-size:65px;
-                margin-bottom:15px;
-                color:${success ? "#28a745" : "#dc3545"};
-            ">
+            <div class="confirmation-status" aria-hidden="true">
                 <i class="fa-solid ${success ? "fa-circle-check" : "fa-circle-xmark"}"></i>
             </div>
 
-            <h2 data-l10n="booking.${success ? 'success' : 'error'}" style="
-                margin:0 0 15px;
-                color:#333;
-            ">
+            <h2 data-l10n="booking.${success ? 'success' : 'error'}">
                 ${success ? "Success" : "Error"}
             </h2>
 
-            <p style="
-                margin:0 0 25px;
-                color:#666;
-                line-height:1.5;
-            ">
+            <p>
                 ${success ? message : ""}
             </p>
 
-            <button data-l10n="booking.ok" id="popupOkBtn"
-                style="
-                    background:${success ? "#28a745" : "#dc3545"};
-                    color:#fff;
-                    border:none;
-                    padding:10px 35px;
-                    border-radius:6px;
-                    cursor:pointer;
-                    font-size:15px;
-                ">
+            <button data-l10n="booking.ok" id="popupOkBtn">
                 OK
             </button>
 
         </div>
-    </div>
     `;
 
         const greeting = popup.querySelector('[data-l10n="booking.hello_full_name"]');
@@ -1272,6 +1219,15 @@ document.addEventListener("click", (event) => {
     const link = event.target instanceof Element ? event.target.closest('a[href^="#"]') : null;
     if (!link) return;
     const hash = link.getAttribute("href");
+    if (hash === "#" && mainNav?.contains(link)) {
+      event.preventDefault();
+      if (mainNav.classList.contains("open")) {
+        mainNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.focus();
+      }
+      return;
+    }
     if (!hash || hash.length < 2) return;
     let section = null;
     try { section = document.querySelector(hash); } catch (e) { return; }
@@ -1978,3 +1934,34 @@ if(incomingSectionHash && performance.getEntriesByType('navigation')[0]?.type !=
   });
   template.replaceWith(template.content);
 })();
+
+/* Resolve optional legal contact values before the language picker captures the English DOM. */
+document.querySelectorAll('.legal-contact-card').forEach(card => {
+  function unavailable() {
+    const span = document.createElement('span');
+    span.dataset.l10n = 'legal.not_provided';
+    span.textContent = 'Not provided';
+    return span;
+  }
+  for (const link of card.querySelectorAll('a')) {
+    const value = link.getAttribute('href');
+    if (value === 'mailto:' || (value.startsWith('tel:') && !profileValue(link.textContent.split('-').slice(1).join('-')))) {
+      link.replaceWith(unavailable());
+    }
+  }
+  const address = card.querySelector('[data-legal-address]');
+  if (!address) return;
+  const {city, district, state, postal} = address.dataset;
+  const location = [profileValue(district) || profileValue(city), profileValue(state)].filter(Boolean).join(', ');
+  const locality = address.querySelector('[data-l10n-fact="locality"]');
+  const cleanLocality = [location, profileValue(postal)].filter(Boolean).join(' – ');
+  if (cleanLocality !== locality.textContent.trim()) locality.removeAttribute('data-l10n-fact');
+  locality.textContent = cleanLocality;
+  const parts = [...address.children].filter(part => profileValue(part.textContent));
+  address.replaceChildren();
+  for (const part of parts) {
+    if (address.childNodes.length) address.append(', ');
+    address.append(part);
+  }
+  if (!parts.length) address.append(unavailable());
+});
