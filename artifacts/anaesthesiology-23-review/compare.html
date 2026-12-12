@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr. Anil Banerjee · Design review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#ebe9e5;color:#321524;font:15px/1.5 system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;position:sticky;top:0;background:#331426;color:white;padding:14px 3%;z-index:5}
+h1{font:normal 21px Georgia,serif;margin:0 auto 0 0}
+select,button{background:#fff9f2;color:#341328;padding:10px 12px;border:none;border-radius:5px;font:inherit;min-height:44px}
+button{cursor:pointer}button:hover{background:#c6e2da}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:auto;gap:16px;padding:0 16px 30px;max-width:1900px}
+figure{margin:0}figcaption{padding:10px 0;font-weight:600}img{width:100%;display:block;box-shadow:0 7px 20px #14101414}
+#photos{scroll-margin-top:var(--offset,100px)}main.single{grid-template-columns:1fr}
+@media(max-width:700px){header{gap:6px;padding:8px}h1{display:none}select,button{padding:6px;font-size:14px}main{gap:6px;padding:0 5px}figcaption{font-size:13px}}
+</style>
+<header><h1>Dr. Anil Banerjee</h1>
+<select id="view" aria-label="Comparison"><option value="both">Before / After</option><option value="base">New design</option><option value="param">Rendered template</option></select>
+<select id="size" aria-label="Viewport"><option value="1440">Desktop</option><option value="768">Tablet</option><option value="375">Phone</option></select>
+<button id="jump">Show hero</button>
+</header>
+<main id="photos"></main>
+<script>
+const view=document.querySelector('#view'),size=document.querySelector('#size'),photos=document.querySelector('#photos'),jump=document.querySelector('#jump');
+let skip=true;
+function show(){
+ const width=+size.value,two=view.value==='both';
+ photos.style.maxWidth=(two?width*2+48:width+32)+'px';
+ photos.classList.toggle('single',!two);
+ photos.innerHTML=(two?['before','base']:[view.value]).map(k=>{
+ const file=k+width+(k!=='before'&&width!==375?'-full':'')+'.jpg';
+ const title=k==='before'?'Before':k==='base'?'After':'Rendered template · sample data';
+ return '<figure><figcaption>'+title+'</figcaption><a href="'+file+'"><img alt="'+title+'" src="'+file+'"></a></figure>'
+ }).join('');
+ layout()
+}
+function layout(){
+ const w=+size.value,top={375:1014,768:687,1440:724}[w];
+ for(let link of photos.querySelectorAll('a')){link.style.display='block';link.style.overflow='hidden';link.querySelector('img').style.marginTop=skip?(-100*top/w)+'%':'0'}
+ jump.textContent=skip?'Show hero':'Skip hero';window.scrollTo(0,0)
+}
+view.onchange=size.onchange=show;jump.onclick=()=>{skip=!skip;layout()};if(innerWidth<700){view.value='base';size.value='375'}show()
+</script>
+</html>

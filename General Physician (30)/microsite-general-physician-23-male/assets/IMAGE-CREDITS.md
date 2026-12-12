@@ -29,3 +29,5 @@ gallery-4.webp — Original OpenAI ImageGen photograph for the General Physician
 gallery-5.webp — Original OpenAI ImageGen photograph for the General Physician photo collection. A closed unmarked consultation folio, a pen and a chair ready for a patient. Source image exec-a5115e35-f548-4ed6-8215-f375da91efef.png.
 
 gallery-6.webp — Original OpenAI ImageGen photograph for the General Physician photo collection. A human ear teaching model on a quiet desk. Source image exec-8389bf1a-eeed-4cf3-b5cc-1d59d56a6bcd.png.
+
+12 December 2026 · glass.webp · family, generated for this practice with OpenAI ImageGen. Artwork sheet 8575717d-6640-4805-b010-1e0fcbabaa22, cell 3.

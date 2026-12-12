@@ -28,3 +28,5 @@ gallery-4.webp — Original OpenAI ImageGen photograph for the General Physician
 gallery-5.webp — Original OpenAI ImageGen photograph for the General Physician photo collection. A simple analogue wall clock in a quiet consultation room, daylight on the furniture. Source image exec-96b4d553-1841-41d7-a793-3012e6f2c6b5.png.
 
 gallery-6.webp — Original OpenAI ImageGen photograph for the General Physician photo collection. A closed unmarked consultation folio, a pen and a chair ready for a patient. Source image exec-a5115e35-f548-4ed6-8215-f375da91efef.png.
+
+12 December 2026 · glass.webp · prism ribbon, generated for this practice with OpenAI ImageGen. Artwork sheet 8575717d-6640-4805-b010-1e0fcbabaa22, cell 6.

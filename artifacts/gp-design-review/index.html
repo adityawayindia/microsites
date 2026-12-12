@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>General Physician · Design review</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#152135;background:#f1f3f6;font:500 15px/1.5 system-ui,sans-serif}
+header{background:#121e30;color:white;padding:18px max(4vw,18px);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+h1{font-size:20px;letter-spacing:-.04em;margin:0 auto 0 0}
+button,select,.open{font:inherit;color:#152135;background:white;border:1px solid #d6dce7;border-radius:10px;padding:9px 13px;min-height:44px;cursor:pointer;text-decoration:none}
+:focus-visible{outline:3px solid #2471e8;outline-offset:3px}
+button:hover,.open:hover{background:#d7eaff}button[aria-pressed=true]{background:#142138;color:white}
+main{max-width:1800px;margin:auto;padding:20px 3vw 70px}
+#grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.tile{display:block;background:white;padding:0;border-radius:18px;overflow:hidden;text-align:left;box-shadow:0 10px 30px -24px #1f284452}
+.tile img{width:100%;display:block}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.tile .row{padding:16px 20px}.tile strong{font-size:17px;letter-spacing:-.025em;margin-right:auto}
+.dot{display:inline-block;width:19px;height:19px;border-radius:50%;border:1px solid #101f3514;margin-left:-6px}
+#commands {position:sticky;top:0;z-index:2;background:#f1f3f6;padding:10px 0}
+#pages{display:flex;align-items:start;justify-content:center;gap:16px}
+#pages a{min-width:0;display:block;flex:1;font-weight:650;color:inherit;text-decoration:none}
+#pages img {display:block;margin-top:10px;width:100%;box-shadow:0 6px 32px #10234314}
+#grid[hidden],#detail[hidden]{display:none}
+p{margin:4px 0 22px;color:#465367}
+@media(max-width:850px){#grid{grid-template-columns:1fr}header{padding:12px 16px}h1{flex-basis:100%}#commands{position:static}.tile .row{padding:12px}.tile strong{flex-basis:100%}#pages{gap:6px}select,button,.open{font-size:14px}}
+</style>
+<header><h1>General Physician · Design review</h1><button id="all">All ten</button><select id="doctor" aria-label="Choose doctor"></select></header>
+<main>
+<p id="note">Select a doctor to compare layouts. Screenshots show sample availability. An unassigned local profile hides booking.</p>
+<div id="grid"></div>
+<div id="detail" hidden>
+<div id="commands" class="row">
+<select id="view" aria-label="View"><option value="base">Redesign</option><option value="pair">Before / After</option><option value="param">Rendered template</option><option value="both">Source / Template</option></select>
+<select id="size" aria-label="Screen size"><option value="1440">Desktop</option><option value="768">Tablet</option><option value="375">Phone</option></select>
+<select id="section" aria-label="Page or dialog"><option value="index">Full site</option><option value="sections">Research &amp; Videos</option><option value="hero">Hero</option><option value="myth-busters">Myth Busters</option><option value="privacy-policy">Privacy</option><option value="terms-of-service">Terms</option><option value="booking">Booking</option><option value="consent">Consent</option><option value="chat">Chat</option></select>
+<a class="open" id="live" target="_blank">Open animated site ↗</a><a class="open" id="report" target="_blank">Review notes ↗</a>
+</div><div id="pages"></div>
+</div>
+</main>
+<script>
+const names=["Milan Kothari","Rohan Madan","Sanjay Shah","Ishan Kale","Sagar Sane","Tejas Nair","Juhi Sethi","Aparna Kothari","Nisha Madan","Madhavi Shah"],colours=[["192c39","913517","ffdfbf","ffa36b"],["072438","035971","c5f6fa","8be4ec"],["2b1a4d","5426a4","e4daff","ffe486"],["28170e","684122","f7ead3","ffdc9a"],["12241e","1f4a3b","ddfbb1","c0f773"],["232650","3f4790","e6e9ff","b6dbff"],["45103e","882365","ffdeec","ffc9d9"],["111f47","1537a3","d5e9ff","95d9ff"],["22242e","981230","ffe7e2","ffcac0"],["102f26","185439","e0f0d8","cbeea3"]],themes=["Copper & slate","Lagoon & midnight","Violet & sunflower","Espresso & champagne","Lime & forest","Periwinkle & ice","Rose & mulberry","Sapphire & sky","Ruby & charcoal","Sage & buttercream"];
+const [all,doctor,grid,detail,view,size,section,live,report,pages,note]=['all','doctor','grid','detail','view','size','section','live','report','pages','note'].map(id=>document.getElementById(id));
+doctor.add(new Option('Choose a doctor',''));
+names.forEach((name,j)=>{
+  const id=21+j;doctor.add(new Option(id+' · Dr. '+name,id));
+  const tile=document.createElement('button');tile.className='tile';
+  tile.innerHTML='<div class="row"><strong>'+id+' · Dr. '+name+'</strong><span>'+themes[j]+'</span><span>'+colours[j].map(c=>'<i class="dot" style="background:#'+c+'"></i>').join('')+'</span></div><img src="'+id+'/base-hero1440.jpg" alt="Desktop preview">';
+  tile.onclick=()=>{doctor.value=id;openDoctor()};grid.append(tile)
+});
+function openDoctor(){
+ const id=Number(doctor.value);grid.hidden=!!id;detail.hidden=!id;note.hidden=!!id;window.scrollTo(0,0);
+ if(!id)return;
+ const w=size.value,mode=view.value,old=mode==='pair';section.disabled=old;const page=old?'index':section.value;
+ if(old&&w==='768'){size.value='1440';return openDoctor()}
+ size.options[1].disabled=old;
+ live.href='../../General%20Physician%20(30)/microsite-general-physician-'+id+'-'+(id<27?'male':'female')+'/index.html';
+ report.href=id+'/verification.md';
+ const states=old?['before','base']:mode==='both'?['base','param']:[mode];
+ pages.innerHTML=states.map(k=>{
+   const path=id+'/'+(k==='before'?'before':k+'-'+page)+w+'.jpg';
+   const title=k==='before'?'Original':k==='base'?'New design':'Rendered with sample data';
+   return '<a style="max-width:'+w+'px" href="'+path+'">'+title+'<img src="'+path+'" alt="'+title+'"></a>'
+ }).join('')
+}
+all.onclick=()=>{doctor.value='';openDoctor()};doctor.onchange=view.onchange=size.onchange=section.onchange=openDoctor;
+if(innerWidth<650)size.value='375';
+</script></html>

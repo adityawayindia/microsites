@@ -29,3 +29,5 @@ gallery-4.webp — Original OpenAI ImageGen photograph for the General Physician
 gallery-5.webp — Original OpenAI ImageGen photograph for the General Physician photo collection. A correctly formed blood-pressure cuff and inflation bulb on a clinical desk. Source image exec-07f266ff-f61e-41e0-925f-1e73710e1565.png.
 
 gallery-6.webp — Original OpenAI ImageGen photograph for the General Physician photo collection. A simple analogue wall clock in a quiet consultation room, daylight on the furniture. Source image exec-96b4d553-1841-41d7-a793-3012e6f2c6b5.png.
+
+12 December 2026 · glass.webp · heart in hand, generated for this practice with OpenAI ImageGen. Artwork sheet bf668110-deaf-4b70-b870-b2084ea1eb37, cell 3.

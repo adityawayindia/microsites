@@ -29,3 +29,11 @@ gallery-4.webp — Original OpenAI ImageGen photograph for the Anaesthesiology p
 gallery-5.webp — Original OpenAI ImageGen photograph for the Anaesthesiology photo collection. A closed unmarked consultation folio, a pen and a chair ready for a patient. Source image exec-ef58398e-c076-4d1a-ad7e-f0e16cc2e7e4.png.
 
 gallery-6.webp — Original OpenAI ImageGen photograph for the Anaesthesiology photo collection. An overhead examination light above a clean unoccupied procedure room. Source image exec-7f7ae2c0-fe6d-476b-8b1a-06c42c706c4c.png.
+
+12 December 2026 · OpenAI ImageGen illustrations for this practice only. The patient consultation (consultation.webp, cea3fce2-7038-4ede-803c-bb844b10dc43) and reception (reception.webp, 50b3feda-874b-4e61-9943-7114bbbbce9a) are fictional scenes.
+
+12 December 2026 · Glass design. New illustrations generated for this practice with OpenAI ImageGen.
+
+- mask.webp · Anaesthesia face mask and breathing circuit, 7ea3d961-fd44-4353-b14f-af68d7ec9b02.
+- workstation.webp · Stylised anaesthesia workstation, 56ba96dd-dd5e-4060-9bef-58e6b165c114.
+- talk.webp, focus.webp, heart.webp and cross.webp · Cast glass illustration sheet, 6ff69e9d-85f1-497d-8235-6e6d7b670d5c.

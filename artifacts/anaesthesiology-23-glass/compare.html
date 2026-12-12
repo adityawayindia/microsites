@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr. Anil Banerjee · Design review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf1fc;color:#171735;font:15px/1.5 system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;position:sticky;top:0;background:#171735;color:white;padding:14px 3%;z-index:5}
+h1{font:650 20px system-ui,sans-serif;margin:0 auto 0 0}
+select,header a{background:#fff;color:#171735;padding:10px 12px;border:none;border-radius:5px;font:inherit;min-height:44px}
+header a{text-decoration:none}header a:hover{background:#ccf7f3}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:auto;gap:16px;padding:0 16px 30px;max-width:1900px}
+figure{margin:0}figcaption{padding:10px 0;font-weight:600}img{width:100%;display:block;box-shadow:0 7px 20px #14101414}
+#photos{scroll-margin-top:var(--offset,100px)}main.single{grid-template-columns:1fr}
+@media(max-width:700px){header{gap:6px;padding:8px}h1{display:none}select,header a{padding:6px;font-size:14px}main{gap:6px;padding:0 5px}figcaption{font-size:13px}}
+</style>
+<header><h1>Dr. Anil Banerjee</h1>
+<select id="view" aria-label="Comparison"><option value="both">Before / After</option><option value="base">New design</option><option value="param">Rendered template</option></select>
+<select id="size" aria-label="Viewport"><option value="1440">Desktop</option><option value="768">Tablet</option><option value="375">Phone</option></select>
+<a href="../../Anaesthesiology%20(30)/microsite-anaesthesiology-23-male/index.html">Open site ↗</a>
+</header>
+<main id="photos"></main>
+<script>
+const view=document.querySelector('#view'),size=document.querySelector('#size'),photos=document.querySelector('#photos');
+function show(){
+ const width=+size.value,two=view.value==='both';
+ photos.style.maxWidth=(two?width*2+48:width+32)+'px';
+ photos.classList.toggle('single',!two);
+ photos.innerHTML=(two?['before','base']:[view.value]).map(k=>{
+ const file=(k==='before'?'../anaesthesiology-23-review/base':k)+width+(width!==375?'-full':'')+'.jpg';
+ const title=k==='before'?'Previous design':k==='base'?'Glass design':'Rendered template · sample data';
+ return '<figure><figcaption>'+title+'</figcaption><a href="'+file+'"><img alt="'+title+'" src="'+file+'"></a></figure>'
+ }).join('');
+ window.scrollTo(0,0)
+}
+view.onchange=size.onchange=show;if(innerWidth<700){view.value='base';size.value='375'}show()
+</script>
+</html>

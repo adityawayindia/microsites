@@ -28,3 +28,5 @@ gallery-4.webp — Original OpenAI ImageGen photograph for the General Physician
 gallery-5.webp — Original OpenAI ImageGen photograph for the General Physician photo collection. A binocular optical microscope on an immaculate clinical workbench. Source image exec-f6d3fe1f-9cb1-4891-91f7-e1daa03eba05.png.
 
 gallery-6.webp — Original OpenAI ImageGen photograph for the General Physician photo collection. An unmarked paper appointment planner and pen on a tidy reception desk. Source image exec-3570371d-c141-493d-8437-9cb4842f5726.png.
+
+12 December 2026 · glass.webp · champagne cross, generated for this practice with OpenAI ImageGen. Artwork sheet 8575717d-6640-4805-b010-1e0fcbabaa22, cell 4.

@@ -29,3 +29,5 @@ gallery-4.webp — Original OpenAI ImageGen photograph for the General Physician
 gallery-5.webp — Original OpenAI ImageGen photograph for the General Physician photo collection. A closed unmarked consultation folio, a pen and a chair ready for a patient. Source image exec-a5115e35-f548-4ed6-8215-f375da91efef.png.
 
 gallery-6.webp — Original OpenAI ImageGen photograph for the General Physician photo collection. A small shelf of unmarked reference books beside a consultation chair. Source image exec-3acd88e8-9453-4586-bc77-d071f84b4c2a.png.
+
+12 December 2026 · glass.webp · silver pulse, generated for this practice with OpenAI ImageGen. Artwork sheet 8575717d-6640-4805-b010-1e0fcbabaa22, cell 5.

@@ -28,3 +28,5 @@ gallery-4.webp — Original OpenAI ImageGen photograph for the General Physician
 gallery-5.webp — Original OpenAI ImageGen photograph for the General Physician photo collection. An articulated hand teaching model in a clinical consultation space. Source image exec-4ade9f7c-7abc-47b0-9a51-a46e799b81a9.png.
 
 gallery-6.webp — Original OpenAI ImageGen photograph for the General Physician photo collection. A water carafe and clean drinking cup on a side table in an inviting consultation room. Source image exec-6a87e815-69ae-420a-836d-18f01ad17984.png.
+
+12 December 2026 · glass.webp · blossom, generated for this practice with OpenAI ImageGen. Artwork sheet bf668110-deaf-4b70-b870-b2084ea1eb37, cell 1.

@@ -31,3 +31,5 @@ gallery-4.webp — Original OpenAI ImageGen photograph for the General Physician
 gallery-5.webp — Original OpenAI ImageGen photograph for the General Physician photo collection. A correctly formed blood-pressure cuff and inflation bulb on a clinical desk. Source image exec-07f266ff-f61e-41e0-925f-1e73710e1565.png.
 
 gallery-6.webp — Original OpenAI ImageGen photograph for the General Physician photo collection. A binocular optical microscope on an immaculate clinical workbench. Source image exec-f6d3fe1f-9cb1-4891-91f7-e1daa03eba05.png.
+
+12 December 2026 · glass.webp · jade sprig, generated for this practice with OpenAI ImageGen. Artwork sheet bf668110-deaf-4b70-b870-b2084ea1eb37, cell 4.

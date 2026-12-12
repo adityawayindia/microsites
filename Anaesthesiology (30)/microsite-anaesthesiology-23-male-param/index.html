@@ -49,10 +49,10 @@
   <meta name="twitter:description" content="Dr. {{full_name}}, {{speciality}}." />
   <meta name="twitter:image" content="{{ogimage}}" />
 
-  
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="{{path}}/styles/banner-module.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/css/intlTelInput.css" />
@@ -79,19 +79,12 @@
     }
   }
   </script>
-  <!-- Static image URLs are rendered here; external stylesheets only consume these values. -->
-  <style id="static-image-urls">
-    :root {
-      --static-image-hero-bg-jpg: url("https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/hero.webp");
-      --practice-print: url("https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/practice-ambient.webp");
-    }
-  </style>
 <link rel="stylesheet" href="{{path}}/styles/navigation.css">
   <link rel="stylesheet" href="{{path}}/styles/publications-videos.css">
-  
+
   <link rel="stylesheet" href="{{path}}/styles/type-scale.css">
-  
-<link rel="stylesheet" href="{{path}}/styles/practice.css">
+
+<link rel="stylesheet" href="{{path}}/styles/practice.css?v=glass-1">
 </head>
 <body data-micrositeid="{{micrositeId}}" data-slug="{{slug}}">
 
@@ -191,34 +184,34 @@
     {{/has_banner}}
     <!-- END OF MODULAR BANNER MODULE -->
 
-    <div class="hero-stage" data-portrait-layout="central-portrait">
-    <div class="container hero-layout">
-      <div class="hero-content">
-        <div class="profile-heading"><p class="expert-badge">
-          <span class="expert-badge-pulse" aria-hidden="true"></span>
+    <div class="hero-stage" data-portrait-layout="glass-profile">
+      <div class="container hero-layout">
+        <div class="hero-content">
+          <div class="profile-heading"><p class="expert-badge">
+          <i class="fa-solid fa-staff-snake" aria-hidden="true"></i>
           Anaesthesiology
         </p>
 
         <h1 class="hero-title">Dr. {{full_name}}</h1></div>
-        <div class="hero-visual">
-        <div class="hero-portrait">
-          <img src="{{profile}}" alt="Dr. {{full_name}}, {{speciality}}, portrait" class="hero-image" width="600" height="760" fetchpriority="high" loading="eager" />
-        </div>
-
-        <div class="hero-float hero-float--bottom">
-          <i class="fa-solid fa-clipboard-list" aria-hidden="true"></i>
-          <span>Anaesthesiology</span>
-        </div>
-      </div>
-        <div class="profile-facts"><p class="hero-credentials"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> <span data-profile-awards="{{awards}}" data-profile-education="{{education}}">{{awards}}, {{education}}</span></p>
+          <div class="profile-facts"><p class="hero-credentials"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> <span data-profile-awards="{{awards}}" data-profile-education="{{education}}">{{awards}}, {{education}}</span></p>
         <p class="hero-reg-id"><i class="fa-solid fa-id-card" aria-hidden="true"></i> Medical Regd. No.: <span data-profile-mci>{{#hasmic}}{{mci}}{{/hasmic}}</span></p>
         <!-- {{#hasFellowship}} -->
         <p class="hero-credentials" data-hero-fellowship><i class="fa-solid fa-award" aria-hidden="true"></i> Fellowship: {{fellowship}}</p>
         <!-- {{/hasFellowship}} -->
 
         <p class="languages"><i class="fa-solid fa-language" aria-hidden="true"></i> <strong>Languages:</strong> <span data-profile-languages>{{languages}}</span></p></div>
-
-        <div class="hero-stats-grid">
+          <div class="visit-actions"><div class="hero-tools"><button type="button" class="cta-btn hero-book" data-ga-event="book_appointment_click" data-ga-label="Hero"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i>Book Appointment</button>
+            <a href="#services" class="explore" data-ga-event="nav_link_click" data-ga-label="Hero services">Services <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+          </div></div>
+          <div class="air-scene" aria-hidden="true"><img class="air-mask" src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/mask.webp" width="840" height="840" alt="" aria-hidden="true" decoding="async" fetchpriority="high"></div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-portrait">
+          <img src="{{profile}}" alt="Dr. {{full_name}}, {{speciality}}, portrait" class="hero-image" width="600" height="760" fetchpriority="high" loading="eager" />
+        </div>
+        </div>
+        <div class="profile-strip">
+          <div class="hero-stats-grid">
           <article class="hero-stat-box">
             <i class="fa-solid fa-award" aria-hidden="true"></i>
             <strong data-practising-since class="stat-card-num" data-counter>{{practising_since}}</strong>
@@ -230,14 +223,12 @@
             <span>Languages</span>
           </article>
           <article class="hero-stat-box">
-            <i class="fa-solid fa-star" aria-hidden="true"></i>
+
             <strong class="stat-card-num" data-profile-mode-count>{{consultation_modes_count}}</strong>
             <span>Consultation modes</span>
           </article>
         </div>
-
-        <div class="visit-actions"><div class="hero-tools"><button type="button" class="cta-btn hero-book" data-ga-event="book_appointment_click" data-ga-label="Hero"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i>Book Appointment</button></div>
-        <div class="social-links" aria-label="Social media links">
+          <div class="social-links" aria-label="Social media links">
           {{#hasFacebook}}<a href="{{facebook}}" class="social" aria-label="Facebook Profile" data-tooltip="Facebook Profile" data-ga-event="hero_social_link_click" data-ga-label="Facebook Profile" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook"></i></a>{{/hasFacebook}}
           {{#noFacebook}}<span class="social is-disabled" aria-label="Facebook not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0"><i class="fa-brands fa-facebook"></i></span>{{/noFacebook}}
 
@@ -261,78 +252,36 @@
 
           {{#hasYoutube}}<a href="{{youtube}}" class="social" aria-label="YouTube" data-tooltip="YouTube" data-ga-event="hero_social_link_click" data-ga-label="YouTube" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i></a>{{/hasYoutube}}
           {{#noYoutube}}<span class="social is-disabled" aria-label="YouTube not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0"><i class="fa-brands fa-youtube"></i></span>{{/noYoutube}}
-        </div></div>
-      </div>
-
-      
-    </div>
-
-  </div>
-  </section>
-
-  <!-- ====== CARE PHILOSOPHY (split panel, image right) ====== -->
-  <section class="philosophy-section" id="philosophy">
-    <div class="container philosophy-layout">
-      <div class="philosophy-content">
-        <span class="philosophy-kicker">
-          <i class="fa-solid fa-gem" aria-hidden="true"></i> Care Philosophy
-        </span>
-        <h2 class="philosophy-title">
-          {{#has_philosophy_section_title}}{{philosophy_section_title}}{{/has_philosophy_section_title}}
-                {{#no_philosophy_section_title}}What guides your care{{/no_philosophy_section_title}}
-        </h2>
-        <p class="philosophy-subtitle">
-          {{#has_philosophy_section_subtitle}}{{philosophy_section_subtitle}}{{/has_philosophy_section_subtitle}}
-                {{#no_philosophy_section_subtitle}}Use these points to prepare for a conversation with your specialist.{{/no_philosophy_section_subtitle}}
-        </p>
-
-        <div class="philosophy-pillars">
-          <div class="philosophy-pillar">
-            <div class="pillar-icon"><i class="fa-solid fa-ruler-combined" aria-hidden="true"></i></div>
-            <div>
-              <h3>
-                {{#has_philosophy_section_pillar_text_1}}{{philosophy_section_pillar_text_1}}{{/has_philosophy_section_pillar_text_1}}
-                {{#no_philosophy_section_pillar_text_1}}Your preferences{{/no_philosophy_section_pillar_text_1}}
-              </h3>
-              <p>
-                {{#has_philosophy_section_pillar_subtext_1}}{{philosophy_section_pillar_subtext_1}}{{/has_philosophy_section_pillar_subtext_1}}
-                {{#no_philosophy_section_pillar_subtext_1}}Tell the doctor what matters to you about alertness, movement and recovery.{{/no_philosophy_section_pillar_subtext_1}}
-              </p>
-            </div>
-          </div>
-          <div class="philosophy-pillar">
-            <div class="pillar-icon"><i class="fa-solid fa-shield-heart" aria-hidden="true"></i></div>
-            <div>
-              <h3>
-                {{#has_philosophy_section_pillor_text_2}}{{philosophy_section_pillor_text_2}}{{/has_philosophy_section_pillor_text_2}}
-                {{#no_philosophy_section_pillor_text_2}}Regional techniques{{/no_philosophy_section_pillor_text_2}}
-              </h3>
-              <p>
-                {{#has_philosophy_section_piller_subtext_2}}{{philosophy_section_piller_subtext_2}}{{/has_philosophy_section_piller_subtext_2}}
-                {{#no_philosophy_section_piller_subtext_2}}Ask whether a nerve block or another regional technique is suitable for this operation.{{/no_philosophy_section_piller_subtext_2}}
-              </p>
-            </div>
-          </div>
-          <div class="philosophy-pillar">
-            <div class="pillar-icon"><i class="fa-solid fa-comments" aria-hidden="true"></i></div>
-            <div>
-              <h3>
-                {{#has_philosophy_section_pillar_text_3}}{{philosophy_section_pillar_text_3}}{{/has_philosophy_section_pillar_text_3}}
-                {{#no_philosophy_section_pillar_text_3}}Returning sensation{{/no_philosophy_section_pillar_text_3}}
-              </h3>
-              <p>
-                {{#has_philosophy_section_pillar_subtext_3}}{{philosophy_section_pillar_subtext_3}}{{/has_philosophy_section_pillar_subtext_3}}
-                {{#no_philosophy_section_pillar_subtext_3}}Discuss how to protect the affected area and whom to call with questions.{{/no_philosophy_section_pillar_subtext_3}}
-              </p>
-            </div>
-          </div>
+        </div>
         </div>
       </div>
+    </div>
+  </section>
 
-      <div class="philosophy-visual">
-        <div class="philosophy-img-glow" aria-hidden="true"></div>
-        <div class="philosophy-img-frame">
-          <img src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/detail.webp" width="720" height="600" alt="Three-dimensional study of a pressure dial." loading="lazy" />
+  <!-- ====== ABOUT ====== -->
+  <section class="about-section" id="about">
+    <div class="container about-layout">
+      <div class="about-content">
+        <div class="consultation-scene"><img class="practice-photograph" src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/consultation.webp" width="1152" height="768" alt="A patient speaking with her doctor" loading="lazy" decoding="async"><img class="glass-cross" src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/cross.webp" width="320" height="320" alt="" aria-hidden="true" decoding="async" loading="lazy"></div>
+        <div class="about-heading"><span class="about-kicker">About the practice</span>
+        <h2 class="about-title">
+          {{#has_about_section_title}}{{about_section_title}}{{/has_about_section_title}}
+          {{#no_about_section_title}}Before your anaesthetic{{/no_about_section_title}}
+        </h2></div>
+        <p class="about-description">
+          {{#has_about_section_subtitle}}{{about_section_subtitle}}{{/has_about_section_subtitle}}
+          {{#no_about_section_subtitle}}What do you remember most about your last procedure?{{/no_about_section_subtitle}}
+        </p>
+        <div class="read-more-wrap">
+          <div class="read-more-content">
+            <p>
+              {{introduction}}
+            </p>
+          </div>
+          <button type="button" class="read-more-btn" aria-expanded="false" data-ga-event="read_more_click">
+            <span>Read More</span>
+            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+          </button>
         </div>
       </div>
     </div>
@@ -342,17 +291,16 @@
   <section class="services-section" id="services">
     <div class="container">
       <div class="services-header">
-        <span class="services-kicker">
-          <i class="fa-solid fa-clipboard-list" aria-hidden="true"></i> Services
-        </span>
+        <span class="services-kicker">Clinical practice</span>
         <h2 class="services-title">
           {{#has_service_section_title}}{{service_section_title}}{{/has_service_section_title}}
-          {{#no_service_section_title}}How the practice can help{{/no_service_section_title}}
+          {{#no_service_section_title}}Anaesthesia services{{/no_service_section_title}}
         </h2>
         <p class="services-subtitle">
           {{#has_service_section_subtitle}}{{service_section_subtitle}}{{/has_service_section_subtitle}}
-          {{#no_service_section_subtitle}}Find the area of anaesthesiology care that fits your questions.{{/no_service_section_subtitle}}
+          {{#no_service_section_subtitle}}From the first assessment to pain relief after surgery, explore what you can discuss at your visit.{{/no_service_section_subtitle}}
         </p>
+        <img class="instrument" src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/workstation.webp" width="700" height="875" alt="" aria-hidden="true" decoding="async" loading="lazy">
       </div>
 
       <div class="services-grid">
@@ -395,33 +343,64 @@
     </div>
   </section>
 
-  <!-- ====== ABOUT ====== -->
-  <section class="about-section" id="about" style="--about-sculpture: url('https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/about-sculpture.webp')">
-    <div class="container about-layout">
-      <div class="about-content">
-        <img class="practice-photograph" src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/practice-introduction.webp" alt="A clean analogue pressure gauge with glass face on a clinical equipment trolley" width="1152" height="768" loading="lazy" decoding="async">
-        <div class="about-heading"><span class="about-kicker">About the practice</span>
-        <h2 class="about-title">
-          {{#has_about_section_title}}{{about_section_title}}{{/has_about_section_title}}
-          {{#no_about_section_title}}Approach to care{{/no_about_section_title}}
-        </h2></div>
-        <p class="about-description">
-          {{#has_about_section_subtitle}}{{about_section_subtitle}}{{/has_about_section_subtitle}}
-          {{#no_about_section_subtitle}}If you remember feeling sick, uncomfortable or confused after a previous procedure, bring that experience into the conversation about your next anaesthetic.{{/no_about_section_subtitle}}
+  <!-- ====== CARE PHILOSOPHY ====== -->
+  <section class="philosophy-section" id="philosophy">
+    <div class="container philosophy-layout">
+      <div class="philosophy-content">
+        <span class="philosophy-kicker">Care philosophy</span>
+        <h2 class="philosophy-title">
+          {{#has_philosophy_section_title}}{{philosophy_section_title}}{{/has_philosophy_section_title}}
+                {{#no_philosophy_section_title}}What matters to you?{{/no_philosophy_section_title}}
+        </h2>
+        <p class="philosophy-subtitle">
+          {{#has_philosophy_section_subtitle}}{{philosophy_section_subtitle}}{{/has_philosophy_section_subtitle}}
+                {{#no_philosophy_section_subtitle}}Three starting points for a conversation about your anaesthetic.{{/no_philosophy_section_subtitle}}
         </p>
-        <div class="read-more-wrap">
-          <div class="read-more-content">
-            <p>
-              {{introduction}}
-            </p>
+
+        <div class="philosophy-pillars">
+          <div class="philosophy-pillar">
+            <img class="care-object" src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/talk.webp" width="320" height="320" alt="" aria-hidden="true" decoding="async" loading="lazy">
+            <div>
+              <h3>
+                {{#has_philosophy_section_pillar_text_1}}{{philosophy_section_pillar_text_1}}{{/has_philosophy_section_pillar_text_1}}
+                {{#no_philosophy_section_pillar_text_1}}Your preferences{{/no_philosophy_section_pillar_text_1}}
+              </h3>
+              <p>
+                {{#has_philosophy_section_pillar_subtext_1}}{{philosophy_section_pillar_subtext_1}}{{/has_philosophy_section_pillar_subtext_1}}
+                {{#no_philosophy_section_pillar_subtext_1}}Tell the doctor what matters to you about alertness, movement and recovery.{{/no_philosophy_section_pillar_subtext_1}}
+              </p>
+            </div>
           </div>
-          <button type="button" class="read-more-btn" aria-expanded="false" data-ga-event="read_more_click">
-            <span>Read More</span>
-            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
-          </button>
+          <div class="philosophy-pillar">
+            <img class="care-object" src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/focus.webp" width="320" height="320" alt="" aria-hidden="true" decoding="async" loading="lazy">
+            <div>
+              <h3>
+                {{#has_philosophy_section_pillor_text_2}}{{philosophy_section_pillor_text_2}}{{/has_philosophy_section_pillor_text_2}}
+                {{#no_philosophy_section_pillor_text_2}}Regional techniques{{/no_philosophy_section_pillor_text_2}}
+              </h3>
+              <p>
+                {{#has_philosophy_section_piller_subtext_2}}{{philosophy_section_piller_subtext_2}}{{/has_philosophy_section_piller_subtext_2}}
+                {{#no_philosophy_section_piller_subtext_2}}Ask whether a nerve block or another regional technique is suitable for this operation.{{/no_philosophy_section_piller_subtext_2}}
+              </p>
+            </div>
+          </div>
+          <div class="philosophy-pillar">
+            <img class="care-object" src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/heart.webp" width="320" height="320" alt="" aria-hidden="true" decoding="async" loading="lazy">
+            <div>
+              <h3>
+                {{#has_philosophy_section_pillar_text_3}}{{philosophy_section_pillar_text_3}}{{/has_philosophy_section_pillar_text_3}}
+                {{#no_philosophy_section_pillar_text_3}}Returning sensation{{/no_philosophy_section_pillar_text_3}}
+              </h3>
+              <p>
+                {{#has_philosophy_section_pillar_subtext_3}}{{philosophy_section_pillar_subtext_3}}{{/has_philosophy_section_pillar_subtext_3}}
+                {{#no_philosophy_section_pillar_subtext_3}}Discuss how to protect the affected area and whom to call with questions.{{/no_philosophy_section_pillar_subtext_3}}
+              </p>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
+
+      </div>
   </section>
 
   <!-- ====== CONSULTATION JOURNEY ====== -->
@@ -429,28 +408,22 @@
     <div class="process-bg" aria-hidden="true"></div>
     <div class="container">
       <div class="process-header">
-        <span class="process-kicker">
-          <i class="fa-solid fa-route" aria-hidden="true"></i> Consultation Journey
-        </span>
+        <span class="process-kicker">Your consultation</span>
         <h2 class="process-title">
           {{#has_process_section_about_title}}{{process_section_about_title}}{{/has_process_section_about_title}}
-                {{#no_process_section_about_title}}From first visit to follow-up{{/no_process_section_about_title}}
+                {{#no_process_section_about_title}}Your visit, step by step{{/no_process_section_about_title}}
         </h2>
         <p class="process-subtitle">
           {{#has_process_section_about_subtitle}}{{process_section_about_subtitle}}{{/has_process_section_about_subtitle}}
-                {{#no_process_section_about_subtitle}}What to bring, what to discuss and what to take away.{{/no_process_section_about_subtitle}}
+                {{#no_process_section_about_subtitle}}What to bring, what to ask and what happens next.{{/no_process_section_about_subtitle}}
         </p>
+        <button type="button" class="cta-btn" data-ga-event="book_appointment_click" data-ga-label="Consultation journey"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i>Book Appointment</button>
       </div>
 
       <div class="process-grid">
+
         <div class="process-step">
           <span class="step-number" aria-hidden="true">01</span>
-          <div class="step-circle">
-            <svg class="step-circle-ring" viewBox="0 0 136 136" aria-hidden="true">
-              <circle cx="68" cy="68" r="62" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 7" stroke-linecap="round" />
-            </svg>
-            <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
-          </div>
           <h3>
             {{#has_process_section_step_body_text_1}}{{process_section_step_body_text_1}}{{/has_process_section_step_body_text_1}}
                 {{#no_process_section_step_body_text_1}}Prepare for the visit{{/no_process_section_step_body_text_1}}
@@ -463,12 +436,6 @@
 
         <div class="process-step">
           <span class="step-number" aria-hidden="true">02</span>
-          <div class="step-circle">
-            <svg class="step-circle-ring" viewBox="0 0 136 136" aria-hidden="true">
-              <circle cx="68" cy="68" r="62" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 7" stroke-linecap="round" />
-            </svg>
-            <i class="fa-solid fa-ruler-combined" aria-hidden="true"></i>
-          </div>
           <h3>
             {{#has_process_section_step_body_text_2}}{{process_section_step_body_text_2}}{{/has_process_section_step_body_text_2}}
                 {{#no_process_section_step_body_text_2}}Share your priorities{{/no_process_section_step_body_text_2}}
@@ -481,12 +448,6 @@
 
         <div class="process-step">
           <span class="step-number" aria-hidden="true">03</span>
-          <div class="step-circle">
-            <svg class="step-circle-ring" viewBox="0 0 136 136" aria-hidden="true">
-              <circle cx="68" cy="68" r="62" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 7" stroke-linecap="round" />
-            </svg>
-            <i class="fa-solid fa-user-doctor" aria-hidden="true"></i>
-          </div>
           <h3>
             {{#has_process_section_step_body_text_3}}{{process_section_step_body_text_3}}{{/has_process_section_step_body_text_3}}
                 {{#no_process_section_step_body_text_3}}Review the options{{/no_process_section_step_body_text_3}}
@@ -499,12 +460,6 @@
 
         <div class="process-step">
           <span class="step-number" aria-hidden="true">04</span>
-          <div class="step-circle">
-            <svg class="step-circle-ring" viewBox="0 0 136 136" aria-hidden="true">
-              <circle cx="68" cy="68" r="62" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 7" stroke-linecap="round" />
-            </svg>
-            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
-          </div>
           <h3>
             {{#has_process_section_step_body_text_4}}{{process_section_step_body_text_4}}{{/has_process_section_step_body_text_4}}
                 {{#no_process_section_step_body_text_4}}Arrange follow-up{{/no_process_section_step_body_text_4}}
@@ -522,11 +477,12 @@
   <section class="contact-section" id="contact-us">
     <div class="container">
       <div class="contact-card">
+        <img class="reception" src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/reception.webp" width="1152" height="768" alt="Illustration of a clinic reception area" loading="lazy" decoding="async">
         <div class="contact-header"><span class="section-kicker">Clinic details</span>
-          <h2>Contact Us</h2>
+          <h2>Contact the practice</h2>
           <p>
             {{#has_contact_us_subtitle}}{{contact_us_subtitle}}{{/has_contact_us_subtitle}}
-                {{#no_contact_us_subtitle}}Use the practice details below or request a clinic visit or online consultation.{{/no_contact_us_subtitle}}
+                {{#no_contact_us_subtitle}}Choose an available appointment or contact the practice with a question.{{/no_contact_us_subtitle}}
           </p>
         </div>
 
@@ -541,7 +497,7 @@
 
           <div class="contact-item" data-contact-info>
             <div class="contact-item-icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></div>
-            <h3>Contact Information</h3>
+            <h3>Phone &amp; email</h3>
             <p>
               <a href="tel:+{{code}}{{phone}}" data-contact-phone data-ga-event="phone_number_click" data-ga-label="Contact" data-local-phone="{{phone}}" data-contact-code="{{code}}">+{{code}}-{{phone}}</a><br />
               <a href="mailto:{{email}}" data-contact-email data-ga-event="email_click" data-ga-label="Contact">{{email}}</a>
@@ -555,12 +511,13 @@
       </div>
     </div>
   </section>
+<div class="library">
 
 {{#hasresearchpaper}}
 <section class="research-section" id="research-papers" aria-labelledby="research-title" hidden>
   <div class="container">
     <div class="section-heading">
-      <span class="section-kicker">Publications</span>
+      <span class="section-kicker">Reading</span>
       <h2 id="research-title">Research &amp; Articles</h2>
     </div>
     <ol class="research-list" role="list">
@@ -593,7 +550,7 @@
 <section class="heart-videos" id="heart-videos" aria-labelledby="heart-videos-title" hidden>
   <div class="container">
     <div class="video-heading">
-      <h2 id="heart-videos-title">Videos</h2>
+      <div><span class="section-kicker">Watch</span><h2 id="heart-videos-title">Videos</h2></div>
       {{#hasyoutubechannel}}<a class="video-channel-link" data-ga-event="youtube_channel_click" href="{{youtubechannelurl}}" target="_blank" rel="noopener noreferrer"><img src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/youtube-play.svg" alt="" width="22" height="15">Visit YT Channel</a>{{/hasyoutubechannel}}
     </div>
     <ul class="video-list" id="heart-video-list" role="list">
@@ -627,6 +584,8 @@
 </section>
 {{/hasdoctoryoutube}}
 
+</div>
+
   <!-- ====== GALLERY ====== -->
   <section class="gallery-section" id="gallery" hidden>
     <div class="container">
@@ -637,7 +596,7 @@
         </h2>
         <p class="gallery-subtitle">
           {{#has_gallery_section_subtitle}}{{gallery_section_subtitle}}{{/has_gallery_section_subtitle}}
-                {{#no_gallery_section_subtitle}}A look inside the practice.{{/no_gallery_section_subtitle}}
+                {{#no_gallery_section_subtitle}}Illustrative photographs of clinical spaces and equipment.{{/no_gallery_section_subtitle}}
         </p>
       </div>
 
@@ -665,11 +624,10 @@
 <template id="doctor-faq-section">
 <section class="faq-section" id="faq">
     <div class="container">
-      <div class="faq-header"><span class="section-kicker">Patient questions</span>
-        <h2 class="faq-title">Frequently Asked Questions</h2>
-        <p class="faq-subtitle">
-          Answers to the questions patients ask most before a consultation.
-        </p>
+      <div class="faq-header"><span class="section-kicker">Patient guide</span>
+        <h2 class="faq-title">Frequently asked questions</h2>
+        <a class="faq-contact" href="#contact-us">Contact the practice <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+
       </div>
 
       <div class="faq-list">
@@ -693,6 +651,7 @@
     <div class="booking-modal-backdrop" id="bookingModalBackdrop"></div>
     <div class="booking-modal-dialog" role="document">
       <div class="booking-modal-header">
+        <h2 class="booking-title">Book Appointment</h2>
         <button class="booking-modal-close" id="bookingModalClose" aria-label="Close booking form">&times;</button>
 
         <div class="booking-modal-tabs" role="tablist" aria-label="Appointment type">
@@ -919,10 +878,11 @@
   <script src="{{path}}/script/analytics.js"></script>
   <script src="{{path}}/script/index.js?v=practice-1"></script>
   <script src="{{path}}/script/chatbot.js?v=practice-1" defer></script>
-  
+
 <script src="{{path}}/script/profile-share.js?v=dd3fe5d17b"></script>
 <!-- Myth Busters invitation is disabled. -->
 <script defer src="{{path}}/script/header-fit.js"></script>
+  <script defer src="{{path}}/script/practice.js"></script>
   <script defer src="{{path}}/script/publications-videos.js"></script>
 
 </body>
