@@ -300,7 +300,7 @@ Use the [source example](AGENTS.md#a7a-research-and-articles) and the [parameter
 | No research | With the flag omitted or false, the section and active shortcuts are absent. The header shows exactly one disabled Research label. Repeat with a true flag and a missing list, an empty list or only blank titles. Check the home and secondary pages. |
 | Data fidelity | Render a full record, a title-only record and a blank-title record. Exactly two cards appear in backend order. Compare their titles and supplied fields against the payload, including punctuation and an ampersand. No raw template markers, empty badges, metadata labels or empty bottom dividers appear. |
 | Publication links | Valid absolute HTTP(S) URLs produce one **View** link with the book icon, a descriptive accessible name, visible keyboard focus, a new tab and `rel="noopener noreferrer"`. Empty, relative, unresolved and non-HTTP(S) URLs produce no link. Clicking a valid link emits one `research_publication_click` with its publication title. |
-| Layout and theme | Test one, two, three and five publications, including a long title and journal. Above 1100px expect two equal-height cards per row with an unpaired card centred. From 1100px down expect one per row. Inspect the opaque surface, 46px dark book marker, year pill, journal, two-line title and divided footer with the View action aligned right. At 640px and below the marker disappears, the padding is 20px and the footer stacks left. Use the browser check below. Check contrast and focus with optional imagery disabled. |
+| Layout and theme | Test one, two, three and five publications, including a long title and journal. Above 1100px expect two equal-height cards per row. A single publication aligns left. With three or more publications, centre an unpaired final card. From 1100px down expect one per row. Inspect the opaque surface, 46px dark book marker, year pill, journal, two-line title and divided footer with the View action aligned right. At 640px and below the marker disappears, the padding is 20px and the footer stacks left. Use the browser check below. Check contrast and focus with optional imagery disabled. |
 | Navigation | Click **Research** on the home page and from a secondary page. Both land on the visible heading after Contact, clear of the sticky header. Repeat with another doctor's slug to catch cross-profile links. |
 
 ### YouTube videos
@@ -344,45 +344,45 @@ Test the [source example](AGENTS.md#a7b-youtube-videos) and the [rendered doctor
 | 4–6 | Exactly three cards are visible initially. **View more** reveals the remaining one to three cards in order. **View less** restores the first three. Repeat the cycle and check for duplicates. |
 | Mixed or excess input | Place an invalid record among the first three and confirm the next playable card takes its place. The A.7b reference handles an oversized fixture by keeping the first six playable records. |
 
-- **Layout.** Inspect the section at 1440px, 768px, 390px and 320px with uneven video counts. Expect three, two and one card per row at desktop (>1100px), tablet (641–1100px) and phone (≤640px). Incomplete rows stay centred. Check the 16:9 full-bleed poster, centred red play mark (48–64px), 12px × 16px caption padding, date when supplied and two-line title and description. Expand and collapse with the keyboard and check for horizontal page scrolling.
+- **Layout.** Inspect the section at 1440px, 768px, 390px and 320px with both even and odd video counts. Expect three, two and one card per row at desktop (>1100px), tablet (641–1100px) and phone (≤640px). A single video and even visible counts align left. Odd counts of three or more centre the final row. Verify both states after expanding and collapsing the list. Check the 16:9 full-bleed poster, centred red play mark (48–64px), 12px × 16px caption padding, date when supplied and two-line title and description. Expand and collapse with the keyboard and check for horizontal page scrolling.
 - **Controls and accessibility.** Use Tab and Enter on a poster and Enter or Space on the toggle. Check its accessible name, `aria-controls` and `aria-expanded`. Expansion moves focus to the fourth poster. Initially and after collapse, extra cards are absent from the tab order.
 - **Player and analytics.** On HTTP(S), confirm there are no live video iframes before activation. Activate a poster and check that one titled YouTube iframe replaces it. Starting another restores the previous poster. Collapse while an extra card is playing and confirm its iframe is removed. Check that one `youtube_video_click` with the video title fires per poster activation. On a served site with an embeddable video, check playback, sound and fullscreen. In a local-file preview or with a modified click, check the watch-link destination.
 - **Optional fields.** Check the supplied channel, a missing or disabled channel and an invalid channel URL. Only the valid, enabled link displays **Visit YT Channel**. Exercise ID-only, embed-only and watch-only records, missing or broken thumbnails, and empty dates and descriptions. Confirm readable labels and no raw template markers or console exceptions.
 
 #### Browser check for both card layouts
 
-Use a source fixture and a rendered template with three titled publications and five playable videos. Include a long title in each section. After fonts and images load, paste this into the browser console at 1440px, 768px, 390px and 320px. Run it with the videos collapsed and again after **View more**. Capture each section for visual review. Then test playback and keyboard behaviour using the checks above.
+Use a source fixture and a rendered template with three titled publications and five playable videos. Repeat with two publications and four videos, then with a single publication and a single video. Include a long title in each section. After fonts and images load, paste this into the browser console at 1440px, 768px, 600px, 390px and 320px. At 600px the capped video card width makes left and centre placement visible in the single-column layout. Run it with the videos collapsed and again after **View more**. Capture each section for visual review. Then test playback and keyboard behaviour using the checks above.
 
 ```js
 (() => {
-  // Use three titled publications and five playable videos. Run before starting a player.
-  const papers = [...document.querySelectorAll('#research-papers .research-card')];
+  // Use one of the populated fixtures described above. Run before starting a player.
+  const papers = [...document.querySelectorAll('.research-list .research-card')].filter(card => card.getClientRects().length);
   const videos = [...document.querySelectorAll('#heart-videos .video-widget')];
   const visible = videos.filter(card => card.getClientRects().length);
   const expanded = document.querySelector('.video-toggle')?.getAttribute('aria-expanded') === 'true';
   const rect = el => el.getBoundingClientRect();
   const same = (a, b) => Math.abs(a - b) < 2;
   const rowCount = cards => cards.filter(el => same(rect(el).top, rect(cards[0]).top)).length;
-  const centeredLastRow = (cards, list) => {
+  const alignedLastRow = (cards, list) => {
     const last = rect(cards.at(-1));
     const first = rect(cards.find(el => same(rect(el).top, last.top)));
-    return same(first.left + last.right, rect(list).left + rect(list).right);
+    return cards.length === 1 || cards.length % 2 === 0 ? same(first.left, rect(list).left) : same(first.left + last.right, rect(list).left + rect(list).right);
   };
   const check = (ok, message) => { if (!ok) throw new Error(message); };
   const phone = matchMedia('(max-width: 640px)').matches;
   const desktop = !matchMedia('(max-width: 1100px)').matches;
-  check(papers.length === 3 && videos.length === 5, 'Load the three-publication, five-video fixture');
-  check(visible.length === (expanded ? 5 : 3), 'Visible video count');
-  check(rowCount(papers) === (desktop ? 2 : 1), 'Publication columns');
+  check((papers.length === 3 && videos.length === 5) || (papers.length === 2 && videos.length === 4) || (papers.length === 1 && videos.length === 1), 'Load a card alignment fixture');
+  check(visible.length === (expanded ? videos.length : Math.min(3, videos.length)), 'Visible video count');
+  check(rowCount(papers) === Math.min(papers.length, desktop ? 2 : 1), 'Publication columns');
   check(papers.every(el => same(rect(el).height, rect(papers[0]).height)), 'Publication card heights');
-  check(centeredLastRow(papers, papers[0].closest('ol')), 'Last publication row alignment');
+  check(alignedLastRow(papers, papers[0].closest('ol')), 'Last publication row alignment');
   for (const card of papers) {
     const marker = card.querySelector('.research-marker');
     check(phone ? !marker.getClientRects().length : same(rect(marker).width, 46), 'Publication marker');
     check(getComputedStyle(card.querySelector('h3')).webkitLineClamp === '2', 'Publication title clamp');
   }
-  check(rowCount(visible) === (phone ? 1 : desktop ? 3 : 2), 'Video columns');
-  check(centeredLastRow(visible, visible[0].closest('ul')), 'Last video row alignment');
+  check(rowCount(visible) === Math.min(visible.length, phone ? 1 : desktop ? 3 : 2), 'Video columns');
+  check(alignedLastRow(visible, visible[0].closest('ul')), 'Last video row alignment');
   check(!document.querySelector('#heart-videos iframe'), 'Player mounted before activation');
   for (const card of visible) {
     const screen = rect(card.querySelector('.video-screen'));

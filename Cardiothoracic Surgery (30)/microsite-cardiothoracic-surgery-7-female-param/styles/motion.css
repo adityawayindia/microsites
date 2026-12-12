@@ -1,0 +1,71 @@
+.guide-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: .6em;
+  min-height: 44px;
+  margin-top: .35rem;
+  color: var(--brand-dark);
+  font: 600 var(--type-body) / 1.5 var(--font-body);
+  cursor: pointer;
+}
+.guide-picker input {
+  appearance: auto;
+  inline-size: 19px;
+  block-size: 19px;
+  margin: 0;
+  accent-color: var(--brand);
+  cursor: pointer;
+}
+.guide-picker:focus-within { outline: 2px solid currentColor; outline-offset: 3px; }
+.practice .guide-picker, .practice .guide-summary { background: var(--bg); color: var(--brand-dark); }
+.practice .guide-picker { padding: 0 .65em; border: 1px solid var(--border);
+  border-radius: 999px; }
+.practice .guide-summary {
+  width: fit-content;
+  border-radius: 4px 16px 16px 4px;
+  max-width: 100%;
+  margin-top: 1.25rem;
+  padding: .8rem 1rem;
+  border-inline-start: 3px solid var(--brand);
+  font: 500 var(--type-body) / 1.5 var(--font-body);
+}
+.guide-summary output { display: block; font-weight: 700; }
+.guide-meter { display: flex; gap: 4px; margin-top: .5rem; }
+.guide-meter i { height: 3px; flex: 1; background: var(--brand-light); }
+.guide-meter i.selected { background: var(--brand); }
+@media (prefers-reduced-motion: no-preference) {
+
+  .identity-masthead h1, .opening-note h1 {
+    animation: title-arrive .64s cubic-bezier(.2,.7,.25,1) backwards;
+  }
+  .hero-photograph { animation: photo-settle 1.8s cubic-bezier(.15,.65,.25,1) backwards; }
+  .practice .motion-arrival { animation: section-arrive .53s cubic-bezier(.2,.7,.25,1) backwards; }
+  .practice .guide-meter i { transition: background-color .2s ease; }
+  .practice .guide-picker input:checked { animation: mark-topic .22s ease-out; }
+  .practice :is(.cta-btn,.hero-actions button,.hero-actions a):active { scale: .98; }
+  @media (hover: hover) and (pointer: fine) {
+    .practice .gallery-item img { transition: scale .45s cubic-bezier(.2,.7,.25,1); }
+    .practice .gallery-item:is(:hover,:focus-within) img { scale: 1.035; }
+  }
+  /* Reading position belongs to the long legal pages and follows native scrolling. */
+  @supports (animation-timeline: scroll()) {
+    .practice .legal-page::before {
+      content: "";
+      position: fixed;
+      z-index: 20;
+      inset: 0 0 auto;
+      height: 3px;
+      pointer-events: none;
+      background: var(--brand);
+      transform-origin: left;
+      animation: reading-position 1s linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+@keyframes title-arrive { from { translate: var(--title-x, 0) var(--title-y, 6px); } to { translate: 0 0; } }
+@keyframes photo-settle { from { scale: 1.018; } to { scale: 1; } }
+@keyframes section-arrive { from { translate: 0 7px; } to { translate: 0 0; } }
+@keyframes mark-topic { 50% { scale: 1.12; } }
+@keyframes reading-position { from { scale: 0 1; } to { scale: 1 1; } }
+

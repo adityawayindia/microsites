@@ -1,0 +1,132 @@
+Dr. Leena Mirza | Unani Medicine | Source microsite
+Verification on 3 December 2026
+
+Scope
+Home, Privacy Policy and Terms of Service were rendered in Google Chrome via Playwright. The visible profile is illustrative. A synthetic doctor ID was injected only during booking tests.
+Booking dates, slots, submission responses, chat and the Facebook SDK used controlled local responses. No test data went to a practice.
+
+Design and imagery
+The large circular doctor portrait occupies a peach image panel. The lilac identity panel holds the credentials and appointment action. Peach and mauve service tiles and a lavender section for between-visit notes use Manrope headings.
+Aman’s quiet, image-led composition and restrained navigation informed the separation of portrait, details and actions. Viewed 3 December 2026. https://www.aman.com/
+The existing Rays Unani profile in rays-medical/suman-kalyan-sen was rendered for comparison. Its cream-and-olive hero uses a white rectangular picture frame and separate white statistics cards. At phone widths the Rays portrait follows statistics, booking and social actions. Here it follows the appointment action before the statistics.
+The male Unani sibling uses a full-width dark background and a ruled services list. This design uses separate image and name panels plus a tiled consultations section.
+See assets/IMAGE-SOURCES.txt for image provenance and generation prompts. Only the profile portrait contains a person. Hero, About and the feature photographs are original to this design.
+
+Item | Status | Evidence | Fix applied
+axe WCAG 2A and AA homepage | PASS | verification/browser-layout.json, result 19 | —
+No browser errors, missing files or failed requests | PASS | verification/browser-layout.json, result 20 | —
+offline validation, consent, submit and confirmation | PASS | verification/browser-interactions.json, result 1 | Both consultation mode labels are visible in the source preview.
+online validation, consent, submit and confirmation | PASS | verification/browser-interactions.json, result 2 | —
+FAQ, Gallery, social, navigation and profile rail | PASS | verification/browser-interactions.json, result 3 | —
+Chat panel, phone landscape and chat reply | PASS | verification/browser-interactions.json, result 4 | —
+GA4 and Clarity callbacks on booking and consent | PASS | verification/browser-interactions.json, result 5 | —
+Footer consistency, contacts, legal Back | PASS | verification/browser-interactions.json, result 6 | —
+No browser errors, missing files or failed requests | PASS | verification/browser-interactions.json, result 7 | —
+Delayed appearance, visual evidence for action states | PASS | verification/browser-extras.json, result 1 | —
+Contact and rail destinations sync; share clipboard fallback | PASS | verification/browser-extras.json, result 2 | Empty status is visually hidden on first load and after the two-second copy confirmation.
+Upload handling, consent dismissal, desktop info and reduced viewport | PASS | verification/browser-extras.json, result 3 | —
+No browser errors, missing files or failed requests | PASS | verification/browser-extras.json, result 4 | —
+offline validation, consent, submit and confirmation | PASS | verification/browser-events.json, result 1 | Both consultation mode labels are visible in the source preview.
+online validation, consent, submit and confirmation | PASS | verification/browser-events.json, result 2 | —
+Interaction event names, payloads and delivery to both analytics callbacks | PASS | verification/browser-events.json, result 3 | —
+No browser errors, missing files or failed requests | PASS | verification/browser-events.json, result 4 | —
+Home accessibility | PASS | verification/axe-home.json. 25 passing WCAG 2 A/AA rules and 0 reported violations at 1440 px. | —
+Image files and booking contract | PASS | Assets exist locally, all site scripts parse, and the availability, slot and submission endpoints plus multipart field names match live microsites/samiran-das/script/index.js. | Source schema omits unconfigured contact values.
+
+Visual evidence
+Page | Width in CSS px | Full-page screenshot | Observation
+Home | 320 | verification/index-320.jpg | Portrait centered below the compact profile and booking action. Document width measured 320 px.
+Privacy Policy | 320 | verification/privacy-policy-320.jpg | Legal text and back link reflow into a single reading column. Document width measured 320 px.
+Terms of Service | 320 | verification/terms-of-service-320.jpg | Legal text and back link reflow into a single reading column. Document width measured 320 px.
+Home | 375 | verification/index-375.jpg | Phone actions and long credentials wrap inside the lilac panel. Document width measured 375 px.
+Privacy Policy | 375 | verification/privacy-policy-375.jpg | Legal text and back link reflow into a single reading column. Document width measured 375 px.
+Terms of Service | 375 | verification/terms-of-service-375.jpg | Legal text and back link reflow into a single reading column. Document width measured 375 px.
+Home | 768 | verification/index-768.jpg | Compact navigation clears the two portrait and profile panels. Document width measured 768 px.
+Privacy Policy | 768 | verification/privacy-policy-768.jpg | The back link and legal text fit the reading column; the footer retains its own visual hierarchy. Document width measured 768 px.
+Terms of Service | 768 | verification/terms-of-service-768.jpg | The back link and legal text fit the reading column; the footer retains its own visual hierarchy. Document width measured 768 px.
+Home | 1024 | verification/index-1024.jpg | The portrait, name, and separate stat area retain their individual hierarchy. Document width measured 1024 px.
+Privacy Policy | 1024 | verification/privacy-policy-1024.jpg | The back link and legal text fit the reading column; the footer retains its own visual hierarchy. Document width measured 1024 px.
+Terms of Service | 1024 | verification/terms-of-service-1024.jpg | The back link and legal text fit the reading column; the footer retains its own visual hierarchy. Document width measured 1024 px.
+Home | 1440 | verification/index-1440.jpg | Portrait and name panels align over the stats and social panels. Document width measured 1440 px.
+Privacy Policy | 1440 | verification/privacy-policy-1440.jpg | Legal text keeps a bounded measure above the full-width footer. Document width measured 1440 px.
+Terms of Service | 1440 | verification/terms-of-service-1440.jpg | Legal text keeps a bounded measure above the full-width footer. Document width measured 1440 px.
+Home | 1900 | verification/index-1900.jpg | The capped page width keeps the portrait and reading line lengths in proportion. Document width measured 1900 px.
+Privacy Policy | 1900 | verification/privacy-policy-1900.jpg | Legal text keeps a bounded measure above the full-width footer. Document width measured 1900 px.
+Terms of Service | 1900 | verification/terms-of-service-1900.jpg | Legal text keeps a bounded measure above the full-width footer. Document width measured 1900 px.
+
+Additional browser states
+verification/booking-offline.jpg
+verification/consent-offline.jpg
+verification/confirmation-offline.jpg
+verification/booking-online.jpg
+verification/consent-online.jpg
+verification/confirmation-online.jpg
+verification/mobile-menu.jpg
+verification/chatbot-mobile.jpg
+verification/chatbot-landscape.jpg
+verification/hero-320.jpg
+verification/hero-375.jpg
+verification/hero-768.jpg
+verification/hero-1024.jpg
+verification/hero-1440.jpg
+verification/hero-1900.jpg
+verification/share-copied-mobile.jpg
+verification/booking-reduced-viewport.jpg
+verification/chat-reduced-viewport.jpg
+
+Analytics callbacks
+Event | Trigger | First code location | Fired to GA4 and Clarity | Notes
+nav_link_click | Header section link | index.html:51 | Yes (1 each) | Local callback capture in verification/browser-events.json.
+book_appointment_click | Booking action | index.html:60 | Yes (4 each) | Local callback capture in verification/browser-events.json.
+hero_social_link_click | Enabled hero social link | No active target in this source | No | The illustrative profile has no enabled practice contact or social account for this action. Both rendered templates test these fields.
+read_more_click | About biography toggle | index.html:242 | Yes (1 each) | Local callback capture in verification/browser-events.json.
+phone_number_click | Enabled contact or rail call | index.html:83 | No | The illustrative profile has no enabled practice contact or social account for this action. Both rendered templates test these fields.
+profile_share_click | Share control | index.html:77 | Yes (1 each) | Local callback capture in verification/browser-events.json.
+whatsapp_contact_click | Enabled WhatsApp rail link | No active target in this source | No | The illustrative profile has no enabled practice contact or social account for this action. Both rendered templates test these fields.
+email_click | Practice email | No active target in this source | No | The illustrative profile has no enabled practice contact or social account for this action. Both rendered templates test these fields.
+clinic_visit_tab_click | Clinic Visit tab | index.html:644 | Yes (1 each) | Local callback capture in verification/browser-events.json.
+online_consult_tab_click | Online Consultation tab | index.html:645 | Yes (2 each) | Local callback capture in verification/browser-events.json.
+upload_report_click | Report upload control | index.html:743 | Yes (1 each) | Local callback capture in verification/browser-events.json.
+footer_nav_link_click | Footer navigation link | index.html:877 | Yes (1 each) | Local callback capture in verification/browser-events.json.
+footer_social_link_click | Enabled footer social link | No active target in this source | No | The illustrative profile has no enabled practice contact or social account for this action. Both rendered templates test these fields.
+consent_checkbox_click | User changes the consent checkbox | script/index.js:264 | Yes (1 each) | Local callback capture in verification/browser-events.json.
+consent_modal_open | Open consent notice | script/index.js:455 | Yes (4 each) | Local callback capture in verification/browser-events.json.
+consent_scrolled_to_bottom | Consent text reaches the end | script/index.js:426 | Yes (3 each) | Local callback capture in verification/browser-events.json.
+consent_agreed | Accept consent notice | script/index.js:465 | Yes (3 each) | Local callback capture in verification/browser-events.json.
+consent_dismissed | Dismiss consent notice | script/index.js:465 | Yes (1 each) | Local callback capture in verification/browser-events.json.
+report_uploaded | Select a valid report | script/index.js:656 | Yes (1 each) | Local callback capture in verification/browser-events.json.
+booking_submitted | Successful booking response | script/index.js:1198 | Yes (2 each) | Local callback capture in verification/browser-events.json.
+Myth Busters tracking does not apply. The specialty has no curated Myth Busters module.
+
+Verification boundaries
+The evidence covers Chromium desktop and emulated phone/tablet sizes. The focused-field tests simulate reduced screen height. A physical device keyboard and Safari were not exercised.
+Real scheduling, email delivery, public Facebook posts, production image hosting, and GA4 or Clarity dashboard receipt need a configured practice and its live services. The source has no registered doctor ID, practice contact number, or active GA4 measurement ID.
+
+Static research and YouTube examples
+Chrome rendered two credited publications and two public YouTube videos between Contact and Gallery. The research links open the publisher’s page in a new tab. Both shortcuts were checked from the mobile menu and from the legal pages. Links and accessibility names match in all three footers.
+The browser checked the width, complete article titles and video poster images from 320 to 1900 CSS pixels and immediately on either side of the desktop navigation transition. The two video cards form one column on phones. Stacked publication cards grow with their content.
+Keyboard activation inserts one titled player and restores the previous poster when switching videos. The direct YouTube watch links work in a file preview. All four videos across the two sites also advanced during a muted playback probe in Chrome using the public YouTube privacy-enhanced embed.
+Client event research_publication_click is attached at index.html:447. The youtube_video_click event is attached at index.html:480. Confirmed one event per tested publication or poster activation.
+Data and provider playback results: verification/sample-media.json
+Section screenshots: verification/research-articles-{375,768,1440}.jpg and verification/youtube-videos-{375,768,1440}.jpg. Section details hide floating controls for the capture. Full-page screenshots retain the normal interface.
+
+Responsive typography comparison
+Reference: cardiology-male. Each page keeps the Unani typefaces and visual treatments. Chrome computed the same font size for all 82 comparable text roles at 17 viewport widths (320, 375, 480, 600, 640, 641, 700, 760, 768, 769, 900, 1024, 1100, 1200, 1280, 1440, 1900 CSS px). Measurements include the home page, booking and consent controls, chat, and both legal pages. Templates were rendered with sample profile and media fields.
+
+Text role | 375 px viewport | 768 px viewport | 1440 px viewport
+Rendered font sizes in CSS pixels.
+body | 15.39 | 15.39 | 15.39
+name | 37.62 | 47.0592 | 61.56
+specialty | 25.65 | 25.65 | 30.78
+about title | 26.505 | 32.49 | 32.49
+service title | 19.665 | 20.52 | 20.52
+paper title | 17.955 | 18.81 | 18.81
+video name | 18 | 18 | 22
+FAQ question | 17.955 | 19.665 | 19.665
+booking input | 13.68 | 13.68 | 13.68
+chat FAB | 13.68 | 13.68 | 13.68
+legal title | 30.78 | 30.78 | 30.78
+legal heading | 16.245 | 16.245 | 18.81
+disclaimer | 11.97 | 11.97 | 11.97
+
+The six-width screenshot suite, mobile menu, dialogs, and both booking flows were rerun with the new scale. See verification/browser-layout.json, verification/browser-interactions.json, and verification/browser-extras.json.

@@ -4290,7 +4290,7 @@ keeps both rows visible. A missing phone displays `Phone number: NA` and a missi
 
 ### A.7a Research and articles
 
-Place this optional section after Contact on the home page. Use **Research** as the header and footer link label. Include sample cards in the standalone site so this section is visible during review. The example below shows one complete publication. Repeat the list item for additional records. Use the doctor’s own publication records in their supplied order. Omit an unavailable metadata field with its label. A titled publication can appear without a link. With zero titled publications, omit the section and footer shortcut. Keep the header’s Research label in the unavailable state described in §3.
+Place this optional section after Contact on the home page. Use **Research** as the header and footer link label. Include sample cards in the standalone site so this section is visible during review. The example below shows one complete publication. Repeat the list item for additional records. Use the doctor’s own publication records in their supplied order. Omit an unavailable metadata field with its label. A titled publication can appear without a link. Align a single publication to the left. For odd counts of three or more, centre the final publication. With zero titled publications, omit the section and footer shortcut. Keep the header’s Research label in the unavailable state described in §3.
 
 ```html
 <section class="research-section" id="research-papers" aria-labelledby="research-title">
@@ -4344,7 +4344,12 @@ The CSS below gives publications the same card layout in every specialty. It use
   align-items: stretch; gap: 20px; margin: 0; padding: 0; list-style: none;
 }
 .research-item { display: flex; grid-column: span 2; min-width: 0; margin: 0; padding: 0; }
-.research-item:last-child:nth-child(odd) { grid-column: 2 / span 2; }
+.research-list > .research-item[hidden] { display: none; }
+@media (width > 1100px) {
+  .research-list > :nth-child(2n+3 of .research-item:not([hidden])):nth-last-child(1 of .research-item:not([hidden])) {
+    grid-column: 2 / span 2;
+  }
+}
 .research-card {
   flex: 1; display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 18px;
   min-width: 0; padding: 22px 26px; border: 1px solid var(--border);
@@ -4391,7 +4396,7 @@ The CSS below gives publications the same card layout in every specialty. It use
 }
 @media (max-width: 1100px) {
   .research-list { grid-template-columns: minmax(0, 1fr); }
-  .research-item, .research-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .research-item { grid-column: 1 / -1; }
 }
 @media (max-width: 640px) {
   .research-section {
@@ -4416,7 +4421,7 @@ Use [parameterization.md §5d](parameterization.md#5d-research-and-articles) for
 
 ### A.7b YouTube videos
 
-Place **Videos** after Research (or Contact when Research is absent) and before Gallery. Use the bordered poster-and-caption cards below. Desktop fits three per row, tablet two and phone one. Incomplete rows stay centred. Apply the practice’s palette and fonts. Test both collapsed and expanded views with long titles.
+Place **Videos** after Research (or Contact when Research is absent) and before Gallery. Use the bordered poster-and-caption cards below. Desktop fits three per row, tablet two and phone one. Align a single visible video or an even count to the left. Centre the final row for odd counts of three or more. Count the cards again after expansion or collapse. Apply the practice’s palette and fonts. Test both collapsed and expanded views with long titles.
 
 Use one list item per video, in display order. With one to three playable videos, show them all. With four to six, show three initially and use **View more** and **View less** to expand and collapse the rest. With zero playable videos, omit the whole section, including its heading and channel link. The source example shows one card. Use the doctor's selected videos and channel in a finished site. Include playable sample cards in the standalone site. Save the following as `assets/youtube-play.svg` for both the poster and channel link.
 
@@ -4502,11 +4507,14 @@ Add the following rules to the site stylesheet. The hidden rule also applies to 
 .video-list {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 14px;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+.video-list:has(> .video-widget:not([hidden]):nth-child(2n+3 of .video-widget:not([hidden])):nth-last-child(1 of .video-widget:not([hidden]))) {
+  justify-content: center;
 }
 .video-widget {
   box-sizing: border-box;

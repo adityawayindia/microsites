@@ -1,0 +1,104 @@
+/* DigiDr responsive type roles, AGENTS.md sections 0.1 and 0.2. */
+:root {
+  --type-scale: .855;
+  --type-body: calc(18px * var(--type-scale));
+  --weight-prose: 500;
+  --type-hero-kicker: calc(16px * var(--type-scale));
+  --type-control: calc(16px * var(--type-scale));
+  --type-section-title: calc(38px * var(--type-scale));
+  --type-item-title: calc(23px * var(--type-scale));
+  --type-faq-question: calc(23px * var(--type-scale));
+  --type-service-title: calc(24px * var(--type-scale));
+  --type-about-lede: calc(24px * var(--type-scale));
+  --type-stat: calc(36px * var(--type-scale));
+  --type-brand-name: var(--type-body);
+  --type-brand-role: var(--type-body);
+  --type-header-book: var(--type-body);
+  --type-consent-title: calc(26px * var(--type-scale));
+  --type-consent-subhead: calc(20px * var(--type-scale));
+  --type-consent-hint: var(--type-control);
+  --type-paper-title: calc(22px * var(--type-scale));
+  --type-legal-subhead: calc(22px * var(--type-scale));
+}
+@media (max-width:1200px) {
+  :root { --type-brand-name:calc(17px * var(--type-scale)); --type-brand-role:calc(15px * var(--type-scale)); --type-header-book:calc(15px * var(--type-scale)); }
+}
+@media (max-width:768px) {
+  :root { --type-legal-subhead:calc(19px * var(--type-scale)); }
+}
+@media (max-width:640px) {
+  :root {
+    --type-hero-kicker:calc(15px * var(--type-scale));
+    --type-section-title:calc(31px * var(--type-scale)); --type-item-title:calc(22px * var(--type-scale));
+    --type-faq-question:calc(21px * var(--type-scale)); --type-service-title:calc(23px * var(--type-scale));
+    --type-about-lede:calc(22px * var(--type-scale)); --type-stat:calc(30px * var(--type-scale));
+    --type-consent-title:calc(22px * var(--type-scale)); --type-consent-subhead:calc(19px * var(--type-scale));
+    --type-consent-hint:calc(15px * var(--type-scale)); --type-paper-title:calc(21px * var(--type-scale));
+  }
+}
+@media (max-width:480px) {
+  :root { --type-brand-name:calc(16px * var(--type-scale)); --type-brand-role:calc(14px * var(--type-scale)); --type-header-book:calc(13px * var(--type-scale)); }
+}
+
+/* Shared text roles use the typefaces and palette of each practice. */
+html body {font-weight:var(--weight-prose);}
+html body :is(#about,#services,#philosophy,#process,#contact-us,#faq,#gallery,.social-media-section,.video-section) p,
+html body .legal-page :is(.legal-lead,.blog-detail-content p,.blog-detail-content li),
+html body .read-more-content :is(p,li) {font-weight:var(--weight-prose);}
+html body, html body :is(p,li,a) {font-size:var(--type-body);}
+html body :is(.section-kicker,.about-kicker,.services-kicker,.social-media-kicker,.philosophy-kicker,.process-kicker,.hero-credentials,.hero-reg-id,.languages,.read-more-btn,.footer-social-label,.footer-visitor-badge-label,.footer-visitor-badge-count,.footer-tagline,.step-number,.research-year,.research-journal,.research-coauthor,.research-link,.video-toggle,.video-channel-link,.skip-link) {font-size:var(--type-body);}
+html body :is(.hero-credentials,.hero-reg-id,.languages,.read-more-btn,.footer-visitor-badge) :is(span,strong), html body .hero-stat-box>span, html body .nav-links :is(a,.nav-research-unavailable), html body .footer-nav a {font-size:var(--type-body);}
+html body :is(.site-header,.site-footer) .brand-name {font-size:var(--type-brand-name)!important;}
+html body :is(.site-header,.site-footer) .brand-role {font-size:var(--type-brand-role)!important;}
+html body .cta-btn, html body .cta-btn span {font-size:var(--type-body)!important;}
+html body .site-header #openBookingBtn, html body .site-header #openBookingBtn span {font-size:var(--type-header-book)!important;}
+html body .hero-section .hero-title {font-size:calc(clamp(44px,32px + 3vw,72px) * var(--type-scale));}
+html body .hero-section .expert-badge {
+  font:600 var(--type-hero-kicker)/1.4 var(--font-body);
+  letter-spacing:.035em;
+  padding:5px 11px;
+  max-width:100%;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+html body .hero-stat-box .stat-card-num {font-size:var(--type-stat);}
+html body .hero-stat-box [data-profile-mode-count]:not([hidden]), html body .hero-stat-box .profile-mode-row,
+html body .hero-stat-box .consultation-modes strong {font-size:calc(clamp(22px,2vw,26px) * var(--type-scale));}
+html body :is(#about,#services,#contact-us,#philosophy,#process,#gallery,#faq,#research-papers) h2 {font-size:var(--type-section-title);}
+html body .hero-section :is(.hero-credentials,.hero-reg-id,.languages) i {font-size:var(--type-body);}
+html body :is(.social-media-section,.heart-videos) h2 {font-size:calc(clamp(30px,3.3vw,38px) * var(--type-scale));}
+html body :is(#about,#services,#philosophy,#process,#gallery,#faq,#contact-us,#social-media) :is(p,li,p a,p strong,p span) {font-size:var(--type-body);}
+html body #about .about-description {font-size:var(--type-about-lede);}
+html body .services-section .service-card h3 {font-size:var(--type-service-title);}
+html body :is(.philosophy-section,.process-section,.contact-section) h3 {font-size:var(--type-item-title);}
+html body .faq-section :is(.faq-question,.faq-question span) {font-size:var(--type-faq-question);}
+html body .research-section .research-card h3 {font-size:var(--type-paper-title);}
+html body .heart-videos .video-date {font-size:calc(15px * var(--type-scale));}
+html body .heart-videos .video-caption h3 {font-size:clamp(18px,1.55vw,22px);}
+html body .site-footer h4 {font-size:calc(20px * var(--type-scale));}
+html body .site-footer .footer-bottom-row p {font-size:var(--type-body)!important;}
+html body .site-footer p.footer-disclaimer, html body .site-footer p.footer-disclaimer * {font-size:calc(14px * var(--type-scale))!important;}
+html body .site-footer .footer-bottom-row p.footer-disclaimer {font-size:calc(14px * var(--type-scale))!important;}
+
+/* Form, calendar, consent and confirmation roles. */
+html body .booking-modal :is(.booking-tab,.booking-tab-info,.booking-tab-tip,.booking-field label,.booking-field input,.booking-field select,.booking-field textarea,.booking-error,.booking-select-icon,.booking-date-icon,.booking-calendar-title,.booking-calendar-nav,.booking-calendar-weekdays,.booking-calendar-weekdays span,.booking-calendar-day,.booking-upload-help,.preview-name,.preview-size,.booking-consent-field label,.booking-consent-field label a,.booking-loader p,.iti,.iti__country-name,.iti__dial-code,.iti__selected-dial-code) {font-size:var(--type-control);}
+html body .booking-modal :is(.booking-upload-btn,.booking-field .booking-upload-btn,.booking-submit-btn,.consent-agree-btn,.consent-agree-label) {font-size:var(--type-body);}
+html body .booking-modal .booking-modal-close {font-size:calc(28px * var(--type-scale));}
+html body #consentModal .consent-modal-title {font-size:var(--type-consent-title);}
+html body #consentModal .consent-modal-body h3 {font-size:var(--type-consent-subhead);}
+html body #consentModal :is(.consent-modal-body p,.consent-modal-body li,.consent-modal-links a) {font-size:var(--type-body);}
+html body #consentModal .consent-scroll-hint {font-size:var(--type-consent-hint);}
+html body #customPopup h2 {font-size:calc(22px * var(--type-scale))!important;}
+html body #customPopup :is(p,p *,button) {font-size:var(--type-control)!important;}
+
+/* Chat and secondary pages retain their own surface, spacing and weights. */
+html body :is(.chatbot-fab-text,.chatbot-header-name,.chatbot-suggestion-chip,.chatbot-msg-bubble,.chatbot-msg-bubble p,.chatbot-msg-bubble a,.chatbot-msg-time,.chatbot-divider,.chatbot-input,.chatbot-footer) {font-size:var(--type-control);}
+html body .chatbot-window .chatbot-footer :is(a,p,span) {font-size:inherit;}
+@media(min-width:769px) {html body .chatbot-window .chatbot-footer {font-size:calc(14px * var(--type-scale));}}
+html body .legal-page .legal-title {font-size:calc(36px * var(--type-scale));}
+html body .legal-page .blog-detail-content h2 {font-size:var(--type-legal-subhead);}
+html body .legal-page :is(.legal-lead,.legal-effective-date,.blog-detail-content p,.blog-detail-content li,.blog-detail-back-link) {font-size:var(--type-body);}
+
+.profile-heading, .profile-facts, .profile-actions {display:contents;}
+
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.hero-visual[data-optical] .hero-portrait img{translate:var(--portrait-x,0px) var(--portrait-y,0px);transition:translate 240ms ease-out}}

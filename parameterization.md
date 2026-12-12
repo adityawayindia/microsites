@@ -3078,7 +3078,12 @@ Use only the outer flag, the list loop and plain escaped field substitutions. Th
   align-items: stretch; gap: 20px; margin: 0; padding: 0; list-style: none;
 }
 .research-item { display: flex; grid-column: span 2; min-width: 0; margin: 0; padding: 0; }
-.research-item:last-child:nth-child(odd) { grid-column: 2 / span 2; }
+.research-list > .research-item[hidden] { display: none; }
+@media (width > 1100px) {
+  .research-list > :nth-child(2n+3 of .research-item:not([hidden])):nth-last-child(1 of .research-item:not([hidden])) {
+    grid-column: 2 / span 2;
+  }
+}
 .research-card {
   flex: 1; display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 18px;
   min-width: 0; padding: 22px 26px; border: 1px solid var(--border);
@@ -3125,7 +3130,7 @@ Use only the outer flag, the list loop and plain escaped field substitutions. Th
 }
 @media (max-width: 1100px) {
   .research-list { grid-template-columns: minmax(0, 1fr); }
-  .research-item, .research-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .research-item { grid-column: 1 / -1; }
 }
 @media (max-width: 640px) {
   .research-section {
@@ -3331,7 +3336,7 @@ See [verification.md §J](verification.md#j-faq) for empty, partial and populate
 
 ## 5f. YouTube videos
 
-Preserve the source site’s poster, inert player template, caption and toggle. If adding the section during conversion, the markup, stylesheet, play asset and initializer below reproduce the [source cards](AGENTS.md#a7b-youtube-videos). The backend supplies up to six videos for the current doctor in display order. Use the following fields in the home page.
+Preserve the source site’s poster, inert player template, caption and toggle. If adding the section during conversion, the markup, stylesheet, play asset and initializer below reproduce the [source cards](AGENTS.md#a7b-youtube-videos). The backend supplies up to six videos for the current doctor in display order. The Research and Videos lists each use their own visible card count. A single card and even counts align left. Odd counts of three or more centre the final row. Hidden and discarded records do not count. Use the following fields in the home page.
 
 | Parameter | Binding |
 |---|---|
@@ -3424,11 +3429,14 @@ Preserve the source site’s poster, inert player template, caption and toggle. 
 .video-list {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 14px;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+.video-list:has(> .video-widget:not([hidden]):nth-child(2n+3 of .video-widget:not([hidden])):nth-last-child(1 of .video-widget:not([hidden]))) {
+  justify-content: center;
 }
 .video-widget {
   box-sizing: border-box;

@@ -1,0 +1,33 @@
+# Image sources
+
+Hero photograph: generated with OpenAI ImageGen for this design. Subject: neutral smooth grounding objects.
+
+Supporting illustration: original three-dimensional study of an examination chair rendered for this practice.
+
+The favicon and chat symbol were drawn for this design. The YouTube play symbol identifies the shared video service.
+
+- doctor-portrait.jpg — OpenAI ImageGen. Original exec-49fb0e44-3d0d-4683-b438-5cc3916b79d7.png. Photorealistic editorial portrait, vertical 3:4, for an Indian plastic and reconstructive surgery practice. A fictional Indian female surgeon aged 37, round face, long dark braid resting over shoulder and a gentle smile, wearing navy scrub shirt. Chest-up framing with the whole head comfortably centered, eyes 35% from top and generous side clearance that tolerates cropping into a portrait frame. slight three-quarter pose, eyes on the camera. soft sage and cream specialist clinic; understated clinic background gently out of focus, diffuse directional daylight, natural skin tones, professional yet individual, medium-format camera detail. No text, logos, watermark, labels, ID card, stethoscope or other people.
+
+study.webp is a transparent rendering of the original specialty model.
+
+
+practice-banner.webp — Original practice banner artwork.
+
+about-sculpture.webp — Original geometric relief rendered for the practice introduction.
+
+practice-ambient.webp — Project-generated OpenAI editorial photograph, originally sourced from Psychiatry (30)/microsite-psychiatry-18-female/assets/hero.webp.
+
+
+practice-introduction.webp — Original OpenAI ImageGen photograph for this microsite. An empty psychiatry consultation room with a desk, visitor chair and a leafy courtyard visible through the window. Source image exec-bd662296-3505-486b-bb4a-c440555eb1a4.png.
+
+gallery-1.webp — Original OpenAI ImageGen photograph for the Psychiatry photo collection. Soft morning light entering an empty practice waiting area through a garden window. Source image exec-8cb8ec78-033b-4b51-97a8-f420d2291011.png.
+
+gallery-2.webp — Original OpenAI ImageGen photograph for the Psychiatry photo collection. A simple analogue wall clock in a quiet consultation room, daylight on the furniture. Source image exec-185d6e1b-642e-4c6f-b92c-84e20bd41062.png.
+
+gallery-3.webp — Original OpenAI ImageGen photograph for the Psychiatry photo collection. A water carafe and clean drinking cup on a side table in an inviting consultation room. Source image exec-23f5c2be-6996-4dcd-b6b5-f04515be3e85.png.
+
+gallery-4.webp — Original OpenAI ImageGen photograph for the Psychiatry photo collection. A closed unmarked consultation folio, a pen and a chair ready for a patient. Source image exec-62a3e4b8-bf9b-4ded-b354-0c63bb730f58.png.
+
+gallery-5.webp — Original OpenAI ImageGen photograph for the Psychiatry photo collection. Two empty chairs in a private psychiatry office, arranged at an angle for a conversation, a small tissue box between them. Source image exec-a5a97e6a-69e5-4615-9dc3-7b496acb7f18.png.
+
+gallery-6.webp — Original OpenAI ImageGen photograph for the Psychiatry photo collection. An unmarked paper appointment planner and pen on a tidy reception desk. Source image exec-eed737f0-1fb0-4a07-89b4-0117be2f350d.png.

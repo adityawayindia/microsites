@@ -458,8 +458,10 @@ h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 700; color: var(
 /* The hero surface is now the same dark emerald band as the Journey
    section, so its copy needs the same light-on-dark treatment. */
 .hero-section .hero-title { color: #ffffff; }
-.hero-section .hero-credentials { color: rgba(255, 255, 255, 0.92); }
-.hero-section .hero-reg-id { color: rgba(255, 255, 255, 0.72); }
+.hero-section .hero-credentials,
+.hero-section .hero-reg-id { color: #fff; }
+.hero-section .hero-credentials span,
+.hero-section .hero-reg-id span { color: inherit; }
 .hero-section .languages { color: rgba(255, 255, 255, 0.8); }
 .hero-section .languages strong { color: #ffffff; }
 .hero-section .hero-cta-secondary { color: #ffffff; }
