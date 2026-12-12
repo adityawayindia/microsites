@@ -28,3 +28,5 @@ gallery-4.webp — Original OpenAI ImageGen photograph for the Dermatology photo
 gallery-5.webp — Original OpenAI ImageGen photograph for the Dermatology photo collection. A clean, soft clinical examination brush in a small tray. Source image exec-78b26f4b-ced4-4751-bd73-936918bf09b4.png.
 
 gallery-6.webp — Original OpenAI ImageGen photograph for the Dermatology photo collection. A binocular optical microscope on an immaculate clinical workbench. Source image exec-c4d4c19f-abac-4540-8d64-409a9aa366d1.png.
+
+12 December 2026 · glass.webp · coral nautilus, generated for this practice with OpenAI ImageGen. Artwork sheet 9702e7ed-4c5f-4f43-be2f-506a4793d7e2, cell 1.

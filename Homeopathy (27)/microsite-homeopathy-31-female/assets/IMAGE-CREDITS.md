@@ -29,3 +29,5 @@ gallery-4.webp — Original OpenAI ImageGen photograph for the Homeopathy photo 
 gallery-5.webp — Original OpenAI ImageGen photograph for the Homeopathy photo collection. A modest vase of flowers on the windowsill of an empty specialist consultation room. Source image exec-6f6d5615-20eb-4129-97fb-b68d23457d80.png.
 
 gallery-6.webp — Original OpenAI ImageGen photograph for the Homeopathy photo collection. A closed unmarked consultation folio, a pen and a chair ready for a patient. Source image exec-54712beb-fbc2-40fc-8c5a-963d8be79e7b.png.
+
+12 December 2026 · glass.webp · pink lotus, generated for this practice with OpenAI ImageGen. Artwork sheet 9c1d9125-3370-4727-a180-7831d673eca9, cell 1.

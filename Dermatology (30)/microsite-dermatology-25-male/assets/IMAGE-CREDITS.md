@@ -29,3 +29,5 @@ gallery-4.webp — Original OpenAI ImageGen photograph for the Dermatology photo
 gallery-5.webp — Original OpenAI ImageGen photograph for the Dermatology photo collection. A clean woven dressing material on a sterile dressing trolley in a consultation room. Source image exec-ec248b7e-c4eb-4c3d-8826-ed2ce302c7f7.png.
 
 gallery-6.webp — Original OpenAI ImageGen photograph for the Dermatology photo collection. A sealed unbranded specimen vial in a clinical tray. Source image exec-177719f2-9af6-4ffb-907a-fe7cc01c27cd.png.
+
+12 December 2026 · glass.webp · aqua serum, generated for this practice with OpenAI ImageGen. Artwork sheet 9702e7ed-4c5f-4f43-be2f-506a4793d7e2, cell 5.

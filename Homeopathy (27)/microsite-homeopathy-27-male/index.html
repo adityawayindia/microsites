@@ -45,7 +45,7 @@
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&amp;family=Nunito+Sans:wght@400;500;600;700;800&amp;display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="./styles/banner-module.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/css/intlTelInput.css" />
@@ -75,7 +75,7 @@
   <!-- Static image URLs are rendered here; external stylesheets only consume these values. -->
   <style id="static-image-urls">
     :root {
-      --static-image-hero-bg-jpg: url("assets/hero.webp");
+      --static-image-hero-bg-jpg: none;
       --practice-print: url("assets/practice-ambient.webp");
     }
   </style>
@@ -84,7 +84,7 @@
   
   <link rel="stylesheet" href="./styles/type-scale.css">
   
-<link rel="stylesheet" href="./styles/profile-myths.css"><link rel="stylesheet" href="./styles/practice.css">
+<link rel="stylesheet" href="./styles/profile-myths.css"><link rel="stylesheet" href="./styles/practice.css?v=hm27-1">
 </head>
 <body data-micrositeid="" data-slug="microsite-homeopathy-27-male">
 
@@ -182,16 +182,17 @@
     </div>
     <!-- END OF MODULAR BANNER MODULE -->
 
-    <div class="hero-stage" data-portrait-layout="portrait-and-signature">
+    <div class="hero-stage">
     <div class="container hero-layout">
       <div class="hero-content">
         <div class="profile-heading"><p class="expert-badge">
-          <span class="expert-badge-pulse" aria-hidden="true"></span>
+          <i class="fa-solid fa-stethoscope" aria-hidden="true"></i>
           Homeopathy
         </p>
 
         <h1 class="hero-title">Dr. Neeraj Kale</h1></div>
         <div class="hero-visual">
+          <img class="glass-art" src="assets/glass.webp" width="512" height="512" alt="" aria-hidden="true" decoding="async">
         <div class="hero-portrait">
           <img src="assets/doctor-portrait.jpg" alt="Dr. Neeraj Kale, Homeopathic Physician, portrait" class="hero-image" width="600" height="760" fetchpriority="high" loading="eager" />
         </div>
@@ -225,7 +226,7 @@
           </article>
         </div>
 
-        <div class="visit-actions"><div class="hero-tools"><button type="button" class="cta-btn hero-book" data-ga-event="book_appointment_click" data-ga-label="Hero"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i>Book Appointment</button></div>
+        <div class="visit-actions"><div class="hero-tools"><button type="button" class="cta-btn hero-book" data-ga-event="book_appointment_click" data-ga-label="Hero"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i>Book Appointment</button><a href="#services" class="visit-link" data-ga-event="nav_link_click" data-ga-label="Services">Services <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a></div>
         <div class="social-links" aria-label="Social media links">
           
           <span class="social is-disabled" aria-label="Facebook not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0"><i class="fa-brands fa-facebook"></i></span>
@@ -494,9 +495,7 @@
 
       <div class="philosophy-visual">
         <div class="philosophy-img-glow" aria-hidden="true"></div>
-        <div class="philosophy-img-frame">
-          <img src="assets/detail.webp" width="720" height="600" alt="Three-dimensional study of a specimen rack." loading="lazy" />
-        </div>
+        <div class="philosophy-img-frame"><img src="assets/practice-ambient.webp" alt="Homeopathy consultation supplies" width="800" height="640" loading="lazy"></div>
       </div>
     </div>
   </section>
@@ -555,7 +554,7 @@
             <div class="contact-item-icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></div>
             <h3>Contact Information</h3>
             <p>
-              <a href="tel:+91" data-contact-phone data-ga-event="phone_number_click" data-ga-label="Contact" data-local-phone="" data-contact-code="91">+91-</a><br />
+              <span>Phone number unavailable</span><br />
               <a href="mailto:neeraj.kale@clinic.example" data-contact-email data-ga-event="email_click" data-ga-label="Contact">neeraj.kale@clinic.example</a>
             </p>
           </div>
@@ -955,6 +954,7 @@
   <div id="chatbot-mount" data-icon="assets/assistant.svg"></div>
   <script src="./script/analytics.js"></script>
   <script src="./script/index.js?v=practice-1"></script>
+  <script src="./script/practice.js?v=1"></script>
   <script src="./script/chatbot.js?v=practice-1" defer></script>
   
 <script src="./script/profile-share.js?v=dd3fe5d17b"></script>

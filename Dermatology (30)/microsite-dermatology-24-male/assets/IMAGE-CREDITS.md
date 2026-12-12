@@ -29,3 +29,5 @@ gallery-4.webp — Original OpenAI ImageGen photograph for the Dermatology photo
 gallery-5.webp — Original OpenAI ImageGen photograph for the Dermatology photo collection. A dermatoscope and small glass slide cabinet beside a dermatology examination chair. Source image exec-a1116e5c-8c6e-47a0-9d4c-765120dfd24c.png.
 
 gallery-6.webp — Original OpenAI ImageGen photograph for the Dermatology photo collection. Soft morning light entering an empty practice waiting area through a garden window. Source image exec-b8a23519-36ff-48c3-919d-1a2328465b2f.png.
+
+12 December 2026 · glass.webp · polished stones, generated for this practice with OpenAI ImageGen. Artwork sheet 9702e7ed-4c5f-4f43-be2f-506a4793d7e2, cell 4.

@@ -28,3 +28,5 @@ gallery-4.webp — Original OpenAI ImageGen photograph for the Dermatology photo
 gallery-5.webp — Original OpenAI ImageGen photograph for the Dermatology photo collection. A clean woven dressing material on a sterile dressing trolley in a consultation room. Source image exec-ec248b7e-c4eb-4c3d-8826-ed2ce302c7f7.png.
 
 gallery-6.webp — Original OpenAI ImageGen photograph for the Dermatology photo collection. A specialist handheld examination lens on a wooden consultation desk. Source image exec-80e48af3-8411-458f-b79c-6b756f395c31.png.
+
+12 December 2026 · glass.webp · rose cream jar, generated for this practice with OpenAI ImageGen. Artwork sheet dcea5798-8e02-4845-9c54-76d468d4c2ba, cell 1.

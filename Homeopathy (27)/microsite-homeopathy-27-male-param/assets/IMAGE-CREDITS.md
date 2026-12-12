@@ -30,3 +30,5 @@ gallery-4.webp — Original OpenAI ImageGen photograph for the Homeopathy photo 
 gallery-5.webp — Original OpenAI ImageGen photograph for the Homeopathy photo collection. A fresh botanical leaf beside clean glass on a bright windowsill. Source image exec-2c391d70-2847-4a54-8f57-2f2814d83488.png.
 
 gallery-6.webp — Original OpenAI ImageGen photograph for the Homeopathy photo collection. A modest vase of flowers on the windowsill of an empty specialist consultation room. Source image exec-6f6d5615-20eb-4129-97fb-b68d23457d80.png.
+
+12 December 2026 · glass.webp · calendula, generated for this practice with OpenAI ImageGen. Artwork sheet 3a183f7d-0c6b-4ec9-98b3-e58ed19b719b, cell 3.

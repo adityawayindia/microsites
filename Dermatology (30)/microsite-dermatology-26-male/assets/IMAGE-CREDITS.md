@@ -29,3 +29,5 @@ gallery-4.webp — Original OpenAI ImageGen photograph for the Dermatology photo
 gallery-5.webp — Original OpenAI ImageGen photograph for the Dermatology photo collection. A fresh botanical leaf beside clean glass on a bright windowsill. Source image exec-785ad6db-8303-46a5-9183-f875660e33e8.png.
 
 gallery-6.webp — Original OpenAI ImageGen photograph for the Dermatology photo collection. A rack of clean sealed specimen containers on a laboratory bench. Source image exec-374db4d3-867a-43dc-a567-9514115ed30d.png.
+
+12 December 2026 · glass.webp · amber sun, generated for this practice with OpenAI ImageGen. Artwork sheet 9702e7ed-4c5f-4f43-be2f-506a4793d7e2, cell 6.

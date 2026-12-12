@@ -28,3 +28,5 @@ gallery-4.webp — Original OpenAI ImageGen photograph for the Homeopathy photo 
 gallery-5.webp — Original OpenAI ImageGen photograph for the Homeopathy photo collection. A small shelf of unmarked reference books beside a consultation chair. Source image exec-e8a9a5a4-d643-4c76-a459-e37c726b37bf.png.
 
 gallery-6.webp — Original OpenAI ImageGen photograph for the Homeopathy photo collection. A fresh botanical leaf beside clean glass on a bright windowsill. Source image exec-2c391d70-2847-4a54-8f57-2f2814d83488.png.
+
+12 December 2026 · glass.webp · violet mortar, generated for this practice with OpenAI ImageGen. Artwork sheet 3a183f7d-0c6b-4ec9-98b3-e58ed19b719b, cell 4.

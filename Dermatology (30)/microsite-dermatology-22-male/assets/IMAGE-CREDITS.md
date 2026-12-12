@@ -29,3 +29,5 @@ gallery-4.webp — Original OpenAI ImageGen photograph for the Dermatology photo
 gallery-5.webp — Original OpenAI ImageGen photograph for the Dermatology photo collection. A clean, soft clinical examination brush in a small tray. Source image exec-78b26f4b-ced4-4751-bd73-936918bf09b4.png.
 
 gallery-6.webp — Original OpenAI ImageGen photograph for the Dermatology photo collection. A fresh botanical leaf beside clean glass on a bright windowsill. Source image exec-785ad6db-8303-46a5-9183-f875660e33e8.png.
+
+12 December 2026 · glass.webp · optical lens, generated for this practice with OpenAI ImageGen. Artwork sheet 9702e7ed-4c5f-4f43-be2f-506a4793d7e2, cell 2.

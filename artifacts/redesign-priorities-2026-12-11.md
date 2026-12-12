@@ -21,16 +21,16 @@ Check off each design after reviewing desktop, tablet and phone layouts in both 
 
 ## 2. Homeopathy
 
-- [ ] 25 · [Dr. Devendra Madan](../Homeopathy%20%2827%29/microsite-homeopathy-25-male/index.html) · [Template](../Homeopathy%20%2827%29/microsite-homeopathy-25-male-param/)
-- [ ] 26 · [Dr. Abhay Shah](../Homeopathy%20%2827%29/microsite-homeopathy-26-male/index.html) · [Template](../Homeopathy%20%2827%29/microsite-homeopathy-26-male-param/)
-- [ ] 27 · [Dr. Neeraj Kale](../Homeopathy%20%2827%29/microsite-homeopathy-27-male/index.html) · [Template](../Homeopathy%20%2827%29/microsite-homeopathy-27-male-param/)
-- [ ] 28 · [Dr. Suraj Sane](../Homeopathy%20%2827%29/microsite-homeopathy-28-male/index.html) · [Template](../Homeopathy%20%2827%29/microsite-homeopathy-28-male-param/)
-- [ ] 29 · [Dr. Sudhir Nair](../Homeopathy%20%2827%29/microsite-homeopathy-29-male/index.html) · [Template](../Homeopathy%20%2827%29/microsite-homeopathy-29-male-param/)
-- [ ] 30 · [Dr. Aditya Sethi](../Homeopathy%20%2827%29/microsite-homeopathy-30-male/index.html) · [Template](../Homeopathy%20%2827%29/microsite-homeopathy-30-male-param/)
-- [ ] 31 · [Dr. Gayatri Kothari](../Homeopathy%20%2827%29/microsite-homeopathy-31-female/index.html) · [Template](../Homeopathy%20%2827%29/microsite-homeopathy-31-female-param/)
-- [ ] 32 · [Dr. Amrita Madan](../Homeopathy%20%2827%29/microsite-homeopathy-32-female/index.html) · [Template](../Homeopathy%20%2827%29/microsite-homeopathy-32-female-param/)
-- [ ] 33 · [Dr. Kavita Shah](../Homeopathy%20%2827%29/microsite-homeopathy-33-female/index.html) · [Template](../Homeopathy%20%2827%29/microsite-homeopathy-33-female-param/)
-- [ ] 34 · [Dr. Swati Kale](../Homeopathy%20%2827%29/microsite-homeopathy-34-female/index.html) · [Template](../Homeopathy%20%2827%29/microsite-homeopathy-34-female-param/)
+- [x] 25 · [Dr. Devendra Madan](../Homeopathy%20%2827%29/microsite-homeopathy-25-male/index.html) · [Template](../Homeopathy%20%2827%29/microsite-homeopathy-25-male-param/) · [Review](homeopathy-design-review/25/verification.md)
+- [x] 26 · [Dr. Abhay Shah](../Homeopathy%20%2827%29/microsite-homeopathy-26-male/index.html) · [Template](../Homeopathy%20%2827%29/microsite-homeopathy-26-male-param/) · [Review](homeopathy-design-review/26/verification.md)
+- [x] 27 · [Dr. Neeraj Kale](../Homeopathy%20%2827%29/microsite-homeopathy-27-male/index.html) · [Template](../Homeopathy%20%2827%29/microsite-homeopathy-27-male-param/) · [Review](homeopathy-design-review/27/verification.md)
+- [x] 28 · [Dr. Suraj Sane](../Homeopathy%20%2827%29/microsite-homeopathy-28-male/index.html) · [Template](../Homeopathy%20%2827%29/microsite-homeopathy-28-male-param/) · [Review](homeopathy-design-review/28/verification.md)
+- [x] 29 · [Dr. Sudhir Nair](../Homeopathy%20%2827%29/microsite-homeopathy-29-male/index.html) · [Template](../Homeopathy%20%2827%29/microsite-homeopathy-29-male-param/) · [Review](homeopathy-design-review/29/verification.md)
+- [x] 30 · [Dr. Aditya Sethi](../Homeopathy%20%2827%29/microsite-homeopathy-30-male/index.html) · [Template](../Homeopathy%20%2827%29/microsite-homeopathy-30-male-param/) · [Review](homeopathy-design-review/30/verification.md)
+- [x] 31 · [Dr. Gayatri Kothari](../Homeopathy%20%2827%29/microsite-homeopathy-31-female/index.html) · [Template](../Homeopathy%20%2827%29/microsite-homeopathy-31-female-param/) · [Review](homeopathy-design-review/31/verification.md)
+- [x] 32 · [Dr. Amrita Madan](../Homeopathy%20%2827%29/microsite-homeopathy-32-female/index.html) · [Template](../Homeopathy%20%2827%29/microsite-homeopathy-32-female-param/) · [Review](homeopathy-design-review/32/verification.md)
+- [x] 33 · [Dr. Kavita Shah](../Homeopathy%20%2827%29/microsite-homeopathy-33-female/index.html) · [Template](../Homeopathy%20%2827%29/microsite-homeopathy-33-female-param/) · [Review](homeopathy-design-review/33/verification.md)
+- [x] 34 · [Dr. Swati Kale](../Homeopathy%20%2827%29/microsite-homeopathy-34-female/index.html) · [Template](../Homeopathy%20%2827%29/microsite-homeopathy-34-female-param/) · [Review](homeopathy-design-review/34/verification.md)
 
 ## 3. Dermatology
 

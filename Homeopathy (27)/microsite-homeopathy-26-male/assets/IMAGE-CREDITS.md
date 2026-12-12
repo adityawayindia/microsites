@@ -29,3 +29,5 @@ gallery-4.webp — Original OpenAI ImageGen photograph for the Homeopathy photo 
 gallery-5.webp — Original OpenAI ImageGen photograph for the Homeopathy photo collection. A small shelf of unmarked reference books beside a consultation chair. Source image exec-e8a9a5a4-d643-4c76-a459-e37c726b37bf.png.
 
 gallery-6.webp — Original OpenAI ImageGen photograph for the Homeopathy photo collection. A standing clinical weight scale set beside a consultation desk. Source image exec-c3ca7280-6664-49d7-8745-f53a0bfebc49.png.
+
+12 December 2026 · glass.webp · water knot, generated for this practice with OpenAI ImageGen. Artwork sheet 3a183f7d-0c6b-4ec9-98b3-e58ed19b719b, cell 2.

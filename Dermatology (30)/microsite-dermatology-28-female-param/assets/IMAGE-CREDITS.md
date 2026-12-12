@@ -28,3 +28,5 @@ gallery-4.webp — Original OpenAI ImageGen photograph for the Dermatology photo
 gallery-5.webp — Original OpenAI ImageGen photograph for the Dermatology photo collection. A binocular optical microscope on an immaculate clinical workbench. Source image exec-c4d4c19f-abac-4540-8d64-409a9aa366d1.png.
 
 gallery-6.webp — Original OpenAI ImageGen photograph for the Dermatology photo collection. A clean woven dressing material on a sterile dressing trolley in a consultation room. Source image exec-ec248b7e-c4eb-4c3d-8826-ed2ce302c7f7.png.
+
+12 December 2026 · glass.webp · citrus ribbon, generated for this practice with OpenAI ImageGen. Artwork sheet dcea5798-8e02-4845-9c54-76d468d4c2ba, cell 2.

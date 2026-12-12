@@ -28,3 +28,5 @@ gallery-4.webp — Original OpenAI ImageGen photograph for the Homeopathy photo 
 gallery-5.webp — Original OpenAI ImageGen photograph for the Homeopathy photo collection. An unmarked paper appointment planner and pen on a tidy reception desk. Source image exec-d422834a-7d28-490e-97d3-9c1918637741.png.
 
 gallery-6.webp — Original OpenAI ImageGen photograph for the Homeopathy photo collection. A clean glass laboratory flask on a spotless bench. Source image exec-a49b6b7b-502a-410a-bead-1512a6b81c92.png.
+
+12 December 2026 · glass.webp · garnet inkwell, generated for this practice with OpenAI ImageGen. Artwork sheet 3a183f7d-0c6b-4ec9-98b3-e58ed19b719b, cell 6.

@@ -29,3 +29,5 @@ gallery-4.webp — Original OpenAI ImageGen photograph for the Homeopathy photo 
 gallery-5.webp — Original OpenAI ImageGen photograph for the Homeopathy photo collection. A standing clinical weight scale set beside a consultation desk. Source image exec-c3ca7280-6664-49d7-8745-f53a0bfebc49.png.
 
 gallery-6.webp — Original OpenAI ImageGen photograph for the Homeopathy photo collection. A closed unmarked consultation folio, a pen and a chair ready for a patient. Source image exec-54712beb-fbc2-40fc-8c5a-963d8be79e7b.png.
+
+12 December 2026 · glass.webp · emerald vial, generated for this practice with OpenAI ImageGen. Artwork sheet 3a183f7d-0c6b-4ec9-98b3-e58ed19b719b, cell 1.

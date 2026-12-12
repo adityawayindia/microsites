@@ -28,3 +28,5 @@ gallery-4.webp — Original OpenAI ImageGen photograph for the Homeopathy photo 
 gallery-5.webp — Original OpenAI ImageGen photograph for the Homeopathy photo collection. A clean glass laboratory flask on a spotless bench. Source image exec-a49b6b7b-502a-410a-bead-1512a6b81c92.png.
 
 gallery-6.webp — Original OpenAI ImageGen photograph for the Homeopathy photo collection. An unlabelled amber glass dispensing bottle and small white globules in a clean homeopathy consultation room. Source image exec-0a16e5b0-cf60-437f-8f21-dbc0a2f82a59.png.
+
+12 December 2026 · glass.webp · cobalt pipette, generated for this practice with OpenAI ImageGen. Artwork sheet 9c1d9125-3370-4727-a180-7831d673eca9, cell 4.

@@ -52,7 +52,7 @@
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fahkwang:wght@400;500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="{{path}}/styles/banner-module.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/css/intlTelInput.css" />
@@ -91,7 +91,7 @@
   
   <link rel="stylesheet" href="{{path}}/styles/type-scale.css">
   
-<link rel="stylesheet" href="{{path}}/styles/profile-myths.css"><link rel="stylesheet" href="{{path}}/styles/practice.css">
+<link rel="stylesheet" href="{{path}}/styles/profile-myths.css"><link rel="stylesheet" href="{{path}}/styles/practice.css?v=dm25-1">
 </head>
 <body data-micrositeid="{{micrositeId}}" data-slug="{{slug}}">
 
@@ -191,16 +191,17 @@
     {{/has_banner}}
     <!-- END OF MODULAR BANNER MODULE -->
 
-    <div class="hero-stage" data-portrait-layout="portrait-and-register">
+    <div class="hero-stage">
     <div class="container hero-layout">
       <div class="hero-content">
         <div class="profile-heading"><p class="expert-badge">
-          <span class="expert-badge-pulse" aria-hidden="true"></span>
+          <i class="fa-solid fa-stethoscope" aria-hidden="true"></i>
           Dermatology
         </p>
 
         <h1 class="hero-title">Dr. {{full_name}}</h1></div>
         <div class="hero-visual">
+          <img class="glass-art" src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/glass.webp" width="512" height="512" alt="" aria-hidden="true" decoding="async">
         <div class="hero-portrait">
           <img src="{{profile}}" alt="Dr. {{full_name}}, {{speciality}}, portrait" class="hero-image" width="600" height="760" fetchpriority="high" loading="eager" />
         </div>
@@ -236,7 +237,7 @@
           </article>
         </div>
 
-        <div class="visit-actions"><div class="hero-tools"><button type="button" class="cta-btn hero-book" data-ga-event="book_appointment_click" data-ga-label="Hero"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i>Book Appointment</button></div>
+        <div class="visit-actions"><div class="hero-tools"><button type="button" class="cta-btn hero-book" data-ga-event="book_appointment_click" data-ga-label="Hero"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i>Book Appointment</button><a href="#services" class="visit-link" data-ga-event="nav_link_click" data-ga-label="Services">Services <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a></div>
         <div class="social-links" aria-label="Social media links">
           {{#hasFacebook}}<a href="{{facebook}}" class="social" aria-label="Facebook Profile" data-tooltip="Facebook Profile" data-ga-event="hero_social_link_click" data-ga-label="Facebook Profile" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook"></i></a>{{/hasFacebook}}
           {{#noFacebook}}<span class="social is-disabled" aria-label="Facebook not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0"><i class="fa-brands fa-facebook"></i></span>{{/noFacebook}}
@@ -511,9 +512,7 @@
 
       <div class="philosophy-visual">
         <div class="philosophy-img-glow" aria-hidden="true"></div>
-        <div class="philosophy-img-frame">
-          <img src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/detail.webp" width="720" height="600" alt="Three-dimensional study of a ceramic sample dish." loading="lazy" />
-        </div>
+        <div class="philosophy-img-frame"><img src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/practice-ambient.webp" alt="Dermatology practice detail" width="800" height="640" loading="lazy"></div>
       </div>
     </div>
   </section>
@@ -918,6 +917,7 @@
   <div id="chatbot-mount" data-icon="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/assistant.svg"></div>
   <script src="{{path}}/script/analytics.js"></script>
   <script src="{{path}}/script/index.js?v=practice-1"></script>
+  <script src="{{path}}/script/practice.js?v=1"></script>
   <script src="{{path}}/script/chatbot.js?v=practice-1" defer></script>
   
 <script src="{{path}}/script/profile-share.js?v=dd3fe5d17b"></script>

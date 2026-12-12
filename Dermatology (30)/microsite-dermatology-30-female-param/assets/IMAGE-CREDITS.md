@@ -28,3 +28,5 @@ gallery-4.webp — Original OpenAI ImageGen photograph for the Dermatology photo
 gallery-5.webp — Original OpenAI ImageGen photograph for the Dermatology photo collection. A binocular optical microscope on an immaculate clinical workbench. Source image exec-c4d4c19f-abac-4540-8d64-409a9aa366d1.png.
 
 gallery-6.webp — Original OpenAI ImageGen photograph for the Dermatology photo collection. A dermatoscope and small glass slide cabinet beside a dermatology examination chair. Source image exec-a1116e5c-8c6e-47a0-9d4c-765120dfd24c.png.
+
+12 December 2026 · glass.webp · violet asterisk, generated for this practice with OpenAI ImageGen. Artwork sheet dcea5798-8e02-4845-9c54-76d468d4c2ba, cell 4.

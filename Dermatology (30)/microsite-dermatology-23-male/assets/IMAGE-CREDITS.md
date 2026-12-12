@@ -29,3 +29,5 @@ gallery-4.webp — Original OpenAI ImageGen photograph for the Dermatology photo
 gallery-5.webp — Original OpenAI ImageGen photograph for the Dermatology photo collection. Soft morning light entering an empty practice waiting area through a garden window. Source image exec-b8a23519-36ff-48c3-919d-1a2328465b2f.png.
 
 gallery-6.webp — Original OpenAI ImageGen photograph for the Dermatology photo collection. A specialist handheld examination lens on a wooden consultation desk. Source image exec-80e48af3-8411-458f-b79c-6b756f395c31.png.
+
+12 December 2026 · glass.webp · glass orchid, generated for this practice with OpenAI ImageGen. Artwork sheet 9702e7ed-4c5f-4f43-be2f-506a4793d7e2, cell 3.
