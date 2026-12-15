@@ -1105,11 +1105,6 @@ html { scroll-behavior:smooth; scroll-padding-top:100px; } html,body { margin:0;
 }
 .research-item { display: grid; grid-column: span 2; min-width: 0; }
 .research-list > .research-item[hidden] { display: none; }
-@media (width > 1100px) {
-  .research-list > :nth-child(2n+3 of .research-item:not([hidden])):nth-last-child(1 of .research-item:not([hidden])) {
-    grid-column: 2 / span 2;
-  }
-}
 .research-card {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -1198,9 +1193,6 @@ html { scroll-behavior:smooth; scroll-padding-top:100px; } html,body { margin:0;
   margin: 0;
   padding: 0;
   list-style: none;
-}
-.video-list:has(> .video-widget:not([hidden]):nth-child(2n+3 of .video-widget:not([hidden])):nth-last-child(1 of .video-widget:not([hidden]))) {
-  justify-content: center;
 }
 .video-widget {
   flex: 0 1 calc((100% - 28px) / 3);

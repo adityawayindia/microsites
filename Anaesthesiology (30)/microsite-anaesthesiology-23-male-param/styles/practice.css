@@ -306,22 +306,12 @@ body .navbar.nav-fit-compact .nav-actions {margin-left:auto}
 .library {background:white}
 .library :is(.heart-videos,.research-section) {padding-block:clamp(42px,5vw,80px);background:none}
 #main-content .library .container {width:var(--measure);padding:0;max-width:none}
-.library .research-section:not([hidden]):has(.research-item:only-child) .research-list {grid-template-columns:1fr}
-.library .research-section .research-item:only-child {grid-column:1}
-.library .research-section:not([hidden]):has(.research-item:only-child) .research-card {max-width:780px}
-.library .video-widget:only-child {flex-basis:100%;max-width:460px}
 .library .section-heading, .library .video-heading {margin-bottom:25px}
 .library .research-card, .library .video-widget {border:1px solid var(--border-light); box-shadow:none; border-radius:19px; background:white}
 .library .research-marker {color:var(--brand);background:var(--brand-light)}
 #social-media {background:var(--bg-2)}
 #social-media .social-media-header {text-align:start; margin-bottom:32px}
 #social-media .social-media-kicker i {display:none}
-@media(min-width:961px) {
-  .library:has(.research-section:not([hidden]) .research-item:only-child):has(.heart-videos:not([hidden]) .video-widget:only-child) {
-    display:grid; grid-template-columns:1.22fr 1fr; gap:8%; padding-inline:calc((100% - var(--measure)) / 2);
-  }
-  #main-content .library:has(.research-section:not([hidden]) .research-item:only-child):has(.heart-videos:not([hidden]) .video-widget:only-child) .container {width:100%}
-}
 
 /* Gallery prints */
 #gallery {padding-block:var(--pace)}
@@ -461,12 +451,6 @@ body .legal-contact-card {background:var(--bg-2);border:0;border-radius:16px}
   #chatbotFab:not(:hover,:focus-visible) {width:56px;min-width:56px;height:56px;gap:0;padding:5px}
   #chatbotFab:not(:hover,:focus-visible) .chatbot-fab-text {max-width:0;opacity:0;overflow:hidden}
   #chatbotFab:not(:hover,:focus-visible) img {width:36px;height:36px}
-}
-@media(min-width:961px) {
-  .library:not(:has(.heart-videos:not([hidden]) .video-widget:only-child)) .research-section:has(.research-item:only-child) .container {
-    display:grid; grid-template-columns: .7fr 1.3fr; gap:6%; align-items:center;
-  }
-  .library:not(:has(.heart-videos:not([hidden]) .video-widget:only-child)) .research-section:has(.research-item:only-child) .section-heading {margin:0}
 }
 @media(max-width:480px){
   .legal-page .legal-effective-date {display:block; border:0; padding:10px 0; border-radius:0; border-block:1px solid var(--border)}

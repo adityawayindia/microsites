@@ -136,14 +136,6 @@ body :is(.cta-btn[hidden],.hero-book[hidden],.contact-cta-btn[hidden]){display:n
   border:1px solid var(--border-light);box-shadow:none;border-radius:min(19px,var(--radius));background:white;
 }
 #research-papers .research-marker {color:var(--brand);background:var(--brand-light)}
-#research-papers .research-list:has(> :only-child) {grid-template-columns:minmax(0,1fr)}
-#research-papers .research-item:only-child {grid-column:1}
-@media(min-width:961px) {
-  #research-papers .container:has(.research-item:only-child) {
-    display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center;gap:6%;
-  }
-  #research-papers .container:has(.research-item:only-child) .section-heading {margin-bottom:0}
-}
 #social-media {background:var(--bg-2)}
 #social-media .social-media-header {text-align:start; margin-bottom:32px}
 #social-media .social-media-kicker i {display:none}
