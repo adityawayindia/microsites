@@ -919,3 +919,80 @@ body #contact-us > .container {display:block;width:min(91%,1240px);max-width:non
   from { transform: translateY(4px); }
   to { transform: none; }
 }
+
+/* FAQ — centred introduction and a single reading column */
+:is(body,#main-content) #faq.faq-section {
+  --faq-ink:color-mix(in srgb,var(--brand-dark,var(--brand,#22394a)) 60%,#101824);
+  --faq-line:color-mix(in srgb,var(--faq-ink) 15%,white);
+  --faq-soft:color-mix(in srgb,var(--brand,var(--faq-ink)) 8%,white);
+  --faq-pad:clamp(16px,2.2vw,28px);
+  padding-block:clamp(48px,5.6vw,88px);
+  background:var(--faq-soft);
+  color:var(--faq-ink);
+}
+#faq.faq-section > .container {
+  display:block; width:min(980px,calc(100% - clamp(32px,10vw,120px)));
+  max-width:none; padding:0; margin-inline:auto; background:none; border:0; box-shadow:none;
+}
+:is(body,#main-content) #faq :is(.faq-header,.faq-heading,.section-heading) {
+  display:block; position:static; width:100%; max-width:none; margin:0 auto clamp(24px,3vw,40px);
+  padding:0; border:0; box-shadow:none; background:none; color:inherit; text-align:center;
+}
+#faq.faq-section .faq-decoration {display:none}
+#faq.faq-section .faq-header::after {content:none}
+#faq.faq-section :is(.section-kicker,.faq-kicker) {
+  display:inline-flex; align-items:center; justify-content:center; gap:12px; padding:0; margin:0 auto 10px;
+  font-size:calc(18px * var(--type-scale,.855)); font-weight:600; letter-spacing:.01em; text-transform:none;
+  color:var(--faq-ink); background:none; border:0; box-shadow:none;
+}
+#faq.faq-section :is(.section-kicker,.faq-kicker)::before,
+#faq.faq-section :is(.section-kicker,.faq-kicker)::after {
+  content:""; width:26px; height:1px; background:currentColor; opacity:.36; position:static; flex:none;
+}
+:is(body,#main-content) #faq.faq-section h2 {
+  display:block; margin:0 auto; text-align:center; text-wrap:balance; max-width:100%;
+  color:var(--faq-ink); line-height:1.18; font-size:calc(38px * var(--type-scale,.855));
+}
+:is(body,#main-content) #faq.faq-section :is(.faq-header,.faq-heading,.section-heading) > p:not(.section-kicker) {
+  margin:12px auto 0; max-width:60ch; text-wrap:pretty; font-size:calc(18px * var(--type-scale,.855));
+  font-weight:500; line-height:1.55; text-align:center; color:var(--faq-ink);
+}
+#faq .faq-contact {margin:16px auto 0}
+:is(body,#main-content) #faq .faq-list {
+  display:flex; flex-direction:column; align-items:stretch; width:100%; max-width:none; margin:0 auto; padding:0;
+  gap:0; border:1px solid var(--faq-line); border-radius:12px; overflow:hidden; background:white; box-shadow:0 16px 44px -24px var(--faq-line);
+}
+#faq.faq-section .faq-list .faq-item {
+  width:100%; min-width:0; margin:0; padding:0; border:0;
+  border-radius:0; background:white; box-shadow:none; overflow:hidden;
+}
+#faq.faq-section .faq-list .faq-item + .faq-item {border-top:1px solid var(--faq-line)}
+#faq.faq-section .faq-list .faq-item:has([aria-expanded="true"]) {
+  background:linear-gradient(120deg,var(--faq-soft),white);
+  box-shadow:inset 4px 0 var(--faq-ink);
+}
+#faq .faq-item h3 {margin:0; padding:0}
+:is(body,#main-content) #faq .faq-item .faq-question {
+  display:flex; gap:16px; justify-content:space-between; align-items:center; width:100%; min-height:60px;
+  padding:18px var(--faq-pad); border:0; background:transparent; text-align:left; cursor:pointer;
+  color:var(--faq-ink); font-size:calc(23px * var(--type-scale,.855)); font-weight:650; line-height:1.4;
+}
+#faq.faq-section .faq-item .faq-question span {font:inherit; color:inherit; min-width:0; overflow-wrap:anywhere}
+#faq.faq-section .faq-item .faq-question i {
+  flex:none; display:grid; place-items:center; margin:0; padding:0; width:32px; height:32px;
+  border-radius:9px; background:var(--faq-soft); color:var(--faq-ink);
+  font-size:calc(15px * var(--type-scale,.855)); transform:none;
+}
+#faq.faq-section .faq-question:is(:hover,[aria-expanded="true"]) i {background:var(--faq-ink); color:white}
+#faq.faq-section .faq-item .faq-question[aria-expanded="true"] i {transform:rotate(180deg)}
+#faq.faq-section .faq-question:focus-visible {outline:3px solid var(--faq-ink); outline-offset:-4px}
+:is(body,#main-content) #faq .faq-item :is(.faq-answer,.faq-answer-inner) {padding:0; margin:0; background:none}
+#faq.faq-section .faq-item .faq-answer-inner > p {
+  padding:0 var(--faq-pad) 22px !important; margin:0; max-width:82ch; text-align:left;
+  font-size:calc(18px * var(--type-scale,.855)); line-height:1.6; font-weight:500; color:var(--faq-ink);
+}
+@media(max-width:640px) {
+  :is(body,#main-content) #faq.faq-section h2 {font-size:calc(31px * var(--type-scale,.855))}
+  :is(body,#main-content) #faq .faq-item .faq-question {padding-block:15px; gap:12px; font-size:calc(21px * var(--type-scale,.855))}
+  #faq.faq-section .faq-item .faq-question i {width:28px; height:28px}
+}
