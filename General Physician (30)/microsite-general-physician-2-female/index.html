@@ -47,10 +47,6 @@
     <meta name="twitter:description" content="Dr. Sarah Jenkins, General Physician." />
     <meta name="twitter:image" content="assets/dr-sarah-jenkins.png" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
-          rel="stylesheet" />
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
           integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
@@ -58,10 +54,13 @@
           referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="./styles/banner-module.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/css/intlTelInput.css" />
-  <link rel="stylesheet" href="./styles/style.css?v=d5d4ad25f0" />
-  <link rel="stylesheet" href="./styles/chatbot.css" id="chatbot-css" />
+  <link rel="stylesheet" href="./styles/style.css?v=0b80e9beaa" />
+  <link rel="stylesheet" href="./styles/chatbot.css?v=defe197990" id="chatbot-css" />
 <link rel="stylesheet" href="./styles/profile-myths.css">
   <link rel="stylesheet" href="styles/publications-videos.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Fraunces:wght@500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="styles/practice.css?v=8026474752">
 </head>
 <body data-micrositeid="microsite-general-physician-2" data-slug="dr-sarah-jenkins">
   <header class="site-header">
@@ -92,20 +91,20 @@
       </button>
 
       <nav class="nav-links" id="mainNav" aria-label="Main Navigation">
-          
+
           <a href="#services">Services</a>
           <a href="#contact-us">Contact</a>
         <a href="#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="nav_link_click" data-ga-label="Research" hidden>Research</a><span class="nav-research-unavailable" data-publication-unavailable role="link" aria-disabled="true">Research</span>
-          
+
           <!-- <a href="#faq">FAQ</a> -->
       <a href="myth-busters.html" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a>
       <a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a>
         <a class="doc-login" href="https://web.digidr.app/" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
 </nav>
 
-      <a href="#" class="cta-btn">
+      <a href="#" class="cta-btn" id="openBookingBtn" data-ga-event="book_appointment_click" data-ga-label="Navbar">
         <span class="cta-text-desktop">Book Appointment</span>
-        <span class="cta-text-mobile">Appointment</span>
+        <span class="cta-text-mobile">Book Appointment</span>
       </a>
     </div>
 <div class="profile-side-rail" data-side-rail data-with-whatsapp data-share-scope role="group" aria-label="Profile quick actions">
@@ -125,7 +124,8 @@
 </div>
 </header>
 
-  <section class="hero-section hero-section--v2">
+  <main id="main-content">
+  <section id="home" class="hero-section">
     <!-- ==========================================================================
          DIGIDR MODULAR BANNER MODULE (Hero Banner)
          ==========================================================================
@@ -138,203 +138,35 @@
             - Or DigiDrBanner.loadFromEndpoint('/api/v1/banner');
          ========================================================================== -->
     <!-- END OF MODULAR BANNER MODULE -->
-    <!-- Animated hero background layer -->
-    <div class="hero-bg-accent" aria-hidden="true">
+<div class="practice-stage"><div class="container profile-layout">
+<div class="identity"><span class="hero-role"> <i class="fa-solid fa-kit-medical"></i> General Physician </span><h1>Dr. Sarah Jenkins</h1></div>
+<figure class="portrait"><img class="profile-photo" src="assets/dr-sarah-jenkins.png" alt="Dr. Sarah Jenkins, General Physician" width="800" height="1000" decoding="async" fetchpriority="high"><img class="cast" width="580" height="580" alt="" aria-hidden="true" src="assets/glass-object.webp"></figure>
+<div class="profile-details"><p class="hero-credentials"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> MBBS, MD (General Medicine)</p><p class="hero-reg"><i class="fa-solid fa-id-card" aria-hidden="true"></i> Medical Regd. No.: MH-2012-45678</p> <p class="hero-credentials" data-hero-fellowship><i class="fa-solid fa-award" aria-hidden="true"></i> Fellowship in Diabetology; Fellowship in Critical Care Medicine</p> <p class="languages"> <i class="fa-solid fa-language" aria-hidden="true"></i> English, Hindi, Marathi </p></div>
+<div class="hero-actions"><button type="button" class="cta-btn" data-ga-event="book_appointment_click" data-ga-label="Hero">Book Appointment <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></div>
+<div class="hero-stats">
+ <div class="hero-stat-box"><strong data-counter data-practising-since>2012</strong><span>Practising Since</span></div>
+ <div class="hero-stat-box"><strong data-counter data-languages-count>3</strong><span>Languages</span></div>
+ <div class="hero-stat-box consultation-stat"><strong data-consultation-count data-profile-mode-count>2</strong>
+  <ul class="consultation-modes" data-consultation-modes hidden>
+   <li data-consultation-mode="online"><i class="fa-solid fa-video" aria-hidden="true"></i><strong>Online</strong></li>
+   <li data-consultation-mode="offline"><i class="fa-solid fa-house-medical" aria-hidden="true"></i><strong>Offline</strong></li>
+  </ul><strong data-consultation-empty hidden>Not Enabled</strong><span>Consultation Modes</span>
+ </div>
+</div>
+<div class="social-links" aria-label="Social media links"> <a href="https://www.facebook.com/" class="social social-facebook" aria-label="Facebook Page" data-tooltip="Facebook Page"><i class="fa-brands fa-facebook-f"></i></a> <a href="https://www.facebook.com/" class="social social-facebook-alt" aria-label="Facebook Profile" data-tooltip="Facebook Profile"><i class="fa-brands fa-facebook"></i></a> <a href="https://www.instagram.com/" class="social social-instagram" aria-label="Instagram" data-tooltip="Instagram"><i class="fa-brands fa-instagram"></i></a> <a href="https://x.com/" class="social social-x" aria-label="X" data-tooltip="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a> <a href="https://www.linkedin.com/" class="social social-linkedin" aria-label="LinkedIn" data-tooltip="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a> <a href="https://www.example.com/" class="social social-website" aria-label="Website" data-tooltip="Website"><i class="fa-solid fa-globe"></i></a> <a href="https://wa.me/918045678901" class="social social-whatsapp" aria-label="WhatsApp" data-tooltip="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a> <a href="https://www.youtube.com/" class="social social-youtube" aria-label="YouTube" data-tooltip="YouTube"><i class="fa-brands fa-youtube"></i></a> </div>
+
+</div></div></section>
 
 
-      <!-- Floating medical cross icons (in theme color) -->
-      <span class="hero-float-cross hero-float-cross--1" aria-hidden="true">
-        <svg viewBox="0 0 32 32" fill="none"><rect x="12" y="2" width="8" height="28" rx="2" fill="var(--button)" opacity="0.2"/><rect x="2" y="12" width="28" height="8" rx="2" fill="var(--button)" opacity="0.2"/></svg>
-      </span>
-      <span class="hero-float-cross hero-float-cross--2" aria-hidden="true">
-        <svg viewBox="0 0 32 32" fill="none"><rect x="12" y="2" width="8" height="28" rx="2" fill="var(--accent)" opacity="0.15"/><rect x="2" y="12" width="28" height="8" rx="2" fill="var(--accent)" opacity="0.15"/></svg>
-      </span>
-      <span class="hero-float-cross hero-float-cross--3" aria-hidden="true">
-        <svg viewBox="0 0 32 32" fill="none"><rect x="12" y="2" width="8" height="28" rx="2" fill="var(--button)" opacity="0.15"/><rect x="2" y="12" width="28" height="8" rx="2" fill="var(--button)" opacity="0.15"/></svg>
-      </span>
-      <span class="hero-float-cross hero-float-cross--4" aria-hidden="true">
-        <svg viewBox="0 0 32 32" fill="none"><rect x="12" y="2" width="8" height="28" rx="2" fill="var(--accent)" opacity="0.15"/><rect x="2" y="12" width="28" height="8" rx="2" fill="var(--accent)" opacity="0.15"/></svg>
-      </span>
-
-      <!-- Floating Medicine Pills SVGs (Capsules & Tablets - Repositioned) -->
-      <span class="hero-float-pill hero-float-pill--1" aria-hidden="true">
-        <!-- Capsule Pill 1 (Vertical, Top Half Filled) -->
-        <svg viewBox="0 0 40 70" fill="none">
-          <path d="M5 20 C5 11.7 11.7 5 20 5 C28.3 5 35 11.7 35 20 V35 H5 Z" fill="var(--button)" opacity="0.35"/>
-          <rect x="5" y="5" width="30" height="60" rx="15" stroke="var(--button)" stroke-width="3.5" fill="none" opacity="0.5"/>
-          <line x1="5" y1="35" x2="35" y2="35" stroke="var(--button)" stroke-width="3" opacity="0.5"/>
-        </svg>
-      </span>
-
-      <span class="hero-float-pill hero-float-pill--2" aria-hidden="true">
-        <!-- Round Tablet Pill (Left Half Filled) -->
-        <svg viewBox="0 0 50 50" fill="none">
-          <path d="M25 5 A20 20 0 0 0 25 45 Z" fill="var(--button)" opacity="0.3"/>
-          <circle cx="25" cy="25" r="20" stroke="var(--button)" stroke-width="3.5" fill="none" opacity="0.5"/>
-          <line x1="25" y1="5" x2="25" y2="45" stroke="var(--button)" stroke-width="3" opacity="0.5"/>
-        </svg>
-      </span>
-
-      <span class="hero-float-pill hero-float-pill--3" aria-hidden="true">
-        <!-- Rotated Capsule Pill 2 (Top/Right Half Filled) -->
-        <svg viewBox="0 0 40 70" fill="none" style="transform: rotate(45deg);">
-          <path d="M5 20 C5 11.7 11.7 5 20 5 C28.3 5 35 11.7 35 20 V35 H5 Z" fill="var(--accent)" opacity="0.35"/>
-          <rect x="5" y="5" width="30" height="60" rx="15" stroke="var(--accent)" stroke-width="3.5" fill="none" opacity="0.5"/>
-          <line x1="5" y1="35" x2="35" y2="35" stroke="var(--accent)" stroke-width="3" opacity="0.5"/>
-        </svg>
-      </span>
-
-      <span class="hero-float-pill hero-float-pill--4" aria-hidden="true">
-        <!-- Oval Capsule Pill (Left Half Filled) -->
-        <svg viewBox="0 0 70 40" fill="none">
-          <path d="M20 5 C11.7 5 5 11.7 5 20 C5 28.3 11.7 35 20 35 H35 V5 Z" fill="var(--button)" opacity="0.35"/>
-          <rect x="5" y="5" width="60" height="30" rx="15" stroke="var(--button)" stroke-width="3.5" fill="none" opacity="0.5"/>
-          <line x1="35" y1="5" x2="35" y2="35" stroke="var(--button)" stroke-width="3" opacity="0.5"/>
-        </svg>
-      </span>
-
-      <span class="hero-float-pill hero-float-pill--5" aria-hidden="true">
-        <!-- Capsule Pill (Left side, tilted) -->
-        <svg viewBox="0 0 40 70" fill="none" style="transform: rotate(-35deg);">
-          <path d="M5 20 C5 11.7 11.7 5 20 5 C28.3 5 35 11.7 35 20 V35 H5 Z" fill="var(--button)" opacity="0.35"/>
-          <rect x="5" y="5" width="30" height="60" rx="15" stroke="var(--button)" stroke-width="3.5" fill="none" opacity="0.5"/>
-          <line x1="5" y1="35" x2="35" y2="35" stroke="var(--button)" stroke-width="3" opacity="0.5"/>
-        </svg>
-      </span>
-
-      <span class="hero-float-pill hero-float-pill--6" aria-hidden="true">
-        <!-- Round Tablet Pill (Left side) -->
-        <svg viewBox="0 0 50 50" fill="none">
-          <path d="M25 5 A20 20 0 0 1 25 45 Z" fill="var(--accent)" opacity="0.3"/>
-          <circle cx="25" cy="25" r="20" stroke="var(--accent)" stroke-width="3.5" fill="none" opacity="0.5"/>
-          <line x1="25" y1="5" x2="25" y2="45" stroke="var(--accent)" stroke-width="3" opacity="0.5"/>
-        </svg>
-      </span>
-
-      <span class="hero-float-pill hero-float-pill--7" aria-hidden="true">
-        <!-- Oval Capsule Pill (Left side) -->
-        <svg viewBox="0 0 70 40" fill="none">
-          <path d="M20 5 C11.7 5 5 11.7 5 20 C5 28.3 11.7 35 20 35 H35 V5 Z" fill="var(--button)" opacity="0.35"/>
-          <rect x="5" y="5" width="60" height="30" rx="15" stroke="var(--button)" stroke-width="3.5" fill="none" opacity="0.5"/>
-          <line x1="35" y1="5" x2="35" y2="35" stroke="var(--button)" stroke-width="3" opacity="0.5"/>
-        </svg>
-      </span>
-
-      <!-- Animated dot-grid overlay -->
-      <div class="hero-dot-grid"></div>
-    </div>
-
-    <div class="container hero-v2-layout">
-
-      <!-- Right: Text Panel (placed via CSS order) -->
-      <div class="hero-v2-content">
-        <div class="hero-v2-topbar">
-          <span class="hero-v2-badge">
-            <i class="fa-solid fa-kit-medical"></i>
-            General Physician
-          </span>
-          <span class="hero-v2-reg">Medical Regd. No.: MH-2012-45678</span>
-        </div>
-
-        <h1 class="hero-v2-title">Dr. <span class="hero-v2-title-accent">Sarah Jenkins</span></h1>
-        <p class="hero-v2-subtitle">MBBS, MD (General Medicine)</p>
-        <p class="hero-v2-subtitle" data-hero-fellowship><i class="fa-solid fa-award" aria-hidden="true"></i> Fellowship: Fellowship in Diabetology; Fellowship in Critical Care Medicine</p>
-
-        <p class="hero-v2-languages">
-          <i class="fa-solid fa-language" aria-hidden="true"></i>
-          <span class="hero-v2-lang-tag">English, Hindi, Marathi</span>
-        </p>
-
-        <!-- Stats Row -->
-        <div class="hero-v2-stats">
-          <div class="hero-v2-stat">
-            <strong data-practising-since>2012</strong>
-            <span>Practising<br>since</span>
-          </div>
-          <div class="hero-v2-stat-divider" aria-hidden="true"></div>
-          <div class="hero-v2-stat">
-            <strong>3</strong>
-            <span>Languages</span>
-          </div>
-          <div class="hero-v2-stat-divider" aria-hidden="true"></div>
-          <div class="hero-v2-stat">
-            <strong data-profile-mode-count>2</strong>
-            <span>Consultation<br>modes</span>
-          </div>
-        </div>
-
-        <!-- CTA + Socials -->
-        <!-- <div class="hero-v2-actions">
-          <a href="#contact-us" class="hero-v2-cta">
-            <i class="fa-solid fa-calendar-check"></i>
-            Book Appointment
-          </a>
-          <a href="#contact-us" class="hero-v2-cta-secondary">Contact Now</a>
-        </div> -->
-
-        <div class="social-links hero-v2-socials" aria-label="Social media links">
-          <a href="https://www.facebook.com/" class="social social-facebook" aria-label="Facebook Page" data-tooltip="Facebook Page"><i class="fa-brands fa-facebook-f"></i></a>
-          
-
-          <a href="https://www.facebook.com/" class="social social-facebook-alt" aria-label="Facebook Profile" data-tooltip="Facebook Profile"><i class="fa-brands fa-facebook"></i></a>
-          
-
-          <a href="https://www.instagram.com/" class="social social-instagram" aria-label="Instagram" data-tooltip="Instagram"><i class="fa-brands fa-instagram"></i></a>
-          
-
-          <a href="https://x.com/" class="social social-x" aria-label="X" data-tooltip="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
-          
-
-          <a href="https://www.linkedin.com/" class="social social-linkedin" aria-label="LinkedIn" data-tooltip="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-          
-
-          <a href="https://www.example.com/" class="social social-website" aria-label="Website" data-tooltip="Website"><i class="fa-solid fa-globe"></i></a>
-          
-
-          <a href="https://wa.me/918045678901" class="social social-whatsapp" aria-label="WhatsApp" data-tooltip="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-          
-
-          <a href="https://www.youtube.com/" class="social social-youtube" aria-label="YouTube" data-tooltip="YouTube"><i class="fa-brands fa-youtube"></i></a>
-          
-        </div>
-      </div>
-
-      <!-- Left: Portrait Panel (placed via CSS order) -->
-      <div class="hero-v2-visual">
-        <div class="hero-v2-portrait-frame">
-          <img
-            src="assets/dr-sarah-jenkins.png"
-            alt="Dr. Sarah Jenkins, General Physician, portrait"
-            class="hero-v2-photo"
-          />
-          <!-- Floating credential chips -->
-          <div class="hero-v2-chip hero-v2-chip--bottom">
-            <i class="fa-solid fa-shield-heart"></i>
-            <span>Trusted Physician</span>
-          </div>
-        </div>
-        <!-- Decorative dots pattern -->
-        <div class="hero-v2-dots" aria-hidden="true"></div>
-      </div>
-
-    </div>
-
-    <svg class="hero-wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0,0 C240,40 480,80 720,80 C960,80 1200,40 1440,0 L1440,90 L0,90 Z" fill="var(--bg)"></path>
-    </svg>
-  </section>
-
-
-  <section class="about-section" id="about">
-    <div class="container">
+  <section class="about-section" id="about"><div class="container about-layout"><div class="about-aside"><div class="about-photo"><img alt="" src="assets/about-bg.png" width="960" height="820" loading="lazy"></div></div><div class="about-content">
       <div class="about-intro">
         <p class="about-kicker"><i class="fa-solid fa-kit-medical" aria-hidden="true"></i> About the Physician</p>
         <h2 class="about-title">
-          
+
           Comprehensive care. Preventive healing. Wellness for life.
         </h2>
         <p class="about-subtitle">
-          
+
           Personalized health management, chronic condition control, and diagnostic excellence for your long-term wellness.
         </p>
       </div>
@@ -353,61 +185,31 @@ Known for a thorough diagnostic approach and empathetic consultations, Dr. Sarah
         </button>
       </div>
 
-      
+
     </div>
-  </section>
+  </div></section>
 
   <section class="services-section" id="services">
-    <!-- Services Section Background Decorations -->
-    <div class="services-bg-accent" aria-hidden="true">
-      <!-- Single Heart Line (ECG) -->
-      <svg class="services-ecg-svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
-        <polyline
-          class="ecg-line ecg-line--1"
-          points="0,60 120,60 140,60 160,15 175,100 190,60 215,60 270,60 290,60 310,20 325,95 340,60 370,60 480,60 500,60 520,15 535,100 550,60 580,60 690,60 710,60 730,20 745,95 760,60 790,60 900,60 920,60 940,15 955,100 970,60 1000,60 1110,60 1130,60 1150,20 1165,95 1180,60 1210,60 1320,60 1340,60 1360,15 1375,100 1390,60 1440,60"
-          fill="none"
-          stroke="var(--button)"
-          stroke-width="2"
-          stroke-linejoin="round"
-          stroke-linecap="round"
-          opacity="0.25"
-        />
-      </svg>
-      <!-- Floating Pill (Top Left) -->
-      <span class="services-float-pill services-float-pill--1">
-        <svg viewBox="0 0 40 70" fill="none">
-          <path d="M5 20 C5 11.7 11.7 5 20 5 C28.3 5 35 11.7 35 20 V35 H5 Z" fill="var(--button)" opacity="0.4"/>
-          <rect x="5" y="5" width="30" height="60" rx="15" stroke="var(--button)" stroke-width="3" fill="none"/>
-          <line x1="5" y1="35" x2="35" y2="35" stroke="var(--button)" stroke-width="2.5"/>
-        </svg>
-      </span>
-      <!-- Floating Pill (Bottom Right) -->
-      <span class="services-float-pill services-float-pill--2">
-        <svg viewBox="0 0 50 50" fill="none">
-          <path d="M25 5 A20 20 0 0 0 25 45 Z" fill="var(--accent)" opacity="0.35"/>
-          <circle cx="25" cy="25" r="20" stroke="var(--accent)" stroke-width="3" fill="none"/>
-          <line x1="25" y1="5" x2="25" y2="45" stroke="var(--accent)" stroke-width="2.5"/>
-        </svg>
-      </span>
-    </div>
+<img class="service-art" loading="lazy" src="assets/contact-bg.png" width="1600" height="900" alt="">
 
+    <!-- Services Section Background Decorations -->
     <div class="container">
-      <div class="services-header">
+      <div class="section-heading services-header">
         <p class="services-kicker"><i class="fa-solid fa-house-medical" aria-hidden="true"></i> General Physician Services</p>
         <h2 class="services-title">
-          
+
           Comprehensive Clinical Care
         </h2>
         <p class="services-subtitle">
-          
+
           Personalized primary care, preventive screenings, chronic disease management, and family health wellness.
         </p>
       </div>
 
-      <div class="services-grid-new">
-          <article class="service-card-new">
+      <div class="services-grid">
+          <article class="service-card">
               <div class="service-card-top">
-                <div class="service-icon-wrap" aria-hidden="true">
+                <div class="service-icon" aria-hidden="true">
                     <i class="fa-solid fa-stethoscope"></i>
                 </div>
               </div>
@@ -416,9 +218,9 @@ Known for a thorough diagnostic approach and empathetic consultations, Dr. Sarah
                 <p>Long-term care plans for diabetes, hypertension, thyroid disorders and other ongoing conditions, with regular reviews.</p>
               </div>
           </article>
-          <article class="service-card-new">
+          <article class="service-card">
               <div class="service-card-top">
-                <div class="service-icon-wrap" aria-hidden="true">
+                <div class="service-icon" aria-hidden="true">
                     <i class="fa-solid fa-stethoscope"></i>
                 </div>
               </div>
@@ -427,9 +229,9 @@ Known for a thorough diagnostic approach and empathetic consultations, Dr. Sarah
                 <p>Comprehensive screenings and risk assessments that catch problems early and keep you ahead of illness.</p>
               </div>
           </article>
-          <article class="service-card-new">
+          <article class="service-card">
               <div class="service-card-top">
-                <div class="service-icon-wrap" aria-hidden="true">
+                <div class="service-icon" aria-hidden="true">
                     <i class="fa-solid fa-stethoscope"></i>
                 </div>
               </div>
@@ -438,9 +240,9 @@ Known for a thorough diagnostic approach and empathetic consultations, Dr. Sarah
                 <p>Prompt diagnosis and treatment of fevers, respiratory, gastrointestinal and seasonal infections.</p>
               </div>
           </article>
-          <article class="service-card-new">
+          <article class="service-card">
               <div class="service-card-top">
-                <div class="service-icon-wrap" aria-hidden="true">
+                <div class="service-icon" aria-hidden="true">
                     <i class="fa-solid fa-stethoscope"></i>
                 </div>
               </div>
@@ -449,9 +251,9 @@ Known for a thorough diagnostic approach and empathetic consultations, Dr. Sarah
                 <p>Whole-family primary care, from children to older adults, under one trusted physician.</p>
               </div>
           </article>
-          <article class="service-card-new">
+          <article class="service-card">
               <div class="service-card-top">
-                <div class="service-icon-wrap" aria-hidden="true">
+                <div class="service-icon" aria-hidden="true">
                     <i class="fa-solid fa-stethoscope"></i>
                 </div>
               </div>
@@ -460,9 +262,9 @@ Known for a thorough diagnostic approach and empathetic consultations, Dr. Sarah
                 <p>Practical guidance on nutrition, exercise, sleep and stress to support lasting health.</p>
               </div>
           </article>
-          <article class="service-card-new">
+          <article class="service-card">
               <div class="service-card-top">
-                <div class="service-icon-wrap" aria-hidden="true">
+                <div class="service-icon" aria-hidden="true">
                     <i class="fa-solid fa-stethoscope"></i>
                 </div>
               </div>
@@ -475,7 +277,7 @@ Known for a thorough diagnostic approach and empathetic consultations, Dr. Sarah
     </div>
   </section>
 
-  
+
   <!-- ====== SOCIAL MEDIA — live Facebook post embeds ====== -->
   <section class="social-media-section" id="social-media">
     <div class="container">
@@ -513,27 +315,27 @@ Known for a thorough diagnostic approach and empathetic consultations, Dr. Sarah
         </div>
       </div>
       <!-- Right: Content Column -->
-      <div class="philosophy-content">
+      <div class="philosophy-content"><div class="care-heading">
         <p class="about-kicker"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i> Healthcare Philosophy</p>
         <h2 class="about-title">
-          
+
           Comprehensive Care for Lifelong Wellness
         </h2>
         <p class="about-subtitle">
-          
+
           Dedicated to primary healthcare, early disease detection, and chronic condition management.
         </p>
-        <div class="philosophy-pillars">
+        </div><div class="philosophy-pillars">
 
           <div class="philosophy-pillar">
             <div class="pillar-icon"><i class="fa-solid fa-shield-halved"></i></div>
             <div class="pillar-text">
               <h3>
-                
+
                 Preventive Health Focus
               </h3>
               <p>
-                
+
                 Catching risk factors early through routine health checks and screening protocols.
               </p>
             </div>
@@ -543,11 +345,11 @@ Known for a thorough diagnostic approach and empathetic consultations, Dr. Sarah
             <div class="pillar-icon"><i class="fa-solid fa-stethoscope"></i></div>
             <div class="pillar-text">
               <h3>
-                
+
                 Holistic Clinical Assessment
               </h3>
               <p>
-                
+
                 Evaluating overall physical, metabolic, and lifestyle factors for full-body health.
               </p>
             </div>
@@ -557,11 +359,11 @@ Known for a thorough diagnostic approach and empathetic consultations, Dr. Sarah
             <div class="pillar-icon"><i class="fa-solid fa-comments"></i></div>
             <div class="pillar-text">
               <h3>
-                
+
                 Empathetic Patient Care
               </h3>
               <p>
-                
+
                 Clear, transparent guidance to help you take active control of your wellness.
               </p>
             </div>
@@ -573,21 +375,21 @@ Known for a thorough diagnostic approach and empathetic consultations, Dr. Sarah
 
   <section class="process-section" id="process">
     <div class="container">
-      <div class="process-header">
+      <div class="section-heading process-header">
         <p class="about-kicker"><i class="fa-solid fa-route" aria-hidden="true"></i> Consultation Journey</p>
         <h2 class="about-title" style="text-align: center;">
-          
+
           From First Visit to Full Recovery
         </h2>
         <p class="about-subtitle" style="text-align: center; max-width: 700px; margin: 0 auto 50px;">
-          
+
           A streamlined, 4-step consultation process for complete primary health support.
         </p>
       </div>
 
       <div class="process-steps-wrap">
         <div class="process-timeline-line" aria-hidden="true"></div>
-        <div class="process-grid">
+        <div class="journey-grid">
 
           <div class="process-step">
             <div class="step-visual-wrap">
@@ -601,11 +403,11 @@ Known for a thorough diagnostic approach and empathetic consultations, Dr. Sarah
             <div class="step-body">
               <span class="step-number">01</span>
               <h3>
-                
+
                 Appointment Booking
               </h3>
               <p>
-                
+
                 Book online or via phone. Option to upload medical reports beforehand to prepare.
               </p>
             </div>
@@ -623,11 +425,11 @@ Known for a thorough diagnostic approach and empathetic consultations, Dr. Sarah
             <div class="step-body">
               <span class="step-number">02</span>
               <h3>
-                
+
                 Clinical Evaluation
               </h3>
               <p>
-                
+
                 Discuss your medical history, check key vitals, and evaluate active symptoms.
               </p>
             </div>
@@ -645,11 +447,11 @@ Known for a thorough diagnostic approach and empathetic consultations, Dr. Sarah
             <div class="step-body">
               <span class="step-number">03</span>
               <h3>
-                
+
                 Personalized Care Blueprint
               </h3>
               <p>
-                
+
                 Receive a custom plan covering prescriptions, diagnostics, and lifestyle advice.
               </p>
             </div>
@@ -667,11 +469,11 @@ Known for a thorough diagnostic approach and empathetic consultations, Dr. Sarah
             <div class="step-body">
               <span class="step-number">04</span>
               <h3>
-                
+
                 Follow-up &amp; Support
               </h3>
               <p>
-                
+
                 Track clinical progress, review diagnostics, and adjust dosage for recovery.
               </p>
             </div>
@@ -683,11 +485,11 @@ Known for a thorough diagnostic approach and empathetic consultations, Dr. Sarah
 
   <section class="contact-section" id="contact-us">
     <div class="container">
-                  <div class="contact-header" style="text-align: center; margin-bottom: 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%;">
-        <p class="contact-kicker" style="margin: 0; font-size: 16px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--deep, var(--text, #0f172a)); display: inline-flex; align-items: center; gap: 8px; justify-content: center;"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Contact</p>
-        <h2 class="contact-title" style="margin: 10px auto 12px; font-size: clamp(28px, 3.4vw, 42px); font-weight: 700; color: var(--deep, var(--text, #0f172a)); letter-spacing: -0.03em; line-height: 1.25; text-align: center; max-width: none;">Get in Touch</h2>
-        <p class="contact-subtitle" style="margin: 0 auto; font-size: 16px; color: var(--muted, #334155); max-width: 600px; line-height: 1.6; text-align: center;">
-          
+                  <div class="section-heading contact-header">
+        <p class="contact-kicker"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Contact</p>
+        <h2 class="contact-title">Get in Touch</h2>
+        <p class="contact-subtitle">
+
           Have questions or want to schedule an appointment? Reach out to the clinic directly.
         </p>
       </div>
@@ -708,8 +510,6 @@ Known for a thorough diagnostic approach and empathetic consultations, Dr. Sarah
             </div>
           </div>
         </aside>
-
-
 
         <aside data-contact-card class="contact-card-new contact-card-new--reach">
           <h3>Reach Us</h3>
@@ -763,7 +563,7 @@ Known for a thorough diagnostic approach and empathetic consultations, Dr. Sarah
   <div class="container">
     <div class="video-heading">
       <h2 id="heart-videos-title">Videos</h2>
-      
+
     </div>
     <ul class="video-list" id="heart-video-list" role="list">
       <li class="video-widget" data-video-id="9aP2KpIrP10">
@@ -793,18 +593,16 @@ Known for a thorough diagnostic approach and empathetic consultations, Dr. Sarah
   </div>
 </section>
 
-
-
   <section class="gallery-section" id="gallery">
     <div class="container">
       <div class="gallery-header">
         <p class="gallery-kicker"><i class="fa-solid fa-hospital" aria-hidden="true"></i> Practice Gallery</p>
         <h2 class="gallery-title">
-          
+
           A Look Inside My Practice
         </h2>
         <p class="gallery-subtitle">
-            
+
             A glimpse into the General Physician clinic, consultation rooms, and patient care facilities.
         </p>
       </div>
@@ -837,7 +635,6 @@ Known for a thorough diagnostic approach and empathetic consultations, Dr. Sarah
   </div>
 
   <!-- ====== FAQ SECTION ====== -->
-  <!-- FAQ temporarily disabled
   <section class="faq-section" id="faq">
     <div class="container">
       <div class="faq-header">
@@ -922,8 +719,8 @@ Known for a thorough diagnostic approach and empathetic consultations, Dr. Sarah
       </div>
     </div>
   </section>
-  -->
 
+  </main>
   <div class="booking-modal" id="bookingModal" aria-hidden="true" role="dialog" aria-modal="true">
     <div class="booking-modal-backdrop" id="bookingModalBackdrop"></div>
     <div class="booking-modal-dialog" role="document">
@@ -1015,7 +812,7 @@ Known for a thorough diagnostic approach and empathetic consultations, Dr. Sarah
               <p class="booking-error" data-error-for="report"></p>
           </div>
 
-          
+
           <div class="booking-field booking-consent-field">
               <input type="checkbox" id="consentCheckbox" name="consentCheckbox" required />
               <label for="consentCheckbox">I agree to the Privacy Policy and consent to Dr. Sarah Jenkins and DigiDr using my details to provide my consultation. I can withdraw consent or request data deletion at info@digidr.app.</label>
@@ -1077,40 +874,41 @@ Known for a thorough diagnostic approach and empathetic consultations, Dr. Sarah
 
   <footer class="site-footer">
     <div class="footer-inner">
+      <a class="brand" href="index.html"><span class="avatar"><img src="assets/dr-sarah-jenkins.png" alt=""></span><span class="brand-text"><span class="brand-name">Dr. Sarah Jenkins</span><span class="brand-role">General Physician</span></span></a>
       <nav class="footer-nav" aria-label="Footer navigation">
         <a href="#about">About</a>
         <a href="#services">Services</a>
         <a href="#contact-us">Contact</a>
         <a href="#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>
 <a href="myth-busters.html" data-ga-event="footer_nav_link_click" data-ga-label="Myth Busters">Myth Busters</a>
-      </nav>
+      <a href="#gallery" data-profile-images="" hidden>Gallery</a><a href="#faq" data-profile-faqs="" hidden>FAQ</a></nav>
 
       <div class="footer-social-wrap">
         <span class="footer-social-label">Follow me on:</span>
         <div class="footer-social" aria-label="Footer social links">
           <a href="https://www.facebook.com/" class="footer-social-icon footer-social-facebook" aria-label="Facebook Page" data-tooltip="Facebook Page"><i class="fa-brands fa-facebook-f"></i></a>
-          
+
 
           <a href="https://www.facebook.com/" class="footer-social-icon footer-social-facebook-alt" aria-label="Facebook Profile" data-tooltip="Facebook Profile"><i class="fa-brands fa-facebook"></i></a>
-          
+
 
           <a href="https://www.instagram.com/" class="footer-social-icon footer-social-instagram" aria-label="Instagram" data-tooltip="Instagram"><i class="fa-brands fa-instagram"></i></a>
-          
+
 
           <a href="https://x.com/" class="footer-social-icon footer-social-x" aria-label="X" data-tooltip="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
-          
+
 
           <a href="https://www.linkedin.com/" class="footer-social-icon footer-social-linkedin" aria-label="LinkedIn" data-tooltip="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-          
+
 
           <a href="https://www.example.com/" class="footer-social-icon footer-social-website" aria-label="Website" data-tooltip="Website"><i class="fa-solid fa-globe"></i></a>
-          
+
 
           <a href="https://wa.me/918045678901" class="footer-social-icon footer-social-whatsapp" aria-label="WhatsApp" data-tooltip="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-          
+
 
           <a href="https://www.youtube.com/" class="footer-social-icon footer-social-youtube" aria-label="YouTube" data-tooltip="YouTube"><i class="fa-brands fa-youtube"></i></a>
-          
+
         </div>
       </div>
 
@@ -1135,8 +933,8 @@ Known for a thorough diagnostic approach and empathetic consultations, Dr. Sarah
   <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/js/intlTelInput.min.js"></script>
   <script src="./script/analytics.js"></script>
   <script src="script/publications-videos.js"></script>
-  <script src="./script/index.js"></script>
-  <script src="./script/chatbot.js" defer></script>
+  <script src="./script/index.js?v=41d70d4ef9"></script>
+  <script src="./script/chatbot.js?v=e6232c5d05" defer></script>
 
   <!-- Same as the live sites: record this visit and show the real visitor count. -->
   <script>
@@ -1180,7 +978,6 @@ Known for a thorough diagnostic approach and empathetic consultations, Dr. Sarah
   </a>
 </aside>
 <script defer src="./script/myths-invitation.js"></script>
-  
+
 </body>
 </html>
-

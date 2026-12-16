@@ -21,18 +21,19 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/css/intlTelInput.css">
 <link rel="stylesheet" href="styles/banner-module.css">
-<link rel="stylesheet" href="styles/style.css?v=b41e68d15d">
-<link rel="stylesheet" href="styles/chatbot.css" id="chatbot-css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Fraunces:wght@500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="styles/style.css?v=002fd257ab">
+<link rel="stylesheet" href="styles/chatbot.css?v=e673d5ee97" id="chatbot-css">
 <!-- GA4 measurement ID placeholder retained as requested. -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PLACEHOLDER_MICROSITE_CARDIOLOGY_24"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PLACEHOLDER_MICROSITE_CARDIOLOGY_24');</script>
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","ymqvcvdc4v");if(typeof clarity==='function'){clarity('set','microsite','microsite-cardiology-24-male');clarity('set','specialty','cardiology');}</script>
-<script type="application/ld+json" data-physician-profile>{"@context":"https://schema.org","@type":"Physician","name":"Dr. Vedant Puri","image":"assets/portrait.webp","url":"https://digidr.app/microsite-cardiology-24-male/","medicalSpecialty":"Cardiovascular","address":{"@type":"PostalAddress","streetAddress":"Suite 123, West Park Chambers (illustrative address)","addressLocality":"Hyderabad","addressRegion":"Telangana","postalCode":"500033","addressCountry":"IN"}}</script>
+<script type="application/ld+json" data-physician-profile>{"@context":"https://schema.org","@type":"Physician","name":"Dr. Vedant Puri","image":"assets/portrait.webp","url":"https://digidr.app/microsite-cardiology-24-male/","medicalSpecialty":"Cardiovascular","address":{"@type":"PostalAddress","streetAddress":"Suite 123, West Park Chambers (illustrative address)","addressLocality":"Hyderabad","addressRegion":"Telangana","postalCode":"500033","addressCountry":"IN"} }</script>
 <link rel="stylesheet" href="./styles/profile-myths.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;700&amp;family=Hedvig+Letters+Sans:wght@400&amp;display=swap">
-  <link rel="stylesheet" href="styles/publications-videos.css">
+<link rel="stylesheet" href="styles/publications-videos.css">
 </head>
-<body data-assistant-icon="assets/chatbot-icon.svg" class="cardiology-24" data-micrositeid="microsite-cardiology-24-male" data-slug="microsite-cardiology-24-male"><a class="skip-link" href="#main-content">Skip to content</a>
+<body class="cardiology-24" data-micrositeid="microsite-cardiology-24-male" data-slug="microsite-cardiology-24-male"><a class="skip-link" href="#main-content">Skip to content</a>
 <header class="site-header">
 <div class="container navbar"><a href="index.html#home" class="brand"><span class="avatar">
 <img src="assets/portrait.webp" alt="" width="46" height="46" /></span><span class="brand-text"><span class="brand-name">Dr. Vedant Puri</span><span class="brand-role">Cardiologist</span></span></a>
@@ -43,7 +44,7 @@
         <a class="doc-login" href="https://web.digidr.app/" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
 </nav>
 <div class="nav-actions">
-<button class="cta-btn" type="button" id="openBookingBtn" data-ga-event="book_appointment_click" data-ga-label="Navbar"><span class="cta-text-desktop">Book Appointment</span><span class="cta-text-mobile">Appointment</span></button>
+<button class="cta-btn" type="button" id="openBookingBtn" data-ga-event="book_appointment_click" data-ga-label="Navbar"><span class="cta-text-desktop">Book Appointment</span><span class="cta-text-mobile">Book Appointment</span></button>
 <button class="menu-toggle" type="button" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button></div></div>
 
 <div class="profile-side-rail" data-side-rail data-with-whatsapp data-share-scope role="group" aria-label="Profile quick actions">
@@ -75,12 +76,6 @@
 
 
 </main>
-<div class="gallery-lightbox" id="galleryLightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Practice gallery">
-<div class="gallery-lightbox-backdrop" id="galleryLightboxBackdrop"></div>
-<figure class="gallery-lightbox-content">
-<img alt="Enlarged practice gallery image" id="galleryLightboxImage" />
-</figure>
-<button class="gallery-lightbox-close" id="galleryLightboxClose" aria-label="Close image">&times;</button></div>
 <div class="booking-modal" id="bookingModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Book an appointment">
   <div class="booking-modal-backdrop" id="bookingModalBackdrop"></div>
   <div class="booking-modal-dialog" role="document">
@@ -288,9 +283,9 @@
 <div id="chatbot-mount"></div>
 <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/js/intlTelInput.min.js"></script>
 <script src="script/analytics.js"></script>
-<script src="script/index.js"></script>
+<script src="script/index.js?v=74939d9a01"></script>
 <script src="script/banner-module.js"></script>
-<script src="script/chatbot.js"></script>
+<script src="script/chatbot.js?v=4b429d81cc"></script>
 <script>
   (function () {
     const micrositeId = document.body.dataset.micrositeid;

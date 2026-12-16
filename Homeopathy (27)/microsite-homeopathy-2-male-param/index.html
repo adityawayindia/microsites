@@ -49,18 +49,15 @@
   <meta name="twitter:description" content="Dr. {{full_name}}, {{speciality}}." />
   <meta name="twitter:image" content="{{ogimage}}" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
     integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
     crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="stylesheet" href="{{path}}/styles/banner-module.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/css/intlTelInput.css" />
-  <link rel="stylesheet" href="{{path}}/styles/style.css?v=f04d0aceed" />
-  <link rel="stylesheet" href="{{path}}/styles/chatbot.css" id="chatbot-css" />
+  <link rel="stylesheet" href="{{path}}/styles/style.css?v=31ac7414d3" />
+  <link rel="stylesheet" href="{{path}}/styles/chatbot.css?v=620ea6aec5" id="chatbot-css" />
 
-  <script type="application/ld+json">
+  <script type="application/ld+json" data-physician-profile>
   {
     "@context": "https://schema.org",
     "@type": "Physician",
@@ -89,6 +86,10 @@
   </style>
 <link rel="stylesheet" href="{{path}}/styles/profile-myths.css">
   <link rel="stylesheet" href="{{path}}/styles/publications-videos.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="{{path}}/styles/practice.css?v=28eb77dc82">
+
 </head>
 <body data-micrositeid="{{micrositeId}}" data-slug="{{slug}}">
 
@@ -106,12 +107,12 @@
       </a>
 
       <nav class="nav-links" id="mainNav" aria-label="Main Navigation">
-        
+
         <a href="#services" data-ga-event="nav_link_click" data-ga-label="Services">Services</a>
         <a href="#contact-us" data-ga-event="nav_link_click" data-ga-label="Contact">Contact</a>
         {{#hasresearchpaper}}<a href="#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}<span class="nav-research-unavailable" data-publication-unavailable role="link" aria-disabled="true">Research</span>
-        
-        
+
+
       <a href="/{{slug}}/myth-busters" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a>
       <a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a>
         <a class="doc-login" href="https://web.digidr.app/" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
@@ -120,7 +121,7 @@
       <div class="nav-actions">
         <a href="#" class="cta-btn" id="openBookingBtn" data-ga-event="book_appointment_click" data-ga-label="Navbar">
           <span class="cta-text-desktop">Book Appointment</span>
-          <span class="cta-text-mobile">Appointment</span>
+          <span class="cta-text-mobile">Book Appointment</span>
         </a>
 
         <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mainNav">
@@ -191,76 +192,35 @@
     </div>
     {{/has_banner}}
     <!-- END OF MODULAR BANNER MODULE -->
+<div class="practice-stage"><img class="lavender" src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/hero-bg.jpg" alt="" loading="eager" width="1220" height="760"><div class="container profile-layout">
+<div class="identity"><span class="hero-role"><i class="fa-solid fa-mortar-pestle" aria-hidden="true"></i> {{speciality}}</span><h1>Dr. {{full_name}}</h1></div>
+<figure class="portrait"><img class="profile-photo" src="{{profile}}" alt="Dr. {{full_name}}, {{speciality}}" width="800" height="1000" decoding="async" fetchpriority="high"><img class="cast" width="580" height="580" alt="" aria-hidden="true" src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/glass-object.webp"></figure>
+<div class="profile-details"><p class="hero-credentials"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> <span data-profile-awards="{{awards}}" data-profile-education="{{education}}">{{awards}}, {{education}}</span></p> <p class="hero-reg-id"><i class="fa-solid fa-id-card" aria-hidden="true"></i> Medical Regd. No.: <span data-profile-mci>{{#hasmic}}{{mci}}{{/hasmic}}</span></p> <!-- {{#hasFellowship}} --> <p class="hero-credentials" data-hero-fellowship><i class="fa-solid fa-award" aria-hidden="true"></i> Fellowship: {{fellowship}}</p> <!-- {{/hasFellowship}} --> <p class="languages"><i class="fa-solid fa-language" aria-hidden="true"></i> {{languages}}</p></div>
+<div class="hero-actions"><button type="button" class="cta-btn" data-ga-event="book_appointment_click" data-ga-label="Hero">Book Appointment <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></div>
+<div class="hero-stats">
+ <div class="hero-stat-box"><strong data-counter data-practising-since>{{practising_since}}</strong><span>Practising Since</span></div>
+ <div class="hero-stat-box"><strong data-counter data-languages-count>{{languages_count}}</strong><span>Languages</span></div>
+ <div class="hero-stat-box consultation-stat"><strong data-consultation-count data-profile-mode-count>{{consultation_modes_count}}</strong>
+  <ul class="consultation-modes" data-consultation-modes hidden>
+   <li data-consultation-mode="online"><i class="fa-solid fa-video" aria-hidden="true"></i><strong>Online</strong></li>
+   <li data-consultation-mode="offline"><i class="fa-solid fa-house-medical" aria-hidden="true"></i><strong>Offline</strong></li>
+  </ul><strong data-consultation-empty hidden>Not Enabled</strong><span>Consultation Modes</span>
+ </div>
+</div>
+<div class="social-links" aria-label="Social media links"> {{#hasFacebook}}<a href="{{facebook}}" class="social" aria-label="Facebook Profile" data-tooltip="Facebook Profile" data-ga-event="hero_social_link_click" data-ga-label="Facebook Profile"><i class="fa-brands fa-facebook"></i></a>{{/hasFacebook}} {{#noFacebook}}<span class="social is-disabled" aria-label="Facebook not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="-1"><i class="fa-brands fa-facebook"></i></span>{{/noFacebook}} {{#hasFacebookPage}}<a href="{{facebookpage}}" class="social" aria-label="Facebook Page" data-tooltip="Facebook Page" data-ga-event="hero_social_link_click" data-ga-label="Facebook Page"><i class="fa-brands fa-facebook-f"></i></a>{{/hasFacebookPage}} {{#noFacebookPage}}<span class="social is-disabled" aria-label="Facebook page not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="-1"><i class="fa-brands fa-facebook-f"></i></span>{{/noFacebookPage}} {{#hasInstagram}}<a href="{{instagram}}" class="social" aria-label="Instagram" data-tooltip="Instagram" data-ga-event="hero_social_link_click" data-ga-label="Instagram"><i class="fa-brands fa-instagram"></i></a>{{/hasInstagram}} {{#noInstagram}}<span class="social is-disabled" aria-label="Instagram not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="-1"><i class="fa-brands fa-instagram"></i></span>{{/noInstagram}} {{#hasTwitter}}<a href="{{twitter}}" class="social" aria-label="X" data-tooltip="X (Twitter)" data-ga-event="hero_social_link_click" data-ga-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>{{/hasTwitter}} {{#noTwitter}}<span class="social is-disabled" aria-label="X not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="-1"><i class="fa-brands fa-x-twitter"></i></span>{{/noTwitter}} {{#hasLinkedin}}<a href="{{linkedin}}" class="social" aria-label="LinkedIn" data-tooltip="LinkedIn" data-ga-event="hero_social_link_click" data-ga-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>{{/hasLinkedin}} {{#noLinkedin}}<span class="social is-disabled" aria-label="LinkedIn not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="-1"><i class="fa-brands fa-linkedin-in"></i></span>{{/noLinkedin}} {{#hasWebsite}}<a href="{{website}}" class="social" aria-label="Website" data-tooltip="Website" data-ga-event="hero_social_link_click" data-ga-label="Website"><i class="fa-solid fa-globe"></i></a>{{/hasWebsite}} {{#noWebsite}}<span class="social is-disabled" aria-label="Website not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="-1"><i class="fa-solid fa-globe"></i></span>{{/noWebsite}} {{#hasWhatsapp}}<a href="https://wa.me/91{{whatsapp}}" class="social" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" data-tooltip="WhatsApp" data-ga-event="hero_social_link_click" data-ga-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>{{/hasWhatsapp}} {{#noWhatsapp}}<span class="social is-disabled" aria-label="WhatsApp not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="-1"><i class="fa-brands fa-whatsapp"></i></span>{{/noWhatsapp}} {{#hasYoutube}}<a href="{{youtube}}" class="social" aria-label="YouTube" data-tooltip="YouTube" data-ga-event="hero_social_link_click" data-ga-label="YouTube"><i class="fa-brands fa-youtube"></i></a>{{/hasYoutube}} {{#noYoutube}}<span class="social is-disabled" aria-label="YouTube not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="-1"><i class="fa-brands fa-youtube"></i></span>{{/noYoutube}} </div>
 
-    <div class="container hero-layout">
-      <div class="hero-content">
-        <h1 class="hero-title">Dr. {{full_name}}</h1>
-        <p class="hero-credentials"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> <span data-profile-awards="{{awards}}" data-profile-education="{{education}}">{{awards}}, {{education}}</span></p>
-        <p class="hero-reg-id"><i class="fa-solid fa-id-card" aria-hidden="true"></i> Medical Regd. No.: <span data-profile-mci>{{#hasmic}}{{mci}}{{/hasmic}}</span></p>
-        <!-- {{#hasFellowship}} -->
-        <p class="hero-credentials" data-hero-fellowship><i class="fa-solid fa-award" aria-hidden="true"></i> Fellowship: {{fellowship}}</p>
-        <!-- {{/hasFellowship}} -->
-
-        <p class="languages"><i class="fa-solid fa-language" aria-hidden="true"></i> <strong>Languages:</strong> {{languages}}</p>
-
-        <div class="hero-stats-grid">
-          <article class="hero-stat-box">
-            <i class="fa-solid fa-award" aria-hidden="true"></i>
-            <strong data-practising-since class="stat-card-num" data-counter>{{practising_since}}</strong>
-            <span>Practising since</span>
-          </article>
-          <article class="hero-stat-box">
-            <i class="fa-solid fa-language" aria-hidden="true"></i>
-            <strong class="stat-card-num" data-counter>{{languages_count}}</strong>
-            <span>Languages</span>
-          </article>
-          <article class="hero-stat-box">
-            <i class="fa-solid fa-video" aria-hidden="true"></i>
-            <strong class="stat-card-num" data-profile-mode-count>{{consultation_modes_count}}</strong>
-            <span>Consultation modes</span>
-          </article>
-        </div>
-
-        <div class="social-links" aria-label="Social media links">
-          {{#hasFacebook}}<a href="{{facebook}}" class="social" aria-label="Facebook Profile" data-tooltip="Facebook Profile" data-ga-event="hero_social_link_click" data-ga-label="Facebook Profile"><i class="fa-brands fa-facebook"></i></a>{{/hasFacebook}}
-          {{#noFacebook}}<span class="social is-disabled" aria-label="Facebook not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="-1"><i class="fa-brands fa-facebook"></i></span>{{/noFacebook}}
-          {{#hasFacebookPage}}<a href="{{facebookpage}}" class="social" aria-label="Facebook Page" data-tooltip="Facebook Page" data-ga-event="hero_social_link_click" data-ga-label="Facebook Page"><i class="fa-brands fa-facebook-f"></i></a>{{/hasFacebookPage}}
-          {{#noFacebookPage}}<span class="social is-disabled" aria-label="Facebook page not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="-1"><i class="fa-brands fa-facebook-f"></i></span>{{/noFacebookPage}}
-          {{#hasInstagram}}<a href="{{instagram}}" class="social" aria-label="Instagram" data-tooltip="Instagram" data-ga-event="hero_social_link_click" data-ga-label="Instagram"><i class="fa-brands fa-instagram"></i></a>{{/hasInstagram}}
-          {{#noInstagram}}<span class="social is-disabled" aria-label="Instagram not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="-1"><i class="fa-brands fa-instagram"></i></span>{{/noInstagram}}
-          {{#hasTwitter}}<a href="{{twitter}}" class="social" aria-label="X" data-tooltip="X (Twitter)" data-ga-event="hero_social_link_click" data-ga-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>{{/hasTwitter}}
-          {{#noTwitter}}<span class="social is-disabled" aria-label="X not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="-1"><i class="fa-brands fa-x-twitter"></i></span>{{/noTwitter}}
-          {{#hasLinkedin}}<a href="{{linkedin}}" class="social" aria-label="LinkedIn" data-tooltip="LinkedIn" data-ga-event="hero_social_link_click" data-ga-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>{{/hasLinkedin}}
-          {{#noLinkedin}}<span class="social is-disabled" aria-label="LinkedIn not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="-1"><i class="fa-brands fa-linkedin-in"></i></span>{{/noLinkedin}}
-          {{#hasWebsite}}<a href="{{website}}" class="social" aria-label="Website" data-tooltip="Website" data-ga-event="hero_social_link_click" data-ga-label="Website"><i class="fa-solid fa-globe"></i></a>{{/hasWebsite}}
-          {{#noWebsite}}<span class="social is-disabled" aria-label="Website not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="-1"><i class="fa-solid fa-globe"></i></span>{{/noWebsite}}
-          {{#hasWhatsapp}}<a href="https://wa.me/91{{whatsapp}}" class="social" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" data-tooltip="WhatsApp" data-ga-event="hero_social_link_click" data-ga-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>{{/hasWhatsapp}}
-          {{#noWhatsapp}}<span class="social is-disabled" aria-label="WhatsApp not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="-1"><i class="fa-brands fa-whatsapp"></i></span>{{/noWhatsapp}}
-          {{#hasYoutube}}<a href="{{youtube}}" class="social" aria-label="YouTube" data-tooltip="YouTube" data-ga-event="hero_social_link_click" data-ga-label="YouTube"><i class="fa-brands fa-youtube"></i></a>{{/hasYoutube}}
-          {{#noYoutube}}<span class="social is-disabled" aria-label="YouTube not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="-1"><i class="fa-brands fa-youtube"></i></span>{{/noYoutube}}
-        </div>
-      </div>
-
-      <div class="hero-visual">
-        <div class="hero-visual-blob" aria-hidden="true"></div>
-        <div class="hero-portrait">
-          <img src="{{profile}}" alt="Dr. {{full_name}}, {{speciality}}, portrait" width="800" height="1000" class="hero-image" loading="eager" />
-        </div>
-      </div>
-    </div>
-
-  </section>
+</div></div></section>
 
   <!-- ====== ABOUT ====== -->
   <section class="about-section" id="about">
-    <div class="container about-layout">
+    <div class="container about-layout"><div class="about-aside"><div class="about-photo"><img src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/philosophy-echinacea.jpg" width="790" height="950" alt="" loading="lazy"></div></div>
       <div class="about-content">
-        <span class="about-kicker">About the Specialist</span>
+        <span class="section-kicker">About the Specialist</span>
         <h2 class="about-title">
           {{#has_about_section_title}}{{about_section_title}}{{/has_about_section_title}}
           {{#no_about_section_title}}Thoughtful Case-Taking. Individualised Remedies. Steady Follow-Up.{{/no_about_section_title}}
         </h2>
-        <p class="about-description">
+        <p class="about-lede">
           {{#has_about_section_subtitle}}{{about_section_subtitle}}{{/has_about_section_subtitle}}
           {{#no_about_section_subtitle}}Homeopathic consultations in clinic and online, for adults and families managing long-standing health concerns.{{/no_about_section_subtitle}}
         </p>
@@ -281,9 +241,11 @@
 
   <!-- ====== SERVICES ====== -->
   <section class="services-section" id="services">
+<img class="service-art" loading="lazy" src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/hero-bg.jpg" width="1600" height="900" alt="">
+
     <div class="container">
-      <div class="services-header">
-        <span class="services-kicker">
+      <div class="section-heading">
+        <span class="section-kicker">
           <i class="fa-solid fa-mortar-pestle" aria-hidden="true"></i> Areas of Care
         </span>
         <h2 class="services-title">
@@ -339,8 +301,8 @@
   <!-- ====== CARE PHILOSOPHY ====== -->
   <section class="philosophy-section" id="philosophy">
     <div class="container philosophy-layout">
-      <div class="philosophy-content">
-        <span class="philosophy-kicker">
+      <div class="philosophy-content"><div class="care-heading">
+        <span class="section-kicker">
           <i class="fa-solid fa-leaf" aria-hidden="true"></i> Care Philosophy
         </span>
         <h2 class="philosophy-title">
@@ -352,7 +314,7 @@
           {{#no_philosophy_section_subtitle}}How every treatment plan at the clinic is shaped.{{/no_philosophy_section_subtitle}}
         </p>
 
-        <div class="philosophy-pillars">
+        </div><div class="philosophy-pillars">
           <div class="philosophy-pillar">
             <div class="pillar-icon"><i class="fa-solid fa-spa" aria-hidden="true"></i></div>
             <div>
@@ -408,8 +370,8 @@
   <section class="process-section" id="process">
     <div class="process-bg" aria-hidden="true"></div>
     <div class="container">
-      <div class="process-header">
-        <span class="process-kicker">
+      <div class="section-heading">
+        <span class="section-kicker">
           <i class="fa-solid fa-route" aria-hidden="true"></i> Consultation Journey
         </span>
         <h2 class="process-title">
@@ -422,15 +384,9 @@
         </p>
       </div>
 
-      <div class="process-grid">
-        <div class="process-step">
-          <span class="step-number" aria-hidden="true">01</span>
-          <div class="step-circle">
-            <svg class="step-circle-ring" viewBox="0 0 136 136" aria-hidden="true">
-              <circle cx="68" cy="68" r="62" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 7" stroke-linecap="round" />
-            </svg>
-            <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
-          </div>
+      <div class="journey-grid">
+        <div class="process-step"><div class="step-marker">
+          <span class="step-number" aria-hidden="true">01</span><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></div>
           <h3>
             {{#has_process_section_step_body_text_1}}{{process_section_step_body_text_1}}{{/has_process_section_step_body_text_1}}
             {{#no_process_section_step_body_text_1}}Appointment Booking{{/no_process_section_step_body_text_1}}
@@ -441,14 +397,8 @@
           </p>
         </div>
 
-        <div class="process-step">
-          <span class="step-number" aria-hidden="true">02</span>
-          <div class="step-circle">
-            <svg class="step-circle-ring" viewBox="0 0 136 136" aria-hidden="true">
-              <circle cx="68" cy="68" r="62" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 7" stroke-linecap="round" />
-            </svg>
-            <i class="fa-solid fa-comments" aria-hidden="true"></i>
-          </div>
+        <div class="process-step"><div class="step-marker">
+          <span class="step-number" aria-hidden="true">02</span><i class="fa-solid fa-comments" aria-hidden="true"></i></div>
           <h3>
             {{#has_process_section_step_body_text_2}}{{process_section_step_body_text_2}}{{/has_process_section_step_body_text_2}}
             {{#no_process_section_step_body_text_2}}Detailed Case-Taking{{/no_process_section_step_body_text_2}}
@@ -459,14 +409,8 @@
           </p>
         </div>
 
-        <div class="process-step">
-          <span class="step-number" aria-hidden="true">03</span>
-          <div class="step-circle">
-            <svg class="step-circle-ring" viewBox="0 0 136 136" aria-hidden="true">
-              <circle cx="68" cy="68" r="62" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 7" stroke-linecap="round" />
-            </svg>
-            <i class="fa-solid fa-pills" aria-hidden="true"></i>
-          </div>
+        <div class="process-step"><div class="step-marker">
+          <span class="step-number" aria-hidden="true">03</span><i class="fa-solid fa-pills" aria-hidden="true"></i></div>
           <h3>
             {{#has_process_section_step_body_text_3}}{{process_section_step_body_text_3}}{{/has_process_section_step_body_text_3}}
             {{#no_process_section_step_body_text_3}}Personalised Treatment Plan{{/no_process_section_step_body_text_3}}
@@ -477,14 +421,8 @@
           </p>
         </div>
 
-        <div class="process-step">
-          <span class="step-number" aria-hidden="true">04</span>
-          <div class="step-circle">
-            <svg class="step-circle-ring" viewBox="0 0 136 136" aria-hidden="true">
-              <circle cx="68" cy="68" r="62" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 7" stroke-linecap="round" />
-            </svg>
-            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
-          </div>
+        <div class="process-step"><div class="step-marker">
+          <span class="step-number" aria-hidden="true">04</span><i class="fa-solid fa-circle-check" aria-hidden="true"></i></div>
           <h3>
             {{#has_process_section_step_body_text_4}}{{process_section_step_body_text_4}}{{/has_process_section_step_body_text_4}}
             {{#no_process_section_step_body_text_4}}Follow-Up &amp; Review{{/no_process_section_step_body_text_4}}
@@ -501,7 +439,7 @@
   <!-- ====== CONTACT ====== -->
   <section class="contact-section" id="contact-us">
     <div class="container">
-      <div class="contact-card">
+      <div class="contact-card" data-contact-card>
         <div class="contact-header">
           <h2>Contact Us</h2>
           <p>
@@ -526,7 +464,7 @@
             <div class="contact-item-icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></div>
             <h3>Contact Information</h3>
             <p>
-              <a href="tel:+{{code}}{{phone}}" data-contact-phone data-ga-event="phone_number_click" data-local-phone="{{phone}}">+{{code}}-{{phone}}</a><br />
+              <a href="tel:+{{code}}{{phone}}" data-contact-phone data-ga-event="phone_number_click" data-local-code="{{code}}" data-local-phone="{{phone}}">+{{code}}-{{phone}}</a><br />
               <a href="mailto:{{email}}" data-contact-email data-ga-event="email_click">{{email}}</a>
             </p>
           </div>
@@ -748,7 +686,7 @@
         <div class="booking-field booking-field--file">
           <label for="report">Upload Report</label>
           <div class="booking-upload-row">
-            <label class="booking-upload-btn" for="report" data-ga-event="upload_report_click">Upload</label>
+            <label role="button" tabindex="0" class="booking-upload-btn" for="report" data-ga-event="upload_report_click">Upload</label>
             <input type="file" id="report" name="report" accept=".jpg,.jpeg,.png,.pdf,image/*,application/pdf" />
             <span class="booking-upload-help">(JPEG, PNG, PDF file formats supported)</span>
           </div>
@@ -859,8 +797,8 @@
             <a href="#services" data-ga-event="footer_nav_link_click" data-ga-label="Services">Services</a>
             <a href="#contact-us" data-ga-event="footer_nav_link_click" data-ga-label="Contact">Contact</a>
         {{#hasresearchpaper}}<a href="#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}
-            <a href="#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery" data-profile-images="{{#images}}{{image}}&#10;{{/images}}">Gallery</a>
-            <a href="#faq" data-ga-event="footer_nav_link_click" data-ga-label="FAQ" data-profile-faqs="{{#hasdoctorfaq}}{{#doctorfaq}}{{faqquestion}}|{{faqanswer}}&#10;{{/doctorfaq}}{{/hasdoctorfaq}}">FAQ</a>
+            <a href="#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery" data-profile-images="" hidden>Gallery</a>
+            <a href="#faq" data-ga-event="footer_nav_link_click" data-ga-label="FAQ" data-profile-faqs="" hidden>FAQ</a>
 <a href="/{{slug}}/myth-busters" data-ga-event="footer_nav_link_click" data-ga-label="Myth Busters">Myth Busters</a>
           </nav>
         </div>
@@ -891,8 +829,8 @@
   <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/js/intlTelInput.min.js"></script>
   <script src="{{path}}/script/analytics.js"></script>
   <script src="{{path}}/script/publications-videos.js"></script>
-  <script src="{{path}}/script/index.js"></script>
-  <script src="{{path}}/script/chatbot.js" defer></script>
+  <script src="{{path}}/script/index.js?v=5b43095991"></script>
+  <script src="{{path}}/script/chatbot.js?v=e6232c5d05" defer></script>
   <script>
     (function () {
       const micrositeId = document.body.dataset.micrositeid;
@@ -934,6 +872,6 @@
   </a>
 </aside>
 <script defer src="{{path}}/script/myths-invitation.js"></script>
-  
+
 </body>
 </html>

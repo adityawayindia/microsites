@@ -44,15 +44,12 @@
 <meta content="Homeopathy Myth Busters | Dr. {{full_name}}" name="twitter:title"/>
 <meta content="Explore illustrated Homeopathy myths, reveal the facts and read the supporting evidence." name="twitter:description"/>
 <meta name="twitter:image" content="{{ogimage}}" />
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
 <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" referrerpolicy="no-referrer" rel="stylesheet"/>
 <link href="{{path}}/styles/banner-module.css" rel="stylesheet"/>
 <link href="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/css/intlTelInput.css" rel="stylesheet"/>
-<link href="{{path}}/styles/style.css?v=ab006be603" rel="stylesheet"/>
-<link href="{{path}}/styles/chatbot.css" id="chatbot-css" rel="stylesheet"/>
-<script type="application/ld+json">{
+<link href="{{path}}/styles/style.css?v=f9288d24f2" rel="stylesheet"/>
+<link href="{{path}}/styles/chatbot.css?v=bb111d16bf" id="chatbot-css" rel="stylesheet"/>
+<script type="application/ld+json" data-physician-profile>{
   "@context": "https://schema.org",
   "@type": "Physician",
   "name": "Dr. {{full_name}}",
@@ -79,6 +76,10 @@
   </style>
 <link rel="stylesheet" href="{{path}}/styles/profile-myths.css">
   <link rel="stylesheet" href="{{path}}/styles/publications-videos.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Fraunces:wght@500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="{{path}}/styles/practice.css?v=8940640d75">
+
 </head>
 <body data-micrositeid="{{micrositeId}}" data-slug="{{slug}}"><a class="skip-link" href="#main">Skip to main content</a>
 <!-- ====== HEADER ====== -->
@@ -86,7 +87,7 @@
 <div class="container navbar">
 <a aria-label="Dr. {{full_name}}" class="brand" href="/{{slug}}/#home">
 <span class="avatar">
-<img alt="Female homeopathy practitioner, template artwork" height="46" src="assets/dr-evelyn-thorne-portrait.webp" width="46"/>
+<img alt="Dr. {{full_name}}" height="46" src="{{profile}}" width="46"/>
 </span>
 <span class="brand-text">
 <span class="brand-name" title="Dr. {{full_name}}">Dr. {{full_name}}</span>
@@ -107,7 +108,7 @@
 <div class="nav-actions">
 <a class="cta-btn" data-ga-event="book_appointment_click" data-ga-label="Navbar" href="#" id="openBookingBtn">
 <span class="cta-text-desktop">Book Appointment</span>
-<span class="cta-text-mobile">Appointment</span>
+<span class="cta-text-mobile">Book Appointment</span>
 </a>
 <button aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation menu" class="menu-toggle" id="menuToggle">
 <span></span><span></span><span></span>
@@ -163,149 +164,155 @@
 
 </main>
 <!-- ====== BOOKING MODAL ====== -->
-<div aria-hidden="true" aria-label="Book an appointment" aria-modal="true" class="booking-modal" id="bookingModal" role="dialog">
-<div class="booking-modal-backdrop" id="bookingModalBackdrop"></div>
-<div class="booking-modal-dialog" role="document">
-<div class="booking-modal-header">
-<button aria-label="Close booking form" class="booking-modal-close" id="bookingModalClose">×</button>
-<div class="booking-mode-row"><div aria-label="Appointment type" class="booking-modal-tabs" role="tablist">
-<button aria-controls="bookingForm" aria-selected="true" class="booking-tab is-active" data-ga-event="clinic_visit_tab_click" id="clinicVisitTab" role="tab" tabindex="0" type="button">Clinic Visit</button>
-<button aria-controls="bookingForm" aria-describedby="onlineConsultTip" aria-selected="false" class="booking-tab" data-ga-event="online_consult_tab_click" id="onlineConsultTab" role="tab" tabindex="-1" type="button">Online Consultation</button>
-</div><button aria-describedby="onlineConsultTip" aria-expanded="false" aria-label="About online consultations" class="booking-tab-info" id="onlineConsultInfo" type="button"><i aria-hidden="true" class="fa-solid fa-circle-info"></i></button></div>
-<div class="booking-tab-tip" hidden="" id="onlineConsultTip" role="tooltip">Online consultations are governed by the Telemedicine Practice Guidelines, 2020. They are not for emergencies, and the doctor may advise an in-person visit where an examination is needed.</div>
+<div class="booking-modal" id="bookingModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Book an appointment">
+  <div class="booking-modal-backdrop" id="bookingModalBackdrop"></div>
+  <div class="booking-modal-dialog" role="document">
+    <div class="booking-modal-header">
+      <button class="booking-modal-close" id="bookingModalClose" aria-label="Close booking form">&times;</button>
+
+      <div class="booking-modal-tabs" role="tablist" aria-label="Appointment type">
+        <button type="button" class="booking-tab is-active" id="clinicVisitTab" role="tab" aria-selected="true" data-ga-event="clinic_visit_tab_click">Clinic Visit</button>
+        <button type="button" class="booking-tab" id="onlineConsultTab" role="tab" aria-selected="false" data-ga-event="online_consult_tab_click" aria-describedby="onlineConsultTip">Online Consultation<span class="booking-tab-info" id="onlineConsultInfo" aria-hidden="true"><i class="fa-solid fa-circle-info"></i></span></button>
+      </div>
+      <div class="booking-tab-tip" id="onlineConsultTip" role="tooltip" hidden>Online consultations are governed by the Telemedicine Practice Guidelines, 2020. They are not for emergencies, and the doctor may advise an in-person visit where an examination is needed.</div>
+    </div>
+
+    <form data-clarity-mask="true" id="bookingForm" class="booking-form" novalidate data-userid="{{userid}}" data-address="{{address}}" data-clinicname="{{clinicname}}" data-pincode="{{pincode}}" data-state="{{state}}" data-district="{{district}}" data-city="{{city}}">
+      <div class="booking-form-row">
+        <div class="booking-field">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" autocomplete="name" required />
+          <p class="booking-error" data-error-for="fullName"></p>
+        </div>
+        <div class="booking-field">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" name="phone" placeholder="Enter mobile number" autocomplete="tel" required />
+          <p class="booking-error" data-error-for="phone"></p>
+        </div>
+      </div>
+
+      <div class="booking-form-row">
+        <div class="booking-field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="your@email.com" autocomplete="email" required />
+          <p class="booking-error" data-error-for="email"></p>
+        </div>
+        <div class="booking-field booking-field--date">
+          <label for="preferredDateText">Preferred Date</label>
+          <div class="booking-datepicker" id="preferredDateField">
+            <div class="booking-input-with-icon">
+              <input type="text" id="preferredDateText" class="booking-date-display" placeholder="Select a date" readonly autocomplete="off" />
+              <i class="fa-solid fa-calendar-days booking-date-icon" aria-hidden="true"></i>
+            </div>
+            <input type="hidden" id="preferredDate" name="preferredDate" />
+            <div class="booking-calendar" id="preferredDateCalendar" hidden>
+              <div class="booking-calendar-header">
+                <button type="button" class="booking-calendar-nav" data-cal-prev aria-label="Previous month"><i class="fa-solid fa-chevron-left"></i></button>
+                <span class="booking-calendar-title" data-cal-title></span>
+                <button type="button" class="booking-calendar-nav" data-cal-next aria-label="Next month"><i class="fa-solid fa-chevron-right"></i></button>
+              </div>
+              <div class="booking-calendar-weekdays">
+                <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+              </div>
+              <div class="booking-calendar-grid" data-cal-grid></div>
+            </div>
+          </div>
+          <p class="booking-error" data-error-for="preferredDate"></p>
+        </div>
+      </div>
+
+      <div class="booking-form-row">
+        <div class="booking-field">
+          <label for="preferredTime">Preferred Time</label>
+          <div class="booking-select-wrap">
+            <select id="preferredTime" name="preferredTime" required>
+              <option value="">Select Time Slot</option>
+            </select>
+            <i class="fa-solid fa-chevron-down booking-select-icon" aria-hidden="true"></i>
+          </div>
+          <p class="booking-error" data-error-for="preferredTime"></p>
+        </div>
+      </div>
+
+      <div class="booking-field">
+        <label for="reason">Reason For Visit</label>
+        <textarea id="reason" name="reason" rows="3" placeholder="Please describe your symptoms or reason for consultation..." required></textarea>
+        <p class="booking-error" data-error-for="reason"></p>
+      </div>
+
+      <div class="booking-field booking-field--file">
+        <label for="report">Upload Report</label>
+        <div class="booking-upload-row">
+          <label role="button" tabindex="0" class="booking-upload-btn" for="report" data-ga-event="upload_report_click">Upload</label>
+          <input type="file" id="report" name="report" accept=".jpg,.jpeg,.png,.pdf" />
+          <span class="booking-upload-help">PDF, JPG or PNG · maximum 5 MB</span>
+        </div>
+        <div class="booking-file-preview" id="filePreview"></div>
+        <p class="booking-error" data-error-for="report"></p>
+      </div>
+
+      <div class="booking-field booking-consent-field">
+        <input type="checkbox" id="consentCheckbox" name="consentCheckbox" required />
+        <label for="consentCheckbox">I agree to the Privacy Policy and consent to Dr. {{full_name}} and DigiDr using my details to provide my consultation. I can withdraw consent or request data deletion at info@digidr.app.</label>
+      </div>
+      <p class="booking-error" data-error-for="consentCheckbox"></p>
+
+      <button type="submit" id="submitBtn" class="booking-submit-btn" disabled>Review appointment</button>
+
+      <div class="booking-loader" id="bookingLoader" aria-hidden="true">
+        <div class="loader-spinner"></div>
+        <p>Booking your appointment...</p>
+      </div>
+    </form>
+  </div>
 </div>
-<form aria-labelledby="clinicVisitTab" class="booking-form" data-address="{{address}}" data-city="{{city}}" data-clarity-mask="true" data-clinicname="{{clinicname}}" data-district="{{district}}" data-pincode="{{pincode}}" data-state="{{state}}" data-userid="{{userid}}" id="bookingForm" novalidate="" role="tabpanel"><p aria-live="polite" class="booking-status" id="bookingStatus" role="status"></p>
-<div class="booking-form-row">
-<div class="booking-field">
-<label for="fullName">Full Name</label>
-<input autocomplete="name" id="fullName" name="fullName" placeholder="Enter Your Full Name" required="" type="text"/>
-<p class="booking-error" data-error-for="fullName"></p>
+
+<!-- Patient Consent & Data Privacy panel (§37) -->
+<div class="booking-modal consent-modal" id="consentModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="consentModalTitle">
+  <div class="booking-modal-backdrop" id="consentModalBackdrop"></div>
+  <div class="booking-modal-dialog consent-modal-dialog" role="document">
+    <div class="booking-modal-header consent-modal-header">
+      <button class="booking-modal-close" id="consentModalClose" aria-label="Close consent notice">&times;</button>
+      <h2 class="consent-modal-title" id="consentModalTitle">Patient Consent &amp; Data Privacy</h2>
+    </div>
+
+    <div class="consent-modal-body">
+      <p>By submitting this form, I consent to <strong>digidr.app</strong> collecting and processing the personal and health information provided by me, including my <strong>name, phone number, email address, appointment details, symptoms/reason for consultation, and uploaded medical reports</strong>, for scheduling, managing, and facilitating my consultation with the doctor.</p>
+
+      <h3>How we protect your information</h3>
+      <ul>
+        <li>Your personal and health information will be <strong>kept secure and confidential</strong> using appropriate safeguards.</li>
+        <li>Your information will <strong>not be sold or shared for marketing or unrelated purposes</strong>.</li>
+        <li>Information may be shared only where necessary to facilitate the requested healthcare service, with my authorisation, or where required or permitted by applicable law.</li>
+        <li>Medical reports and health information will be handled only for legitimate healthcare and related service purposes.</li>
+      </ul>
+
+      <h3>Your rights</h3>
+      <p>Subject to applicable law and necessary medical-record retention requirements, you may request <strong>access, correction, deletion, or withdrawal of consent</strong> regarding your personal information.</p>
+
+      <h3>Questions or Complaints</h3>
+      <p>For any privacy concern, complaint, or request relating to your personal data, you may contact:</p>
+      <p class="consent-contact"><strong>Compliance Officer &ndash; DigiDr.app</strong><br /><strong>Email:</strong> <a href="mailto:info@digidr.app">info@digidr.app</a></p>
+
+      <p>By clicking on I Agree button, I confirm that I have <strong>read and understood this consent notice and agree to the processing of my information for the purposes stated above.</strong></p>
+
+      <p class="consent-modal-links"><a href="/{{slug}}/privacy-policy">Privacy Policy</a> | <a href="/{{slug}}/terms-of-service">Terms &amp; Conditions</a></p>
+    </div>
+
+    <div class="consent-modal-footer" id="consentModalFooter">
+      <p class="consent-scroll-hint" id="consentScrollHint"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i> Please read the full notice to continue</p>
+      <button type="button" class="booking-submit-btn consent-agree-btn" id="consentAgreeBtn" disabled>
+        <span class="consent-agree-label" id="consentAgreeLabel">I Agree</span>
+      </button>
+    </div>
+  </div>
 </div>
-<div class="booking-field">
-<label for="phone">Phone</label>
-<input autocomplete="tel" id="phone" name="phone" placeholder="Enter mobile number" required="" type="tel"/>
-<p class="booking-error" data-error-for="phone"></p>
-</div>
-</div>
-<div class="booking-form-row">
-<div class="booking-field">
-<label for="email">Email</label>
-<input autocomplete="email" id="email" name="email" placeholder="your@email.com" required="" type="email"/>
-<p class="booking-error" data-error-for="email"></p>
-</div>
-<div class="booking-field booking-field--date">
-<label for="preferredDateText">Preferred Date</label>
-<div class="booking-datepicker" id="preferredDateField">
-<div class="booking-input-with-icon">
-<input autocomplete="off" class="booking-date-display" id="preferredDateText" placeholder="Select a date" readonly="" type="text"/>
-<i aria-hidden="true" class="fa-solid fa-calendar-days booking-date-icon"></i>
-</div>
-<input id="preferredDate" name="preferredDate" type="hidden"/>
-<div class="booking-calendar" hidden="" id="preferredDateCalendar">
-<div class="booking-calendar-header">
-<button aria-label="Previous month" class="booking-calendar-nav" data-cal-prev="" type="button"><i aria-hidden="true" class="fa-solid fa-chevron-left"></i></button>
-<span class="booking-calendar-title" data-cal-title=""></span>
-<button aria-label="Next month" class="booking-calendar-nav" data-cal-next="" type="button"><i aria-hidden="true" class="fa-solid fa-chevron-right"></i></button>
-</div>
-<div class="booking-calendar-weekdays">
-<span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
-</div>
-<div class="booking-calendar-grid" data-cal-grid=""></div>
-</div>
-</div>
-<p class="booking-error" data-error-for="preferredDate"></p>
-</div>
-</div>
-<div class="booking-form-row">
-<div class="booking-field">
-<label for="preferredTime">Preferred Time</label>
-<div class="booking-select-wrap">
-<select id="preferredTime" name="preferredTime" required=""><option value="">Select Time Slot</option></select>
-<i aria-hidden="true" class="fa-solid fa-chevron-down booking-select-icon"></i>
-</div>
-<p class="booking-error" data-error-for="preferredTime"></p>
-</div>
-</div>
-<div class="booking-field">
-<label for="reason">Reason For Visit</label>
-<textarea id="reason" name="reason" placeholder="Share your main concern and any relevant symptoms or questions..." required="" rows="3"></textarea>
-<p class="booking-error" data-error-for="reason"></p>
-</div>
-<div class="booking-field booking-field--file">
-<label for="report">Upload Report</label>
-<div class="booking-upload-row">
-<label aria-controls="report" class="booking-upload-btn" data-ga-event="upload_report_click" for="report" role="button" tabindex="0">Upload</label>
-<input accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf" id="report" name="report" type="file"/>
-<span class="booking-upload-help">(JPEG, PNG, PDF file formats supported)</span>
-</div>
-<div class="booking-upload-preview" id="reportPreview">
-<img alt="" class="booking-upload-preview-thumb" hidden="" id="reportPreviewThumb"/>
-<div class="booking-upload-preview-icon" hidden="" id="reportPreviewIcon"><i aria-hidden="true" class="fa-solid fa-file-pdf"></i></div>
-<div class="booking-upload-preview-info">
-<span class="booking-upload-preview-name" id="reportPreviewName"></span>
-<span class="booking-upload-preview-size" id="reportPreviewSize"></span>
-</div>
-<button aria-label="Remove uploaded file" class="booking-upload-preview-remove" id="reportPreviewRemove" type="button">
-<i aria-hidden="true" class="fa-solid fa-xmark"></i>
-</button>
-</div>
-<p class="booking-error" data-error-for="report"></p>
-</div>
-<div class="booking-field booking-consent-field">
-<input id="consentCheckbox" name="consentCheckbox" required="" type="checkbox"/>
-<label for="consentCheckbox">I agree to the Privacy Policy and consent to Dr. {{full_name}} and DigiDr using my details to provide my consultation. I can withdraw consent or request data deletion at info@digidr.app.</label>
-</div><p class="booking-error" data-error-for="consentCheckbox"></p>
-<button class="booking-submit-btn" disabled="" id="submitBtn" type="submit">Review Appointment</button>
-<div aria-hidden="true" class="booking-loader" id="bookingLoader">
-<div class="loader-spinner"></div>
-<p>Booking your appointment...</p>
-</div>
-</form>
-</div>
-</div>
-<!-- ====== PATIENT CONSENT MODAL ====== -->
-<div aria-hidden="true" aria-labelledby="consentModalTitle" aria-modal="true" class="booking-modal consent-modal" id="consentModal" role="dialog">
-<div class="booking-modal-backdrop" id="consentModalBackdrop"></div>
-<div class="booking-modal-dialog consent-modal-dialog" role="document">
-<div class="booking-modal-header consent-modal-header">
-<button aria-label="Close consent notice" class="booking-modal-close" id="consentModalClose">×</button>
-<h2 class="consent-modal-title" id="consentModalTitle">Patient Consent &amp; Data Privacy</h2>
-</div>
-<div class="consent-modal-body">
-<p>By submitting this form, I consent to <strong>digidr.app</strong> collecting and processing the personal and health information provided by me, including my <strong>name, phone number, email address, appointment details, symptoms/reason for consultation, and uploaded medical reports</strong>, for scheduling, managing, and facilitating my consultation with the doctor.</p>
-<h3>How we protect your information</h3>
-<ul>
-<li>Your personal and health information will be <strong>kept secure and confidential</strong> using appropriate safeguards.</li>
-<li>Your information will <strong>not be sold or shared for marketing or unrelated purposes</strong>.</li>
-<li>Information may be shared only where necessary to facilitate the requested healthcare service, with my authorisation, or where required or permitted by applicable law.</li>
-<li>Medical reports and health information will be handled only for legitimate healthcare and related service purposes.</li>
-</ul>
-<h3>Your rights</h3>
-<p>Subject to applicable law and necessary medical-record retention requirements, you may request <strong>access, correction, deletion, or withdrawal of consent</strong> regarding your personal information.</p>
-<h3>Questions or Complaints</h3>
-<p>For any privacy concern, complaint, or request relating to your personal data, you may contact:</p>
-<p class="consent-contact"><strong>Compliance Officer – DigiDr.app</strong><br/><strong>Email:</strong> <a href="mailto:info@digidr.app">info@digidr.app</a></p>
-<p>By clicking on I Agree button, I confirm that I have <strong>read and understood this consent notice and agree to the processing of my information for the purposes stated above.</strong></p>
-<p class="consent-modal-links"><a href="/{{slug}}/privacy-policy">Privacy Policy</a> | <a href="/{{slug}}/terms-of-service">Terms &amp; Conditions</a></p>
-</div>
-<div class="consent-modal-footer" id="consentModalFooter">
-<p class="consent-scroll-hint" id="consentScrollHint"><i aria-hidden="true" class="fa-solid fa-arrow-down"></i> Please read the full notice to continue</p>
-<button class="booking-submit-btn consent-agree-btn" disabled="" id="consentAgreeBtn" type="button">
-<span class="consent-agree-label" id="consentAgreeLabel">I Agree</span>
-</button>
-</div>
-</div>
-</div><div aria-hidden="true" aria-labelledby="bookingReviewTitle" aria-modal="true" class="booking-modal booking-review-modal" data-clarity-mask="true" id="bookingReviewModal" role="dialog">
-<div class="booking-modal-backdrop" id="bookingReviewBackdrop"></div><div class="booking-modal-dialog booking-review-dialog">
-<div class="booking-modal-header"><button aria-label="Close review" class="booking-modal-close" id="bookingReviewClose" type="button">×</button><h2 id="bookingReviewTitle">Review your appointment</h2></div>
-<div class="booking-review-body"><dl id="bookingReviewDetails"></dl><p class="booking-error" id="bookingReviewError" role="alert"></p><div class="booking-review-actions"><button class="booking-secondary-btn" id="bookingReviewEdit" type="button">Edit details</button><button class="booking-submit-btn" id="bookingReviewConfirm" type="button">Confirm Appointment</button></div></div></div></div>
-<!-- ====== FOOTER ====== -->
 <footer class="site-footer">
 <div class="footer-inner">
 <div class="footer-brand-col">
 <a class="brand" href="/{{slug}}/#home">
 <span class="avatar">
-<img alt="Female homeopathy practitioner, template artwork" height="46" loading="lazy" src="assets/dr-evelyn-thorne-portrait.webp" width="46"/>
+<img alt="Dr. {{full_name}}" height="46" loading="lazy" src="{{profile}}" width="46"/>
 </span>
 <span class="brand-text">
 <span class="brand-name">Dr. {{full_name}}</span>
@@ -368,8 +375,8 @@
 <script src="{{path}}/script/banner-module.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/js/intlTelInput.min.js"></script>
 <script src="{{path}}/script/analytics.js"></script>
-<script src="{{path}}/script/index.js"></script>
-<script defer="" src="{{path}}/script/chatbot.js"></script>
+<script src="{{path}}/script/index.js?v=679edf3133"></script>
+<script defer="" src="{{path}}/script/chatbot.js?v=e6232c5d05"></script>
 <script>
     (function () {
         const micrositeId = document.body.dataset.micrositeid;
@@ -393,4 +400,3 @@
   <script src="{{path}}/script/publications-videos.js"></script>
 </body>
 </html>
-

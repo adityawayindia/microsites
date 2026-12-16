@@ -40,6 +40,11 @@ function showProfileModes(online, offline) {
   }
   const registration = document.querySelector('[data-profile-mci]');
   if (registration) registration.textContent = profileValue(registration.textContent) || 'NA';
+  const languages = document.querySelector('[data-languages-count]');
+  if (languages && !/^[1-9]\d*$/.test(profileValue(languages.textContent))) {
+    languages.textContent = 'NA';
+    languages.removeAttribute('data-counter');
+  }
   const since = document.querySelector('[data-practising-since]');
   if (since) {
     const year = profileValue(since.textContent).match(/\b(?:19|20)\d{2}\b/);
@@ -160,7 +165,6 @@ function blobToFile(blob, fileName) {
     return new File([blob], fileName, { type: "image/jpeg" });
 }
 
-
 // Booking date picker (moved out of the testimonials carousel IIFE — it has
 // nothing to do with testimonials, and previously crashed on load because it
 // referenced a `form` variable that didn't exist in that scope)
@@ -218,6 +222,7 @@ initPhonePlugin();
     let availableDays = null;
 
     async function loadAvailableDays(type) {
+        if (!doctorId) return;
         try {
             const res = await fetch(`${API_BASE}/api/Patient_Appointment/getavailabledays?userid=${doctorId}&type=${type}`);
             const days = await res.json();
@@ -352,8 +357,6 @@ initPhonePlugin();
     form.addEventListener("slotreset", clearSelectedDate);
 })();
 
-
-
 // Booking Modal & Form Validation
 (function () {
     const modal = document.getElementById("bookingModal");
@@ -420,6 +423,7 @@ initPhonePlugin();
     (async () => {
         try {
 
+            if (!doctorId) return;
             const response = await fetch(`${API_BASE}/api/Patient_Appointment/getappointment?userid=${doctorId}`);
 
             if (!response.ok) {
@@ -428,10 +432,21 @@ initPhonePlugin();
             }
 
             const data = await response.json();
-            if (profileValue(document.querySelector('#bookingForm')?.dataset.userid)) showProfileModes(data?.online, data?.offline);
 
             isOnlineAvailable = data.online ?? true;
             isOfflineAvailable = data.offline ?? true;
+
+            // The hero uses confirmed settings; the initial availability display stays visible until then.
+            const card = document.querySelector(".consultation-stat");
+            if (card && typeof data.online === "boolean" && typeof data.offline === "boolean") {
+                const modes = card.querySelector("[data-consultation-modes]");
+                modes.querySelector('[data-consultation-mode="online"]').hidden = !data.online;
+                modes.querySelector('[data-consultation-mode="offline"]').hidden = !data.offline;
+                modes.hidden = !data.online && !data.offline;
+                card.querySelector("[data-consultation-empty]").hidden = data.online || data.offline;
+                const count = card.querySelector("[data-consultation-count]");
+                if (count) count.hidden = true;
+            }
 
             // hide online tab
             if (!isOnlineAvailable && onlineTab) {
@@ -600,7 +615,6 @@ initPhonePlugin();
     consentClose?.addEventListener("click", () => closeConsentModal(false, "close_button"));
     consentBackdrop?.addEventListener("click", () => closeConsentModal(false, "backdrop"));
     consentAgree?.addEventListener("click", () => closeConsentModal(true, "agree_button"));
-
 
     document.addEventListener("keydown", (event) => {
         if (event.key !== "Escape") return;
@@ -1138,7 +1152,6 @@ initPhonePlugin();
 
 })();
 
-
 // Always start fresh on load/refresh: reset scroll position and strip any
 // URL hash left over from in-page nav so a reload never resumes mid-page.
 if ("scrollRestoration" in history) {
@@ -1311,10 +1324,8 @@ window.__trackBookingSuccess = function (type) {
     if (m) since.textContent = m[0];
   }
   var fel = document.querySelector('[data-hero-fellowship]');
-  if (fel && (!fel.textContent.replace(/Fellowship:/i, "").trim() || fel.textContent.indexOf("{{") !== -1)) { fel.hidden = true; fel.style.display = "none"; }
+  if (fel && (!fel.textContent.replace(/Fellowship:/i, "").trim() || fel.textContent.indexOf("{" + "{") !== -1)) { fel.hidden = true; fel.style.display = "none"; }
 })();
-
-
 
 // Gallery Lightbox
 (function () {
@@ -1412,10 +1423,9 @@ window.__trackBookingSuccess = function (type) {
 // once and left alone: paging only changes the container's scrollLeft, which
 // the browser handles natively without touching any card.
 (function () {
-    // Slug comes from <body data-slug="{{slug}}"> — only HTML pages are templated.
-    // An unreplaced "{{slug}}" counts as unset, so the section is hidden.
+    // Read the rendered slug from the page. Ignore unresolved template values.
     const RAW_SLUG = (document.body.dataset.slug || "").trim();
-    const DOCTOR_SLUG = RAW_SLUG.includes("{{") ? "" : RAW_SLUG;
+    const DOCTOR_SLUG = RAW_SLUG.includes("{" + "{") ? "" : RAW_SLUG;
     const API_BASE = "https://digidrapi.digidr.app";
     const FB_GRAPH_VERSION = "v23.0"; // Deprecated versions render blank, not errors — bump periodically.
     const MAX_CARDS = 5;
@@ -1856,7 +1866,7 @@ if(incomingSectionHash && performance.getEntriesByType('navigation')[0]?.type !=
   else delete profile.telephone;
   if (email) profile.email = email.textContent.trim();
   else delete profile.email;
-  element.textContent = JSON.stringify(profile);
+  element.textContent = JSON.stringify(profile, null, 2);
 })();
 
 // Keep the displayed dial code in the country selector's accessible name.

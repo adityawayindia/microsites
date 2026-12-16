@@ -40,6 +40,8 @@ function showProfileModes(online, offline) {
   }
   const registration = document.querySelector('[data-profile-mci]');
   if (registration) registration.textContent = profileValue(registration.textContent) || 'NA';
+  const langs = document.querySelector('[data-languages-count]');
+  if (langs && !/^\d+$/.test(langs.textContent.trim())) langs.textContent = 'NA';
   const since = document.querySelector('[data-practising-since]');
   if (since) {
     const year = profileValue(since.textContent).match(/\b(?:19|20)\d{2}\b/);
@@ -218,6 +220,7 @@ initPhonePlugin();
     let availableDays = null;
 
     async function loadAvailableDays(type) {
+        if (!doctorId) return;
         try {
             const res = await fetch(`${API_BASE}/api/Patient_Appointment/getavailabledays?userid=${doctorId}&type=${type}`);
             const days = await res.json();
@@ -352,8 +355,6 @@ initPhonePlugin();
     form.addEventListener("slotreset", clearSelectedDate);
 })();
 
-
-
 // Booking Modal & Form Validation
 (function () {
     const modal = document.getElementById("bookingModal");
@@ -420,6 +421,7 @@ initPhonePlugin();
     (async () => {
         try {
 
+            if (!doctorId) return;
             const response = await fetch(`${API_BASE}/api/Patient_Appointment/getappointment?userid=${doctorId}`);
 
             if (!response.ok) {
@@ -428,10 +430,21 @@ initPhonePlugin();
             }
 
             const data = await response.json();
-            if (profileValue(document.querySelector('#bookingForm')?.dataset.userid)) showProfileModes(data?.online, data?.offline);
 
             isOnlineAvailable = data.online ?? true;
             isOfflineAvailable = data.offline ?? true;
+
+            // The hero uses confirmed settings; the initial availability display stays visible until then.
+            const card = document.querySelector(".consultation-stat");
+            if (card && typeof data.online === "boolean" && typeof data.offline === "boolean") {
+                const modes = card.querySelector("[data-consultation-modes]");
+                modes.querySelector('[data-consultation-mode="online"]').hidden = !data.online;
+                modes.querySelector('[data-consultation-mode="offline"]').hidden = !data.offline;
+                modes.hidden = !data.online && !data.offline;
+                card.querySelector("[data-consultation-empty]").hidden = data.online || data.offline;
+                const count = card.querySelector("[data-consultation-count]");
+                if (count) count.hidden = true;
+            }
 
             // hide online tab
             if (!isOnlineAvailable && onlineTab) {
@@ -1314,8 +1327,6 @@ window.__trackBookingSuccess = function (type) {
   if (fel && (!fel.textContent.replace(/Fellowship:/i, "").trim() || fel.textContent.indexOf("{{") !== -1)) { fel.hidden = true; fel.style.display = "none"; }
 })();
 
-
-
 // Gallery Lightbox
 (function () {
   const lightbox = document.getElementById("galleryLightbox");
@@ -1412,8 +1423,7 @@ window.__trackBookingSuccess = function (type) {
 // once and left alone: paging only changes the container's scrollLeft, which
 // the browser handles natively without touching any card.
 (function () {
-    // Slug comes from <body data-slug="{{slug}}"> — only HTML pages are templated.
-    // An unreplaced "{{slug}}" counts as unset, so the section is hidden.
+    // Ignore unresolved values in the profile slug.
     const RAW_SLUG = (document.body.dataset.slug || "").trim();
     const DOCTOR_SLUG = RAW_SLUG.includes("{{") ? "" : RAW_SLUG;
     const API_BASE = "https://digidrapi.digidr.app";
@@ -1801,6 +1811,7 @@ if(incomingSectionHash && performance.getEntriesByType('navigation')[0]?.type !=
     var btn = wrap.querySelector(".read-more-btn");
     var content = wrap.querySelector(".read-more-content");
     if (!btn || !content) return;
+    if (wrap.classList.contains("is-expanded")) { btn.style.display = ""; return; }
     var isTruncated = content.scrollHeight > content.clientHeight + 2;
     btn.style.display = isTruncated ? "" : "none";
   }

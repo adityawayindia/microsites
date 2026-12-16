@@ -21,7 +21,9 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/css/intlTelInput.css">
 <link rel="stylesheet" href="./styles/banner-module.css">
-<link rel="stylesheet" href="./styles/style.css?v=9c3292e7ab">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Outfit:wght@500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="./styles/style.css?v=03f2673c80">
 <link rel="stylesheet" href="./styles/chatbot.css" id="chatbot-css">
 <!-- GA4 measurement ID placeholder retained as requested. -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PLACEHOLDER_MICROSITE_CARDIOLOGY_52"></script>
@@ -42,7 +44,7 @@
         <a class="doc-login" href="https://web.digidr.app/" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
 </nav>
 <div class="nav-actions">
-<button class="cta-btn" type="button" id="openBookingBtn" data-ga-event="book_appointment_click" data-ga-label="Navbar"><span class="cta-text-desktop">Book Appointment</span><span class="cta-text-mobile">Appointment</span></button>
+<button class="cta-btn" type="button" id="openBookingBtn" data-ga-event="book_appointment_click" data-ga-label="Navbar"><span class="cta-text-desktop">Book Appointment</span><span class="cta-text-mobile">Book Appointment</span></button>
 <button class="menu-toggle" type="button" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button></div></div>
 
 <div class="profile-side-rail" data-side-rail data-with-whatsapp data-share-scope role="group" aria-label="Profile quick actions">
@@ -84,27 +86,36 @@
     </div>
   </div>
 </div>
-<div class="profile-stage"><div class="hero-backdrop" aria-hidden="true"><img src="assets/hero.webp" alt="" width="1400" height="788"></div>
-<div class="container hero-layout"><div class="hero-content"><span class="hero-role"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i> Preventive Cardiologist</span>
-<h1>Dr. Nikhil Vaidya</h1>
-<div class="profile-details"><p class="hero-credentials"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> MBBS, MD (Medicine), DM (Cardiology)</p><p class="hero-reg"><i class="fa-solid fa-id-card" aria-hidden="true"></i> Medical Regd. No.: DEMO-MH-052</p><!--  -->
+<div class="cardiac-cover">
+ <svg class="heart-line" viewBox="0 0 1440 180" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M0 96H490 Q505 57 519 96 H555L569 112 589 17 614 157 637 96 H673 Q699 39 720 96 H1134 Q1148 78 1160 96H1200L1213 116 1236 10 1260 170 1277 96 H1319 Q1335 62 1350 96H1440"/></svg>
+ <div class="container cover-grid">
+  <div class="cover-title"><span class="hero-role"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i> Preventive Cardiologist</span>
+<h1>Dr. Nikhil Vaidya</h1></div>
+  <div class="hero-visual"><figure class="portrait-frame"><img src="assets/portrait.webp" alt="Dr. Nikhil Vaidya, cardiologist" width="850" height="1062" fetchpriority="high"></figure><img class="glass-sculpture" src="assets/pulse-glass.webp" alt="" aria-hidden="true" width="460" height="460"></div>
+  <div class="profile-details"><p class="hero-credentials"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> MBBS, MD (Medicine), DM (Cardiology)</p><p class="hero-reg"><i class="fa-solid fa-id-card" aria-hidden="true"></i> Medical Regd. No.: DEMO-MH-052</p><!--  -->
 <p class="hero-credentials" data-hero-fellowship><i class="fa-solid fa-award" aria-hidden="true"></i> Fellowship: Preventive Cardiology</p><!--  -->
 <p class="languages"><i class="fa-solid fa-language" aria-hidden="true"></i> English, Marathi, Hindi</p></div>
-
-<div class="hero-actions"><button class="cta-btn" type="button" data-ga-event="book_appointment_click" data-ga-label="Hero"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i> Book Appointment</button></div>
-<div class="social-links" aria-label="Social media links"><span class="social is-disabled" aria-label="Facebook Profile not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link"><i class="fa-brands fa-facebook" aria-hidden="true"></i></span>
+  <div class="hero-actions"><button class="cta-btn" type="button" data-ga-event="book_appointment_click" data-ga-label="Hero"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i> Book Appointment</button></div>
+  <div class="hero-stats">
+<div class="hero-stat-box"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i><strong data-counter data-practising-since>2008</strong><span>Practising Since</span></div>
+<div class="hero-stat-box"><i class="fa-solid fa-language" aria-hidden="true"></i><strong data-counter data-languages-count>3</strong><span>Languages</span></div>
+<div class="hero-stat-box consultation-stat">
+  <strong data-profile-mode-count data-consultation-count>2</strong>
+  <ul class="consultation-modes" data-consultation-modes hidden>
+    <li data-consultation-mode="online"><i class="fa-solid fa-video" aria-hidden="true"></i><strong>Online</strong></li>
+    <li data-consultation-mode="offline"><i class="fa-solid fa-house-medical" aria-hidden="true"></i><strong>Offline</strong></li>
+  </ul>
+  <strong data-consultation-empty hidden>Not Enabled</strong><span>Consultation Modes</span></div></div>
+  <div class="social-links" aria-label="Social media links"><span class="social is-disabled" aria-label="Facebook Profile not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link"><i class="fa-brands fa-facebook" aria-hidden="true"></i></span>
 <span class="social is-disabled" aria-label="Facebook Page not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></span>
 <span class="social is-disabled" aria-label="Instagram not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link"><i class="fa-brands fa-instagram" aria-hidden="true"></i></span>
 <span class="social is-disabled" aria-label="X not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></span>
 <span class="social is-disabled" aria-label="LinkedIn not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></span>
 <span class="social is-disabled" aria-label="Website not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link"><i class="fa-solid fa-globe" aria-hidden="true"></i></span>
 <span class="social is-disabled" aria-label="WhatsApp not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></span>
-<span class="social is-disabled" aria-label="YouTube not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link"><i class="fa-brands fa-youtube" aria-hidden="true"></i></span></div></div>
-<div class="hero-visual"><figure class="portrait-frame"><img src="assets/portrait.webp" alt="Dr. Nikhil Vaidya, cardiologist" width="850" height="1062" fetchpriority="high"></figure></div></div></div>
-<div class="stat-band"><div class="container"><div class="hero-stats">
-<div class="hero-stat-box"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i><strong data-counter data-practising-since>2008</strong><span>Practising Since</span></div>
-<div class="hero-stat-box"><i class="fa-solid fa-language" aria-hidden="true"></i><strong data-counter>3</strong><span>Languages</span></div>
-<div class="hero-stat-box"><i class="fa-solid fa-laptop-medical" aria-hidden="true"></i><strong data-profile-mode-count>2</strong><span>Consultation Modes</span></div></div></div></div></section>
+<span class="social is-disabled" aria-label="YouTube not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link"><i class="fa-brands fa-youtube" aria-hidden="true"></i></span></div>
+ </div>
+</div></section>
 <section class="about-section" id="about"><div class="container about-layout"><div class="about-content"><span class="section-kicker">Meet the doctor</span>
 <h2 class="about-title">A longer view of heart health</h2>
 <p class="about-lede">Blood pressure, cholesterol and family history tell a fuller story when we look at them together.</p><div class="read-more-wrap"><div class="read-more-content"><p>Dr. Nikhil Vaidya is a preventive cardiologist in Pune. In a first consultation, he asks how a concern began and what has changed since. A home blood pressure diary, a list of medicines or an older lipid report can give a single clinic reading much-needed context. If a number has been worrying you, there is time to discuss what it measures and whether another reading would answer a different question. At follow-up, he revisits the plan alongside work patterns, meals, activity and what has felt manageable since the last visit. Patients can bring a family member and a written list of questions, including any they did not get to ask at an earlier appointment.</p></div>
@@ -141,7 +152,7 @@
   </div>
 </section>
 
-<section class="visit-guide" id="visit-records"><div class="container guide-layout"><div class="guide-copy"><div class="section-heading"><span class="section-kicker">Before your visit</span>
+<section class="visit-guide" id="visit-records"><img class="guide-paper" src="assets/hero.webp" loading="lazy" alt="" width="1400" height="788"><div class="container guide-layout"><div class="guide-copy"><div class="section-heading"><span class="section-kicker">Before your visit</span>
 <h2>What to bring to a heart review</h2>
 <p>A few familiar items can help turn a snapshot into a more complete picture.</p></div>
 <div class="guide-items"><article><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i><div><h3>Your readings</h3><p>Bring dated home blood pressure measurements, even if your record has gaps.</p></div></article>
@@ -202,7 +213,7 @@
   <div class="container">
     <div class="video-heading">
       <h2 id="heart-videos-title">Videos</h2>
-      
+
     </div>
     <ul class="video-list" id="heart-video-list" role="list">
       <li class="video-widget" data-video-id="_sd3OiqAAVI">
@@ -231,7 +242,6 @@
     <button type="button" class="video-toggle" aria-controls="heart-video-list" aria-expanded="false" hidden>View more</button>
   </div>
 </section>
-
 
 <section class="gallery-section" id="gallery"><div class="container"><div class="section-heading"><span class="section-kicker">Practice gallery</span>
 <h2>Inside the practice</h2>
@@ -474,7 +484,7 @@
 <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/js/intlTelInput.min.js"></script>
 <script src="./script/analytics.js"></script>
 <script src="script/publications-videos.js"></script>
-  <script src="./script/index.js"></script>
+  <script src="./script/index.js?v=40a043a4e1"></script>
 <script src="./script/banner-module.js"></script>
 <script src="./script/chatbot.js"></script>
 <script>
@@ -518,6 +528,6 @@
   </a>
 </aside>
 <script defer src="./script/myths-invitation.js"></script>
-  
+
 </body>
 </html>

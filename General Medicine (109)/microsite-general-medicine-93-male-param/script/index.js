@@ -40,6 +40,11 @@ function showProfileModes(online, offline) {
   }
   const registration = document.querySelector('[data-profile-mci]');
   if (registration) registration.textContent = profileValue(registration.textContent) || 'NA';
+  const languages = document.querySelector('[data-languages-count]');
+  if (languages && !/^[1-9]\d*$/.test(profileValue(languages.textContent))) {
+    languages.textContent = 'NA';
+    languages.removeAttribute('data-counter');
+  }
   const since = document.querySelector('[data-practising-since]');
   if (since) {
     const year = profileValue(since.textContent).match(/\b(?:19|20)\d{2}\b/);
@@ -103,16 +108,6 @@ function showProfileModes(online, offline) {
       document.getElementById('galleryLightbox')?.remove();
       document.querySelectorAll('a[href$="#gallery"]').forEach(link => link.remove());
     } else gallery.hidden = false;
-  }
-  for (const link of document.querySelectorAll('[data-profile-faqs], [data-profile-images]')) {
-    const selector = link.hasAttribute('data-profile-faqs') ? 'faq' : 'gallery';
-    const available = document.getElementById('contact-us')
-      ? (selector === 'faq' ? !!faq?.querySelector('.faq-item') : !!gallery?.querySelector('.gallery-item img'))
-      : (selector === 'faq' ? link.dataset.profileFaqs.split('\n').some(line => {
-          const parts = line.split('|'); return parts.length >= 2 && profileValue(parts.shift()) && profileValue(parts.join('|'));
-        }) : link.dataset.profileImages.split('\n').some(profileValue));
-    if (!available) link.remove();
-    else link.hidden = false;
   }
 })();
 
@@ -216,9 +211,7 @@ function initPhonePlugin() {
         initialCountry: "in",
         countryOrder: ["in"],
         separateDialCode: true,
-        loadUtils: () => location.protocol === "file:"
-            ? import("https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/js/utils.js")
-            : import("./intlTelUtils.js"),
+        loadUtils: () => import("https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/js/utils.js"),
     });
 
     iti.promise.then(() => { phoneUtilsReady = true; }).catch(() => { });
@@ -259,7 +252,6 @@ initPhonePlugin();
     let availableDays = null;
 
     async function loadAvailableDays(type) {
-        if (!doctorId) return;
         try {
             const res = await fetch(`${API_BASE}/api/Patient_Appointment/getavailabledays?userid=${doctorId}&type=${type}`);
             const days = await res.json();
@@ -272,8 +264,8 @@ initPhonePlugin();
     }
 
     // booking-modal IIFE calls this whenever the clinic/online tab changes
-    window.__onAppointmentTypeChange = loadAvailableDays;
-    loadAvailableDays("offline");
+    if (doctorId) window.__onAppointmentTypeChange = loadAvailableDays;
+    if (doctorId) loadAvailableDays("offline");
 
     function pad(n) { return String(n).padStart(2, "0"); }
     function formatISO(d) { return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
@@ -471,9 +463,21 @@ initPhonePlugin();
             }
 
             const data = await response.json();
-            if (profileValue(document.querySelector('#bookingForm')?.dataset.userid)) showProfileModes(data?.online, data?.offline);
+
             isOnlineAvailable = data.online ?? true;
             isOfflineAvailable = data.offline ?? true;
+
+            // The hero uses confirmed settings; the initial availability display stays visible until then.
+            const card = document.querySelector(".consultation-stat");
+            if (card && typeof data.online === "boolean" && typeof data.offline === "boolean") {
+                const modes = card.querySelector("[data-consultation-modes]");
+                modes.querySelector('[data-consultation-mode="online"]').hidden = !data.online;
+                modes.querySelector('[data-consultation-mode="offline"]').hidden = !data.offline;
+                modes.hidden = !data.online && !data.offline;
+                card.querySelector("[data-consultation-empty]").hidden = data.online || data.offline;
+                const count = card.querySelector("[data-consultation-count]");
+                if (count) count.hidden = true;
+            }
 
             // hide online tab
             if (!isOnlineAvailable && onlineTab) {
@@ -909,11 +913,11 @@ initPhonePlugin();
     });
 
     // LOAD SLOTS API
-    preferredDateInput?.addEventListener("change", async () => {
+    if (doctorId) preferredDateInput?.addEventListener("change", async () => {
 
         const selectedDate = preferredDateInput.value;
 
-        if (!selectedDate || !doctorId) return;
+        if (!selectedDate) return;
 
         try {
 
@@ -1484,8 +1488,8 @@ window.__trackBookingSuccess = function (type) {
 // once and left alone: paging only changes the container's scrollLeft, which
 // the browser handles natively without touching any card.
 (function () {
-    // Slug comes from <body data-slug="{{slug}}"> — only HTML pages are templated.
-    // An unreplaced "{{slug}}" counts as unset, so the section is hidden.
+    // Slug comes from the body data-slug attribute — only HTML pages are templated.
+    // An unreplaced slug counts as unset, so the section is hidden.
     const RAW_SLUG = (document.body.dataset.slug || "").trim();
     const DOCTOR_SLUG = RAW_SLUG.includes("{{") ? "" : RAW_SLUG;
     const API_BASE = "https://digidrapi.digidr.app";
@@ -2124,7 +2128,20 @@ if(incomingSectionHash && performance.getEntriesByType('navigation')[0]?.type !=
   });
 })();
 
-(function(){document.querySelectorAll('[data-doctor-faq-link]').forEach(a=>{const home=document.querySelector('main #home');const pairs=(a.dataset.faqPairs||'').split('\n').some(v=>{const p=v.split('|');return p.length===2&&p.every(x=>x.trim())});if(home?!document.getElementById('faq'):!pairs)a.remove();else a.removeAttribute('data-faq-pairs');});})();
+// The home page owns the only FAQ loop. Secondary pages check their shortcut data.
+document.querySelectorAll('[data-doctor-faq-link]').forEach(link => {
+  const available = document.getElementById('home')
+    ? Boolean(document.querySelector('#faq .faq-item'))
+    : (link.dataset.faqPairs || '').split('\n').some(line => {
+        const split = line.indexOf('|');
+        return split > 0 && profileValue(line.slice(0, split)) && profileValue(line.slice(split + 1));
+      });
+  if (!available) link.remove();
+  else {
+    link.removeAttribute('data-faq-pairs');
+    link.hidden = false;
+  }
+});
 
 /* Render optional profile and address fields without empty punctuation. */
 (() => {

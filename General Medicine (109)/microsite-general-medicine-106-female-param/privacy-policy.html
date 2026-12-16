@@ -9,21 +9,21 @@
 <link rel="canonical" href="https://digidr.app/{{slug}}/privacy-policy">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Privacy Policy | Dr. {{full_name}}">
-<meta property="og:description" content="General Medicine consultations with Dr. {{full_name}}.">
+<meta property="og:description" content="{{speciality}} consultations with Dr. {{full_name}}.">
 <meta property="og:url" content="https://digidr.app/{{slug}}/privacy-policy">
 <meta property="og:image" content="{{ogimage}}" />
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Privacy Policy | Dr. {{full_name}}">
-<meta name="twitter:description" content="General Medicine consultations with Dr. {{full_name}}.">
+<meta name="twitter:description" content="{{speciality}} consultations with Dr. {{full_name}}.">
 <meta name="twitter:image" content="{{ogimage}}" />
 <meta name="theme-color" content="#665292">
 <link rel="icon" type="image/svg+xml" href="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600;700&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-<link rel="stylesheet" href="{{path}}/styles/phone.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/css/intlTelInput.css">
 <link rel="stylesheet" href="{{path}}/styles/banner-module.css">
 <link rel="stylesheet" href="{{path}}/styles/style.css">
 <link rel="stylesheet" href="{{path}}/styles/chatbot.css" id="chatbot-css">
@@ -33,7 +33,7 @@
 </script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','{{googleanalyticsid}}');</script>
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","ymqvcvdc4v");if(typeof clarity==='function'){clarity('set','microsite','{{slug}}');clarity('set','specialty','general-medicine');}</script>
-<link rel="stylesheet" href="{{path}}/styles/materials.css">
+<link rel="stylesheet" href="{{path}}/styles/materials.css?v=d355de8b15">
 </head>
 <body class="practice folio" data-micrositeid="{{micrositeId}}" data-slug="{{slug}}">
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -52,7 +52,7 @@
 <div class="blog-detail-content">
 <p>This Privacy Policy explains how personal information is collected, used, stored, and protected when you use this website and its consultation and appointment services.</p>
 <h2>1) Who We Are</h2>
-<p>This is the personal microsite of <strong>Dr. {{full_name}}</strong>, {{awards}}, {{education}}{{#hasmic}}, Registration No. {{mci}}, {{council}}{{/hasmic}}. It is hosted on technology provided by DigiDr (digidr.app).</p>
+<p>This is the personal microsite of <strong>Dr. {{full_name}}</strong>, <span data-profile-awards="{{awards}}" data-profile-education="{{education}}">{{awards}}, {{education}}</span>{{#hasmic}}, Registration No. <span data-profile-mci>{{mci}}</span>, {{council}}{{/hasmic}}. It is hosted on technology provided by DigiDr (digidr.app).</p>
 <p>Dr. {{full_name}} decides why and how your details are used for your consultation and is the Data Fiduciary under the Digital Personal Data Protection Act, 2023 ("DPDP Act"). DigiDr provides the technology and handles your details only on the doctor's instructions. DigiDr is not a healthcare provider.</p>
 <h2>2) Information We Collect</h2>
 <p>We may collect the following categories of information:</p>
@@ -207,8 +207,8 @@
           <a href="/{{slug}}/#services" data-ga-event="footer_nav_link_click" data-ga-label="Services">Services</a>
           <a href="/{{slug}}/#contact-us" data-ga-event="footer_nav_link_click" data-ga-label="Contact">Contact</a>
           {{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}
-          <a href="/{{slug}}/#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery" hidden data-gallery-images="{{#images}}{{image}}&#10;{{/images}}" data-profile-images="{{#images}}{{image}}&#10;{{/images}}">Gallery</a>
-        {{#hasdoctorfaq}}<a data-doctor-faq-link data-faq-pairs="{{#doctorfaq}}{{faqquestion}}|{{faqanswer}}&#10;{{/doctorfaq}}" href="/{{slug}}/#faq" data-ga-event="footer_nav_link_click" data-ga-label="FAQ" data-profile-faqs="{{#hasdoctorfaq}}{{#doctorfaq}}{{faqquestion}}|{{faqanswer}}&#10;{{/doctorfaq}}{{/hasdoctorfaq}}">FAQ</a>{{/hasdoctorfaq}}
+          <a href="/{{slug}}/#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery" hidden data-gallery-images="{{#images}}{{image}}&#10;{{/images}}">Gallery</a>
+        {{#hasdoctorfaq}}<a data-doctor-faq-link hidden data-faq-pairs="{{#doctorfaq}}{{faqquestion}}|{{faqanswer}}&#10;{{/doctorfaq}}" href="/{{slug}}/#faq" data-ga-event="footer_nav_link_click" data-ga-label="FAQ">FAQ</a>{{/hasdoctorfaq}}
           <a href="/{{slug}}/myth-busters" data-ga-event="footer_nav_link_click" data-ga-label="Myth Busters">Myth Busters</a>
         </nav>
       </div>
@@ -236,17 +236,16 @@
   </div>
   <p class="footer-disclaimer">Information, not advice. Content on this site is for general public awareness. It is not medical advice, does not create a doctor–patient relationship and does not replace a consultation.<br>In an emergency, call 112 or go to the nearest hospital.</p>
 </footer>
-<div id="chatbot-mount" data-assistant-icon="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/assistant.svg">
-</div>
-<script src="{{path}}/script/intlTelInput.min.js">
+
+<script src="{{path}}/script/banner-module.js">
+</script>
+<script src="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/js/intlTelInput.min.js">
 </script>
 <script src="{{path}}/script/analytics.js">
 </script>
-<script src="{{path}}/script/index.js">
+<script src="{{path}}/script/index.js?v=8a69618fb4">
 </script>
-<script src="{{path}}/script/banner-module.js">
-</script>
-<script src="{{path}}/script/chatbot.js">
+<script defer src="{{path}}/script/chatbot.js?v=60f2de0a9a">
 </script>
 <script>
   (function () {

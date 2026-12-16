@@ -32,7 +32,15 @@ function showProfileModes(online, offline) {
   }
 }
 
+function validProfilePhone(link) {
+  const {localCode, localPhone} = link.dataset;
+  return /^[1-9]\d{0,2}$/.test(localCode) && /^\d+$/.test(localPhone) &&
+    /[1-9]/.test(localPhone) && /^\d{6,15}$/.test(localCode + localPhone);
+}
+
 (function renderProfileFields() {
+  const languageLine = document.querySelector('.profile-details .languages');
+  if (languageLine && !profileValue(languageLine.textContent)) languageLine.hidden = true;
   const qualification = document.querySelector('[data-profile-awards]');
   if (qualification) {
     qualification.textContent = [qualification.dataset.profileAwards, qualification.dataset.profileEducation]
@@ -40,6 +48,11 @@ function showProfileModes(online, offline) {
   }
   const registration = document.querySelector('[data-profile-mci]');
   if (registration) registration.textContent = profileValue(registration.textContent) || 'NA';
+  const languages = document.querySelector('[data-languages-count]');
+  if (languages && !/^[1-9]\d*$/.test(profileValue(languages.textContent))) {
+    languages.textContent = 'NA';
+    languages.removeAttribute('data-counter');
+  }
   const since = document.querySelector('[data-practising-since]');
   if (since) {
     const year = profileValue(since.textContent).match(/\b(?:19|20)\d{2}\b/);
@@ -70,7 +83,7 @@ function showProfileModes(online, offline) {
     if (!address.textContent.trim()) address.textContent = 'NA';
   }
   const phone = document.querySelector('#contact-us [data-local-phone]');
-  if (phone && !/^[\dXx]{6,15}$/.test(profileValue(phone.dataset.localPhone).replace(/[\s().+-]/g, ''))) {
+  if (phone && !validProfilePhone(phone)) {
     phone.replaceWith('Phone number: NA');
     document.querySelectorAll('[data-contact-phone-cta]').forEach(link => link.remove());
   }
@@ -372,6 +385,7 @@ document.addEventListener("click", (event) => {
     (async () => {
         try {
 
+            if (!doctorId) return;
             const response = await fetch(`${API_BASE}/api/Patient_Appointment/getappointment?userid=${doctorId}`);
 
             if (!response.ok) {
@@ -380,10 +394,21 @@ document.addEventListener("click", (event) => {
             }
 
             const data = await response.json();
-            if (profileValue(document.querySelector('#bookingForm')?.dataset.userid)) showProfileModes(data?.online, data?.offline);
 
             isOnlineAvailable = data.online ?? true;
             isOfflineAvailable = data.offline ?? true;
+
+            // The hero uses confirmed settings; the initial availability display stays visible until then.
+            const card = document.querySelector(".consultation-stat");
+            if (card && typeof data.online === "boolean" && typeof data.offline === "boolean") {
+                const modes = card.querySelector("[data-consultation-modes]");
+                modes.querySelector('[data-consultation-mode="online"]').hidden = !data.online;
+                modes.querySelector('[data-consultation-mode="offline"]').hidden = !data.offline;
+                modes.hidden = !data.online && !data.offline;
+                card.querySelector("[data-consultation-empty]").hidden = data.online || data.offline;
+                const count = card.querySelector("[data-consultation-count]");
+                if (count) count.hidden = true;
+            }
 
             // hide online tab
             if (!isOnlineAvailable && onlineTab) {
@@ -702,6 +727,7 @@ document.addEventListener("click", (event) => {
         let availableDays = null;
 
         async function loadAvailableDays(type) {
+        if (!doctorId) return;
             try {
                 const res = await fetch(`${API_BASE}/api/Patient_Appointment/getavailabledays?userid=${doctorId}&type=${type}`);
                 const days = await res.json();
@@ -1391,8 +1417,7 @@ document.addEventListener("click", (event) => {
 // once and left alone: paging only changes the container's scrollLeft, which
 // the browser handles natively without touching any card.
 (function () {
-    // Slug comes from <body data-slug="{{slug}}"> — only HTML pages are templated.
-    // An unreplaced "{{slug}}" counts as unset, so the section is hidden.
+    // Ignore unresolved values in the profile slug.
     const RAW_SLUG = (document.body.dataset.slug || "").trim();
     const DOCTOR_SLUG = RAW_SLUG.includes("{{") ? "" : RAW_SLUG;
     const API_BASE = "https://digidrapi.digidr.app";
@@ -1760,4 +1785,55 @@ document.addEventListener("click", (event) => {
     window.trackEvent?.(item !== openItem ? 'faq_open' : 'faq_close', { question_position: [...faqList.children].indexOf(item) + 1 });
   });
   template.replaceWith(template.content);
+})();
+
+(function syncPracticeContacts() {
+  const details = document.querySelector('[data-legal-credentials]');
+  if (details) {
+    const { awards, education, mci, council } = details.dataset;
+    const registration = profileValue(mci);
+    const parts = [profileValue(awards), profileValue(education)];
+    if (registration) parts.push('Registration No. ' + registration, profileValue(council));
+    const text = parts.filter(Boolean).join(', ');
+    details.textContent = text ? ', ' + text : '';
+  }
+
+  const address = document.querySelector('[data-legal-address]');
+  if (address) {
+    const { clinic, street, district, city, state, pincode } = address.dataset;
+    const place = profileValue(district) || profileValue(city);
+    const line = [clinic, street, place, state].map(profileValue).filter(Boolean).join(', ');
+    address.textContent = [line, profileValue(pincode)].filter(Boolean).join(' – ') || 'NA';
+  }
+
+  const legalPhone = document.querySelector('[data-legal-phone]');
+  if (legalPhone && !validProfilePhone(legalPhone)) legalPhone.replaceWith('NA');
+  const legalEmail = document.querySelector('[data-legal-email]');
+  if (legalEmail && !/^[^\s@{}]+@[^\s@{}]+\.[^\s@{}]+$/.test(legalEmail.textContent.trim())) {
+    legalEmail.replaceWith('NA');
+  }
+  const element = document.querySelector('script[data-physician-profile]');
+  if (!element) return;
+  // JSON-LD is raw text. Use the decoded values already bound to the page.
+  const profile = JSON.parse(element.textContent);
+  const header = document.querySelector('.navbar .brand');
+  if (header) {
+    profile.name = header.querySelector('.brand-name').textContent.trim();
+    profile.image = header.querySelector('.avatar img').getAttribute('src');
+  }
+  const form = document.getElementById('bookingForm');
+  if (profile.address && form) {
+    const { address, city, district, state, pincode } = form.dataset;
+    profile.address.streetAddress = profileValue(address);
+    profile.address.addressLocality = profileValue(city) || profileValue(district);
+    profile.address.addressRegion = profileValue(state);
+    profile.address.postalCode = profileValue(pincode);
+  }
+  const phone = document.querySelector('[data-contact-phone]');
+  const email = document.querySelector('[data-contact-email]');
+  if (phone) profile.telephone = phone.getAttribute('href').slice(4);
+  else delete profile.telephone;
+  if (email) profile.email = email.textContent.trim();
+  else delete profile.email;
+  element.textContent = JSON.stringify(profile, null, 2).replace(/</g, '\\u003c');
 })();

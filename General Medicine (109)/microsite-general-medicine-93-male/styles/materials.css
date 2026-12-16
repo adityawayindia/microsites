@@ -102,3 +102,150 @@
 }
 
 @media(min-width:1220px){.practice .profile-resources .social-links{display:grid;grid-template-columns:repeat(4,44px);justify-self:center}}
+
+/* Electric Blue · General Medicine */
+:root {
+  --brand-dark:#101e48; --brand:#224fa2; --brand-light:#c3dcff; --brand-2:#224fa2;
+  --brand-2-dark:#101e48; --brand-2-light:#e1d5fa; --warm-light:#e1d5fa; --glow:#c3dcff;
+  --accent:#264baf; --accent-dark:#101e48; --accent-rgb:38, 75, 175;
+  --button:var(--accent); --button-hover:var(--brand-dark);
+  --text:color-mix(in srgb,var(--brand-dark) 70%,#24262e);
+  --muted:color-mix(in srgb,var(--brand-dark) 60%,#55565d);
+  --bg:color-mix(in srgb,var(--brand-light) 13%,white);
+  --bg-2:color-mix(in srgb,var(--brand-light) 47%,white);
+  --bg-3:color-mix(in srgb,var(--warm-light) 36%,white);
+  --surface-2:var(--bg); --accent-light:var(--bg-2);
+  --border:color-mix(in srgb,var(--brand) 23%,white); --border-light:color-mix(in srgb,var(--brand) 13%,white);
+  --round:20px; --radius-xl:var(--round);
+  --font-heading:'Outfit',system-ui,sans-serif;
+  --font-body:'DM Sans',system-ui,sans-serif;
+  --frost:linear-gradient(128deg,#fffffff2,#ffffffb0);
+  --sheen:inset 0 1px 1px #fff, inset 0 -1px 3px #fff8, 0 14px 32px -16px var(--shadow-ink);
+}
+body.practice .site-header {background:color-mix(in srgb,var(--bg) 96%,transparent);border-bottom:1px solid var(--border-light)}
+body.practice .navbar #openBookingBtn,body.practice .cta-btn {background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 70%,var(--brand-dark)));color:white;border-radius:999px;box-shadow:inset 0 1px 2px #ffffff80,0 7px 18px -6px rgba(var(--accent-rgb),.32)}
+body.practice .cta-btn:hover {filter:brightness(.91)}
+.practice :is(.about-title,h2){letter-spacing:-.037em;text-wrap:balance}
+.practice .site-footer {background:var(--brand-dark);border-top:5px solid var(--brand-light)}
+.practice .footer-inner {max-width:1100px}
+.practice .footer-bottom :is(p,a,span),.practice .footer-disclaimer {font-size:calc(14px * var(--type-scale))}
+
+/* Biography and services */
+.practice :is(.about-section,.services-section,.visit-guide,.contact-section,.gallery-section){padding-block:clamp(40px,5.5vw,84px)}
+.practice .about-section {background:white}
+.practice .about-section .practice-plate {padding:0;box-shadow:none;background:none;transform:none}
+.practice .about-section .practice-plate img {width:100%;height:clamp(285px,30vw,450px);border:0;border-radius:var(--round);box-shadow:var(--sheen)}
+.practice .about-section .about-layout {display:grid;grid-template-columns:1fr;gap:28px;align-items:center}
+.practice .about-section .about-content {color:var(--text);padding:0;margin:0;border:0;background:none;border-radius:var(--round);box-shadow:none}
+.practice .about-section .about-lede {font-weight:600;color:var(--brand);margin:16px 0;line-height:1.42}
+.practice .about-section .read-more-content p {text-align:start;line-height:1.6}
+
+.practice .services-section {background:var(--bg-3)}
+.practice .services-section .services-grid {counter-reset:consultation;display:flex;flex-wrap:wrap;justify-content:center;gap:16px;background:none;border:0;box-shadow:none}
+.practice .services-grid .service-card {counter-increment:consultation;flex:0 1 calc(100%);position:relative;padding:clamp(22px,2vw,34px);border:1px solid white;box-shadow:var(--sheen);background:var(--frost);border-radius:var(--round);gap:10px}
+.practice .services-section .service-card h3 {color:var(--brand-dark);margin:0;line-height:1.22;letter-spacing:-.025em}
+.practice .services-section .service-card p {margin:0;font-weight:500;line-height:1.55}
+.practice .services-section .service-icon {background:var(--brand-light);box-shadow:none;color:var(--brand-dark);width:45px;height:45px;margin:0 0 12px;display:grid;place-items:center;border-radius:50%}
+
+.practice .services-grid .service-card {box-shadow:none;border:0;border-top:1px solid var(--border);background:none;border-radius:0;display:grid;grid-template-columns:auto 1fr;column-gap:18px;padding-inline:10px;align-content:start}
+.practice .services-grid .service-card .service-icon {grid-row:1/3;align-self:start;margin:0}
+.practice .services-grid .service-card :is(h3,p){grid-column:2}
+.practice .services-grid .service-card:hover{transform:none;background:#ffffff70}
+.practice .services-grid .service-card .service-icon i{display:none}.services-grid .service-card .service-icon::before{content:counter(consultation,decimal-leading-zero);font:650 var(--type-body) var(--font-heading)}
+
+/* Keep the instrument controls and all steps in their original sequence. */
+.practice .visit-guide {background:var(--bg)}
+.practice .visit-guide .guide-layout {gap:30px 48px}
+.practice .visit-guide .guide-object {padding:18px;border:1px solid white;border-radius:var(--round);background:radial-gradient(ellipse at 35% 20%,white,var(--brand-light));box-shadow:var(--sheen);overflow:hidden}
+.practice .guide-step button {display:flex;align-items:center;text-align:start;gap:12px;border-radius:var(--round);min-height:44px;color:var(--brand-dark)}
+.practice .guide-step button[aria-pressed="true"] i {background:var(--brand-dark);color:white}
+.practice .visit-guide .guide-steps {gap:14px}
+.practice .visit-guide .guide-step {padding:18px 16px;border:0;border-top:1px solid var(--border);border-radius:0}
+.practice .visit-guide .guide-step:has([aria-pressed="true"]) {background:var(--brand-light);border-color:transparent;border-radius:var(--round)}
+.practice .guide-step p {line-height:1.55;margin-top:10px}
+.practice .contact-section {background:var(--bg-3)}
+.practice .contact-section .contact-card {background:linear-gradient(139deg,var(--brand-dark),var(--brand));border-radius:var(--round);gap:28px;box-shadow:var(--sheen);padding:clamp(24px,3.4vw,46px)}
+.practice .contact-section .contact-item :is(h3,p,span:not(.contact-item-icon),a:not(.cta-btn)) {color:white}
+.practice .contact-section .contact-item-icon {color:var(--brand-dark);background:var(--brand-light);border:0;box-shadow:none}
+.practice .contact-section .contact-card .cta-btn {color:var(--brand-dark);background:white}
+.practice .research-section .section-heading {display:block;text-align:start;margin-bottom:24px}
+.practice .research-section .section-heading h2 {margin-top:10px}
+.practice .gallery-section {background:var(--bg-2)}
+.practice .gallery-grid .gallery-item:nth-child(n) {transform:none;box-shadow:var(--sheen);padding:4px;border-radius:var(--round)}
+.practice .gallery-grid .gallery-item img {border-radius:calc(var(--round) - 3px)}
+.practice .gallery-grid .gallery-item:hover {transform:translateY(-3px)}
+@media(min-width:961px){
+ .practice .about-section .about-layout {grid-template-columns:1fr;gap:clamp(36px,5vw,78px)}
+ .practice .about-section .practice-plate img{height:260px}.practice .about-section .about-content{display:grid;grid-template-columns:1fr 1.32fr;gap:48px}
+ .practice .services-grid .service-card {grid-template-columns:58px 1fr 1.38fr;align-items:center}.practice .services-grid .service-card .service-icon{grid-row:auto}.practice .services-grid .service-card p{grid-column:3}
+ .practice .guide-layout{grid-template-columns:1fr 1fr}.practice .guide-steps{grid-column:2;grid-row:1/3;grid-template-columns:1fr}.practice .guide-object{grid-column:1;grid-row:2}
+
+ .practice .contact-section .contact-item{display:block}.practice .contact-section .contact-item-icon{margin-bottom:16px}.practice .contact-section .contact-card{grid-template-columns:1.2fr 1fr}
+
+ .practice .gallery-grid .gallery-item:nth-child(even){transform:translateY(18px)}
+}
+@media(max-width:960px){
+ .practice .services-grid .service-card {flex-basis:calc(50% - 8px)}
+ .practice .contact-section .contact-card {gap:20px}
+ .practice .about-section .practice-plate img {height:300px}
+}
+@media(max-width:700px){
+ .practice .services-grid .service-card {flex-basis:100%}
+ .practice .about-section .practice-plate img {height:235px}
+ .practice .contact-section .contact-card {grid-template-columns:minmax(0,1fr);padding:24px 20px}
+ .practice .contact-section .contact-item+.contact-item {border:0;padding:20px 0 0;border-top:1px solid #fff4}
+ .practice .visit-guide .guide-layout {gap:18px}
+ .practice .guide-step p {margin-bottom:0}
+ body .chatbot-fab-wrap .chatbot-fab {min-width:48px;width:48px;height:48px;padding:6px;gap:0}
+ body .chatbot-fab-wrap .chatbot-fab .chatbot-fab-text {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ body .chatbot-fab-wrap {right:12px;bottom:16px}
+ .practice .social-links .social:nth-child(4n) [data-tooltip]{right:0}
+}
+@media(prefers-reduced-motion:reduce){.practice .gallery-grid .gallery-item:hover,.practice .services-grid .service-card:hover{transform:none}}
+
+/* Preserve space for content between tablet and desktop navigation. */
+.practice .navbar .brand, .practice .navbar .brand-text {min-width:0}
+.practice .navbar .brand-name {white-space:normal;overflow-wrap:anywhere}
+.practice .navbar.nav-fit-wide .nav-links {flex-wrap:nowrap}
+.practice .navbar .menu-toggle {min-width:44px;min-height:44px}
+.practice :is(.research-section,.heart-videos) {padding-block:clamp(36px,4vw,64px)}
+.practice .services-section .services-grid:empty {margin:0;padding:0}
+.practice .services-section:not(:has(.service-card)) {display:none}
+.practice :is(.contact-item,.contact-item>div,.guide-steps,.guide-step,.guide-heading,.service-card>*,.about-layout>*) {min-width:0;overflow-wrap:anywhere}
+.practice .guide-step button {white-space:normal;max-width:100%;overflow-wrap:anywhere}
+.practice .about-section .read-more-content {color:var(--text);background:transparent;overflow-wrap:anywhere}
+.practice .about-section .read-more-content :where(*) {color:inherit!important;background:transparent!important}
+.practice .about-section .read-more-content :is(a,a *) {color:#0c346b!important;text-decoration:underline}
+.practice .about-section .read-more-content :is(p,li) {font-weight:500;line-height:1.6}
+.practice .about-section .read-more-content :is(ol,ul) {padding-inline-start:1.4em}
+.practice .about-section .read-more-content p {white-space:pre-line}
+@media(max-width:700px){
+ .practice .about-section .about-layout,.practice .contact-section>.container {gap:24px}
+ .practice .services-section .section-heading,.practice .gallery-section .section-heading {margin-bottom:24px}
+ .practice .services-section .service-card {padding:20px 18px}
+ .practice .guide-step {min-width:0}
+ .practice .guide-step button {width:100%}
+ .practice .contact-section .contact-card {padding:22px 18px}
+ .practice .contact-section .contact-item {gap:12px}
+ .practice .research-section .section-heading,.practice .heart-videos .video-heading {margin-bottom:20px}
+}
+@media(max-height:480px) and (orientation:landscape){
+ .practice .site-header {position:relative}
+ .practice .navbar.nav-fit-compact .nav-links {max-height:calc(100dvh - 102px)}
+}
+
+@media(max-width:480px){
+ .practice .site-header .navbar {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 44px;
+  align-items:center;
+  gap:8px 12px;
+  padding-block:8px;
+ }
+ .practice .site-header .navbar .brand {grid-area:1/1;gap:10px}
+ .practice .site-header .navbar .brand-role {white-space:normal;overflow-wrap:anywhere}
+ .practice .site-header .navbar .nav-actions {display:contents}
+ .practice .site-header .navbar #menuToggle {grid-area:1/2;justify-self:end}
+ .practice .site-header .navbar #openBookingBtn {grid-column:1/-1;width:100%;min-height:44px}
+ .practice .site-header .navbar.nav-fit-compact .nav-links {max-height:calc(100dvh - 210px)}
+}

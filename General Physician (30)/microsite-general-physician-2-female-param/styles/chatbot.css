@@ -107,7 +107,7 @@
     /* White on --chatbot-primary. Set explicitly — the global reset's
        `span { color }` otherwise beats inherited button colour. */
     color: #ffffff;
-    font-size: 16px;
+    font-size: calc(16px * var(--type-scale));
     font-weight: 700;
     line-height: 1;
     letter-spacing: 0.01em;
@@ -141,7 +141,7 @@
     border-radius: 50%;
     background: #FF4757;
     border: 2px solid #fff;
-    font-size: 9px;
+    font-size: calc(9px * var(--type-scale));
     font-weight: 700;
     color: #fff;
     display: flex;
@@ -284,7 +284,7 @@
 }
 
 .chatbot-header-name {
-    font-size: 16px;
+    font-size: calc(16px * var(--type-scale));
     font-weight: 600;
     color: #111827;
     margin: 0;
@@ -319,7 +319,7 @@
 }
 
 .chatbot-header-close i {
-    font-size: 22px;
+    font-size: calc(22px * var(--type-scale));
 }
 
 /* ── Suggested Quick Replies ── */
@@ -342,7 +342,7 @@
     border: 1px solid hsl(175 84% 32% / 0.22);
     background: #ffffff;
     color: var(--chatbot-primary);
-    font-size: 10px;
+    font-size: calc(10px * var(--type-scale));
     display: flex;
     align-items: center;
     justify-content: center;
@@ -389,7 +389,7 @@
     border: 1px solid hsl(175 84% 32% / 0.22);
     background: #ffffff;
     color: var(--chatbot-primary-hover);
-    font-size: 16px;
+    font-size: calc(16px * var(--type-scale));
     font-weight: 600;
     cursor: pointer;
     transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
@@ -480,7 +480,7 @@
 .chatbot-msg-bubble {
     padding: 12px 16px;
     border-radius: 20px;
-    font-size: 16px;
+    font-size: calc(16px * var(--type-scale));
     line-height: 1.5;
     font-family: var(--font-family-primary, "Plus Jakarta Sans", sans-serif);
     word-break: break-word;
@@ -504,7 +504,7 @@
 }
 
 .chatbot-msg-time {
-    font-size: 16px;
+    font-size: calc(16px * var(--type-scale));
     color: #52606d;
     margin-top: 5px;
     text-align: right;
@@ -556,7 +556,7 @@
 /* ── Divider ── */
 .chatbot-divider {
     align-self: center;
-    font-size: 16px;
+    font-size: calc(16px * var(--type-scale));
     color: #334155;
     font-weight: 600;
     margin: 2px 0 6px;
@@ -601,7 +601,7 @@
     border: none;
     background: transparent;
     outline: none;
-    font-size: 16px;
+    font-size: calc(16px * var(--type-scale));
     color: #0f172a;
     font-family: var(--font-family-primary, "Plus Jakarta Sans", sans-serif);
     resize: none;
@@ -668,7 +668,7 @@
 /* ── Footer ── */
 .chatbot-footer {
     text-align: center;
-    font-size: 16px;
+    font-size: calc(16px * var(--type-scale));
     color: #52606d;
     padding: 4px 16px 12px;
     background: #ffffff;
@@ -704,7 +704,7 @@
     }
 
     .chatbot-window .chatbot-footer {
-        font-size: 14px;
+        font-size: calc(14px * var(--type-scale));
         padding: 2px 14px 8px;
     }
 }
@@ -751,7 +751,7 @@
     }
 
     .chatbot-fab-text {
-        font-size: 16px;
+        font-size: calc(16px * var(--type-scale));
     }
 
     .chatbot-window {

@@ -32,7 +32,15 @@ function showProfileModes(online, offline) {
   }
 }
 
+function validProfilePhone(link) {
+  const {localCode, localPhone} = link.dataset;
+  return /^[1-9]\d{0,2}$/.test(localCode) && /^\d+$/.test(localPhone) &&
+    /[1-9]/.test(localPhone) && /^\d{6,15}$/.test(localCode + localPhone);
+}
+
 (function renderProfileFields() {
+  const languageLine = document.querySelector('.profile-details .languages');
+  if (languageLine && !profileValue(languageLine.textContent)) languageLine.hidden = true;
   const qualification = document.querySelector('[data-profile-awards]');
   if (qualification) {
     qualification.textContent = [qualification.dataset.profileAwards, qualification.dataset.profileEducation]
@@ -40,6 +48,11 @@ function showProfileModes(online, offline) {
   }
   const registration = document.querySelector('[data-profile-mci]');
   if (registration) registration.textContent = profileValue(registration.textContent) || 'NA';
+  const languages = document.querySelector('[data-languages-count]');
+  if (languages && !/^[1-9]\d*$/.test(profileValue(languages.textContent))) {
+    languages.textContent = 'NA';
+    languages.removeAttribute('data-counter');
+  }
   const since = document.querySelector('[data-practising-since]');
   if (since) {
     const year = profileValue(since.textContent).match(/\b(?:19|20)\d{2}\b/);
@@ -70,7 +83,7 @@ function showProfileModes(online, offline) {
     if (!address.textContent.trim()) address.textContent = 'NA';
   }
   const phone = document.querySelector('#contact-us [data-local-phone]');
-  if (phone && !/^[\dXx]{6,15}$/.test(profileValue(phone.dataset.localPhone).replace(/[\s().+-]/g, ''))) {
+  if (phone && !validProfilePhone(phone)) {
     phone.replaceWith('Phone number: NA');
     document.querySelectorAll('[data-contact-phone-cta]').forEach(link => link.remove());
   }
@@ -411,331 +424,1073 @@ document.addEventListener("click", (event) => {
   });
 })();
 
-// Booking Modal & Form Validation — DigiDr endpoint contract from AGENTS.md A.18.
-// No synthetic availability, times, or success responses are used by this site.
-(function () {
-  const API_BASE = 'https://digidrapi.digidr.app';
-  const $ = id => document.getElementById(id);
-  const modal = $('bookingModal'), form = $('bookingForm');
-  if (!modal || !form) return;
-  const consent = $('consentModal'), review = $('bookingReviewModal');
-  const checkbox = $('consentCheckbox'), submit = $('submitBtn'), status = $('bookingStatus');
-  const clinicTab = $('clinicVisitTab'), onlineTab = $('onlineConsultTab');
-  const dateInput = $('preferredDate'), dateDisplay = $('preferredDateText'), slots = $('preferredTime');
-  const calendar = $('preferredDateCalendar'), dateField = $('preferredDateField');
-  const doctorId = (form.dataset.userid || '').trim();
-  const configured = Boolean(doctorId && !doctorId.includes('{{') && /^[1-9]\d*$/.test(doctorId));
-  let type = 'offline', availableDays = new Set(), modes = {offline: true, online: true};
-  let daysSequence = 0, slotsSequence = 0, loadingDays = false, posting = false;
-  let consentAccepted = false, consentRead = false, returnFocus = null, snapshot = null;
-  let iti = null, phoneUtilsReady = false, phonePromise = Promise.resolve(false), previewUrl = null;
-  const today = new Date(); today.setHours(0, 0, 0, 0);
-  const lastDate = new Date(today); lastDate.setDate(lastDate.getDate() + 30);
-  let month = new Date(today.getFullYear(), today.getMonth(), 1);
-  const iso = date => `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
-  const parseDate = value => /^\d{4}-\d{2}-\d{2}$/.test(value) ? new Date(value + 'T00:00:00') : new Date(NaN);
-  const weekday = date => date.toLocaleDateString('en-US', {weekday:'long'}).toLowerCase();
-  const track = (name, params) => window.trackEvent?.(name, params);
-  const setStatus = text => { status.textContent = text; };
-  function show(root, focus) {
-    [modal, consent, review].forEach(el => { el.classList.remove('is-open'); el.setAttribute('aria-hidden','true'); });
-    root.classList.add('is-open'); root.setAttribute('aria-hidden','false');
-    window.DigiDrDialogs.activate(root, focus);
-  }
-  function closeBooking() {
-    if (posting) return;
-    closeCalendar(); toggleInfo(false);
-    [modal, consent, review].forEach(el => { el.classList.remove('is-open'); el.setAttribute('aria-hidden','true'); });
-    window.DigiDrDialogs.activate(null);
-    returnFocus?.focus({preventScroll:true});
-  }
-  document.querySelectorAll('.cta-btn,[data-open-booking]').forEach(trigger => {
-    trigger.addEventListener('click', event => {
-      event.preventDefault(); returnFocus = trigger; show(modal, $('bookingModalClose'));
-      if (!configured) setStatus('Online booking is not configured yet. Please contact the clinic to arrange a consultation.');
+const API_BASE = "https://digidrapi.digidr.app";
+//const API_BASE = "https://localhost:7088";
+async function compressImage(file) {
+
+    console.log("compressImage started");
+
+    const bitmap = await createImageBitmap(file);
+
+    console.log("bitmap created");
+
+    let width = bitmap.width;
+    let height = bitmap.height;
+
+    const maxWidth = 800;
+    const maxHeight = 800;
+
+    if (width > maxWidth || height > maxHeight) {
+        const ratio = Math.min(maxWidth / width, maxHeight / height);
+        width = Math.round(width * ratio);
+        height = Math.round(height * ratio);
+    }
+
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(bitmap, 0, 0, width, height);
+
+    const blob = await new Promise(resolve =>
+        canvas.toBlob(resolve, "image/jpeg", 0.5)
+    );
+
+    return new File(
+        [blob],
+        file.name.replace(/\.[^/.]+$/, "") + ".jpg",
+        { type: "image/jpeg" }
+    );
+}
+
+function blobToFile(blob, fileName) {
+    return new File([blob], fileName, { type: "image/jpeg" });
+}
+
+
+// Booking date picker (moved out of the testimonials carousel IIFE — it has
+// nothing to do with testimonials, and previously crashed on load because it
+// referenced a `form` variable that didn't exist in that scope)
+
+let iti = null;
+let phoneUtilsReady = false;
+
+function initPhonePlugin() {
+    const form = document.getElementById("bookingForm");
+    const phoneInputEl = form?.phone;
+    if (!phoneInputEl || !window.intlTelInput) return;
+
+    iti = window.intlTelInput(phoneInputEl, {
+        initialCountry: "in",
+        countryOrder: ["in"],
+        separateDialCode: true,
+        loadUtils: () => import("https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/js/utils.js"),
     });
-  });
-  $('bookingModalClose').addEventListener('click',closeBooking);
-  $('bookingModalBackdrop').addEventListener('click',closeBooking);
-  function error(name, message) {
-    const el = form.querySelector(`[data-error-for="${name}"]`);
-    if (el) el.textContent = message;
-    const field = name === 'preferredDate' ? dateDisplay : form.elements.namedItem(name);
-    field?.setAttribute('aria-invalid', message ? 'true' : 'false');
-    field?.classList.toggle('is-invalid', Boolean(message));
-  }
-  form.querySelectorAll('[data-error-for]').forEach(el => {
-    const name = el.dataset.errorFor; el.id = 'booking-error-' + name; el.setAttribute('aria-live','polite');
-    const field = name === 'preferredDate' ? dateDisplay : form.elements.namedItem(name);
-    field?.setAttribute('aria-describedby', el.id);
-  });
-  async function request(path, options = {}) {
-    const abort = new AbortController(); const timer = setTimeout(() => abort.abort(),10000);
-    try {
-      const response = await fetch(API_BASE + path, {...options, signal: abort.signal});
-      let data; try { data = await response.json(); } catch { throw new Error('invalid-response'); }
-      if (!response.ok || data?.success === false) throw new Error('request-rejected');
-      return data;
-    } finally { clearTimeout(timer); }
-  }
-  function resetSlots(label = 'Select Time Slot') {
-    slots.replaceChildren(new Option(label,'')); slots.disabled = true;
-  }
-  function resetDate() {
-    slotsSequence++; dateInput.value = ''; dateDisplay.value = ''; closeCalendar(); resetSlots();
-    error('preferredDate',''); error('preferredTime','');
-  }
-  function canChoose(date) {
-    return configured && !loadingDays && date >= today && date <= lastDate && availableDays.has(weekday(date));
-  }
-  async function loadDays() {
-    const sequence = ++daysSequence;
-    availableDays = new Set(); loadingDays = true; resetDate(); renderCalendar();
-    if (!configured) { loadingDays = false; return; }
-    setStatus('Checking appointment availability…');
-    try {
-      const data = await request(`/api/Patient_Appointment/getavailabledays?userid=${encodeURIComponent(doctorId)}&type=${type}`);
-      if (sequence !== daysSequence) return;
-      if (!Array.isArray(data)) throw new Error('invalid-days');
-      availableDays = new Set(data.filter(day => typeof day === 'string').map(day => day.toLowerCase()));
-      setStatus(availableDays.size ? '' : 'No appointment days are currently available for this consultation type.');
-    } catch {
-      if (sequence === daysSequence) setStatus('Appointment availability could not be loaded. Please try again or contact the clinic.');
-    } finally {
-      if (sequence === daysSequence) { loadingDays = false; renderCalendar(); }
-    }
-  }
-  async function loadSlots() {
-    const sequence = ++slotsSequence, selectedDate = dateInput.value, selectedType = type;
-    resetSlots('Loading time slots…');
-    if (!canChoose(parseDate(selectedDate))) { resetSlots(); return; }
-    const data = new FormData(); data.append('UserId',doctorId);data.append('Date',selectedDate);data.append('Type',type);
-    try {
-      const rows = await request('/api/Patient_Appointment/getslots',{method:'POST',body:data});
-      if (sequence !== slotsSequence || selectedDate !== dateInput.value || selectedType !== type) return;
-      if (!Array.isArray(rows)) throw new Error('invalid-slots');
-      resetSlots();
-      rows.forEach(row => { if (row && row.id != null && typeof row.label === 'string') {
-        const option = new Option(row.label,String(row.id)); option.dataset.label = row.label;slots.add(option);
-      }});
-      slots.disabled = slots.options.length === 1;
-      if (slots.disabled) resetSlots('No Slots Available');
-      error('preferredTime',slots.disabled ? 'No time slots are available for this date. Please choose another date.' : '');
-    } catch {
-      if (sequence !== slotsSequence) return;
-      resetSlots('Time slots unavailable');error('preferredTime','Time slots could not be loaded. Please select the date again.');
-    }
-  }
-  dateInput.addEventListener('change',loadSlots);
-  function selectType(next, focus = false) {
-    if (!modes[next] || posting) return;
-    const changed = next !== type; type = next;
-    [clinicTab, onlineTab].forEach(tab => {
-      const selected = (tab === clinicTab ? 'offline' : 'online') === type;
-      tab.classList.toggle('is-active',selected);tab.setAttribute('aria-selected',String(selected));tab.tabIndex = selected ? 0 : -1;
+
+    iti.promise.then(() => { phoneUtilsReady = true; }).catch(() => { });
+
+    form.addEventListener("reset", () => {
+        iti?.setNumber("");
+        iti?.setSelectedCountry("in");
     });
-    form.setAttribute('aria-labelledby', type === 'online' ? 'onlineConsultTab' : 'clinicVisitTab');
-    if (focus) (type === 'online' ? onlineTab : clinicTab).focus();
-    if (changed) loadDays();
-  }
-  clinicTab.addEventListener('click',() => selectType('offline'));
-  onlineTab.addEventListener('click',() => selectType('online'));
-  [clinicTab,onlineTab].forEach(tab => tab.addEventListener('keydown',event => {
-    if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
-    event.preventDefault();
-    const target = event.key === 'Home' ? 'offline' : event.key === 'End' ? 'online' : type === 'offline' ? 'online' : 'offline';
-    if (modes[target]) (target === 'online' ? onlineTab : clinicTab).click();
-    (type === 'online' ? onlineTab : clinicTab).focus();
-  }));
-  const info = $('onlineConsultInfo'), tip = $('onlineConsultTip');
-  function toggleInfo(visible) { tip.hidden = !visible;info.setAttribute('aria-expanded',String(visible)); }
-  info.addEventListener('pointerenter',event => { if(event.pointerType === 'mouse') toggleInfo(true); });
-  info.addEventListener('pointerleave',event => { if(event.pointerType === 'mouse' && document.activeElement !== info) toggleInfo(false); });
-  info.addEventListener('focus',() => toggleInfo(true));
-  info.addEventListener('blur',() => toggleInfo(false));
-  info.addEventListener('click',() => toggleInfo(true));
-  document.addEventListener('click',event => { if (!info.contains(event.target) && !tip.contains(event.target)) toggleInfo(false); });
-  // Consent: only the enabled I Agree action grants consent. No programmatic checkbox bypass.
-  const consentDialog = consent.querySelector('.consent-modal-dialog');
-  function updateSubmit() { submit.disabled = !consentAccepted || !checkbox.checked || posting; }
-  function openConsent() {
-    consentAccepted = false; checkbox.checked = false; consentRead = false;
-    $('consentAgreeBtn').disabled = true;$('consentModalFooter').classList.remove('is-read');
-    show(consent,$('consentModalClose'));consentDialog.scrollTop=0;updateSubmit();
-    track('consent_modal_open');requestAnimationFrame(checkRead);
-  }
-  function checkRead() {
-    if (!consent.classList.contains('is-open') || consentRead) return;
-    if(consentDialog.scrollHeight - consentDialog.scrollTop - consentDialog.clientHeight <= 8) {
-      consentRead=true;$('consentAgreeBtn').disabled=false;$('consentModalFooter').classList.add('is-read');track('consent_scrolled_to_bottom');
+}
+
+initPhonePlugin();
+
+(function initDatePicker() {
+    const form = document.getElementById("bookingForm");
+    const trigger = document.getElementById("preferredDateText");
+    const hiddenInput = document.getElementById("preferredDate");
+    const field = document.getElementById("preferredDateField");
+    const calendar = document.getElementById("preferredDateCalendar");
+    if (!form || !trigger || !hiddenInput || !field || !calendar) return;
+
+    const titleEl = calendar.querySelector("[data-cal-title]");
+    const gridEl = calendar.querySelector("[data-cal-grid]");
+    const prevBtn = calendar.querySelector("[data-cal-prev]");
+    const nextBtn = calendar.querySelector("[data-cal-next]");
+    const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const BOOKING_WINDOW_DAYS = 30;
+    const maxBookableDate = new Date(today);
+    maxBookableDate.setDate(maxBookableDate.getDate() + BOOKING_WINDOW_DAYS);
+
+    let viewDate = new Date(today.getFullYear(), today.getMonth(), 1);
+    let selectedDate = null;
+
+    const doctorId = form.dataset.userid;
+    let availableDays = null;
+
+    async function loadAvailableDays(type) {
+        if (!doctorId) return;
+        try {
+            const res = await fetch(`${API_BASE}/api/Patient_Appointment/getavailabledays?userid=${doctorId}&type=${type}`);
+            const days = await res.json();
+            availableDays = new Set((days || []).map(d => d.toLowerCase()));
+        } catch (err) {
+            console.warn("Failed to load available days:", err.message);
+            availableDays = null;
+        }
+        render();
     }
-  }
-  function closeConsent(agreed, method) {
-    consentAccepted = Boolean(agreed && consentRead);checkbox.checked=consentAccepted;
-    track(consentAccepted?'consent_agreed':'consent_dismissed',{method,scrolled_to_bottom:consentRead});
-    show(modal,checkbox);updateSubmit();error('consentCheckbox','');
-  }
-  checkbox.addEventListener('click',event => {
-    if (checkbox.checked) {
-      event.preventDefault();
-      if(event.isTrusted) track('consent_checkbox_click',{checked:true});
-      openConsent();
+
+    // booking-modal IIFE calls this whenever the clinic/online tab changes
+    window.__onAppointmentTypeChange = loadAvailableDays;
+    loadAvailableDays("offline");
+
+    function pad(n) { return String(n).padStart(2, "0"); }
+    function formatISO(d) { return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
+    function formatDisplay(d) { return `${pad(d.getDate())} ${monthNames[d.getMonth()].slice(0, 3)} ${d.getFullYear()}`; }
+    function isSameDay(a, b) {
+        return a && b && a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
     }
-  });
-  checkbox.addEventListener('change',event => {
-    if (!event.isTrusted) return;
-    if(!checkbox.checked) { consentAccepted=false;track('consent_checkbox_click',{checked:false});updateSubmit(); }
-  });
-  consentDialog.addEventListener('scroll',checkRead,{passive:true});window.addEventListener('resize',checkRead);
-  $('consentAgreeBtn').addEventListener('click',() => {if(consentRead)closeConsent(true,'agree_button');});
-  $('consentModalClose').addEventListener('click',() => closeConsent(false,'close_button'));
-  $('consentModalBackdrop').addEventListener('click',() => closeConsent(false,'backdrop'));
-  // Date picker: local dates, working days, a real 30-day window and stale-response protection.
-  dateDisplay.setAttribute('aria-expanded','false');dateDisplay.setAttribute('aria-controls','preferredDateCalendar');
-  dateDisplay.setAttribute('aria-haspopup','dialog');calendar.setAttribute('role','dialog');calendar.setAttribute('aria-label','Choose an appointment date');
-  function renderCalendar() {
-    const title=calendar.querySelector('[data-cal-title]'),grid=calendar.querySelector('[data-cal-grid]');
-    title.textContent=month.toLocaleDateString('en-US',{month:'long',year:'numeric'});grid.replaceChildren();
-    for(let i=0;i<month.getDay();i++){const blank=document.createElement('span');blank.className='booking-calendar-day booking-calendar-day--empty';blank.setAttribute('aria-hidden','true');grid.append(blank);}
-    const total=new Date(month.getFullYear(),month.getMonth()+1,0).getDate();
-    for(let day=1;day<=total;day++){
-      const date=new Date(month.getFullYear(),month.getMonth(),day),button=document.createElement('button');
-      button.type='button';button.className='booking-calendar-day';button.textContent=day;button.dataset.date=iso(date);
-      button.setAttribute('aria-label',date.toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'}));
-      button.disabled=!canChoose(date);button.classList.toggle('is-disabled',button.disabled);
-      button.classList.toggle('is-selected',iso(date)===dateInput.value);button.classList.toggle('is-today',iso(date)===iso(today));
-      button.addEventListener('click',()=>{dateInput.value=iso(date);dateDisplay.value=date.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});dateInput.dispatchEvent(new Event('change',{bubbles:true}));error('preferredDate','');closeCalendar();dateDisplay.focus();});
-      grid.append(button);
+
+    function render() {
+        if (!titleEl || !gridEl) return;
+        titleEl.textContent = `${monthNames[viewDate.getMonth()]} ${viewDate.getFullYear()}`;
+        gridEl.innerHTML = "";
+
+        const firstDay = new Date(viewDate.getFullYear(), viewDate.getMonth(), 1);
+        const startOffset = firstDay.getDay();
+        const daysInMonth = new Date(viewDate.getFullYear(), viewDate.getMonth() + 1, 0).getDate();
+
+        for (let i = 0; i < startOffset; i++) {
+            const spacer = document.createElement("span");
+            spacer.className = "booking-calendar-day booking-calendar-day--empty";
+            gridEl.appendChild(spacer);
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+            const cellDate = new Date(viewDate.getFullYear(), viewDate.getMonth(), day);
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "booking-calendar-day";
+            btn.textContent = String(day);
+
+            const dayName = cellDate.toLocaleDateString("en-US", { weekday: "long" }).toLowerCase();
+            const isUnconfiguredDay = availableDays && availableDays.size > 0 && !availableDays.has(dayName);
+
+            const isOutsideWindow = cellDate > maxBookableDate;
+
+            if (cellDate < today || isUnconfiguredDay) {
+                btn.disabled = true;
+                btn.classList.add("is-disabled");
+            }
+            if (isSameDay(cellDate, today)) btn.classList.add("is-today");
+            if (isSameDay(cellDate, selectedDate)) btn.classList.add("is-selected");
+
+            btn.addEventListener("click", () => {
+                selectedDate = cellDate;
+                hiddenInput.value = formatISO(cellDate);
+                trigger.value = formatDisplay(cellDate);
+                hiddenInput.dispatchEvent(new Event("change", { bubbles: true }));
+                close();
+            });
+
+            gridEl.appendChild(btn);
+        }
+        if (nextBtn) {
+            const firstOfNextMonth = new Date(viewDate.getFullYear(), viewDate.getMonth() + 1, 1);
+            nextBtn.disabled = firstOfNextMonth > maxBookableDate;
+            nextBtn.classList.toggle("is-disabled", nextBtn.disabled);
+        }
+        // Also stop navigating before the current month
+        if (prevBtn) {
+            const lastOfPrevMonth = new Date(viewDate.getFullYear(), viewDate.getMonth(), 0);
+            prevBtn.disabled = lastOfPrevMonth < new Date(today.getFullYear(), today.getMonth(), 1);
+            prevBtn.classList.toggle("is-disabled", prevBtn.disabled);
+        }
     }
-    calendar.querySelector('[data-cal-prev]').disabled=month<=new Date(today.getFullYear(),today.getMonth(),1);
-    calendar.querySelector('[data-cal-next]').disabled=new Date(month.getFullYear(),month.getMonth()+1,1)>lastDate;
-  }
-  function closeCalendar(){calendar.hidden=true;dateField.classList.remove('is-open');dateDisplay.setAttribute('aria-expanded','false');}
-  function openCalendar(){calendar.hidden=false;dateField.classList.add('is-open');dateDisplay.setAttribute('aria-expanded','true');renderCalendar();}
-  dateDisplay.addEventListener('click',()=>calendar.hidden?openCalendar():closeCalendar());
-  dateDisplay.addEventListener('keydown',event=>{if(['Enter',' ','ArrowDown'].includes(event.key)){event.preventDefault();openCalendar();calendar.querySelector('button:not(:disabled)')?.focus();}});
-  calendar.querySelector('[data-cal-prev]').addEventListener('click',()=>{month=new Date(month.getFullYear(),month.getMonth()-1,1);renderCalendar();});
-  calendar.querySelector('[data-cal-next]').addEventListener('click',()=>{month=new Date(month.getFullYear(),month.getMonth()+1,1);renderCalendar();});
-  document.addEventListener('click',event=>{if(!dateField.contains(event.target))closeCalendar();});
-  // Required real library; fail closed while its utilities are unavailable.
-  if (typeof window.intlTelInput === 'function') {
-    iti=window.intlTelInput(form.phone,{initialCountry:'in',countryOrder:['in'],separateDialCode:true,
-      loadUtils:()=>import('https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/js/utils.js')});
-    phonePromise=iti.promise.then(()=>{phoneUtilsReady=true;return true;}).catch(()=>false);
-    form.phone.addEventListener('countrychange',()=>{if(form.phone.value)validate('phone');});
-  }
-  form.fullName.addEventListener('input',()=>{form.fullName.value=form.fullName.value.replace(/[^\p{L}\p{M} '\u2019-]/gu,'');});
-  const validators={
-    fullName:()=>!form.fullName.value.trim()?'Please enter your full name.':!/^\p{L}[\p{L}\p{M} '\u2019-]*$/u.test(form.fullName.value.trim())?'Use letters, spaces, apostrophes or hyphens only.':'',
-    email:()=>!form.email.value.trim()?'Please enter your email address.':!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.value.trim())?'Please enter a valid email address.':'',
-    phone:()=>!form.phone.value.trim()?'Please enter your phone number.':!iti||!phoneUtilsReady?'Phone validation is unavailable. Please reload or contact the clinic.':!iti.isValidNumber()?'Please enter a valid phone number.':'',
-    preferredDate:()=>!dateInput.value?'Please select a preferred date.':!canChoose(parseDate(dateInput.value))?'Please choose an available date within the next 30 days.':'',
-    preferredTime:()=>!slots.value||slots.disabled?'Please select an available time slot.':'',
-    reason:()=>form.reason.value.trim().length<10?'Please provide a brief description (min 10 characters).':'',
-    report:()=>{const f=form.report.files[0];return !f?'':!['image/jpeg','image/png','application/pdf'].includes(f.type)?'Only JPEG, PNG, or PDF files are allowed.':f.size>5*1024*1024?'File size must not exceed 5 MB.':'';},
-    consentCheckbox:()=>!consentAccepted||!checkbox.checked?'Please read and agree to the consent notice.':''
-  };
-  function validate(name){const message=validators[name]();error(name,message);return !message;}
-  ['fullName','email','phone','reason'].forEach(name=>{form[name].addEventListener('blur',()=>validate(name));form[name].addEventListener('input',()=>{if(form[name].getAttribute('aria-invalid')==='true')validate(name);});});
-  slots.addEventListener('change',()=>validate('preferredTime'));
-  function clearPreview(){if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl=null;$('reportPreview').classList.remove('is-visible');$('reportPreviewThumb').removeAttribute('src');}
-  form.report.addEventListener('change',()=>{
-    clearPreview();if(!validate('report'))return;const file=form.report.files[0];if(!file)return;
-    $('reportPreviewName').textContent=file.name;$('reportPreviewSize').textContent=`${(file.size/1024).toFixed(1)} KB`;
-    const image=file.type.startsWith('image/');$('reportPreviewThumb').hidden=!image;$('reportPreviewIcon').hidden=image;
-    if(image){previewUrl=URL.createObjectURL(file);$('reportPreviewThumb').src=previewUrl;$('reportPreviewThumb').alt='Selected report preview';}
-    $('reportPreview').classList.add('is-visible');track('report_uploaded');
-  });
-  $('reportPreviewRemove').addEventListener('click',()=>{form.report.value='';clearPreview();error('report','');});
-  form.querySelector('.booking-upload-btn').addEventListener('keydown',event=>{if(['Enter',' '].includes(event.key)){event.preventDefault();event.currentTarget.click();}});
-  async function compress(file){
-    if(!file||!file.type.startsWith('image/'))return file;
-    const bitmap=await createImageBitmap(file);const ratio=Math.min(1,800/bitmap.width,800/bitmap.height);
-    const canvas=document.createElement('canvas');canvas.width=Math.round(bitmap.width*ratio);canvas.height=Math.round(bitmap.height*ratio);
-    const context=canvas.getContext('2d');context.fillStyle='#fff';context.fillRect(0,0,canvas.width,canvas.height);context.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();
-    const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',0.5));if(!blob)throw new Error('image-compression');
-    return new File([blob],file.name.replace(/\.[^.]+$/,'')+'.jpg',{type:'image/jpeg'});
-  }
-  function readSnapshot(){return {type,name:form.fullName.value.trim(),phone:iti.getNumber(),email:form.email.value.trim(),date:dateInput.value,
-    slotId:slots.value,time:slots.selectedOptions[0].dataset.label,reason:form.reason.value.trim(),file:form.report.files[0]||null};}
-  form.addEventListener('submit',async event=>{
-    event.preventDefault();if(posting)return;
-    await Promise.race([phonePromise,new Promise(resolve=>setTimeout(resolve,5000))]);
-    const invalid=Object.keys(validators).filter(name=>!validate(name));
-    if(invalid.length){(invalid[0]==='preferredDate'?dateDisplay:form[invalid[0]])?.focus();return;}
-    if(!configured){setStatus('Online booking is not configured yet. Please contact the clinic.');return;}
-    snapshot=readSnapshot();const dl=$('bookingReviewDetails');dl.replaceChildren();
-    const rows=[['Consultation',type==='online'?'Online Consultation':'Clinic Visit'],['Full name',snapshot.name],['Phone',snapshot.phone],['Email',snapshot.email],['Date',dateDisplay.value],['Time',snapshot.time],['Reason',snapshot.reason],['Report',snapshot.file?snapshot.file.name:'No report attached']];
-    if(type==='offline')rows.push(['Clinic',[form.dataset.clinicname,form.dataset.address,form.dataset.district,form.dataset.state,form.dataset.pincode].filter(Boolean).join(', ')]);
-    rows.forEach(([label,value])=>{const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=value;dl.append(dt,dd);});
-    $('bookingReviewError').textContent='';show(review,$('bookingReviewEdit'));
-  });
-  function backToForm(){if(!posting)show(modal,submit);}
-  ['bookingReviewEdit','bookingReviewClose','bookingReviewBackdrop'].forEach(id=>$(id).addEventListener('click',backToForm));
-  $('bookingReviewConfirm').addEventListener('click',async()=>{
-    if(posting||!snapshot||!consentAccepted||!checkbox.checked)return;
-    posting=true;updateSubmit();$('bookingReviewConfirm').disabled=true;$('bookingReviewEdit').disabled=true;
-    $('bookingReviewConfirm').textContent='Submitting…';$('bookingReviewError').textContent='';
-    try{
-      const data=new FormData();const values={DoctorId:doctorId,FullName:snapshot.name,Phone:snapshot.phone,Email:snapshot.email,Date:snapshot.date,Type:snapshot.type,Day:parseDate(snapshot.date).toLocaleDateString('en-US',{weekday:'long'}),SlotId:snapshot.slotId,Time:snapshot.time,Reason:snapshot.reason};
-      Object.entries(values).forEach(([key,value])=>data.append(key,value));
-      if(snapshot.file)data.append('Upload',await compress(snapshot.file));
-      const result=await request('/api/Patient_Appointment/patient_appointment',{method:'POST',body:data});
-      const acceptedType=result?.data?.type??result?.type;
-      if(acceptedType!==snapshot.type||result?.error)throw new Error('unconfirmed-response');
-      window.__trackBookingSuccess?.(snapshot.type);
-      const confirmedType=snapshot.type, confirmation={...snapshot,meetLink:result?.data?.meetLink??result?.meetLink};form.reset();consentAccepted=false;checkbox.checked=false;clearPreview();resetDate();
-      iti?.setNumber('');iti?.setSelectedCountry('in');snapshot=null;
-      showConfirmation(confirmedType,confirmation);
-    }catch{
-      $('bookingReviewError').textContent='We could not confirm this booking. Your details are still here. Before trying again, check with the clinic whether the request was received.';
-    }finally{
-      posting=false;$('bookingReviewConfirm').disabled=false;$('bookingReviewEdit').disabled=false;$('bookingReviewConfirm').textContent='Confirm Appointment';updateSubmit();
+
+    prevBtn?.addEventListener("click", (event) => {
+        event.stopPropagation();
+        if (prevBtn.disabled) return; // NEW guard
+        viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() - 1, 1);
+        render();
+    });
+
+    nextBtn?.addEventListener("click", (event) => {
+        event.stopPropagation();
+        if (nextBtn.disabled) return; // NEW guard
+        viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() + 1, 1);
+        render();
+    });
+
+    function open() {
+        calendar.hidden = false;
+        field.classList.add("is-open");
+        render();
+        document.addEventListener("click", onOutsideClick);
     }
-  });
-  function showConfirmation(confirmedType,details){
-    review.classList.remove('is-open');review.setAttribute('aria-hidden','true');
-    const overlay=document.createElement('div');overlay.id='bookingPopup';overlay.className='booking-popup-overlay';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-labelledby','bookingPopupTitle');
-    overlay.innerHTML='<div class="booking-popup"><div class="booking-popup-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></div><h2 id="bookingPopupTitle">Appointment booked</h2><p></p><button type="button" class="booking-popup-ok">OK</button></div>';
-    overlay.querySelector('p').textContent=confirmedType==='online'?'Your online consultation booking was accepted. Please check the appointment details provided by the clinic.':'Your clinic visit booking was accepted. Please check the appointment details provided by the clinic.';
-    const info=document.createElement('div');info.className='booking-confirmation-details';
-    const addLine=(label,value)=>{if(!value)return;const p=document.createElement('p');const strong=document.createElement('strong');strong.textContent=label; p.append(strong,document.createTextNode(value));info.append(p);};
-    addLine('Date: ',details.date);addLine('Time: ',details.time);
-    if(confirmedType==='offline'){
-      addLine('Clinic: ',form.dataset.clinicname);
-      addLine('Address: ',[form.dataset.address,form.dataset.district,form.dataset.state,form.dataset.pincode].filter(Boolean).join(', '));
-    }else if(details.meetLink){
-      try{const url=new URL(details.meetLink);if(url.protocol==='https:'){
-        const a=document.createElement('a');a.href=url.href;a.target='_blank';a.rel='noopener noreferrer';a.className='booking-meeting-link';a.textContent='Open consultation link';info.append(a);
-      }}catch{/* Invalid meeting URLs are not made clickable. */}
+
+    function close() {
+        calendar.hidden = true;
+        field.classList.remove("is-open");
+        document.removeEventListener("click", onOutsideClick);
     }
-    overlay.querySelector('.booking-popup-ok').before(info);
-    document.body.append(overlay);window.DigiDrDialogs.activate(overlay,overlay.querySelector('button'));
-    function dismiss(){overlay.remove();window.DigiDrDialogs.activate(null);returnFocus?.focus({preventScroll:true});document.removeEventListener('keydown',escapePopup);}
-    function escapePopup(e){if(e.key==='Escape'){e.preventDefault();dismiss();}}
-    overlay.querySelector('button').addEventListener('click',dismiss);overlay.addEventListener('click',e=>{if(e.target===overlay)dismiss();});document.addEventListener('keydown',escapePopup);
-  }
-  document.addEventListener('keydown',event=>{
-    if(event.key!=='Escape'||posting)return;
-    if(consent.classList.contains('is-open')){event.preventDefault();closeConsent(false,'escape_key');}
-    else if(review.classList.contains('is-open')){event.preventDefault();backToForm();}
-    else if(modal.classList.contains('is-open')){
-      event.preventDefault();if(!tip.hidden)toggleInfo(false);else if(!calendar.hidden){closeCalendar();dateDisplay.focus();}else closeBooking();
+
+    function onOutsideClick(event) {
+        if (!field.contains(event.target)) close();
     }
-  });
-  resetSlots();updateSubmit();renderCalendar();
-  if(configured){
-    (async()=>{try{
-      const data=await request(`/api/Patient_Appointment/getappointment?userid=${encodeURIComponent(doctorId)}`);
-            if (profileValue(document.querySelector('#bookingForm')?.dataset.userid)) showProfileModes(data?.online, data?.offline);
-      modes={offline:data.offline===true,online:data.online===true};clinicTab.hidden=!modes.offline;onlineTab.hidden=!modes.online;info.hidden=!modes.online;
-      if(!modes.offline&&!modes.online){document.querySelectorAll('.cta-btn').forEach(el=>el.hidden=true);setStatus('Online appointment requests are not currently available.');return;}
-      type=modes.offline?'offline':'online';selectType(type);await loadDays();
-    }catch{availableDays=new Set();setStatus('Appointment availability could not be loaded. Please contact the clinic.');}})();
-  }
+
+    trigger.addEventListener("click", () => {
+        calendar.hidden ? open() : close();
+    });
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !calendar.hidden) close();
+    });
+
+    //document.addEventListener("keydown", (event) => {
+    //    if (event.key === "Escape" && !calendar.hidden) close();
+    //});
+
+    // Full form reset, or just the date/time pair when the appointment type is switched.
+    function clearSelectedDate() {
+        selectedDate = null;
+        trigger.value = "";
+        hiddenInput.value = "";
+        viewDate = new Date(today.getFullYear(), today.getMonth(), 1);
+        close();
+    }
+    form.addEventListener("reset", clearSelectedDate);
+    form.addEventListener("slotreset", clearSelectedDate);
 })();
 
-// Booking success is emitted only after an accepted API response.
+// Booking Modal & Form Validation
+(function () {
+    const modal = document.getElementById("bookingModal");
+    const dialog = modal?.querySelector(".booking-modal-dialog");
+    const backdrop = document.getElementById("bookingModalBackdrop");
+    const closeBtn = document.getElementById("bookingModalClose");
+    const form = document.getElementById("bookingForm");
+
+    // Guard BEFORE touching form.dataset — previously this bailout ran too
+    // late (after several form.dataset.* reads), so a page missing the
+    // booking modal/form would throw instead of quietly skipping this IIFE.
+    if (!modal || !dialog || !form) return;
+
+    const consentCheckbox = document.getElementById("consentCheckbox");
+    const submitBtnEl = document.getElementById("submitBtn") || form?.querySelector(".booking-submit-btn");
+
+    if (consentCheckbox && submitBtnEl) {
+        submitBtnEl.disabled = !consentCheckbox.checked;
+
+        consentCheckbox.addEventListener("change", (event) => {
+            submitBtnEl.disabled = !consentCheckbox.checked;
+            // Programmatic syncs from the consent modal are reported by that
+            // flow's own events — don't log them as user checkbox clicks.
+            if (!event.isTrusted) return;
+            window.trackEvent?.("consent_checkbox_click", { checked: consentCheckbox.checked });
+        });
+
+        // Intercept disabled property sets to respect consent checkbox state
+        const descriptor = Object.getOwnPropertyDescriptor(HTMLButtonElement.prototype, 'disabled');
+        if (descriptor) {
+            Object.defineProperty(submitBtnEl, 'disabled', {
+                get() {
+                    return descriptor.get.call(this);
+                },
+                set(val) {
+                    if (!val && !consentCheckbox.checked) {
+                        descriptor.set.call(this, true);
+                    } else {
+                        descriptor.set.call(this, val);
+                    }
+                },
+                configurable: true
+            });
+        }
+    }
+
+    const doctorId = form.dataset.userid;
+    const clinicName = form.dataset.clinicname;
+    const clinicAddress = form.dataset.address;
+    // Bug fix: the HTML only sets data-district (there is no data-city
+    // attribute), so this used to always read as `undefined` and rendered
+    // literally as "undefined" in the offline booking confirmation message.
+    const clinicDistrict = form.dataset.district;
+    const clinicState = form.dataset.state;
+    const clinicPincode = form.dataset.pincode;
+    const clinicTab = document.getElementById("clinicVisitTab");
+    const onlineTab = document.getElementById("onlineConsultTab");
+    const openTriggers = document.querySelectorAll(".cta-btn");
+
+    let isOnlineAvailable = true;
+    let isOfflineAvailable = true;
+    let compressedFile = null;
+
+    (async () => {
+        try {
+
+            if (!doctorId) return;
+            const response = await fetch(`${API_BASE}/api/Patient_Appointment/getappointment?userid=${doctorId}`);
+
+            if (!response.ok) {
+                console.warn(`Appointment API returned ${response.status}, using defaults`);
+                return;
+            }
+
+            const data = await response.json();
+
+            isOnlineAvailable = data.online ?? true;
+            isOfflineAvailable = data.offline ?? true;
+
+            // The hero uses confirmed settings; the initial availability display stays visible until then.
+            const card = document.querySelector(".consultation-stat");
+            if (card && typeof data.online === "boolean" && typeof data.offline === "boolean") {
+                const modes = card.querySelector("[data-consultation-modes]");
+                modes.querySelector('[data-consultation-mode="online"]').hidden = !data.online;
+                modes.querySelector('[data-consultation-mode="offline"]').hidden = !data.offline;
+                modes.hidden = !data.online && !data.offline;
+                card.querySelector("[data-consultation-empty]").hidden = data.online || data.offline;
+                const count = card.querySelector("[data-consultation-count]");
+                if (count) count.hidden = true;
+            }
+
+            // hide online tab
+            if (!isOnlineAvailable && onlineTab) {
+                onlineTab.style.display = "none";
+            }
+
+            // hide offline tab
+            if (!isOfflineAvailable && clinicTab) {
+                clinicTab.style.display = "none";
+            }
+
+            // auto select available tab
+            if (isOnlineAvailable && !isOfflineAvailable) {
+                appointmentType = "online";
+                setActiveTab("online");
+                window.__onAppointmentTypeChange?.(appointmentType);
+            }
+
+            if (isOfflineAvailable && !isOnlineAvailable) {
+                appointmentType = "offline";
+                setActiveTab("clinic");
+                window.__onAppointmentTypeChange?.(appointmentType);
+            }
+
+            // Hide all book appointment buttons if both are unavailable
+            if (!isOnlineAvailable && !isOfflineAvailable) {
+                document.querySelectorAll(".cta-btn").forEach(btn => {
+                    btn.style.display = "none";
+                });
+            }
+
+        } catch (err) {
+            console.warn("Failed to fetch appointment availability:", err.message);
+            // Keep defaults if API fails - don't break the page
+        }
+    })();
+
+    function setBodyScroll(disable) {
+        document.body.style.overflow = disable ? "hidden" : "";
+    }
+
+    function openModal() {
+        modal.classList.add("is-open");
+        modal.setAttribute("aria-hidden", "false");
+        setBodyScroll(true);
+    }
+
+    function closeModal() {
+        modal.classList.remove("is-open");
+        modal.setAttribute("aria-hidden", "true");
+        setBodyScroll(false);
+    }
+
+    openTriggers.forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+            e.preventDefault();
+            openModal();
+        });
+    });
+
+    closeBtn?.addEventListener("click", closeModal);
+    backdrop?.addEventListener("click", closeModal);
+
+    /* ---- Patient Consent modal --------------------------------------------
+       Swaps places with the booking modal: opening it hides the booking form
+       (entered data is preserved, the form is never reset) and closing it or
+       clicking "I Agree" brings the booking form straight back. */
+    const consentModal = document.getElementById("consentModal");
+    const consentClose = document.getElementById("consentModalClose");
+    const consentBackdrop = document.getElementById("consentModalBackdrop");
+    const consentAgree = document.getElementById("consentAgreeBtn");
+    const consentFooter = document.getElementById("consentModalFooter");
+    const consentDialog = consentModal?.querySelector(".consent-modal-dialog");
+
+    // GA4 + Clarity helper for the consent flow. Mirrors the shape used by the
+    // delegated data-ga-event tracker, which can't cover these (the Agree button
+    // starts disabled, and open/scroll/close aren't clicks on a tagged element).
+    function trackConsentEvent(eventName, params) {
+      if (typeof gtag === "function") {
+        gtag("event", eventName, {
+          page_path: window.location.pathname,
+          ...params,
+        });
+      }
+      if (typeof trackClarityEvent === "function") {
+        trackClarityEvent(eventName);
+      } else if (typeof clarity === "function") {
+        clarity("event", eventName);
+      }
+    }
+
+    // Button label always reads "I Agree" — only its disabled state changes.
+    // The "Please read the full notice to continue" hint carries the instruction.
+    // The dialog itself is the scroller (overflow-y: auto); the body is static.
+    function markAsRead() {
+      if (!consentAgree) return;
+      consentAgree.disabled = false;
+      consentFooter?.classList.add("is-read");
+      trackConsentEvent("consent_scrolled_to_bottom");
+    }
+
+    function checkScrolledToBottom() {
+      if (!consentDialog || !consentAgree || !consentAgree.disabled) return;
+      const remaining =
+        consentDialog.scrollHeight - consentDialog.scrollTop - consentDialog.clientHeight;
+      // 8px slack absorbs sub-pixel rounding and zoom levels.
+      if (remaining <= 8) markAsRead();
+    }
+
+    function resetConsentGate() {
+      if (!consentAgree) return;
+      consentAgree.disabled = true;
+      consentFooter?.classList.remove("is-read");
+    }
+
+    function openConsentModal() {
+      if (!consentModal) return;
+      modal.classList.remove("is-open");
+      modal.setAttribute("aria-hidden", "true");
+      consentModal.classList.add("is-open");
+      consentModal.setAttribute("aria-hidden", "false");
+      setBodyScroll(true);
+      resetConsentGate();
+      if (consentDialog) consentDialog.scrollTop = 0;
+      // If the notice is short enough to need no scrolling, unlock immediately.
+      requestAnimationFrame(checkScrolledToBottom);
+      consentClose?.focus();
+      trackConsentEvent("consent_modal_open");
+    }
+
+    function closeConsentModal(agreed, method) {
+      if (!consentModal) return;
+      // Captured before the gate resets, so we can see whether people who
+      // dismissed the notice had actually read to the end.
+      const hadRead = consentAgree ? !consentAgree.disabled : false;
+      consentModal.classList.remove("is-open");
+      consentModal.setAttribute("aria-hidden", "true");
+      trackConsentEvent(agreed ? "consent_agreed" : "consent_dismissed", {
+        method: method || "unknown",
+        scrolled_to_bottom: hadRead,
+      });
+      if (consentCheckbox) {
+        // Consent is granted only via "I Agree" — any other exit leaves it unticked.
+        consentCheckbox.checked = !!agreed;
+        consentCheckbox.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+      // Return to the appointment form with all entered data intact.
+      modal.classList.add("is-open");
+      modal.setAttribute("aria-hidden", "false");
+      setBodyScroll(true);
+      consentCheckbox?.focus();
+    }
+
+    // Ticking the checkbox opens the notice; it only stays ticked after "I Agree".
+    consentCheckbox?.addEventListener("click", (event) => {
+      if (!consentModal) return;
+      if (consentCheckbox.checked) {
+        event.preventDefault();
+        consentCheckbox.checked = false;
+        openConsentModal();
+      }
+    });
+
+    consentDialog?.addEventListener("scroll", checkScrolledToBottom, { passive: true });
+    window.addEventListener("resize", checkScrolledToBottom);
+    consentClose?.addEventListener("click", () => closeConsentModal(false, "close_button"));
+    consentBackdrop?.addEventListener("click", () => closeConsentModal(false, "backdrop"));
+    consentAgree?.addEventListener("click", () => closeConsentModal(true, "agree_button"));
+
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape") return;
+        // Consent modal sits on top of the booking form — it closes first.
+        if (consentModal?.classList.contains("is-open")) {
+            closeConsentModal(false, "escape_key");
+        } else if (modal.classList.contains("is-open")) {
+            closeModal();
+        }
+    });
+
+    // Slide the tab highlight under the active tab (measured, so it follows any tab width).
+    const tabsBar = clinicTab?.parentElement;
+    function moveTabIndicator() {
+        const current = [clinicTab, onlineTab].find((t) => t?.classList.contains("is-active"));
+        if (!tabsBar || !current || !current.offsetWidth) return;
+        tabsBar.style.setProperty("--tab-left", current.offsetLeft + "px");
+        tabsBar.style.setProperty("--tab-top", current.offsetTop + "px");
+        tabsBar.style.setProperty("--tab-width", current.offsetWidth + "px");
+        tabsBar.style.setProperty("--tab-height", current.offsetHeight + "px");
+        tabsBar.classList.add("is-positioned");
+    }
+    if (tabsBar && "ResizeObserver" in window) new ResizeObserver(moveTabIndicator).observe(tabsBar);
+    window.addEventListener("resize", moveTabIndicator);
+
+    function setActiveTab(active) {
+        if (!clinicTab || !onlineTab) return;
+        const alreadyActive = (active === "clinic" ? clinicTab : onlineTab).classList.contains("is-active");
+        if (active === "clinic") {
+            clinicTab.classList.add("is-active");
+            onlineTab.classList.remove("is-active");
+            clinicTab.setAttribute("aria-selected", "true");
+            onlineTab.setAttribute("aria-selected", "false");
+        } else {
+            clinicTab.classList.remove("is-active");
+            onlineTab.classList.add("is-active");
+            clinicTab.setAttribute("aria-selected", "false");
+            onlineTab.setAttribute("aria-selected", "true");
+        }
+        moveTabIndicator();
+        if (!alreadyActive) {
+            // Available days/slots depend on the appointment type, so a date or slot chosen
+            // under the other type must not carry over. Name, phone, email etc. are kept.
+            form.dispatchEvent(new CustomEvent("slotreset"));
+            const timeSelect = document.getElementById("preferredTime");
+            if (timeSelect) timeSelect.innerHTML = '<option value="">Select Time Slot</option>';
+            showError("preferredDate", "");
+            showError("preferredTime", "");
+            form.classList.remove("is-switching");
+            void form.offsetWidth; // restart the animation
+            form.classList.add("is-switching");
+        }
+    }
+
+    // Fix: previously these two tabs each had TWO click listeners attached
+    // (one set here, an identical second set further down) which both called
+    // setActiveTab redundantly. Consolidated into a single listener per tab
+    // that both switches the UI and updates appointmentType.
+    let appointmentType = "offline";
+
+    clinicTab?.addEventListener("click", () => {
+        setActiveTab("clinic");
+        appointmentType = "offline";
+        window.__onAppointmentTypeChange?.(appointmentType);
+    });
+    // Telemedicine note: hover (mouse) or tap (touch) the info icon; Esc / outside tap closes.
+    const infoIcon = document.getElementById("onlineConsultInfo");
+    const infoTip = document.getElementById("onlineConsultTip");
+    function toggleInfoTip(show) {
+      if (!infoIcon || !infoTip) return;
+      infoTip.hidden = !show;
+      infoIcon.classList.toggle("is-open", show);
+    }
+    infoIcon?.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") toggleInfoTip(true); });
+    infoIcon?.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") toggleInfoTip(false); });
+    infoIcon?.addEventListener("click", () => toggleInfoTip(infoTip.hidden));
+    document.addEventListener("click", (e) => { if (!infoIcon?.contains(e.target)) toggleInfoTip(false); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") toggleInfoTip(false); });
+
+    onlineTab?.addEventListener("click", () => {
+        setActiveTab("online");
+        appointmentType = "online";
+        window.__onAppointmentTypeChange?.(appointmentType);
+    });
+
+    function markFieldState(name, hasError) {
+        const field = form[name];
+        const fieldElement = Array.isArray(field) ? field[0] : field;
+        if (!fieldElement) return;
+        fieldElement.classList.toggle("is-invalid", hasError);
+        fieldElement.setAttribute("aria-invalid", hasError ? "true" : "false");
+        if (name === "preferredDate") {
+            const displayField = document.getElementById("preferredDateText");
+            if (displayField) {
+                displayField.classList.toggle("is-invalid", hasError);
+                displayField.setAttribute("aria-invalid", hasError ? "true" : "false");
+            }
+        }
+    }
+
+    function showError(name, message) {
+        const errorEl = form.querySelector(`.booking-error[data-error-for="${name}"]`);
+        if (errorEl) {
+            errorEl.textContent = message || "";
+        }
+    }
+
+    function clearErrors() {
+        form.querySelectorAll(".booking-error").forEach((el) => {
+            el.textContent = "";
+        });
+    }
+
+    function validateEmail(value) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return emailRegex.test(value);
+    }
+
+    function validatePhone(value) {
+        const phoneRegex = /^\+?[0-9\s-]{7,10}$/;
+        return phoneRegex.test(value);
+    }
+
+    function validateDateNotPast(value) {
+        if (!value) return false;
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const chosen = new Date(value);
+        return chosen >= today;
+    }
+
+    const preferredDateInput = document.getElementById("preferredDate");
+    const preferredTimeSelect = document.getElementById("preferredTime");
+    const reportInput = document.getElementById("report");
+    const filePreviewDiv = document.getElementById("filePreview");
+    const bookingLoader = document.getElementById("bookingLoader");
+    const submitBtn = document.getElementById("submitBtn");
+
+    if (preferredDateInput) {
+        const today = new Date();
+        const yyyy = today.getFullYear();
+        const mm = String(today.getMonth() + 1).padStart(2, "0");
+        const dd = String(today.getDate()).padStart(2, "0");
+        preferredDateInput.setAttribute("min", `${yyyy}-${mm}-${dd}`);
+    }
+
+    // FILE PREVIEW
+    reportInput?.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        filePreviewDiv.innerHTML = "";
+        compressedFile = null;
+
+        if (!file) return;
+
+        const isImage = file.type.startsWith("image/");
+        const isPdf = file.type === "application/pdf";
+
+        window.trackEvent?.("report_uploaded", {
+            file_type: isPdf ? "pdf" : isImage ? "image" : "other"
+        });
+
+        if (isImage) {
+            // Show compression status
+            filePreviewDiv.innerHTML = `
+                <div class="preview-container">
+                    <div style="text-align: center; padding: 20px;">
+                        <p style="margin: 0; color: #666;">Compressing image...</p>
+                    </div>
+                </div>
+            `;
+
+            (async function () {
+                try {
+                    // Compress the image
+                    console.time("compression");
+
+                    compressedFile = await compressImage(file);
+
+                    console.timeEnd("compression");
+
+                    if (!compressedFile) {
+                        throw new Error("Compression failed");
+                    }
+
+                    const fileName = file.name;
+                    const originalSizeKB = (file.size / 1024).toFixed(2);
+                    const compressedSizeKB = (compressedFile.size / 1024).toFixed(2);
+                    const compressionPercent = Math.round(
+                        ((file.size - compressedFile.size) / file.size) * 100
+                    );
+
+                    // Create preview from compressed blob
+                    const previewReader = new FileReader();
+                    previewReader.onload = (event) => {
+                        filePreviewDiv.innerHTML = `
+                        <div class="preview-container">
+                            <img src="${event.target.result}" alt="Preview" class="preview-image" />
+                            <div class="preview-info">
+                                <p class="preview-name">${fileName}</p>
+                                <p class="preview-size">${compressedSizeKB} KB</p>
+                            </div>
+                        </div>
+                    `;
+                    };
+                    previewReader.readAsDataURL(compressedFile);
+
+                } catch (err) {
+                    console.error("Compression error:", err);
+                    filePreviewDiv.innerHTML = `
+                    <div class="preview-container">
+                        <div style="text-align: center; padding: 20px; color: #f44336;">
+                            <p>Error compressing image. Please try another file.</p>
+                        </div>
+                    </div>
+                `;
+                }
+            })();
+
+        } else if (isPdf) {
+            // PDFs are not compressed, just show preview
+            const fileSize = (file.size / 1024).toFixed(2);
+            compressedFile = file; // Use original PDF
+
+            filePreviewDiv.innerHTML = `
+                <div class="preview-container">
+                    <div class="preview-pdf">
+                        <i class="fa-solid fa-file-pdf"></i>
+                    </div>
+                    <div class="preview-info">
+                        <p class="preview-name">${file.name}</p>
+                        <p class="preview-size">${fileSize} KB</p>
+                    </div>
+                </div>
+            `;
+        }
+    });
+
+    // LOAD SLOTS API
+    preferredDateInput?.addEventListener("change", async () => {
+
+        const selectedDate = preferredDateInput.value;
+
+        if (!selectedDate) return;
+
+        try {
+
+            const formData = new FormData();
+
+            formData.append("UserId", doctorId);
+            formData.append("Date", selectedDate);
+            formData.append("Type", appointmentType);
+
+            const response = await fetch(`${API_BASE}/api/Patient_Appointment/getslots`, {
+                method: "POST",
+                body: formData
+            });
+            console.log(response);
+
+            const slots = await response.json();
+
+            preferredTimeSelect.innerHTML =
+                `<option value="">Select Time Slot</option>`;
+
+            if (!slots || slots.length === 0) {
+
+                preferredTimeSelect.innerHTML =
+                    `<option value="">No Slots Available</option>`;
+
+                return;
+            }
+
+            slots.forEach(slot => {
+                preferredTimeSelect.innerHTML +=
+                    `<option value="${slot.id}" data-label="${slot.label}">${slot.label}</option>`;
+            });
+
+        } catch (err) {
+
+            console.error(err);
+
+        }
+    });
+
+    // Review validated details before sending a request. Do not retain patient information.
+    function reviewAppointment() {
+        const panel = document.createElement("dialog");
+        panel.className = "booking-review-panel";
+        panel.dataset.clarityMask = "true";
+        panel.setAttribute("aria-labelledby", "appointmentReviewTitle");
+        panel.innerHTML = '<h2 id="appointmentReviewTitle">Review appointment</h2><dl></dl><form method="dialog"><button value="edit" autofocus>Edit</button><button value="confirm" id="confirmBookingBtn">Confirm appointment</button></form>';
+        const value = id => document.getElementById(id)?.value || "";
+        const entries = [
+            ["Name", value("fullName")], ["Phone", value("phone")], ["Email", value("email")],
+            ["Visit", appointmentType === "online" ? "Online" : "Clinic"],
+            ["Date", value("preferredDateText")], ["Time", preferredTimeSelect.selectedOptions[0]?.textContent],
+            ["Reason", value("reason")], ["File", document.getElementById("report")?.files[0]?.name]
+        ];
+        for (const [key, text] of entries) {
+            if (!text) continue;
+            const pair = document.createElement("div");
+            pair.innerHTML = "<dt></dt><dd></dd>";
+            pair.firstChild.textContent = key;
+            pair.lastChild.textContent = text;
+            panel.querySelector("dl").append(pair);
+        }
+        document.body.append(panel);
+        return new Promise(resolve => {
+            panel.addEventListener("keydown", event => event.stopPropagation());
+            panel.addEventListener("close", () => {
+                const confirmed = panel.returnValue === "confirm";
+                panel.remove();
+                resolve(confirmed);
+            }, { once: true });
+            panel.showModal();
+        });
+    }
+    let isSubmitting = false;
+
+    form.addEventListener("submit", async (event) => {
+
+        event.preventDefault();
+
+        if (isSubmitting) {
+            return;
+        }
+
+        clearErrors();
+
+        const fullName = form.fullName.value.trim();
+        const email = form.email.value.trim();
+        const phone = form.phone.value.trim();
+        const preferredDate = form.preferredDate.value;
+        const preferredTime = form.preferredTime.value;
+        const selectedTimeOption = preferredTimeSelect.selectedOptions[0];
+        const preferredTimeLabel = selectedTimeOption ? selectedTimeOption.dataset.label : "";
+        const reason = form.reason.value.trim();
+        //const report = form.report.value.trim();
+        const consentGiven = form.consentCheckbox.checked;
+
+        let isValid = true;
+
+        if (!fullName) {
+            showError("fullName", "Please enter your full name.");
+            isValid = false;
+        }
+
+        if (!email) {
+            showError("email", "Please enter your email address.");
+            isValid = false;
+        } else if (!validateEmail(email)) {
+            showError("email", "Please enter a valid email address.");
+            isValid = false;
+        }
+
+        if (!phone) {
+            showError("phone", "Please enter your phone number.");
+            isValid = false;
+        } else if (iti && phoneUtilsReady && !iti.isValidNumber()) {
+            showError("phone", "Please enter a valid phone number.");
+            isValid = false;
+        }
+
+        if (!preferredDate) {
+            showError("preferredDate", "Please select a preferred date.");
+            isValid = false;
+        } else if (!validateDateNotPast(preferredDate)) {
+            showError("preferredDate", "Date cannot be in the past.");
+            isValid = false;
+        }
+
+        if (!preferredTime) {
+            showError("preferredTime", "Please select a time slot.");
+            isValid = false;
+        }
+
+        if (!reason || reason.length < 10) {
+            showError("reason", "Please provide a brief description (min 10 characters).");
+            isValid = false;
+        }
+
+        //if (!report || report.length == 0) {
+        //    showError("report", "Please provide a image");
+        //    isValid = false;
+        //}
+
+        // Bug fix: the form has `novalidate`, so the native `required` on the
+        // consent checkbox was never enforced and nothing here checked it —
+        // users could submit without consenting. Now actually validated.
+        if (!consentGiven) {
+            showError("consentCheckbox", "Please provide consent to proceed.");
+            isValid = false;
+        }
+
+        if (!isValid) return;
+
+        if (!await reviewAppointment()) return;
+        isSubmitting = true;
+        submitBtn.disabled = true;
+        submitBtn.style.display = "none";
+        filePreviewDiv.style.display = "none";
+        bookingLoader.setAttribute("aria-hidden", "false");
+
+        try {
+            const formData = new FormData();
+
+            formData.append("DoctorId", doctorId);
+            formData.append("FullName", fullName);
+            formData.append("Phone", phone);
+            formData.append("Email", email);
+            formData.append("Date", preferredDate);
+            formData.append("Type", appointmentType);
+
+            const dayName = new Date(preferredDate).toLocaleDateString("en-US", { weekday: "long" });
+
+            formData.append("Day", dayName);
+            formData.append("SlotId", preferredTime);
+            formData.append("Time", preferredTimeLabel);
+            formData.append("Reason", reason);
+
+            // Use compressed file if available
+            if (compressedFile) {
+                formData.append("Upload", compressedFile);
+            }
+
+            const response = await fetch(`${API_BASE}/api/Patient_Appointment/patient_appointment`, {
+                method: "POST",
+                body: formData
+            });
+
+            let result;
+            let rawText = await response.text();
+
+            try {
+                result = JSON.parse(rawText);
+            } catch {
+                result = null;
+            }
+
+            const appointmentTypeResult = result?.data?.type ?? result?.type; // API now nests details under `data`
+            const addressMessage = result?.message;
+
+            if (appointmentTypeResult === "online") {
+                const meetLink = result?.data?.meetLink ?? result?.meetLink;
+                const msg = meetLink
+                    ? `Your appointment is confirmed.<br/><br/>Please join 5 minutes before your scheduled time. Check your email for details.`
+                    : "Your online consultation has been booked successfully.";
+                showPopup(msg, true);
+                window.__trackBookingSuccess?.("online");
+            } else if (appointmentTypeResult === "offline") {
+                const locationHtml = `
+        <strong>Appointment Location:</strong><br/>
+        ${clinicName || ""}<br/>
+        ${clinicAddress || ""}<br/>
+        ${clinicDistrict || ""}${clinicState ? ", " + clinicState : ""}${clinicPincode ? " – " + clinicPincode : ""}
+    `;
+                const msg = `Hello ${fullName},<br/><br/>
+    Your Appointment is Confirmed!<br/><br/>
+    ${locationHtml}<br/><br/>
+    Confirmation details have been sent to your registered email<br/>
+    Please arrive 15 minutes before your scheduled appointment to complete any necessary check-in.
+`;
+                showPopup(msg, true);
+                window.__trackBookingSuccess?.("offline");
+            } else if (!response.ok) {
+                showPopup(addressMessage || "Something went wrong while booking your appointment.", false);
+                return;
+            }
+
+            form.reset();
+            filePreviewDiv.innerHTML = "";
+            clearErrors();
+            compressedFile = null;
+            closeModal();
+
+        } catch (err) {
+            console.error(err);
+            alert("Something went wrong.");
+
+        }
+        finally {
+            isSubmitting = false;
+            submitBtn.disabled = false;
+            submitBtn.style.display = "block";
+            filePreviewDiv.style.display = "block";
+            bookingLoader.setAttribute("aria-hidden", "true");
+        }
+    });
+
+    function showPopup(message, success = true) {
+
+        // Remove existing popup if any
+        document.getElementById("customPopup")?.remove();
+
+        const popup = document.createElement("div");
+
+        popup.id = "customPopup";
+
+        popup.innerHTML = `
+    <div style="
+        position:fixed;
+        top:0;
+        left:0;
+        width:100%;
+        height:100%;
+        background:rgba(0,0,0,.5);
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        z-index:999999;
+    ">
+        <div style="
+            background:#fff;
+            width:800px;
+            max-width:90%;
+            border-radius:12px;
+            padding:30px;
+            text-align:center;
+            box-shadow:0 10px 30px rgba(0,0,0,.3);
+            animation:popupScale .25s ease;
+            font-family:Arial,sans-serif;
+        ">
+
+            <div style="
+                font-size:65px;
+                margin-bottom:15px;
+                color:${success ? "#28a745" : "#dc3545"};
+            ">
+                <i class="fa-solid ${success ? "fa-circle-check" : "fa-circle-xmark"}"></i>
+            </div>
+
+            <h2 style="
+                margin:0 0 15px;
+                color:#333;
+            ">
+                ${success ? "Success" : "Error"}
+            </h2>
+
+            <p style="
+                margin:0 0 25px;
+                color:#666;
+                line-height:1.5;
+            ">
+                ${message}
+            </p>
+
+            <button id="popupOkBtn"
+                style="
+                    background:${success ? "#28a745" : "#dc3545"};
+                    color:#fff;
+                    border:none;
+                    padding:10px 35px;
+                    border-radius:6px;
+                    cursor:pointer;
+                    font-size:15px;
+                ">
+                OK
+            </button>
+
+        </div>
+    </div>
+    `;
+
+        document.body.appendChild(popup);
+
+        document.getElementById("popupOkBtn").onclick = () => {
+            popup.remove();
+        };
+    }
+
+})();
+
 window.__trackBookingSuccess = function (type) {
   window.trackEvent?.("booking_submitted", { appointment_type: type === "offline" ? "clinic" : type });
 };
@@ -1162,8 +1917,6 @@ window.__trackBookingSuccess = function (type) {
   }
 })();
 
-
-
 (function () {
   const template = document.getElementById("doctor-faq-section");
   if (!template) return;
@@ -1206,3 +1959,60 @@ window.__trackBookingSuccess = function (type) {
   });
   template.replaceWith(template.content);
 })();
+
+(function syncPracticeContacts() {
+  const details = document.querySelector('[data-legal-credentials]');
+  if (details) {
+    const { awards, education, mci, council } = details.dataset;
+    const registration = profileValue(mci);
+    const parts = [profileValue(awards), profileValue(education)];
+    if (registration) parts.push('Registration No. ' + registration, profileValue(council));
+    const text = parts.filter(Boolean).join(', ');
+    details.textContent = text ? ', ' + text : '';
+  }
+
+  const address = document.querySelector('[data-legal-address]');
+  if (address) {
+    const { clinic, street, district, city, state, pincode } = address.dataset;
+    const place = profileValue(district) || profileValue(city);
+    const line = [clinic, street, place, state].map(profileValue).filter(Boolean).join(', ');
+    address.textContent = [line, profileValue(pincode)].filter(Boolean).join(' – ') || 'NA';
+  }
+
+  const legalPhone = document.querySelector('[data-legal-phone]');
+  if (legalPhone && !validProfilePhone(legalPhone)) legalPhone.replaceWith('NA');
+  const legalEmail = document.querySelector('[data-legal-email]');
+  if (legalEmail && !/^[^\s@{}]+@[^\s@{}]+\.[^\s@{}]+$/.test(legalEmail.textContent.trim())) {
+    legalEmail.replaceWith('NA');
+  }
+  const element = document.querySelector('script[data-physician-profile]');
+  if (!element) return;
+  // JSON-LD is raw text. Use the decoded values already bound to the page.
+  const profile = JSON.parse(element.textContent);
+  const header = document.querySelector('.navbar .brand');
+  if (header) {
+    profile.name = header.querySelector('.brand-name').textContent.trim();
+    profile.image = header.querySelector('.avatar img').getAttribute('src');
+  }
+  const form = document.getElementById('bookingForm');
+  if (profile.address && form) {
+    const { address, city, district, state, pincode } = form.dataset;
+    profile.address.streetAddress = profileValue(address);
+    profile.address.addressLocality = profileValue(city) || profileValue(district);
+    profile.address.addressRegion = profileValue(state);
+    profile.address.postalCode = profileValue(pincode);
+  }
+  const phone = document.querySelector('[data-contact-phone]');
+  const email = document.querySelector('[data-contact-email]');
+  if (phone) profile.telephone = phone.getAttribute('href').slice(4);
+  else delete profile.telephone;
+  if (email) profile.email = email.textContent.trim();
+  else delete profile.email;
+  element.textContent = JSON.stringify(profile, null, 2).replace(/</g, '\\u003c');
+})();
+document.querySelector(".booking-upload-btn")?.addEventListener("keydown", event => {
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    document.getElementById("report")?.click();
+  }
+});

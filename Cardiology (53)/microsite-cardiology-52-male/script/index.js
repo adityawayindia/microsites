@@ -40,6 +40,11 @@ function showProfileModes(online, offline) {
   }
   const registration = document.querySelector('[data-profile-mci]');
   if (registration) registration.textContent = profileValue(registration.textContent) || 'NA';
+  const languages = document.querySelector('[data-languages-count]');
+  if (languages && !/^[1-9]\d*$/.test(profileValue(languages.textContent))) {
+    languages.textContent = 'NA';
+    languages.removeAttribute('data-counter');
+  }
   const since = document.querySelector('[data-practising-since]');
   if (since) {
     const year = profileValue(since.textContent).match(/\b(?:19|20)\d{2}\b/);
@@ -159,7 +164,6 @@ async function compressImage(file) {
 function blobToFile(blob, fileName) {
     return new File([blob], fileName, { type: "image/jpeg" });
 }
-
 
 // Booking date picker (moved out of the testimonials carousel IIFE — it has
 // nothing to do with testimonials, and previously crashed on load because it
@@ -351,8 +355,6 @@ initPhonePlugin();
     form.addEventListener("reset", clearSelectedDate);
     form.addEventListener("slotreset", clearSelectedDate);
 })();
-
-
 
 // Booking Modal & Form Validation
 (function () {
@@ -602,7 +604,6 @@ initPhonePlugin();
     consentClose?.addEventListener("click", () => closeConsentModal(false, "close_button"));
     consentBackdrop?.addEventListener("click", () => closeConsentModal(false, "backdrop"));
     consentAgree?.addEventListener("click", () => closeConsentModal(true, "agree_button"));
-
 
     document.addEventListener("keydown", (event) => {
         if (event.key !== "Escape") return;
@@ -1138,7 +1139,6 @@ initPhonePlugin();
 
 })();
 
-
 // Always start fresh on load/refresh: reset scroll position and strip any
 // URL hash left over from in-page nav so a reload never resumes mid-page.
 if ("scrollRestoration" in history) {
@@ -1313,8 +1313,6 @@ window.__trackBookingSuccess = function (type) {
   var fel = document.querySelector('[data-hero-fellowship]');
   if (fel && (!fel.textContent.replace(/Fellowship:/i, "").trim() || fel.textContent.indexOf("{{") !== -1)) { fel.hidden = true; fel.style.display = "none"; }
 })();
-
-
 
 // Gallery Lightbox
 (function () {
