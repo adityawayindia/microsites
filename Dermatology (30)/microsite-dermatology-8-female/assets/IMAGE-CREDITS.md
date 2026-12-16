@@ -35,6 +35,13 @@
 
 - doctor-portrait.jpg — OpenAI ImageGen. Original exec-73682ca4-0ccc-4ea1-b605-081c8fbf7bd6.png. Photorealistic editorial portrait, vertical 3:4, for an Indian plastic and reconstructive surgery practice. A fictional Indian female surgeon aged 39, expressive dark eyes and black curly hair drawn back in a practical bun, wearing steel-blue scrub shirt. Chest-up framing with the whole head comfortably centered, eyes 35% from top and generous side clearance that tolerates cropping into a portrait frame. slight three-quarter pose, eyes on the camera. cool blue specialist clinic with diffused shadows; understated clinic background gently out of focus, diffuse directional daylight, natural skin tones, professional yet individual, medium-format camera detail. No text, logos, watermark, labels, ID card, stethoscope or other people.
 
-gallery-1.webp — Original OpenAI ImageGen photography per the source site's assets/IMAGE-SOURCES.txt. Source: Radiology/microsite-radiology-13-male/assets/gallery-assessment.jpg
-gallery-2.webp — Original OpenAI ImageGen photography per the source site's assets/IMAGE-SOURCES.txt. Source: Gynaecology/microsite-gynaecology-9-male/assets/gallery-assessment.jpg
-gallery-3.webp — Original OpenAI ImageGen photography per the source site's assets/IMAGE-SOURCES.txt. Source: General Medicine/microsite-general-medicine-20-male/assets/about.jpg
+## Photography
+
+Illustrative stock photographs from [Pexels](https://www.pexels.com/license/) selected 16 December 2026. They do not depict this practice.
+
+- consultation.webp · [Daylight across an empty waiting room](https://www.pexels.com/photo/modern-waiting-room-with-natural-light-34002026/)
+- care-study.webp · [Glass beaker, dish and pipette](https://www.pexels.com/photo/beaker-with-water-and-dropper-8392533/)
+- services-scene.webp · [Treatment room with equipment on either side of a reclining chair](https://www.pexels.com/photo/aesthetic-clinic-11024139/)
+- gallery-1.webp · [Microscope with its lens above a slide](https://www.pexels.com/photo/close-up-of-a-microscope-8392613/)
+- gallery-2.webp · [Amber glass pump bottles arranged on a mirror](https://www.pexels.com/photo/essential-oil-and-dispenser-7796462/)
+- gallery-3.webp · [Clear glass laboratory dishes](https://www.pexels.com/photo/close-up-shot-of-a-petri-dish-9628812/)

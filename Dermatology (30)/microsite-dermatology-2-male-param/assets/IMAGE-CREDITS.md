@@ -34,3 +34,14 @@
 }
 
 Profile and gallery images come from the practice record.
+
+## Photography
+
+Illustrative stock photographs from [Pexels](https://www.pexels.com/license/) selected 16 December 2026. They do not depict this practice. The example gallery files are for local previews. Live gallery images come from the practice record.
+
+- consultation.webp · [Softly lit seating area beside a mirror](https://www.pexels.com/photo/modern-interior-with-chairs-and-mirrors-10829709/)
+- care-study.webp · [Drop of serum above an amber glass bottle](https://www.pexels.com/photo/amber-glass-bottle-with-dropper-pipette-29336392/)
+- services-scene.webp · [Texture of a white moisturising cream](https://www.pexels.com/photo/a-white-cream-on-white-surface-6689397/)
+- gallery-1.webp · [Examination lights over a treatment bed](https://www.pexels.com/photo/studio-with-bed-and-lamps-10521232/)
+- gallery-2.webp · [Small jar of face cream](https://www.pexels.com/photo/close-up-shot-of-a-skin-care-product-on-a-white-surface-4735940/)
+- gallery-3.webp · [Glass beaker, dish and pipette](https://www.pexels.com/photo/beaker-with-water-and-dropper-8392533/)

@@ -120,7 +120,10 @@
     poster.dataset.gaLabel = frame.title;
 
     const thumbnail = poster.querySelector('.video-thumbnail');
-    const supplied = publicUrl(thumbnail.dataset.src || thumbnail.getAttribute('src'));
+    const posterSource = thumbnail.dataset.src || thumbnail.getAttribute("src");
+    const supplied = /^assets\/(?:consultation|care-study|services-scene|gallery-[123])\.webp$/.test(posterSource)
+      ? new URL(posterSource, document.baseURI)
+      : publicUrl(posterSource);
     const fallback = id === 'videoseries' ? '' : 'https://i.ytimg.com/vi/' + id + '/mqdefault.jpg';
     thumbnail.removeAttribute('data-src');
     thumbnail.addEventListener('error', () => {

@@ -1,10 +1,10 @@
 (function () {
     /* ── Config ── */
     var BOT_NAME = 'Assistant';
-    var BOT_ICON = 'https://storage.googleapis.com/digidr/chatbot-icon.svg';
+    var BOT_ICON = 'https://storage.googleapis.com/microsite_buck/microsite-ent-1/assets/chatbot-icon.svg';
     var API_BASE = 'https://digidrapi.digidr.app';
 
-    var WELCOME_MSG = "Hello! I can help with Dental services, clinic information and appointment booking. How can I help?";
+    var WELCOME_MSG = "Hi there! 👋 I'm your Assistant. How can I help you today?";
 
     var SUGGESTIONS = [
         'What services do you offer?',
@@ -67,7 +67,7 @@
         '</div>' +
 
         /* Messages */
-        '<div class="chatbot-messages" id="chatbotMessages" tabindex="0" role="log" aria-live="polite" aria-label="Chat messages"></div>' +
+        '<div class="chatbot-messages" id="chatbotMessages" role="log" aria-live="polite" aria-label="Chat messages"></div>' +
 
         /* Input */
         '<div class="chatbot-input-area">' +
@@ -78,7 +78,7 @@
         '</div>' +
 
         /* Footer */
-        '<div class="chatbot-footer">Informational only, not medical advice.<br>Consult your doctor.</div>' +
+        '<div class="chatbot-footer">Informational only, not medical advice.<br>Consult your doctor</div>' +
 
         '</div>' +
 

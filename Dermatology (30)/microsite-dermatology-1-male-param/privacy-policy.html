@@ -47,20 +47,23 @@
   <meta name="twitter:title" content="Privacy Policy | Dr. {{full_name}}" />
   <meta name="twitter:description" content="Privacy policy for Dr. {{full_name}}'s practice, covering how patient and website data is collected, used, and protected." />
   <meta name="twitter:image" content="{{ogimage}}" />
-  
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:wght@400;500;600;700&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap">
+
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="{{path}}/styles/style.css" />
   <link rel="stylesheet" href="{{path}}/styles/chatbot.css" id="chatbot-css" />
   <link rel="stylesheet" href="{{path}}/styles/legal.css" />
 <link rel="stylesheet" href="{{path}}/styles/navigation.css">
   <link rel="stylesheet" href="{{path}}/styles/publications-videos.css">
-  <link rel="stylesheet" href="{{path}}/styles/practice-finish.css">
+
   <link rel="stylesheet" href="{{path}}/styles/type-scale.css">
-  <link rel="stylesheet" href="{{path}}/styles/practice.css">
-<link rel="stylesheet" href="{{path}}/styles/profile-myths.css"></head>
+
+<link rel="stylesheet" href="{{path}}/styles/profile-myths.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="{{path}}/styles/practice.css?v=2d09b64dde">
+</head>
 <body data-micrositeid="{{micrositeId}}" data-slug="{{slug}}">
   <main class="legal-page">
     <section class="blog-detail-section legal-section">
@@ -86,7 +89,7 @@
 
             <h2>1) Who We Are</h2>
             <p>
-              This is the personal microsite of <strong>Dr. {{full_name}}</strong>, {{awards}}, {{education}}{{#hasmic}}, Registration No. {{mci}}, {{council}}{{/hasmic}}. It is hosted on technology provided by DigiDr (digidr.app).
+              This is the personal microsite of <strong>Dr. {{full_name}}</strong><span data-legal-credentials data-awards="{{awards}}" data-education="{{education}}"{{#hasmic}} data-mci="{{mci}}" data-council="{{council}}"{{/hasmic}}>, {{awards}},{{education}}{{#hasmic}}, Registration No. {{mci}}, {{council}}{{/hasmic}}</span>. It is hosted on technology provided by DigiDr (digidr.app).
             </p>
             <p>
               Dr. {{full_name}} decides why and how your details are used for your consultation and is the Data Fiduciary under the Digital Personal Data Protection Act, 2023 ("DPDP Act"). DigiDr provides the technology and handles your details only on the doctor's instructions. DigiDr is not a healthcare provider.
@@ -193,9 +196,9 @@
             <h2>14) Contact Us</h2>
             <div class="legal-contact-card">
               <p><strong>{{clinicname}}</strong></p>
-              <p>Email: <a href="mailto:{{email}}">{{email}}</a></p>
-              <p>Phone: <a href="tel:+{{code}}{{phone}}">+{{code}}-{{phone}}</a></p>
-              <p>Address: <strong>{{clinicname}}</strong>, {{address}}, {{district}}, {{state}} - {{pincode}}</p>
+              <p>Email: <a data-legal-email href="mailto:{{email}}">{{email}}</a></p>
+              <p>Phone: <a data-legal-phone data-local-code="{{code}}" data-local-phone="{{phone}}" href="tel:+{{code}}{{phone}}">+{{code}}-{{phone}}</a></p>
+              <p>Address: <span data-legal-address data-clinic="{{clinicname}}" data-street="{{address}}" data-district="{{district}}" data-city="{{city}}" data-state="{{state}}" data-pincode="{{pincode}}">{{clinicname}}, {{address}}, {{district}}, {{state}} – {{pincode}}</span></p>
             </div>
             <p>
               To report an error or a concern about this site, or to raise a privacy grievance with DigiDr, write to <a href="mailto:info@digidr.app">info@digidr.app</a>.
@@ -290,9 +293,9 @@
 
   <div id="chatbot-mount" data-icon="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/assistant.svg"></div>
   <script src="{{path}}/script/analytics.js"></script>
-  <script src="{{path}}/script/index.js?v=practice-1"></script>
-  <script src="{{path}}/script/chatbot.js?v=practice-1" defer></script>
-  
+  <script src="{{path}}/script/index.js?v=136ef783f6"></script>
+  <script src="{{path}}/script/chatbot.js?v=e6232c5d05" defer></script>
+
   <script defer src="{{path}}/script/publications-videos.js"></script>
 </body>
 </html>

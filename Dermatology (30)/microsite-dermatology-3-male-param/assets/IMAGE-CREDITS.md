@@ -34,3 +34,14 @@
 }
 
 Profile and gallery images come from the practice record.
+
+## Photography
+
+Illustrative stock photographs from [Pexels](https://www.pexels.com/license/) selected 16 December 2026. They do not depict this practice. The example gallery files are for local previews. Live gallery images come from the practice record.
+
+- consultation.webp · [Microscope with its lens above a slide](https://www.pexels.com/photo/close-up-of-a-microscope-8392613/)
+- care-study.webp · [Clear glass laboratory dishes](https://www.pexels.com/photo/close-up-shot-of-a-petri-dish-9628812/)
+- services-scene.webp · [Daylight across an empty waiting room](https://www.pexels.com/photo/modern-waiting-room-with-natural-light-34002026/)
+- gallery-1.webp · [Desk and chairs in a consultation room](https://www.pexels.com/photo/desk-and-chairs-in-doctor-office-7789614/)
+- gallery-2.webp · [Laboratory pipette above a sample dish](https://www.pexels.com/photo/close-up-of-liquid-dripping-from-a-pipette-into-a-container-9259961/)
+- gallery-3.webp · [Three skin care bottles with dropper caps](https://www.pexels.com/photo/close-up-photo-of-serum-bottles-8101511/)

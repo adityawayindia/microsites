@@ -34,3 +34,14 @@
 }
 
 Profile and gallery images come from the practice record.
+
+## Photography
+
+Illustrative stock photographs from [Pexels](https://www.pexels.com/license/) selected 16 December 2026. They do not depict this practice. The example gallery files are for local previews. Live gallery images come from the practice record.
+
+- consultation.webp · [Examination bed beside a window](https://www.pexels.com/photo/a-hospital-bed-near-the-window-14267571/)
+- care-study.webp · [Dew on a rosette of aloe leaves](https://www.pexels.com/photo/close-up-of-aloe-vera-plant-with-dew-drops-29748623/)
+- services-scene.webp · [Glass beaker, dish and pipette](https://www.pexels.com/photo/beaker-with-water-and-dropper-8392533/)
+- gallery-1.webp · [Close view of aloe leaves](https://www.pexels.com/photo/closeup-photography-of-aloe-vera-plant-548395/)
+- gallery-2.webp · [Treatment device with a handheld applicator](https://www.pexels.com/photo/a-medical-device-on-the-tiled-floor-7789613/)
+- gallery-3.webp · [Open cream jar beside a folded towel](https://www.pexels.com/photo/face-cream-in-a-glass-jar-6690857/)

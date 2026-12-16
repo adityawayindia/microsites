@@ -46,6 +46,8 @@ function showProfileModes(online, offline) {
     since.textContent = year ? year[0] : 'NA';
     if (!year) since.removeAttribute('data-counter');
   }
+  const languageCount = document.querySelector('[data-languages-count]');
+  if (languageCount && !/^[1-9][0-9]*$/.test(languageCount.textContent.trim())) languageCount.textContent='NA';
   const modes = document.querySelector('[data-profile-mode-count]');
   if (modes) {
     const count = profileValue(modes.textContent);
@@ -353,7 +355,7 @@ function initPhonePlugin() {
         countryOrder: ["in"],
         separateDialCode: true,
         uiTranslations: { selectedCountryAriaLabel: "${dialCode} ${countryName}. Change phone country." },
-        
+
     });
 
     iti.promise.then(() => { phoneUtilsReady = true; }).catch(() => { });
@@ -1091,7 +1093,7 @@ initPhonePlugin();
                 method: "POST",
                 body: formData
             });
-            
+
 
             if (!response.ok) throw new Error("Time slots unavailable");
             const slots = await response.json();
@@ -1436,8 +1438,7 @@ window.__trackBookingSuccess = type => window.trackEvent?.("booking_submitted", 
 // once and left alone: paging only changes the container's scrollLeft, which
 // the browser handles natively without touching any card.
 (function () {
-    // Slug comes from <body data-slug="{{slug}}"> — only HTML pages are templated.
-    // An unreplaced "{{slug}}" counts as unset, so the section is hidden.
+    // Ignore unresolved slugs in drafts.
     const RAW_SLUG = (document.body.dataset.slug || "").trim();
     const DOCTOR_SLUG = RAW_SLUG.includes("{{") ? "" : RAW_SLUG;
     const API_BASE = "https://digidrapi.digidr.app";

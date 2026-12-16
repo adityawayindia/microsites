@@ -11,12 +11,12 @@
   </script>
   <script>
     if (typeof clarity === "function") {
-      clarity('set', 'microsite', '{{slug}}');
+      clarity('set', 'microsite', 'dr-rohan-iyer');
       clarity('set', 'specialty', 'dentist');
     }
   </script>
 
-  <!-- Google tag (gtag.js) — TODO: replace G-XXXXXXXXXX with this microsite's real GA4 Measurement ID -->
+
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -50,13 +50,13 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
     integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
     crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="stylesheet" href="./styles/banner-module.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/css/intlTelInput.css" />
-  <link rel="stylesheet" href="./styles/style.css?v=5457b22ff5" />
+  <link rel="stylesheet" href="./styles/foundation.css?v=40198c9bc2">
   <link rel="stylesheet" href="./styles/chatbot.css" id="chatbot-css" />
 
   <script type="application/ld+json">
@@ -65,8 +65,8 @@
     "@type": "Dentist",
     "name": "Dr. Rohan Iyer",
     "medicalSpecialty": "Dentistry",
-    "image": "https://digidr.app/{{slug}}/assets/dr-rohan-iyer.jpg",
-    "url": "https://digidr.app/{{slug}}/",
+    "image": "https://digidr.app/dr-rohan-iyer/assets/dr-rohan-iyer.jpg",
+    "url": "https://digidr.app/dr-rohan-iyer/",
     "telephone": "+91-8012345678",
     "email": "dr.rohan.iyer@smilestudio.in",
     "address": {
@@ -81,8 +81,13 @@
   </script>
 <link rel="stylesheet" href="./styles/profile-myths.css">
   <link rel="stylesheet" href="styles/publications-videos.css">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Fraunces:wght@500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="./styles/navigation.css?v=960768f492">
+<link rel="stylesheet" href="./styles/type-scale.css?v=b6c35db24c">
+<link rel="stylesheet" href="./styles/practice.css?v=060c81066e">
 </head>
-<body data-micrositeid="microsite-dentist-3" data-slug="{{slug}}">
+<body data-micrositeid="microsite-dentist-3" data-slug="dr-rohan-iyer">
 
   <!-- ====== HEADER ====== -->
   <header class="site-header">
@@ -98,12 +103,12 @@
       </a>
 
       <nav class="nav-links" id="mainNav" aria-label="Main Navigation">
-        
+
         <a href="index.html#services" data-ga-event="nav_link_click" data-ga-label="Services">Services</a>
         <a href="index.html#contact-us" data-ga-event="nav_link_click" data-ga-label="Contact">Contact</a>
         <a href="index.html#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="nav_link_click" data-ga-label="Research" hidden>Research</a><span class="nav-research-unavailable" data-publication-unavailable role="link" aria-disabled="true">Research</span>
-        
-        
+
+
       <a aria-current="page" href="myth-busters.html" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a>
       <a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a>
         <a class="doc-login" href="https://web.digidr.app/" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
@@ -144,25 +149,25 @@
 <noscript>Enable JavaScript to explore the illustrated myths and their evidence.</noscript></div>
 
   <!-- ====== ABOUT ====== -->
-  
+
 
   <!-- ====== SERVICES ====== -->
-  
+
 
   <!-- ====== SOCIAL MEDIA — live Facebook post embeds ====== -->
-  
+
 
   <!-- ====== CARE PHILOSOPHY (leaf-framed photo with credential badge, connected-rail pillars) ====== -->
-  
+
 
   <!-- ====== CONSULTATION JOURNEY — vertical alternating zig-zag timeline ====== -->
-  
+
 
   <!-- ====== CONTACT ====== -->
-  
+
 
   <!-- ====== GALLERY ====== -->
-  
+
 
   <!-- Gallery lightbox -->
   <div class="gallery-lightbox" id="galleryLightbox" aria-hidden="true">
@@ -174,122 +179,113 @@
   </div>
 
   <!-- ====== FAQ SECTION ====== -->
-  
+
 
   </main>
 
   <!-- ====== BOOKING MODAL ====== -->
-  <div class="booking-modal" id="bookingModal" aria-hidden="true" role="dialog" aria-modal="true">
-    <div class="booking-modal-backdrop" id="bookingModalBackdrop"></div>
-    <div class="booking-modal-dialog" role="document">
-      <div class="booking-modal-header">
-        <button class="booking-modal-close" id="bookingModalClose" aria-label="Close booking form">&times;</button>
+  <div class="booking-modal" id="bookingModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Book an appointment">
+  <div class="booking-modal-backdrop" id="bookingModalBackdrop"></div>
+  <div class="booking-modal-dialog" role="document">
+    <div class="booking-modal-header">
+      <button class="booking-modal-close" id="bookingModalClose" aria-label="Close booking form">&times;</button>
 
-        <div class="booking-modal-tabs" role="tablist" aria-label="Appointment type">
-          <button type="button" class="booking-tab is-active" id="clinicVisitTab" role="tab" aria-selected="true" data-ga-event="clinic_visit_tab_click" data-ga-label="Clinic Visit">Clinic Visit</button>
-          <button type="button" class="booking-tab" id="onlineConsultTab" role="tab" aria-selected="false" data-ga-event="online_consult_tab_click" data-ga-label="Online Consultation" aria-describedby="onlineConsultTip">Online Consultation<span class="booking-tab-info" id="onlineConsultInfo" aria-hidden="true"><i class="fa-solid fa-circle-info"></i></span></button>
+      <div class="booking-modal-tabs" role="tablist" aria-label="Appointment type">
+        <button type="button" class="booking-tab is-active" id="clinicVisitTab" role="tab" aria-selected="true" data-ga-event="clinic_visit_tab_click">Clinic Visit</button>
+        <button type="button" class="booking-tab" id="onlineConsultTab" role="tab" aria-selected="false" data-ga-event="online_consult_tab_click" aria-describedby="onlineConsultTip">Online Consultation<span class="booking-tab-info" id="onlineConsultInfo" aria-hidden="true"><i class="fa-solid fa-circle-info"></i></span></button>
+      </div>
+      <div class="booking-tab-tip" id="onlineConsultTip" role="tooltip" hidden>Online consultations are governed by the Telemedicine Practice Guidelines, 2020. They are not for emergencies, and the doctor may advise an in-person visit where an examination is needed.</div>
+    </div>
+
+    <form id="bookingForm" class="booking-form" novalidate data-userid="" data-address="24 Lakeview Road, Indiranagar" data-clinicname="Smile Studio Dental Clinic" data-pincode="560038" data-state="Karnataka" data-district="Bengaluru" data-city="Bengaluru">
+      <div class="booking-form-row">
+        <div class="booking-field">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" autocomplete="name" required />
+          <p class="booking-error" data-error-for="fullName"></p>
         </div>
-        <div class="booking-tab-tip" id="onlineConsultTip" role="tooltip" hidden>Online consultations are governed by the Telemedicine Practice Guidelines, 2020. They are not for emergencies, and the doctor may advise an in-person visit where an examination is needed.</div>
+        <div class="booking-field">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" name="phone" placeholder="Enter mobile number" autocomplete="tel" required />
+          <p class="booking-error" data-error-for="phone"></p>
+        </div>
       </div>
 
-      <form id="bookingForm" class="booking-form" novalidate data-userid="{{userid}}" data-address="{{address}}" data-clinicname="{{clinicname}}" data-pincode="{{pincode}}" data-state="{{state}}" data-district="{{district}}" data-city="{{city}}">
-        <div class="booking-form-row">
-          <div class="booking-field">
-            <label for="fullName">Full Name</label>
-            <input type="text" id="fullName" name="fullName" placeholder="Enter Your Full Name" required />
-            <p class="booking-error" data-error-for="fullName"></p>
-          </div>
-          <div class="booking-field">
-            <label for="phone">Phone</label>
-            <input type="tel" id="phone" name="phone" placeholder="Enter mobile number" autocomplete="tel" required />
-            <p class="booking-error" data-error-for="phone"></p>
-          </div>
-        </div>
-
-        <div class="booking-form-row">
-          <div class="booking-field">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" placeholder="your@email.com" required />
-            <p class="booking-error" data-error-for="email"></p>
-          </div>
-          <div class="booking-field booking-field--date">
-            <label for="preferredDateText">Preferred Date</label>
-            <div class="booking-datepicker" id="preferredDateField">
-              <div class="booking-input-with-icon">
-                <input type="text" id="preferredDateText" class="booking-date-display" placeholder="Select a date" readonly autocomplete="off" />
-                <i class="fa-solid fa-calendar-days booking-date-icon" aria-hidden="true"></i>
-              </div>
-              <input type="hidden" id="preferredDate" name="preferredDate" />
-              <div class="booking-calendar" id="preferredDateCalendar" hidden>
-                <div class="booking-calendar-header">
-                  <button type="button" class="booking-calendar-nav" data-cal-prev aria-label="Previous month"><i class="fa-solid fa-chevron-left"></i></button>
-                  <span class="booking-calendar-title" data-cal-title></span>
-                  <button type="button" class="booking-calendar-nav" data-cal-next aria-label="Next month"><i class="fa-solid fa-chevron-right"></i></button>
-                </div>
-                <div class="booking-calendar-weekdays">
-                  <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
-                </div>
-                <div class="booking-calendar-grid" data-cal-grid></div>
-              </div>
-            </div>
-            <p class="booking-error" data-error-for="preferredDate"></p>
-          </div>
-        </div>
-
-        <div class="booking-form-row">
-          <div class="booking-field">
-            <label for="preferredTime">Preferred Time</label>
-            <div class="booking-select-wrap">
-              <select id="preferredTime" name="preferredTime" required>
-                <option value="">Select Time Slot</option>
-              </select>
-              <i class="fa-solid fa-chevron-down booking-select-icon" aria-hidden="true"></i>
-            </div>
-            <p class="booking-error" data-error-for="preferredTime"></p>
-          </div>
-        </div>
-
+      <div class="booking-form-row">
         <div class="booking-field">
-          <label for="reason">Reason For Visit</label>
-          <textarea id="reason" name="reason" rows="3" placeholder="Please describe your symptoms or reason for consultation..." required></textarea>
-          <p class="booking-error" data-error-for="reason"></p>
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="your@email.com" autocomplete="email" required />
+          <p class="booking-error" data-error-for="email"></p>
         </div>
-
-        <div class="booking-field booking-field--file">
-          <label for="report">Upload Report</label>
-          <div class="booking-upload-row">
-            <label class="booking-upload-btn" for="report" data-ga-event="upload_report_click" data-ga-label="Upload">Upload</label>
-            <input type="file" id="report" name="report" accept=".jpg,.jpeg,.png,.pdf,image/*,application/pdf" />
-            <span class="booking-upload-help">(JPEG, PNG, PDF file formats supported)</span>
-          </div>
-          <div class="booking-upload-preview" id="reportPreview">
-            <img class="booking-upload-preview-thumb" id="reportPreviewThumb" alt="" hidden />
-            <div class="booking-upload-preview-icon" id="reportPreviewIcon" hidden><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div>
-            <div class="booking-upload-preview-info">
-              <span class="booking-upload-preview-name" id="reportPreviewName"></span>
-              <span class="booking-upload-preview-size" id="reportPreviewSize"></span>
+        <div class="booking-field booking-field--date">
+          <label for="preferredDateText">Preferred Date</label>
+          <div class="booking-datepicker" id="preferredDateField">
+            <div class="booking-input-with-icon">
+              <input type="text" id="preferredDateText" class="booking-date-display" placeholder="Select a date" readonly autocomplete="off" />
+              <i class="fa-solid fa-calendar-days booking-date-icon" aria-hidden="true"></i>
             </div>
-            <button type="button" class="booking-upload-preview-remove" id="reportPreviewRemove" aria-label="Remove uploaded file">
-              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-            </button>
+            <input type="hidden" id="preferredDate" name="preferredDate" />
+            <div class="booking-calendar" id="preferredDateCalendar" hidden>
+              <div class="booking-calendar-header">
+                <button type="button" class="booking-calendar-nav" data-cal-prev aria-label="Previous month"><i class="fa-solid fa-chevron-left"></i></button>
+                <span class="booking-calendar-title" data-cal-title></span>
+                <button type="button" class="booking-calendar-nav" data-cal-next aria-label="Next month"><i class="fa-solid fa-chevron-right"></i></button>
+              </div>
+              <div class="booking-calendar-weekdays">
+                <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+              </div>
+              <div class="booking-calendar-grid" data-cal-grid></div>
+            </div>
           </div>
-          <p class="booking-error" data-error-for="report"></p>
+          <p class="booking-error" data-error-for="preferredDate"></p>
         </div>
+      </div>
 
-        <div class="booking-field booking-consent-field">
-          <input type="checkbox" id="consentCheckbox" name="consentCheckbox" required />
-          <label for="consentCheckbox">I agree to the Privacy Policy and consent to Dr. Rohan Iyer and DigiDr using my details to provide my consultation. I can withdraw consent or request data deletion at info@digidr.app.</label>
+      <div class="booking-form-row">
+        <div class="booking-field">
+          <label for="preferredTime">Preferred Time</label>
+          <div class="booking-select-wrap">
+            <select id="preferredTime" name="preferredTime" required>
+              <option value="">Select Time Slot</option>
+            </select>
+            <i class="fa-solid fa-chevron-down booking-select-icon" aria-hidden="true"></i>
+          </div>
+          <p class="booking-error" data-error-for="preferredTime"></p>
         </div>
+      </div>
 
-        <button type="submit" id="submitBtn" class="booking-submit-btn" disabled>Book Appointment</button>
+      <div class="booking-field">
+        <label for="reason">Reason For Visit</label>
+        <textarea id="reason" name="reason" rows="3" placeholder="Please describe your symptoms or reason for consultation..." required></textarea>
+        <p class="booking-error" data-error-for="reason"></p>
+      </div>
 
-        <div class="booking-loader" id="bookingLoader" aria-hidden="true">
-          <div class="loader-spinner"></div>
-          <p>Booking your appointment...</p>
+      <div class="booking-field booking-field--file">
+        <label for="report">Upload Report</label>
+        <div class="booking-upload-row">
+          <label role="button" tabindex="0" class="booking-upload-btn" for="report" data-ga-event="upload_report_click">Upload</label>
+          <input type="file" id="report" name="report" accept=".jpg,.jpeg,.png,.pdf" />
+          <span class="booking-upload-help">PDF, JPG or PNG · maximum 5 MB</span>
         </div>
-      </form>
-    </div>
+        <div class="booking-file-preview" id="filePreview"></div>
+        <p class="booking-error" data-error-for="report"></p>
+      </div>
+
+      <div class="booking-field booking-consent-field">
+        <input type="checkbox" id="consentCheckbox" name="consentCheckbox" required />
+        <label for="consentCheckbox">I agree to the Privacy Policy and consent to Dr. Rohan Mehta and DigiDr using my details to provide my consultation. I can withdraw consent or request data deletion at info@digidr.app.</label>
+      </div>
+      <p class="booking-error" data-error-for="consentCheckbox"></p>
+
+      <button type="submit" id="submitBtn" class="booking-submit-btn" disabled>Book Appointment</button>
+
+      <div class="booking-loader" id="bookingLoader" aria-hidden="true">
+        <div class="loader-spinner"></div>
+        <p>Booking your appointment...</p>
+      </div>
+    </form>
   </div>
+</div>
 
   <!-- ====== PATIENT CONSENT MODAL ====== -->
   <div class="booking-modal consent-modal" id="consentModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="consentModalTitle">
@@ -371,6 +367,7 @@
             <a href="index.html#contact-us" data-ga-event="footer_nav_link_click" data-ga-label="Contact">Contact</a>
         <a href="index.html#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>
             <a href="index.html#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery">Gallery</a>
+<a href="index.html#faq" data-ga-event="footer_nav_link_click" data-ga-label="FAQ">FAQ</a>
 <a href="myth-busters.html" data-ga-event="footer_nav_link_click" data-ga-label="Myth Busters">Myth Busters</a>
           </nav>
         </div>
@@ -400,8 +397,8 @@
   <script src="./script/banner-module.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/js/intlTelInput.min.js"></script>
   <script src="./script/analytics.js"></script>
-  <script src="./script/index.js"></script>
-  <script src="./script/chatbot.js" defer></script>
+  <script src="./script/index.js?v=2f0d3a534a"></script>
+  <script src="./script/chatbot.js?v=092d7cd27a" defer></script>
   <!-- Record this visit and show the real visitor count. -->
   <script>
     (function () {
@@ -424,6 +421,7 @@
 <script defer src="./script/myths-events.js"></script>
 <script defer src="./script/digidr-dentist-myths.js"></script>
 <template id="publication-shortcut-records"><span>Fluoride toothpastes of different concentrations for preventing dental caries</span></template>
-  <script src="script/publications-videos.js"></script>
+  <script src="script/publications-videos.js?v=4705c84df3"></script>
+<script defer src="./script/header-fit.js"></script>
 </body>
 </html>

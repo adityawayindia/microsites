@@ -47,20 +47,23 @@
   <meta name="twitter:title" content="Terms of Service | Dr. {{full_name}}" />
   <meta name="twitter:description" content="Terms of service for Dr. {{full_name}}'s practice, covering website use, appointment requests, and medical-service limitations." />
   <meta name="twitter:image" content="{{ogimage}}" />
-  
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="{{path}}/styles/style.css" />
   <link rel="stylesheet" href="{{path}}/styles/chatbot.css" id="chatbot-css" />
   <link rel="stylesheet" href="{{path}}/styles/legal.css" />
 <link rel="stylesheet" href="{{path}}/styles/navigation.css">
   <link rel="stylesheet" href="{{path}}/styles/publications-videos.css">
-  
+
   <link rel="stylesheet" href="{{path}}/styles/type-scale.css">
-  
-<link rel="stylesheet" href="{{path}}/styles/profile-myths.css"><link rel="stylesheet" href="{{path}}/styles/practice.css">
+
+<link rel="stylesheet" href="{{path}}/styles/profile-myths.css">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="{{path}}/styles/practice.css?v=36d191a1a2">
 </head>
 <body data-micrositeid="{{micrositeId}}" data-slug="{{slug}}">
   <main class="legal-page">
@@ -148,9 +151,9 @@
             <h2>12) Contact Details</h2>
             <div class="legal-contact-card">
               <p><strong>{{clinicname}}</strong></p>
-              <p>Email: <a href="mailto:{{email}}">{{email}}</a></p>
-              <p>Phone: <a href="tel:+{{code}}{{phone}}">+{{code}}-{{phone}}</a></p>
-              <p>Address: <strong>{{clinicname}}</strong>, {{address}}, {{district}}, {{state}} - {{pincode}}</p>
+              <p>Email: <a data-legal-email href="mailto:{{email}}">{{email}}</a></p>
+              <p>Phone: <a data-legal-phone data-local-code="{{code}}" data-local-phone="{{phone}}" href="tel:+{{code}}{{phone}}">+{{code}}-{{phone}}</a></p>
+              <p>Address: <span data-legal-address data-clinic="{{clinicname}}" data-street="{{address}}" data-district="{{district}}" data-city="{{city}}" data-state="{{state}}" data-pincode="{{pincode}}">{{clinicname}}, {{address}}, {{district}}, {{state}} – {{pincode}}</span></p>
             </div>
           </div>
         </article>
@@ -242,9 +245,9 @@
 
   <div id="chatbot-mount" data-icon="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/assistant.svg"></div>
   <script src="{{path}}/script/analytics.js"></script>
-  <script src="{{path}}/script/index.js?v=practice-1"></script>
-  <script src="{{path}}/script/chatbot.js?v=practice-1" defer></script>
-  
+  <script src="{{path}}/script/index.js?v=136ef783f6"></script>
+  <script src="{{path}}/script/chatbot.js?v=e6232c5d05" defer></script>
+
   <script defer src="{{path}}/script/publications-videos.js"></script>
 </body>
 </html>

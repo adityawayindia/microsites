@@ -21,7 +21,7 @@
   </script>
   <script>
     if (typeof clarity === "function") {
-      clarity('set', 'microsite', '{{slug}}');
+      clarity('set', 'microsite', 'dr-arjun-mehta');
       clarity('set', 'specialty', 'dentist');
     }
   </script>
@@ -49,8 +49,7 @@
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230d7377'/%3E%3Cpath d='M32 46s-16-9.5-16-21a9 9 0 0 1 16-5.6A9 9 0 0 1 48 25c0 11.5-16 21-16 21z' fill='%23fff'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
-          rel="stylesheet" />
+
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
           integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
@@ -58,10 +57,15 @@
           referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="./styles/banner-module.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/css/intlTelInput.css" />
-  <link rel="stylesheet" href="styles/style.css?v=93d66379e9" />
+  <link rel="stylesheet" href="./styles/foundation.css?v=2e9fbc7782">
   <link rel="stylesheet" href="./styles/chatbot.css" id="chatbot-css" />
 <link rel="stylesheet" href="./styles/profile-myths.css">
   <link rel="stylesheet" href="styles/publications-videos.css">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="./styles/navigation.css?v=960768f492">
+<link rel="stylesheet" href="./styles/type-scale.css?v=b6c35db24c">
+<link rel="stylesheet" href="./styles/practice.css?v=63581607d6">
 </head>
 <body data-micrositeid="microsite-dentist-1">
   <header class="site-header">
@@ -80,35 +84,18 @@
       </a>
 
       <nav class="nav-links" id="mainNav" aria-label="Main Navigation">
-          
+
           <a href="#services" data-ga-event="nav_link_click" data-ga-label="Services">Services</a>
           <a href="#contact-us" data-ga-event="nav_link_click" data-ga-label="Contact">Contact</a>
         <a href="#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="nav_link_click" data-ga-label="Research" hidden>Research</a><span class="nav-research-unavailable" data-publication-unavailable role="link" aria-disabled="true">Research</span>
-          
-          
+
+
       <a href="myth-busters.html" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a>
       <a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a>
         <a class="doc-login" href="https://web.digidr.app/" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
 </nav>
 
-      <div class="navbar-actions">
-        <button
-          class="menu-toggle"
-          id="menuToggle"
-          aria-label="Toggle navigation menu"
-          aria-expanded="false"
-          aria-controls="mainNav"
-        >
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-
-        <a href="#" class="cta-btn" data-ga-event="book_appointment_click" data-ga-label="Navbar">
-          <span class="cta-text-desktop">Book Appointment</span>
-          <span class="cta-text-mobile">Appointment</span>
-        </a>
-      </div>
+      <div class="nav-actions"><button class="cta-btn" type="button" id="openBookingBtn" data-ga-event="book_appointment_click" data-ga-label="Navbar"><span class="cta-text-desktop">Book Appointment</span><span class="cta-text-mobile">Appointment</span></button><button class="menu-toggle" type="button" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button></div>
     </div>
 <div class="profile-side-rail" data-side-rail data-with-whatsapp data-share-scope role="group" aria-label="Profile quick actions">
  <button type="button" class="share-action" data-profile-share data-profile-url="" aria-label="Share profile" data-ga-event="profile_share_click">
@@ -127,20 +114,10 @@
 </div>
 </header>
 
-  <section class="hero-section">
-    <!-- ==========================================================================
-         DIGIDR MODULAR BANNER MODULE (Hero Banner)
-         ==========================================================================
-         Backend Integration Guide:
-                   1. Server-Side Rendering (PHP/Node/Python):
-             - Update 'data-banner-src' or <img> 'src' attribute dynamically.
-             - Set 'data-banner-active="false"' to hide banner if no active image.
-          2. Programmatic Client API:
-            - Call DigiDrBanner.setBanner({ src: '...', active: true })
-            - Or DigiDrBanner.loadFromEndpoint('/api/v1/banner');
-         ========================================================================== -->
-    <div 
-      class="digidr-banner-module single-image-banner-section" 
+  <main id="main-content">
+<section class="hero-section" id="home">
+<div
+      class="digidr-banner-module single-image-banner-section"
       id="digidrBannerModule"
       data-banner-active="true"
       data-banner-start="2026-08-11T00:00:00+05:30"
@@ -167,46 +144,29 @@
         </div>
       </div>
     </div>
-    <!-- END OF MODULAR BANNER MODULE -->
-    <div class="hero-mesh" aria-hidden="true"></div>
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-      <symbol id="tooth-icon" viewBox="0 0 256 256">
-        <path fill="#0d7377" d="M169.49,67.71,138.77,80l30.72,12.28A4,4,0,0,1,168,100a3.91,3.91,0,0,1-1.49-.29L128,84.31,89.49,99.71A3.91,3.91,0,0,1,88,100a4,4,0,0,1-1.49-7.72L117.23,80,86.51,67.71a4,4,0,0,1,3-7.43L128,75.69l38.51-15.41a4,4,0,0,1,3,7.43Zm50.51,12c.07,71.08-23.16,130.07-45.65,146.05a11.74,11.74,0,0,1-11.93,1,11.91,11.91,0,0,1-6.9-10C154.35,200.93,149.33,164,128,164s-26.35,36.94-27.52,52.82a12.11,12.11,0,0,1-12,11.19,11.77,11.77,0,0,1-6.83-2.2c-22.49-16-45.72-75-45.65-146A52,52,0,0,1,88,28h80A52,52,0,0,1,220,79.75Zm-8,0A44,44,0,0,0,168,36H88A44,44,0,0,0,44,79.76c-.07,67.58,21.9,125,42.29,139.51a3.77,3.77,0,0,0,3.89.33,4,4,0,0,0,2.32-3.37C95.36,177.39,108,156,128,156s32.64,21.4,35.5,60.24a4,4,0,0,0,2.32,3.37,3.77,3.77,0,0,0,3.89-.33C190.1,204.8,212.07,147.34,212,79.76Z"/>
-      </symbol>
-    </svg>
-    <div class="hero-edge-tooth hero-edge-tooth--left-top" aria-hidden="true"><svg viewBox="0 0 256 256"><use href="#tooth-icon"/></svg></div>
-    <div class="hero-edge-tooth hero-edge-tooth--left-bottom" aria-hidden="true"><svg viewBox="0 0 256 256"><use href="#tooth-icon"/></svg></div>
-    <div class="hero-edge-tooth hero-edge-tooth--right" aria-hidden="true"><svg viewBox="0 0 256 256"><use href="#tooth-icon"/></svg></div>
-    <div class="hero-edge-tooth hero-edge-tooth--right-top" aria-hidden="true"><svg viewBox="0 0 256 256"><use href="#tooth-icon"/></svg></div>
-    <div class="hero-edge-tooth hero-edge-tooth--right-bottom" aria-hidden="true"><svg viewBox="0 0 256 256"><use href="#tooth-icon"/></svg></div>
-    <div class="hero-edge-tooth hero-edge-tooth--center-top" aria-hidden="true"><svg viewBox="0 0 256 256"><use href="#tooth-icon"/></svg></div>
-    <div class="hero-edge-tooth hero-edge-tooth--center" aria-hidden="true"><svg viewBox="0 0 256 256"><use href="#tooth-icon"/></svg></div>
-    <div class="hero-edge-tooth hero-edge-tooth--center-bottom" aria-hidden="true"><svg viewBox="0 0 256 256"><use href="#tooth-icon"/></svg></div>
-    <div class="container hero-layout">
-      <div class="hero-content">
-            <div class="expert-badge">
-                <i class="fa-solid fa-tooth"></i>
-                Gentle Dental Care
-            </div>
-
-            <h1 class="hero-title">Dr. Arjun Mehta</h1>
-            <p class="hero-subtitle"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> <strong>BDS, MDS (Conservative Dentistry) · Manipal College of Dental Sciences</strong></p>
-            <p class="mic"><i class="fa-solid fa-id-card" aria-hidden="true"></i> <strong>Medical Regd. No.:</strong> MCI-KA-2014-48217</p>
-            <p class="hero-subtitle hero-credentials"><i class="fa-solid fa-award" aria-hidden="true"></i> Fellowship: FICD (Fellow of the International College of Dentists)</p>
-
-            <ul class="hero-highlights">
-                <li><strong data-practising-since data-count-to="2014">2014</strong> Practising since</li>
-                <li><strong data-count-to="3">3</strong> Languages</li>
-                <li><strong data-profile-mode-count>2</strong> Consultation modes</li>
-            </ul>
-
-            <p class="languages">
-                <i class="fa-solid fa-language" aria-hidden="true"></i> <strong>Language Proficiency:</strong> English, Hindi, Kannada
-            </p>
-
-        <div class="hero-actions">
-            <!-- <a href="#contact-us" class="contact-btn">Contact Now</a> -->
-            <div class="social-links" aria-label="Social media links">
+<div class="practice-stage">
+<img class="studio-view" src="./assets/studio.webp" width="1200" height="962" alt="" loading="eager" decoding="async">
+<div class="container profile-layout">
+<div class="identity"><span class="hero-role"><i class="fa-solid fa-tooth" aria-hidden="true"></i> Dentist</span><h1>Dr. Arjun Mehta</h1></div>
+<figure class="portrait"><img class="profile-photo" src="./assets/dr-arjun-mehta.jpg" alt="Dr. Arjun Mehta, Dentist" width="850" height="1060" fetchpriority="high" decoding="async"><img class="cast" src="./assets/dental-glass.webp" alt="" width="580" height="580" aria-hidden="true"></figure>
+<div class="profile-details">
+<p class="hero-credentials"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> BDS, MDS (Conservative Dentistry) · Manipal College of Dental Sciences</p>
+<p class="hero-reg-id"><i class="fa-solid fa-id-card" aria-hidden="true"></i> Medical Regd. No. <span data-profile-mci>MCI-KA-2014-48217</span></p>
+<p class="hero-credentials"><i class="fa-solid fa-award" aria-hidden="true"></i> Fellowship: FICD (Fellow of the International College of Dentists)</p>
+<p class="languages"><i class="fa-solid fa-language" aria-hidden="true"></i> English, Hindi, Kannada</p>
+</div>
+<div class="hero-actions"><button type="button" class="cta-btn hero-book" data-ga-event="book_appointment_click" data-ga-label="Hero">Book Appointment <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></div>
+<div class="hero-stats">
+ <div class="hero-stat-box"><strong data-counter data-practising-since>2014</strong><span>Practising Since</span></div>
+ <div class="hero-stat-box"><strong data-counter data-languages-count>3</strong><span>Languages</span></div>
+ <div class="hero-stat-box consultation-stat"><strong data-consultation-count data-profile-mode-count>0</strong>
+  <ul class="consultation-modes" data-consultation-modes hidden>
+   <li data-consultation-mode="online"><i class="fa-solid fa-video" aria-hidden="true"></i><strong>Online</strong></li>
+   <li data-consultation-mode="offline"><i class="fa-solid fa-house-medical" aria-hidden="true"></i><strong>Offline</strong></li>
+  </ul><strong data-consultation-empty hidden>Not Enabled</strong><span>Consultation Modes</span>
+ </div>
+</div>
+<div class="social-links" aria-label="Social media links">
                 <a href="#" class="social social-facebook-alt" data-ga-event="hero_social_link_click" aria-label="Facebook Profile"><i class="fa-brands fa-facebook"></i></a>
                 <a href="#" class="social social-facebook" data-ga-event="hero_social_link_click" aria-label="Facebook Page"><i class="fa-brands fa-facebook-f"></i></a>
                 <a href="#" class="social social-instagram" data-ga-event="hero_social_link_click" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
@@ -216,42 +176,16 @@
                 <a href="https://wa.me/918045678901" class="social social-whatsapp" data-ga-event="hero_social_link_click" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
                 <a href="#" class="social social-youtube" data-ga-event="hero_social_link_click" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
             </div>
-        </div>
-        </div>
 
-      <div class="hero-visual">
-        <div class="hero-visual-blob" aria-hidden="true"></div>
-        <div class="hero-visual-tooth" aria-hidden="true">
-          <svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
-            <path fill="#0d7377" fill-opacity="0.14" d="M169.49,67.71,138.77,80l30.72,12.28A4,4,0,0,1,168,100a3.91,3.91,0,0,1-1.49-.29L128,84.31,89.49,99.71A3.91,3.91,0,0,1,88,100a4,4,0,0,1-1.49-7.72L117.23,80,86.51,67.71a4,4,0,0,1,3-7.43L128,75.69l38.51-15.41a4,4,0,0,1,3,7.43Zm50.51,12c.07,71.08-23.16,130.07-45.65,146.05a11.74,11.74,0,0,1-11.93,1,11.91,11.91,0,0,1-6.9-10C154.35,200.93,149.33,164,128,164s-26.35,36.94-27.52,52.82a12.11,12.11,0,0,1-12,11.19,11.77,11.77,0,0,1-6.83-2.2c-22.49-16-45.72-75-45.65-146A52,52,0,0,1,88,28h80A52,52,0,0,1,220,79.75Zm-8,0A44,44,0,0,0,168,36H88A44,44,0,0,0,44,79.76c-.07,67.58,21.9,125,42.29,139.51a3.77,3.77,0,0,0,3.89.33,4,4,0,0,0,2.32-3.37C95.36,177.39,108,156,128,156s32.64,21.4,35.5,60.24a4,4,0,0,0,2.32,3.37,3.77,3.77,0,0,0,3.89-.33C190.1,204.8,212.07,147.34,212,79.76Z"/>
-          </svg>
-        </div>
-        <div class="hero-portrait">
-          <img
-            src="assets/dr-arjun-mehta.jpg"
-            alt="Dr. Arjun Mehta"
-            class="hero-image"
-          />
-        </div>
-      </div>
-    </div>
-
-    <svg class="hero-wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0,26 C240,60 480,4 720,20 C960,36 1200,62 1440,30 L1440,60 L0,60 Z"></path>
-    </svg>
-  </section>
+</div></div></section>
 
   <section class="about-section" id="about">
-    <div class="container">
-      <div class="about-intro">
-        <p class="about-kicker"><i class="fa-solid fa-tooth" aria-hidden="true"></i> About the doctor</p>
-        <h2 class="about-title">Healthy teeth. Confident smiles.</h2>
-        <p class="about-subtitle">
-          Preventive, restorative, and aesthetic dental care designed to feel calm, clear, and comfortable.
-        </p>
-      </div>
-
-      <div class="about-story read-more-wrap">
+<div class="container about-layout">
+<div class="about-aside"><figure class="about-photo"><img class="" src="./assets/consultation.webp" width="800" height="1200" alt="A dental mirror between two sets of model teeth" loading="lazy" decoding="async"></figure></div>
+<div class="about-content"><span class="section-kicker">About the doctor</span>
+<h2 class="about-title">Healthy teeth. Confident smiles.</h2>
+<p class="about-lede">Preventive, restorative, and aesthetic dental care designed to feel calm, clear, and comfortable.</p>
+<div class="read-more-wrap">
         <div class="read-more-content">
           <p>
               Dr. Arjun Mehta is a dentist with over 12 years of experience in preventive dentistry,
@@ -268,98 +202,30 @@
           <span>Read More</span>
           <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
         </button>
-      </div>
-
-      
-    </div>
-  </section>
+      </div></div>
+</div>
+</section>
 
   <section class="services-section" id="services">
-    <div class="container">
-      <div class="services-header">
-        <p class="services-kicker"><i class="fa-solid fa-tooth" aria-hidden="true"></i> Smile care</p>
-        <h2 class="services-title">Dental Care That Feels Easy</h2>
-        <p class="services-subtitle">
-          From cleanings and fillings to root canals and whitening — care tailored to your smile goals.
-        </p>
+<img class="service-art" src="./assets/services-scene.webp" width="800" height="1200" alt="" loading="lazy" decoding="async">
+<div class="container"><div class="section-heading"><span class="section-kicker">Dental services</span>
+<h2 class="services-title">Dental Care That Feels Easy</h2><p class="services-subtitle">From cleanings and fillings to root canals and whitening — care tailored to your smile goals.</p>
+<div class="service-study"><img class="" src="./assets/services-scene.webp" width="800" height="1200" alt="Toothbrushes and a dental mirror on a blue surface" loading="lazy" decoding="async"></div></div>
+<div class="services-grid">
+          <article class="service-card"><span class="service-icon"><i class="fa-solid fa-tooth" aria-hidden="true"></i></span><h3>Preventive Cleanings</h3><p>Professional scaling, polishing, and oral exams that keep gums healthy and cavities away.</p></article>
+          <article class="service-card"><span class="service-icon"><i class="fa-solid fa-tooth" aria-hidden="true"></i></span><h3>Fillings &amp; Restorations</h3><p>Tooth-colored restorations that repair decay while preserving natural strength and appearance.</p></article>
+          <article class="service-card"><span class="service-icon"><i class="fa-solid fa-tooth" aria-hidden="true"></i></span><h3>Root Canal Therapy</h3><p>Comfort-focused endodontic care to relieve pain and save teeth that would otherwise be lost.</p></article>
+          <article class="service-card"><span class="service-icon"><i class="fa-solid fa-tooth" aria-hidden="true"></i></span><h3>Crowns &amp; Bridges</h3><p>Durable, natural-looking crowns and bridges planned for function, comfort, and longevity.</p></article>
+          <article class="service-card"><span class="service-icon"><i class="fa-solid fa-tooth" aria-hidden="true"></i></span><h3>Teeth Whitening</h3><p>Safe in-clinic and guided whitening options for a brighter smile without harsh sensitivity.</p></article>
+          <article class="service-card"><span class="service-icon"><i class="fa-solid fa-tooth" aria-hidden="true"></i></span><h3>Family &amp; Kids Care</h3><p>Friendly visits for all ages—sealants, guidance, and early care that builds lifelong habits.</p></article>
       </div>
+</div></section>
 
-      <div class="services-grid">
-          <article class="service-card">
-              <div class="service-icon" aria-hidden="true">
-                  <i class="fa-solid fa-tooth"></i>
-              </div>
-              <div class="service-body">
-                <h3 class="service-card-title">Preventive Cleanings</h3>
-                <p class="service-card-desc">Professional scaling, polishing, and oral exams that keep gums healthy and cavities away.</p>
-              </div>
-          </article>
-          <article class="service-card">
-              <div class="service-icon" aria-hidden="true">
-                  <i class="fa-solid fa-tooth"></i>
-              </div>
-              <div class="service-body">
-                <h3 class="service-card-title">Fillings &amp; Restorations</h3>
-                <p class="service-card-desc">Tooth-colored restorations that repair decay while preserving natural strength and appearance.</p>
-              </div>
-          </article>
-          <article class="service-card">
-              <div class="service-icon" aria-hidden="true">
-                  <i class="fa-solid fa-tooth"></i>
-              </div>
-              <div class="service-body">
-                <h3 class="service-card-title">Root Canal Therapy</h3>
-                <p class="service-card-desc">Comfort-focused endodontic care to relieve pain and save teeth that would otherwise be lost.</p>
-              </div>
-          </article>
-          <article class="service-card">
-              <div class="service-icon" aria-hidden="true">
-                  <i class="fa-solid fa-tooth"></i>
-              </div>
-              <div class="service-body">
-                <h3 class="service-card-title">Crowns &amp; Bridges</h3>
-                <p class="service-card-desc">Durable, natural-looking crowns and bridges planned for function, comfort, and longevity.</p>
-              </div>
-          </article>
-          <article class="service-card">
-              <div class="service-icon" aria-hidden="true">
-                  <i class="fa-solid fa-tooth"></i>
-              </div>
-              <div class="service-body">
-                <h3 class="service-card-title">Teeth Whitening</h3>
-                <p class="service-card-desc">Safe in-clinic and guided whitening options for a brighter smile without harsh sensitivity.</p>
-              </div>
-          </article>
-          <article class="service-card">
-              <div class="service-icon" aria-hidden="true">
-                  <i class="fa-solid fa-tooth"></i>
-              </div>
-              <div class="service-body">
-                <h3 class="service-card-title">Family &amp; Kids Care</h3>
-                <p class="service-card-desc">Friendly visits for all ages—sealants, guidance, and early care that builds lifelong habits.</p>
-              </div>
-          </article>
-      </div>
-    </div>
-  </section>
 
-  
   <section class="philosophy-section" id="philosophy">
-    <div class="container philosophy-layout">
-      <!-- Left: Visual Column -->
-      <div class="philosophy-visual">
-        <div class="philosophy-img-frame">
-          <img src="assets/philosophy-workspace.jpg" alt="Modern state-of-the-art dental operatory room with ergonomic dental chair and clean clinical equipment" class="philosophy-photo" loading="lazy" />
-        </div>
-      </div>
-      <!-- Right: Content Column -->
-      <div class="philosophy-content">
-        <p class="about-kicker"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i> Dental Philosophy</p>
-        <h2 class="about-title">Gentle Care & Lasting Oral Health</h2>
-        <p class="about-subtitle">
-          Providing comprehensive, painless dental treatments designed for confident, healthy smiles.
-        </p>
-        <div class="philosophy-pillars">
+<div class="container philosophy-layout"><figure class="philosophy-visual"><div class="detail-plate"><img src="./assets/care-study.webp" alt="Dental loupes and mouth mirror" loading="lazy" width="960" height="860"></div></figure>
+<div class="philosophy-content"><div class="care-heading"><span class="section-kicker">Care philosophy</span><h2 class="about-title">Gentle Care & Lasting Oral Health</h2><p class="philosophy-subtitle">Providing comprehensive, painless dental treatments designed for confident, healthy smiles.</p></div>
+<div class="philosophy-pillars">
 
           <div class="philosophy-pillar">
             <div class="pillar-icon"><i class="fa-solid fa-tooth"></i></div>
@@ -384,135 +250,31 @@
               <p>Creating a calm, stress-free environment tailored to your dental care needs.</p>
             </div>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
+        </div></div></div></section>
 
   <section class="process-section" id="process">
-    <div class="container">
-      <div class="process-header">
-        <p class="about-kicker"><i class="fa-solid fa-route" aria-hidden="true"></i> Consultation Journey</p>
-        <h2 class="about-title process-title">Your Dental Care Journey</h2>
-        <p class="about-subtitle process-subtitle">
-          A clear, 4-step process to maintain your oral hygiene and achieve a bright, healthy smile.
-        </p>
-      </div>
+<div class="container"><div class="section-heading"><span class="section-kicker">Your visit</span><h2 class="process-title">Your Dental Care Journey</h2><p>A clear, 4-step process to maintain your oral hygiene and achieve a bright, healthy smile.</p></div>
+<div class="journey-grid"><article class="process-step"><div class="step-marker"><span class="step-number">01</span><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></div><h3>Appointment Booking</h3><p>Book your visit online or by phone at a time convenient for you.</p></article>
+<article class="process-step"><div class="step-marker"><span class="step-number">02</span><i class="fa-solid fa-tooth" aria-hidden="true"></i></div><h3>Oral Screening & Imaging</h3><p>Thorough examination of teeth, gums, and digital dental X-rays.</p></article>
+<article class="process-step"><div class="step-marker"><span class="step-number">03</span><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i></div><h3>Custom Dental Blueprint</h3><p>Personalized treatment plan for cleaning, restorative, or cosmetic care.</p></article>
+<article class="process-step"><div class="step-marker"><span class="step-number">04</span><i class="fa-solid fa-circle-check" aria-hidden="true"></i></div><h3>Maintenance & Follow-up</h3><p>Routine cleanings, preventive guidance, and long-term smile support.</p></article></div></div></section>
 
-      <div class="process-steps-wrap">
-        <div class="process-timeline-line" aria-hidden="true"></div>
-        <div class="process-grid">
-
-          <div class="process-step">
-            <div class="step-visual-wrap">
-              <div class="step-circle">
-                <svg class="step-circle-ring" viewBox="0 0 136 136" aria-hidden="true">
-                  <circle cx="68" cy="68" r="62" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 7" stroke-linecap="round" />
-                </svg>
-                <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
-              </div>
-            </div>
-            <div class="step-body">
-              <span class="step-number">01</span>
-              <h3>Appointment Booking</h3>
-              <p>Book your visit online or by phone at a time convenient for you.</p>
-            </div>
-          </div>
-
-          <div class="process-step">
-            <div class="step-visual-wrap">
-              <div class="step-circle">
-                <svg class="step-circle-ring" viewBox="0 0 136 136" aria-hidden="true">
-                  <circle cx="68" cy="68" r="62" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 7" stroke-linecap="round" />
-                </svg>
-                <i class="fa-solid fa-tooth" aria-hidden="true"></i>
-              </div>
-            </div>
-            <div class="step-body">
-              <span class="step-number">02</span>
-              <h3>Oral Screening & Imaging</h3>
-              <p>Thorough examination of teeth, gums, and digital dental X-rays.</p>
-            </div>
-          </div>
-
-          <div class="process-step">
-            <div class="step-visual-wrap">
-              <div class="step-circle">
-                <svg class="step-circle-ring" viewBox="0 0 136 136" aria-hidden="true">
-                  <circle cx="68" cy="68" r="62" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 7" stroke-linecap="round" />
-                </svg>
-                <i class="fa-solid fa-clipboard-check" aria-hidden="true"></i>
-              </div>
-            </div>
-            <div class="step-body">
-              <span class="step-number">03</span>
-              <h3>Custom Dental Blueprint</h3>
-              <p>Personalized treatment plan for cleaning, restorative, or cosmetic care.</p>
-            </div>
-          </div>
-
-          <div class="process-step">
-            <div class="step-visual-wrap">
-              <div class="step-circle">
-                <svg class="step-circle-ring" viewBox="0 0 136 136" aria-hidden="true">
-                  <circle cx="68" cy="68" r="62" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 7" stroke-linecap="round" />
-                </svg>
-                <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
-              </div>
-            </div>
-            <div class="step-body">
-              <span class="step-number">04</span>
-              <h3>Maintenance & Follow-up</h3>
-              <p>Routine cleanings, preventive guidance, and long-term smile support.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="contact-section" id="contact-us">
-    <div class="container">
-      <div class="contact-card">
-        <div class="contact-header">
-          <p class="contact-kicker"><i class="fa-solid fa-face-smile" aria-hidden="true"></i> Book your visit</p>
-          <h2>Ready for a healthier smile?</h2>
-          <p>
-              Schedule a consultation with me — clinic visits and online options available.
-          </p>
-        </div>
-
-        <div class="contact-grid">
-          <article class="contact-item">
-            <div class="contact-item-icon">
+  <section class="contact-section" id="contact-us"><div class="container"><div class="visit-layout">
+<div class="section-heading"><span class="section-kicker">Clinic details</span><h2>Ready for a healthier smile?</h2><p>Schedule a consultation with me — clinic visits and online options available.</p>
+<div class="contact-actions"><button class="cta-btn" type="button" data-ga-event="book_appointment_click" data-ga-label="Contact">Book Appointment</button></div></div>
+<div class="contact-card" data-contact-card><article class="contact-item"><div class="contact-item-icon">
               <i class="fa-solid fa-location-dot"></i>
-            </div>
-            <div>
-              <h3>Hospital/Clinic Address</h3>
-              <p>
+            </div><div><h3>Hospital/Clinic Address</h3><p>
                   <strong>BrightSmile Dental Studio,</strong><br />
                   42, 100 Feet Road, Indiranagar,<br />
                   Bengaluru, Karnataka 560038
-              </p>
-            </div>
-          </article>
-
-          <article data-contact-info class="contact-item">
-            <div class="contact-item-icon">
+              </p></div></article>
+<article data-contact-info class="contact-item"><div class="contact-item-icon">
               <i class="fa-solid fa-phone"></i>
-            </div>
-            <div>
-              <h3>Reach Us</h3>
-              <p>
+            </div><div><h3>Reach Us</h3><p>
                   <a data-contact-phone data-ga-event="phone_number_click" href="tel:+918045678901">+91-8045678901</a><br />
                   <a data-contact-email data-ga-event="email_click" href="mailto:dr.arjun@brightsmile.care">dr.arjun@brightsmile.care</a>
-              </p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </div>
-  </section>
+              </p></div></article></div></div></div></section>
 
 <section class="research-section" id="research-papers" aria-labelledby="research-title" hidden>
   <div class="container">
@@ -547,7 +309,7 @@
   <div class="container">
     <div class="video-heading">
       <h2 id="heart-videos-title">Videos</h2>
-      
+
     </div>
     <ul class="video-list" id="heart-video-list" role="list">
       <li class="video-widget" data-video-id="1y9pshSx6yo">
@@ -562,7 +324,7 @@
                     allowfullscreen></iframe>
           </template>
           <a class="video-poster" href="https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v&#x3D;1y9pshSx6yo" target="_blank" rel="noopener noreferrer" data-play-label="Play video" data-ga-event="youtube_video_click">
-            <img class="video-thumbnail" data-src="https:&#x2F;&#x2F;i.ytimg.com&#x2F;vi&#x2F;1y9pshSx6yo&#x2F;hqdefault.jpg" alt="" width="320" height="180" loading="lazy">
+            <img class="video-thumbnail" data-src="assets/services-scene.webp" alt="" loading="lazy" width="320" height="180">
             <img class="video-logo" src="assets/youtube-play.svg" alt="" width="160" height="110">
           </a>
         </div>
@@ -577,40 +339,13 @@
   </div>
 </section>
 
-
-
-  <section class="gallery-section" id="gallery">
-    <div class="container">
-      <div class="gallery-header">
-        <p class="gallery-kicker"><i class="fa-solid fa-camera" aria-hidden="true"></i> Photo gallery</p>
-        <h2 class="gallery-title">A Look Inside My Practice</h2>
-        <p class="gallery-subtitle">
-            A glimpse into my dental world.
-        </p>
-      </div>
-
-      <div class="gallery-grid">
-          <figure class="gallery-item">
-              <img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=600&q=80" alt="Dental clinic reception area" loading="lazy" />
-          </figure>
-          <figure class="gallery-item">
-              <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=600&q=80" alt="Dentist examining a patient" loading="lazy" />
-          </figure>
-          <figure class="gallery-item">
-              <img src="https://images.unsplash.com/photo-1468495244123-6c6c332eeece?auto=format&fit=crop&w=600&q=80" alt="Dental treatment room equipment" loading="lazy" />
-          </figure>
-          <figure class="gallery-item">
-              <img src="https://images.unsplash.com/photo-1471864190281-a93a3070b6de?auto=format&fit=crop&w=600&q=80" alt="Dental instruments tray" loading="lazy" />
-          </figure>
-          <figure class="gallery-item">
-              <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=600&q=80" alt="Patient smiling after treatment" loading="lazy" />
-          </figure>
-          <figure class="gallery-item">
-              <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=600&q=80" alt="Clean modern dental clinic interior" loading="lazy" />
-          </figure>
-      </div>
-    </div>
-  </section>
+  <section class="gallery-section" id="gallery" hidden><div class="container"><div class="gallery-header section-heading"><span class="section-kicker">Gallery</span><h2 class="gallery-title">Dentistry in detail</h2><p class="gallery-subtitle">Illustrative photographs of dental equipment and everyday care.</p></div>
+<div class="gallery-grid"><figure class="gallery-item"><img data-gallery-src="assets/sample-1.webp" alt="An empty treatment room viewed from behind the dental chair" width="800" height="1200" loading="lazy" tabindex="0" role="button" aria-label="Enlarge An empty treatment room viewed from behind the dental chair"></figure>
+<figure class="gallery-item"><img data-gallery-src="assets/sample-2.webp" alt="Blue gel toothpaste on a toothbrush" width="1200" height="800" loading="lazy" tabindex="0" role="button" aria-label="Enlarge Blue gel toothpaste on a toothbrush"></figure>
+<figure class="gallery-item"><img data-gallery-src="assets/sample-3.webp" alt="Set of stainless steel dental instruments" width="800" height="1200" loading="lazy" tabindex="0" role="button" aria-label="Enlarge Set of stainless steel dental instruments"></figure>
+<figure class="gallery-item"><img data-gallery-src="assets/sample-4.webp" alt="Bamboo toothbrush by a basin" width="1200" height="800" loading="lazy" tabindex="0" role="button" aria-label="Enlarge Bamboo toothbrush by a basin"></figure>
+<figure class="gallery-item"><img data-gallery-src="assets/sample-5.webp" alt="Instruments, safety glasses and a shade guide" width="1200" height="800" loading="lazy" tabindex="0" role="button" aria-label="Enlarge Instruments, safety glasses and a shade guide"></figure>
+<figure class="gallery-item"><img data-gallery-src="assets/sample-6.webp" alt="Dental impression cast against a light backdrop" width="1200" height="800" loading="lazy" tabindex="0" role="button" aria-label="Enlarge Dental impression cast against a light backdrop"></figure></div></div></section>
 
   <div class="gallery-lightbox" id="galleryLightbox" aria-hidden="true">
     <div class="gallery-lightbox-backdrop" id="galleryLightboxBackdrop"></div>
@@ -708,119 +443,109 @@
     </div>
   </section>
 
-  <div class="booking-modal" id="bookingModal" aria-hidden="true" role="dialog" aria-modal="true">
-    <div class="booking-modal-backdrop" id="bookingModalBackdrop"></div>
-    <div class="booking-modal-dialog" role="document">
-      <div class="booking-modal-header">
-        <button class="booking-modal-close" id="bookingModalClose" aria-label="Close booking form">
-          &times;
-        </button>
+  </main>
+<div class="booking-modal" id="bookingModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Book an appointment">
+  <div class="booking-modal-backdrop" id="bookingModalBackdrop"></div>
+  <div class="booking-modal-dialog" role="document">
+    <div class="booking-modal-header">
+      <button class="booking-modal-close" id="bookingModalClose" aria-label="Close booking form">&times;</button>
 
-        <div class="booking-modal-tabs" role="tablist" aria-label="Appointment type">
-          <button type="button" class="booking-tab is-active" id="clinicVisitTab" data-ga-event="clinic_visit_tab_click" role="tab" aria-selected="true">
-            Clinic Visit
-          </button>
-          <button type="button" class="booking-tab" id="onlineConsultTab" data-ga-event="online_consult_tab_click" role="tab" aria-selected="false" aria-describedby="onlineConsultTip">
-            Online Consultation<span class="booking-tab-info" id="onlineConsultInfo" aria-hidden="true"><i class="fa-solid fa-circle-info"></i></span></button>
+      <div class="booking-modal-tabs" role="tablist" aria-label="Appointment type">
+        <button type="button" class="booking-tab is-active" id="clinicVisitTab" role="tab" aria-selected="true" data-ga-event="clinic_visit_tab_click">Clinic Visit</button>
+        <button type="button" class="booking-tab" id="onlineConsultTab" role="tab" aria-selected="false" data-ga-event="online_consult_tab_click" aria-describedby="onlineConsultTip">Online Consultation<span class="booking-tab-info" id="onlineConsultInfo" aria-hidden="true"><i class="fa-solid fa-circle-info"></i></span></button>
+      </div>
+      <div class="booking-tab-tip" id="onlineConsultTip" role="tooltip" hidden>Online consultations are governed by the Telemedicine Practice Guidelines, 2020. They are not for emergencies, and the doctor may advise an in-person visit where an examination is needed.</div>
+    </div>
+
+    <form id="bookingForm" class="booking-form" novalidate data-userid="demo-doctor">
+      <div class="booking-form-row">
+        <div class="booking-field">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" autocomplete="name" required />
+          <p class="booking-error" data-error-for="fullName"></p>
         </div>
-        <div class="booking-tab-tip" id="onlineConsultTip" role="tooltip" hidden>Online consultations are governed by the Telemedicine Practice Guidelines, 2020. They are not for emergencies, and the doctor may advise an in-person visit where an examination is needed.</div>
+        <div class="booking-field">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" name="phone" placeholder="Enter mobile number" autocomplete="tel" required />
+          <p class="booking-error" data-error-for="phone"></p>
+        </div>
       </div>
 
-      <form id="bookingForm" class="booking-form" novalidate data-userid="demo-doctor">
-          <div class="booking-form-row">
-              <div class="booking-field">
-                  <label for="fullName">Full Name</label>
-                  <input type="text" id="fullName" name="fullName" placeholder="Enter Your Full Name" required />
-                  <p class="booking-error" data-error-for="fullName"></p>
+      <div class="booking-form-row">
+        <div class="booking-field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="your@email.com" autocomplete="email" required />
+          <p class="booking-error" data-error-for="email"></p>
+        </div>
+        <div class="booking-field booking-field--date">
+          <label for="preferredDateText">Preferred Date</label>
+          <div class="booking-datepicker" id="preferredDateField">
+            <div class="booking-input-with-icon">
+              <input type="text" id="preferredDateText" class="booking-date-display" placeholder="Select a date" readonly autocomplete="off" />
+              <i class="fa-solid fa-calendar-days booking-date-icon" aria-hidden="true"></i>
+            </div>
+            <input type="hidden" id="preferredDate" name="preferredDate" />
+            <div class="booking-calendar" id="preferredDateCalendar" hidden>
+              <div class="booking-calendar-header">
+                <button type="button" class="booking-calendar-nav" data-cal-prev aria-label="Previous month"><i class="fa-solid fa-chevron-left"></i></button>
+                <span class="booking-calendar-title" data-cal-title></span>
+                <button type="button" class="booking-calendar-nav" data-cal-next aria-label="Next month"><i class="fa-solid fa-chevron-right"></i></button>
               </div>
-              <div class="booking-field">
-                  <label for="phone">Phone</label>
-                  <input type="tel" id="phone" name="phone" placeholder="Enter mobile number" autocomplete="tel" required />
-                  <p class="booking-error" data-error-for="phone"></p>
+              <div class="booking-calendar-weekdays">
+                <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
               </div>
+              <div class="booking-calendar-grid" data-cal-grid></div>
+            </div>
           </div>
+          <p class="booking-error" data-error-for="preferredDate"></p>
+        </div>
+      </div>
 
-          <div class="booking-form-row">
-              <div class="booking-field">
-                  <label for="email">Email</label>
-                  <input type="email" id="email" name="email" placeholder="your@email.com" required />
-                  <p class="booking-error" data-error-for="email"></p>
-              </div>
-              <div class="booking-field booking-field--date">
-                  <label for="preferredDateText">Preferred Date</label>
-                  <div class="booking-datepicker" id="preferredDateField">
-                      <div class="booking-input-with-icon">
-                          <input type="text" id="preferredDateText" class="booking-date-display" placeholder="Select a date" readonly autocomplete="off" />
-                      </div>
-                      <input type="hidden" id="preferredDate" name="preferredDate" />
-                      <div class="booking-calendar" id="preferredDateCalendar" hidden>
-                          <div class="booking-calendar-header">
-                              <button type="button" class="booking-calendar-nav" data-cal-prev aria-label="Previous month"><i class="fa-solid fa-chevron-left"></i></button>
-                              <span class="booking-calendar-title" data-cal-title></span>
-                              <button type="button" class="booking-calendar-nav" data-cal-next aria-label="Next month"><i class="fa-solid fa-chevron-right"></i></button>
-                          </div>
-                          <div class="booking-calendar-weekdays">
-                              <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
-                          </div>
-                          <div class="booking-calendar-grid" data-cal-grid></div>
-                      </div>
-                  </div>
-                  <p class="booking-error" data-error-for="preferredDate"></p>
-              </div>
+      <div class="booking-form-row">
+        <div class="booking-field">
+          <label for="preferredTime">Preferred Time</label>
+          <div class="booking-select-wrap">
+            <select id="preferredTime" name="preferredTime" required>
+              <option value="">Select Time Slot</option>
+            </select>
+            <i class="fa-solid fa-chevron-down booking-select-icon" aria-hidden="true"></i>
           </div>
+          <p class="booking-error" data-error-for="preferredTime"></p>
+        </div>
+      </div>
 
-          <div class="booking-form-row">
-              <div class="booking-field">
-                  <label for="preferredTime">Preferred Time</label>
-                  <div class="booking-select-wrap">
-                      <select id="preferredTime" name="preferredTime" required>
-                          <option value="">Select Time Slot</option>
-                          <option value="10:00 AM">10:00 AM</option>
-                          <option value="11:30 AM">11:30 AM</option>
-                          <option value="02:00 PM">02:00 PM</option>
-                          <option value="04:30 PM">04:30 PM</option>
-                          <option value="06:00 PM">06:00 PM</option>
-                      </select>
-                      <i class="fa-solid fa-chevron-down booking-select-icon" aria-hidden="true"></i>
-                  </div>
-                  <p class="booking-error" data-error-for="preferredTime"></p>
-              </div>
-          </div>
+      <div class="booking-field">
+        <label for="reason">Reason For Visit</label>
+        <textarea id="reason" name="reason" rows="3" placeholder="Please describe your symptoms or reason for consultation..." required></textarea>
+        <p class="booking-error" data-error-for="reason"></p>
+      </div>
 
-          <div class="booking-field">
-              <label for="reason">Reason For Visit</label>
-              <textarea id="reason" name="reason" rows="3" placeholder="Please describe your symptoms or reason for consultation..." required></textarea>
-              <p class="booking-error" data-error-for="reason"></p>
-          </div>
+      <div class="booking-field booking-field--file">
+        <label for="report">Upload Report</label>
+        <div class="booking-upload-row">
+          <label role="button" tabindex="0" class="booking-upload-btn" for="report" data-ga-event="upload_report_click">Upload</label>
+          <input type="file" id="report" name="report" accept=".jpg,.jpeg,.png,.pdf" />
+          <span class="booking-upload-help">PDF, JPG or PNG · maximum 5 MB</span>
+        </div>
+        <div class="booking-file-preview" id="filePreview"></div>
+        <p class="booking-error" data-error-for="report"></p>
+      </div>
 
-          <div class="booking-field booking-field--file">
-              <label for="report">Upload Report</label>
-              <div class="booking-upload-row">
-                  <label class="booking-upload-btn" for="report" data-ga-event="upload_report_click">Upload</label>
-                  <input type="file" id="report" name="report" accept=".jpg,.jpeg,.png,.pdf,image/*,application/pdf" />
-                  <span class="booking-upload-help">(JPEG, PNG file formats supported)</span>
-              </div>
-              <div class="booking-file-preview" id="filePreview"></div>
-              <p class="booking-error" data-error-for="report"></p>
-          </div>
+      <div class="booking-field booking-consent-field">
+        <input type="checkbox" id="consentCheckbox" name="consentCheckbox" required />
+        <label for="consentCheckbox">I agree to the Privacy Policy and consent to Dr. Rohan Mehta and DigiDr using my details to provide my consultation. I can withdraw consent or request data deletion at info@digidr.app.</label>
+      </div>
+      <p class="booking-error" data-error-for="consentCheckbox"></p>
 
-          
-          <div class="booking-field booking-consent-field">
-              <input type="checkbox" id="consentCheckbox" name="consentCheckbox" required />
-              <label for="consentCheckbox">I agree to the Privacy Policy and consent to Dr. Arjun Mehta and DigiDr using my details to provide my consultation. I can withdraw consent or request data deletion at info@digidr.app.</label>
-          </div>
+      <button type="submit" id="submitBtn" class="booking-submit-btn" disabled>Book Appointment</button>
 
-<button type="submit" class="booking-submit-btn" id="submitBtn" disabled>
-              Book Appointment
-          </button>
-
-          <div class="booking-loader" id="bookingLoader" aria-hidden="true">
-              <div class="loader-spinner"></div>
-              <p>Booking your appointment...</p>
-          </div>
-      </form>
-    </div>
+      <div class="booking-loader" id="bookingLoader" aria-hidden="true">
+        <div class="loader-spinner"></div>
+        <p>Booking your appointment...</p>
+      </div>
+    </form>
   </div>
+</div>
 
   <!-- ====== PATIENT CONSENT MODAL ====== -->
   <div class="booking-modal consent-modal" id="consentModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="consentModalTitle">
@@ -932,9 +657,9 @@
   <script src="./script/banner-module.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/js/intlTelInput.min.js"></script>
   <script src="script/analytics.js"></script>
-  <script src="script/publications-videos.js"></script>
-  <script src="script/index.js"></script>
-  <script src="./script/chatbot.js" defer></script>
+  <script src="script/publications-videos.js?v=4705c84df3"></script>
+  <script src="script/index.js?v=2f0d3a534a"></script>
+  <script src="./script/chatbot.js?v=092d7cd27a" defer></script>
   <!-- Record this visit and show the real visitor count. -->
   <script>
     (function () {
@@ -977,7 +702,7 @@
   </a>
 </aside>
 <script defer src="./script/myths-invitation.js"></script>
-  
+
+<script defer src="./script/header-fit.js"></script>
 </body>
 </html>
-
