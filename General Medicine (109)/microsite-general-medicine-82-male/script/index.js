@@ -40,6 +40,11 @@ function showProfileModes(online, offline) {
   }
   const registration = document.querySelector('[data-profile-mci]');
   if (registration) registration.textContent = profileValue(registration.textContent) || 'NA';
+  const languages = document.querySelector('[data-languages-count]');
+  if (languages && !/^[1-9]\d*$/.test(profileValue(languages.textContent))) {
+    languages.textContent = 'NA';
+    languages.removeAttribute('data-counter');
+  }
   const since = document.querySelector('[data-practising-since]');
   if (since) {
     const year = profileValue(since.textContent).match(/\b(?:19|20)\d{2}\b/);
@@ -116,45 +121,6 @@ function showProfileModes(online, offline) {
   }
 })();
 
-(function initGallery() {
-  function hasImageSource(value) {
-    const src = (value || '').trim();
-    return src !== '' && !/\{\{|%7b%7b|^(?:null|undefined|n\/?a|-)$/i.test(src);
-  }
-
-  const gallery = document.getElementById('gallery');
-  if (gallery) {
-    for (const img of gallery.querySelectorAll('[data-gallery-src]')) {
-      const src = img.dataset.gallerySrc;
-      if (hasImageSource(src)) {
-        img.src = src.trim();
-        img.removeAttribute('data-gallery-src');
-      } else {
-        img.closest('.gallery-item').remove();
-      }
-    }
-  }
-
-  const hasImages = Boolean(gallery?.querySelector('.gallery-item img[src]'));
-  for (const link of document.querySelectorAll('a[href$="#gallery"]')) {
-    // Legal pages link back to the gallery and receive the same images list.
-    const available = gallery ? hasImages : (link.dataset.galleryImages || '').split('\n').some(hasImageSource);
-    if (available) {
-      link.hidden = false;
-      link.removeAttribute('data-gallery-images');
-    } else {
-      link.remove();
-    }
-  }
-
-  if (gallery && !hasImages) {
-    gallery.remove();
-    document.getElementById('galleryLightbox')?.remove();
-  } else if (gallery) {
-    gallery.hidden = false;
-  }
-})();
-
 const API_BASE = "https://digidrapi.digidr.app";
 //const API_BASE = "https://localhost:7088";
 async function compressImage(file) {
@@ -199,7 +165,6 @@ function blobToFile(blob, fileName) {
     return new File([blob], fileName, { type: "image/jpeg" });
 }
 
-
 // Booking date picker (moved out of the testimonials carousel IIFE — it has
 // nothing to do with testimonials, and previously crashed on load because it
 // referenced a `form` variable that didn't exist in that scope)
@@ -216,9 +181,7 @@ function initPhonePlugin() {
         initialCountry: "in",
         countryOrder: ["in"],
         separateDialCode: true,
-        loadUtils: () => location.protocol === "file:"
-            ? import("https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/js/utils.js")
-            : import("./intlTelUtils.js"),
+        loadUtils: () => import("https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/js/utils.js"),
     });
 
     iti.promise.then(() => { phoneUtilsReady = true; }).catch(() => { });
@@ -394,8 +357,6 @@ initPhonePlugin();
     form.addEventListener("slotreset", clearSelectedDate);
 })();
 
-
-
 // Booking Modal & Form Validation
 (function () {
     const modal = document.getElementById("bookingModal");
@@ -410,7 +371,7 @@ initPhonePlugin();
     if (!modal || !dialog || !form) return;
 
     const consentCheckbox = document.getElementById("consentCheckbox");
-    const submitBtnEl = document.getElementById("submitBtn") || form.querySelector(".booking-submit-btn");
+    const submitBtnEl = document.getElementById("submitBtn") || form?.querySelector(".booking-submit-btn");
 
     if (consentCheckbox && submitBtnEl) {
         submitBtnEl.disabled = !consentCheckbox.checked;
@@ -471,9 +432,21 @@ initPhonePlugin();
             }
 
             const data = await response.json();
-            if (profileValue(document.querySelector('#bookingForm')?.dataset.userid)) showProfileModes(data?.online, data?.offline);
+
             isOnlineAvailable = data.online ?? true;
             isOfflineAvailable = data.offline ?? true;
+
+            // The hero uses confirmed settings; the initial availability display stays visible until then.
+            const card = document.querySelector(".consultation-stat");
+            if (card && typeof data.online === "boolean" && typeof data.offline === "boolean") {
+                const modes = card.querySelector("[data-consultation-modes]");
+                modes.querySelector('[data-consultation-mode="online"]').hidden = !data.online;
+                modes.querySelector('[data-consultation-mode="offline"]').hidden = !data.offline;
+                modes.hidden = !data.online && !data.offline;
+                card.querySelector("[data-consultation-empty]").hidden = data.online || data.offline;
+                const count = card.querySelector("[data-consultation-count]");
+                if (count) count.hidden = true;
+            }
 
             // hide online tab
             if (!isOnlineAvailable && onlineTab) {
@@ -576,7 +549,7 @@ initPhonePlugin();
     }
 
     function checkScrolledToBottom() {
-      if (!consentModal?.classList.contains("is-open") || !consentDialog || !consentAgree?.disabled) return;
+      if (!consentDialog || !consentAgree || !consentAgree.disabled) return;
       const remaining =
         consentDialog.scrollHeight - consentDialog.scrollTop - consentDialog.clientHeight;
       // 8px slack absorbs sub-pixel rounding and zoom levels.
@@ -643,7 +616,6 @@ initPhonePlugin();
     consentBackdrop?.addEventListener("click", () => closeConsentModal(false, "backdrop"));
     consentAgree?.addEventListener("click", () => closeConsentModal(true, "agree_button"));
 
-
     document.addEventListener("keydown", (event) => {
         if (event.key !== "Escape") return;
         // Consent modal sits on top of the booking form — it closes first.
@@ -668,34 +640,6 @@ initPhonePlugin();
     if (tabsBar && "ResizeObserver" in window) new ResizeObserver(moveTabIndicator).observe(tabsBar);
     window.addEventListener("resize", moveTabIndicator);
 
-    // Gentle mode-change feedback without an initial jump or forced layout restart.
-    const rowRevealId = 'booking-row-reveal';
-    const reducedModeMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    function cancelModeTransition() {
-        for (const animation of form.getAnimations({ subtree: true })) {
-            if (animation.id === rowRevealId) animation.cancel();
-        }
-    }
-    reducedModeMotion.addEventListener('change', () => {
-        if (reducedModeMotion.matches) cancelModeTransition();
-    });
-    function animateModeChange() {
-        if (!modal.classList.contains('is-open') || reducedModeMotion.matches || !form.animate) return;
-        const groups = form.querySelectorAll(':scope > .booking-form-row, :scope > .booking-field, :scope > .booking-submit-btn');
-        let delay = 0;
-        for (const group of groups) {
-            if (!group.getClientRects().length) continue;
-            const previous = group.getAnimations().find(animation => animation.id === rowRevealId);
-            const opacity = previous ? getComputedStyle(group).opacity : .25;
-            previous?.cancel();
-            const reveal = group.animate([{ opacity }, { opacity: 1 }], {
-                duration: 210, delay, easing: 'ease-out', fill: 'backwards'
-            });
-            reveal.id = rowRevealId;
-            delay += 24;
-        }
-    }
-
     function setActiveTab(active) {
         if (!clinicTab || !onlineTab) return;
         const alreadyActive = (active === "clinic" ? clinicTab : onlineTab).classList.contains("is-active");
@@ -719,7 +663,9 @@ initPhonePlugin();
             if (timeSelect) timeSelect.innerHTML = '<option value="">Select Time Slot</option>';
             showError("preferredDate", "");
             showError("preferredTime", "");
-            animateModeChange();
+            form.classList.remove("is-switching");
+            void form.offsetWidth; // restart the animation
+            form.classList.add("is-switching");
         }
     }
 
@@ -745,8 +691,6 @@ initPhonePlugin();
     infoIcon?.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") toggleInfoTip(true); });
     infoIcon?.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") toggleInfoTip(false); });
     infoIcon?.addEventListener("click", () => toggleInfoTip(infoTip.hidden));
-    onlineTab?.addEventListener("focus", () => toggleInfoTip(true));
-    onlineTab?.addEventListener("blur", () => toggleInfoTip(false));
     document.addEventListener("click", (e) => { if (!infoIcon?.contains(e.target)) toggleInfoTip(false); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") toggleInfoTip(false); });
 
@@ -913,7 +857,7 @@ initPhonePlugin();
 
         const selectedDate = preferredDateInput.value;
 
-        if (!selectedDate || !doctorId) return;
+        if (!selectedDate) return;
 
         try {
 
@@ -1160,7 +1104,7 @@ initPhonePlugin();
         ">
 
             <div style="
-                font-size:calc(65px * var(--type-scale));
+                font-size:65px;
                 margin-bottom:15px;
                 color:${success ? "#28a745" : "#dc3545"};
             ">
@@ -1190,7 +1134,7 @@ initPhonePlugin();
                     padding:10px 35px;
                     border-radius:6px;
                     cursor:pointer;
-                    font-size:calc(15px * var(--type-scale));
+                    font-size:15px;
                 ">
                 OK
             </button>
@@ -1207,7 +1151,6 @@ initPhonePlugin();
     }
 
 })();
-
 
 // Always start fresh on load/refresh: reset scroll position and strip any
 // URL hash left over from in-page nav so a reload never resumes mid-page.
@@ -1263,18 +1206,6 @@ document.addEventListener("click", (event) => {
     }
     section.scrollIntoView({ behavior: "smooth", block: "start" });
 });
-
-/* Normalize Practising Since before the stat counter (parameterization.md). */
-(function () {
-  const since = document.querySelector('[data-practising-since]');
-  if (since) {
-    const raw = since.textContent.trim();
-    const year = raw.match(/\b(?:19|20)\d{2}\b/);
-    since.textContent = year && !raw.includes('{{') ? year[0] : 'NA';
-  }
-  var fel = document.querySelector('[data-hero-fellowship]');
-  if (fel && (!fel.textContent.replace(/Fellowship:/i, "").trim() || fel.textContent.indexOf("{{") !== -1)) { fel.hidden = true; fel.style.display = "none"; }
-})();
 
 // DigiDr Stat Counter
 (function () {
@@ -1385,8 +1316,16 @@ window.__trackBookingSuccess = function (type) {
   window.trackEvent?.("booking_submitted", { appointment_type: type });
 };
 
-
-
+/* Hero: show only the year in "Practising since"; hide the fellowship line when empty */
+(function () {
+  var since = document.querySelector('[data-practising-since]');
+  if (since) {
+    var m = since.textContent.match(/\b(?:19|20)\d{2}\b/);
+    if (m) since.textContent = m[0];
+  }
+  var fel = document.querySelector('[data-hero-fellowship]');
+  if (fel && (!fel.textContent.replace(/Fellowship:/i, "").trim() || fel.textContent.indexOf("{" + "{") !== -1)) { fel.hidden = true; fel.style.display = "none"; }
+})();
 
 // Gallery Lightbox
 (function () {
@@ -1484,10 +1423,9 @@ window.__trackBookingSuccess = function (type) {
 // once and left alone: paging only changes the container's scrollLeft, which
 // the browser handles natively without touching any card.
 (function () {
-    // Slug comes from <body data-slug="{{slug}}"> — only HTML pages are templated.
-    // An unreplaced "{{slug}}" counts as unset, so the section is hidden.
+    // Read the rendered slug from the page. Ignore unresolved template values.
     const RAW_SLUG = (document.body.dataset.slug || "").trim();
-    const DOCTOR_SLUG = RAW_SLUG.includes("{{") ? "" : RAW_SLUG;
+    const DOCTOR_SLUG = RAW_SLUG.includes("{" + "{") ? "" : RAW_SLUG;
     const API_BASE = "https://digidrapi.digidr.app";
     const FB_GRAPH_VERSION = "v23.0"; // Deprecated versions render blank, not errors — bump periodically.
     const MAX_CARDS = 5;
@@ -1873,7 +1811,7 @@ if(incomingSectionHash && performance.getEntriesByType('navigation')[0]?.type !=
     var btn = wrap.querySelector(".read-more-btn");
     var content = wrap.querySelector(".read-more-content");
     if (!btn || !content) return;
-    var isTruncated = wrap.classList.contains("is-expanded") || content.scrollHeight > content.clientHeight + 2;
+    var isTruncated = content.scrollHeight > content.clientHeight + 2;
     btn.style.display = isTruncated ? "" : "none";
   }
   function bindToggle(wrap) {
@@ -1909,254 +1847,48 @@ if(incomingSectionHash && performance.getEntriesByType('navigation')[0]?.type !=
   window.addEventListener("resize", debounce(function () { initReadMore(); }, 200));
 })();
 
-
-
-
-(function () {
-  const template = document.getElementById("doctor-faq-section");
-  if (!template) return;
-  const faqList = template.content.querySelector(".faq-list");
-
-  faqList.querySelectorAll(".faq-item").forEach(item => {
-    const question = item.querySelector(".faq-question span").textContent.trim();
-    const answer = item.querySelector(".faq-answer p").textContent.trim();
-    if ([question, answer].some(value => !value || /^\{\{\s*(?:faqquestion|faqanswer)\s*\}\}$/.test(value))) item.remove();
-  });
-  if (!faqList.firstElementChild) {
-    template.remove();
-    return;
+// Keep optional contact data meaningful in both legal pages and search metadata.
+(function syncPracticeContacts() {
+  const legalPhone = document.querySelector('[data-legal-phone]');
+  if (legalPhone && !/\d{6,}/.test(legalPhone.textContent.replace(/\D/g, ''))) {
+    legalPhone.replaceWith('NA');
   }
-
-  function setExpanded(item, expanded) {
-    item.classList.toggle("is-active", expanded);
-    item.querySelector(".faq-question").setAttribute("aria-expanded", String(expanded));
-    item.querySelector(".faq-answer").setAttribute("aria-hidden", String(!expanded));
+  const legalEmail = document.querySelector('[data-legal-email]');
+  if (legalEmail && !/^[^\s@{}]+@[^\s@{}]+\.[^\s@{}]+$/.test(legalEmail.textContent.trim())) {
+    legalEmail.replaceWith('NA');
   }
-
-  faqList.querySelectorAll(".faq-item").forEach((item, index) => {
-    const button = item.querySelector(".faq-question");
-    const answer = item.querySelector(".faq-answer");
-    button.id = "question-" + index;
-    answer.id = "answer-" + index;
-    button.setAttribute("aria-controls", answer.id);
-    answer.setAttribute("aria-labelledby", button.id);
-    setExpanded(item, index === 0);
-  });
-
-  faqList.addEventListener("click", event => {
-    const button = event.target.closest(".faq-question");
-    if (!button) return;
-    const item = button.closest(".faq-item");
-    const openItem = faqList.querySelector(".is-active");
-    if (openItem && openItem !== item) setExpanded(openItem, false);
-    setExpanded(item, item !== openItem);
-  });
-  template.replaceWith(template.content);
+  const element = document.querySelector('script[data-physician-profile]');
+  if (!element) return;
+  const profile = JSON.parse(element.textContent);
+  const phone = document.querySelector('[data-contact-phone]');
+  const email = document.querySelector('[data-contact-email]');
+  if (phone) profile.telephone = phone.getAttribute('href').slice(4);
+  else delete profile.telephone;
+  if (email) profile.email = email.textContent.trim();
+  else delete profile.email;
+  element.textContent = JSON.stringify(profile, null, 2);
 })();
 
-(function initResearchPapers() {
-  const section = document.getElementById('research-papers');
-  const shortcuts = document.querySelectorAll('[data-paper-titles]');
-  const hasText = value => value.replace(/\{\{[^{}]*\}\}/g, '').trim().length > 0;
-
-  if (section) {
-    for (const item of section.querySelectorAll('.research-item')) {
-      if (!hasText(item.querySelector('h3').textContent)) {
-        item.remove();
-        continue;
-      }
-      for (const value of item.querySelectorAll('[data-paper-value]')) {
-        if (!hasText(value.textContent)) value.parentElement.remove();
-      }
-      const link = item.querySelector('.research-link');
-      if (link) {
-        const raw = link.getAttribute('href') || '';
-        try {
-          const url = new URL(raw);
-          if (!['https:', 'http:'].includes(url.protocol) || /[{}]/.test(raw)) link.remove();
-        } catch {
-          link.remove();
-        }
-      }
-      for (const row of item.querySelectorAll('.research-meta, .research-card-bottom')) {
-        if (!row.childElementCount) row.remove();
-      }
-    }
-    if (!section.querySelector('.research-item')) {
-      section.remove();
-      shortcuts.forEach(link => link.remove());
-      return;
-    }
-    section.hidden = false;
+// Keep the displayed dial code in the country selector's accessible name.
+(function labelCountryChooser() {
+  const input = document.getElementById('phone');
+  const button = input?.closest('.iti')?.querySelector('.iti__selected-country');
+  if (!button) return;
+  function update() {
+    const dial = button.querySelector('.iti__selected-dial-code')?.textContent.trim();
+    if (!dial) return;
+    const label = dial + ' Change country calling code, ' + button.title;
+    if (button.getAttribute('aria-label') !== label) button.setAttribute('aria-label', label);
   }
-  for (const link of shortcuts) {
-    if (hasText(link.dataset.paperTitles)) link.hidden = false;
-    else link.remove();
-  }
+  update();
+  input.addEventListener('countrychange', () => queueMicrotask(update));
+  new MutationObserver(update).observe(button, { attributes:true, attributeFilter:['title','aria-label'], childList:true, subtree:true });
 })();
 
-(function initHeartVideos() {
-  const section = document.getElementById('heart-videos');
-  if (!section) return;
-  const list = section.querySelector('.video-list');
-  const channelHosts = ['youtube.com', 'www.youtube.com', 'm.youtube.com'];
-  const embedHosts = [...channelHosts, 'www.youtube-nocookie.com', 'youtube-nocookie.com'];
-  const idPattern = /^[\w-]{11}$/;
-
-  function publicUrl(value) {
-    if (!value || /[{}]|%7[bd]/i.test(value)) return null;
-    try {
-      const url = new URL(value);
-      return url.protocol === 'https:' && !url.username && !url.password ? url : null;
-    } catch { return null; }
-  }
-  function youtubeId(url) {
-    if (!url || url.port) return '';
-    const path = url.pathname.replace(/\/$/, '');
-    let id;
-    if (url.hostname === 'youtu.be' || url.hostname === 'www.youtu.be') id = path.slice(1);
-    else if (embedHosts.includes(url.hostname)) {
-      if (path === '/watch') id = url.searchParams.get('v');
-      else if (path === '/playlist') id = 'videoseries';
-      else id = path.match(/^\/(?:embed|shorts|live)\/([\w-]{11})$/)?.[1];
-    }
-    if (!idPattern.test(id || '') || (id === 'videoseries' && !url.searchParams.get('list'))) return '';
-    return id;
-  }
-
-  const channel = section.querySelector('.video-channel-link');
-  if (channel) {
-    const url = publicUrl(channel.getAttribute('href'));
-    if (!url || url.port || !channelHosts.includes(url.hostname)) channel.remove();
-  }
-
-  let validCount = 0;
-  for (const widget of list.querySelectorAll('.video-widget')) {
-    const frame = widget.querySelector('.video-embed').content.querySelector('iframe');
-    const poster = widget.querySelector('.video-poster');
-    const watch = publicUrl(poster.getAttribute('href'));
-    const embed = publicUrl(frame.getAttribute('src'));
-    const embedId = embed?.pathname.startsWith('/embed/') && embedHosts.includes(embed.hostname) ? youtubeId(embed) : '';
-    const watchId = youtubeId(watch);
-    const suppliedId = (widget.dataset.videoId || '').trim();
-    const id = idPattern.test(suppliedId) && suppliedId !== 'videoseries' ? suppliedId : embedId || watchId;
-    if (!id || validCount === 6) { widget.remove(); continue; }
-    validCount++;
-    widget.dataset.videoId = id;
-
-    // Keep matching publisher URLs verbatim, including their player options.
-    const playlist = (id === embedId && embed.searchParams.get('list')) || (id === watchId && watch.searchParams.get('list'));
-    if (watchId !== id) {
-      const destination = new URL(id === 'videoseries' ? 'https://www.youtube.com/playlist' : 'https://www.youtube.com/watch');
-      if (id !== 'videoseries') destination.searchParams.set('v', id);
-      if (playlist) destination.searchParams.set('list', playlist);
-      poster.href = destination.href;
-    }
-    if (embedId !== id) {
-      const player = new URL('https://www.youtube-nocookie.com/embed/' + id);
-      player.searchParams.set('autoplay', '1');
-      player.searchParams.set('playsinline', '1');
-      if (playlist) player.searchParams.set('list', playlist);
-      if (watchId === id) {
-        const start = watch.searchParams.get('start') || watch.searchParams.get('t');
-        if (/^\d+s?$/.test(start || '')) player.searchParams.set('start', start.replace(/s$/, ''));
-      }
-      frame.src = player.href;
-    }
-
-    const title = frame.title.trim();
-    frame.title = title && !title.includes('{{') ? title : 'YouTube video';
-    widget.querySelector('h3').textContent = frame.title;
-    for (const field of widget.querySelectorAll('.video-date, .video-description')) {
-      if (!field.textContent.trim() || field.textContent.includes('{{')) field.remove();
-    }
-    const action = poster.dataset.playLabel?.trim();
-    const label = action && !action.includes('{{') ? action : 'Play video';
-    poster.setAttribute('aria-label', label + ' — ' + frame.title);
-    poster.dataset.gaLabel = frame.title;
-
-    const thumbnail = poster.querySelector('.video-thumbnail');
-    const supplied = thumbnail.dataset.src === 'assets/about.jpg' ? new URL('assets/about.jpg', document.baseURI) : publicUrl(thumbnail.dataset.src || thumbnail.getAttribute('src'));
-    const fallback = id === 'videoseries' ? '' : 'https://i.ytimg.com/vi/' + id + '/mqdefault.jpg';
-    thumbnail.removeAttribute('data-src');
-    thumbnail.addEventListener('error', () => {
-      if (fallback && thumbnail.src !== fallback) thumbnail.src = fallback;
-      else thumbnail.remove();
-    });
-    if (supplied || fallback) thumbnail.src = supplied?.href || fallback;
-    else thumbnail.remove();
-  }
-  if (!list.childElementCount) { section.remove(); return; }
-  let activeVideo;
-  const extraVideos = Array.from(list.children).slice(3);
-  if (extraVideos.length) {
-    const toggle = section.querySelector('.video-toggle');
-    for (const card of extraVideos) card.hidden = true;
-    toggle.hidden = false;
-    toggle.addEventListener('click', () => {
-      const expand = toggle.getAttribute('aria-expanded') === 'false';
-      for (const card of extraVideos) card.hidden = !expand;
-      toggle.setAttribute('aria-expanded', String(expand));
-      toggle.textContent = expand ? 'View less' : 'View more';
-      if (expand) {
-        extraVideos[0].querySelector('.video-poster').focus();
-      } else if (activeVideo?.frame.closest('[hidden]')) {
-        activeVideo.frame.replaceWith(activeVideo.poster);
-        activeVideo = null;
-      }
-    });
-  }
-  section.hidden = false;
-
-  // File previews use the thumbnail's watch link because YouTube embeds require an HTTP referrer.
-  if (!['http:', 'https:'].includes(location.protocol)) return;
-  list.addEventListener('click', event => {
-    const poster = event.target.closest('.video-poster');
-    if (!poster || event.defaultPrevented || event.button !== 0 ||
-        event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    const template = poster.parentElement.querySelector('.video-embed');
-    const frame = template.content.firstElementChild.cloneNode(true);
-    event.preventDefault();
-    if (activeVideo) activeVideo.frame.replaceWith(activeVideo.poster);
-    poster.replaceWith(frame);
-    frame.focus({ preventScroll: true });
-    activeVideo = { frame, poster };
-  });
-})();
-
-(function(){document.querySelectorAll('[data-doctor-faq-link]').forEach(a=>{const home=document.querySelector('main #home');const pairs=(a.dataset.faqPairs||'').split('\n').some(v=>{const p=v.split('|');return p.length===2&&p.every(x=>x.trim())});if(home?!document.getElementById('faq'):!pairs)a.remove();else a.removeAttribute('data-faq-pairs');});})();
-
-/* Render optional profile and address fields without empty punctuation. */
-(() => {
-  document.querySelectorAll('#mainNav a[href="#"]').forEach(link => link.addEventListener('click', event => {
-    event.preventDefault();
-    document.getElementById('mainNav')?.classList.remove('open');
-    document.getElementById('menuToggle')?.setAttribute('aria-expanded', 'false');
-  }));
-  const clean = value => {
-    const text = String(value || '').trim();
-    return /[{}]/.test(text) || /^(?:n\/?a|not provided|null|undefined|none)$/i.test(text) ? '' : text;
-  };
-  const qualifications = document.querySelector('[data-profile-qualification]');
-  if (qualifications) {
-    const parts = [qualifications.dataset.awards, qualifications.dataset.education].map(clean).filter(Boolean);
-    if (!parts.length) qualifications.remove();
-    else qualifications.querySelector('[data-qualification-value]').textContent = parts.join(', ');
-  }
-  const registration = document.querySelector('[data-profile-registration]');
-  if (registration && !clean(registration.dataset.registration)) registration.remove();
-  const address = document.querySelector('[data-practice-address]');
-  if (address) {
-    const d = address.dataset, name = clean(d.clinic), street = clean(d.street);
-    const locality = [clean(d.district) || clean(d.city), clean(d.state)].filter(Boolean).join(', ');
-    const region = [locality, clean(d.pincode)].filter(Boolean).join(' – ');
-    address.replaceChildren();
-    for (const [index, value] of [name, street, region].entries()) {
-      if (!value) continue;
-      if (address.childNodes.length) address.append(document.createElement('br'));
-      if (index === 0) { const strong = document.createElement('strong'); strong.textContent = value; address.append(strong); }
-      else address.append(document.createTextNode(value));
-    }
-    if (!address.childNodes.length) address.textContent = 'NA';
-  }
-})();
+// The shared toggle measures the full bio after a resize. Recheck the seven-line
+// version after collapse so it can be opened again when text still overflows.
+document.addEventListener('click', event => {
+  const toggle = event.target.closest('.read-more-btn[aria-expanded="false"]');
+  if (toggle) window.DigiDrReadMore.check(toggle.closest('.read-more-wrap'));
+});
+if (document.fonts) document.fonts.ready.then(() => window.DigiDrReadMore.init());

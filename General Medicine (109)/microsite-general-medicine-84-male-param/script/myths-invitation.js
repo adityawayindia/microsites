@@ -1,9 +1,9 @@
 (() => {
   const card = document.querySelector('.myths-peek');
-  const hero = document.querySelector('.hero-section');
+  const hero = document.querySelector('.hero-section') || document.querySelector('section[id="home"]') || document.querySelector('section');
   if (!card || !hero) return;
 
-  const header = document.querySelector('.site-header');
+  const header = document.querySelector('header');
   let heroObserver;
   function observeHero() {
     heroObserver?.disconnect();

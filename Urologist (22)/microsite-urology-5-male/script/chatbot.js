@@ -1,10 +1,17 @@
 (function () {
     /* ── Config ── */
     var BOT_NAME = 'Assistant';
-    var BOT_ICON = document.getElementById('chatbot-mount')?.dataset.icon || './assets/chatbot-icon.svg';
+    var BOT_ICON = 'https://storage.googleapis.com/microsite_buck/microsite-ent-1/assets/chatbot-icon.svg';
     var API_BASE = 'https://digidrapi.digidr.app';
 
-    var WELCOME_MSG = "Hello! I can help with urology services, clinic information and appointment booking. How can I help?";
+    var WELCOME_MSG = "Hi there! 👋 I'm your Assistant. How can I help you today?";
+
+    var SUGGESTIONS = [
+        'What services do you offer?',
+        'How to get started?',
+        'Pricing plans',
+        'Book a demo'
+    ];
 
     /* ── Inject CSS ── */
     (function injectCSS() {
@@ -60,7 +67,7 @@
         '</div>' +
 
         /* Messages */
-        '<div class="chatbot-messages" id="chatbotMessages" tabindex="0" role="log" aria-live="polite" aria-label="Chat messages"></div>' +
+        '<div class="chatbot-messages" id="chatbotMessages" role="log" aria-live="polite" aria-label="Chat messages"></div>' +
 
         /* Input */
         '<div class="chatbot-input-area">' +
@@ -71,15 +78,15 @@
         '</div>' +
 
         /* Footer */
-        '<div class="chatbot-footer">Informational only, not medical advice.<br>Consult your doctor.</div>' +
+        '<div class="chatbot-footer">Informational only, not medical advice.<br>Consult your doctor</div>' +
 
         '</div>' +
 
         /* FAB */
-        '<button class="chatbot-fab" id="chatbotFab" aria-expanded="false" aria-controls="chatbotWindow">' +
+        '<button class="chatbot-fab" id="chatbotFab" aria-label="Open Assistant" aria-expanded="false" aria-controls="chatbotWindow">' +
         '<img class="chatbot-fab-logo" src="' + BOT_ICON + '" alt="" aria-hidden="true">' +
         '<span class="chatbot-fab-text">Ask Doctor</span>' +
-        '<span class="chatbot-badge" id="chatbotBadge" aria-hidden="true">1</span>' +
+        '<span class="chatbot-badge" id="chatbotBadge" aria-label="1 new message">1</span>' +
         '</button>' +
 
         '</div>';
@@ -220,7 +227,7 @@
         wrap.classList.remove('is-kb-open');
         kbBaseHeight = 0;
         fab.setAttribute('aria-expanded', 'false');
-
+        fab.setAttribute('aria-label', 'Open Assistant');
         if (backdrop) backdrop.setAttribute('aria-hidden', 'true');
         window_.classList.add('is-closing');
 
@@ -245,10 +252,6 @@
         sendBtn.disabled = true;
 
         var slug = document.body.dataset.slug || '';
-        if (!slug) {
-            addMessage('This practice preview can demonstrate appointment booking. Open Book Appointment to explore clinic and online options.', 'bot');
-            return;
-        }
 
         showTyping();
 

@@ -1,10 +1,17 @@
 (function () {
     /* ── Config ── */
     var BOT_NAME = 'Assistant';
-    var BOT_ICON = 'https://storage.googleapis.com/digidr/chatbot-icon.svg';
+    var BOT_ICON = 'https://storage.googleapis.com/microsite_buck/microsite-ent-1/assets/chatbot-icon.svg';
     var API_BASE = 'https://digidrapi.digidr.app';
 
-    var WELCOME_MSG = "Hello! I can help with Ayurvedic services, clinic information and appointment booking. How can I help?";
+    var WELCOME_MSG = "Hi there! 👋 I'm your Assistant. How can I help you today?";
+
+    var SUGGESTIONS = [
+        'What services do you offer?',
+        'How to get started?',
+        'Pricing plans',
+        'Book a demo'
+    ];
 
     /* ── Inject CSS ── */
     (function injectCSS() {
@@ -60,7 +67,7 @@
         '</div>' +
 
         /* Messages */
-        '<div class="chatbot-messages" id="chatbotMessages" tabindex="0" role="log" aria-live="polite" aria-label="Chat messages"></div>' +
+        '<div class="chatbot-messages" id="chatbotMessages" role="log" aria-live="polite" aria-label="Chat messages"></div>' +
 
         /* Input */
         '<div class="chatbot-input-area">' +
@@ -71,15 +78,15 @@
         '</div>' +
 
         /* Footer */
-        '<div class="chatbot-footer">Informational only, not medical advice.<br>Consult your doctor.</div>' +
+        '<div class="chatbot-footer">Informational only, not medical advice.<br>Consult your doctor</div>' +
 
         '</div>' +
 
         /* FAB */
-        '<button class="chatbot-fab" id="chatbotFab" aria-expanded="false" aria-controls="chatbotWindow">' +
+        '<button class="chatbot-fab" id="chatbotFab" aria-label="Open Assistant" aria-expanded="false" aria-controls="chatbotWindow">' +
         '<img class="chatbot-fab-logo" src="' + BOT_ICON + '" alt="" aria-hidden="true">' +
         '<span class="chatbot-fab-text">Ask Doctor</span>' +
-        '<span class="chatbot-badge" id="chatbotBadge" aria-hidden="true">1</span>' +
+        '<span class="chatbot-badge" id="chatbotBadge" aria-label="1 new message">1</span>' +
         '</button>' +
 
         '</div>';
@@ -164,9 +171,7 @@
         messagesEl.appendChild(el);
     }
 
-    var closeTimer, focusTimer;
     function openChat() {
-        clearTimeout(closeTimer);
         isOpen = true;
         wrap.classList.add('is-open');
         fab.setAttribute('aria-expanded', 'true');
@@ -187,7 +192,7 @@
         if (badge) badge.style.display = 'none';
 
         /* Focus input after animation */
-        focusTimer = setTimeout(function () { if (isOpen) inputEl.focus(); }, 330);
+        setTimeout(function () { inputEl.focus(); }, 330);
         syncKeyboard();
     }
 
@@ -217,18 +222,16 @@
     }
 
     function closeChat() {
-        clearTimeout(focusTimer);
-        clearTimeout(closeTimer);
         isOpen = false;
         wrap.classList.remove('is-open');
         wrap.classList.remove('is-kb-open');
         kbBaseHeight = 0;
         fab.setAttribute('aria-expanded', 'false');
+        fab.setAttribute('aria-label', 'Open Assistant');
         if (backdrop) backdrop.setAttribute('aria-hidden', 'true');
         window_.classList.add('is-closing');
 
-        closeTimer = setTimeout(function () {
-            if (isOpen) return;
+        setTimeout(function () {
             window_.style.display = 'none';
             window_.classList.remove('is-closing');
             if (fab && fab.focus) fab.focus();
@@ -315,7 +318,7 @@
     });
 
     /* ── Suggestion chips ── */
-
+    
 
     /* ── Close on Escape ── */
     document.addEventListener('keydown', function (e) {

@@ -3,36 +3,15 @@ function profileValue(value) {
   return /\{\{|\}\}|%7b%7b|^(?:n\s*\/?\s*a|none|null|undefined|not (?:provided|available|specified|supplied|listed|enabled)|(?:clinic address )?to be configured|clinic address available on registration|0+|[-–—.,\s]+)$/i.test(text) ? '' : text;
 }
 
-function showProfileModes(online, offline) {
-  if (typeof online !== 'boolean' || typeof offline !== 'boolean') return;
-  const count = document.querySelector('[data-profile-mode-count]');
-  if (!count) return;
-  const card = count.parentElement;
-  const list = card.querySelector('[data-consultation-modes]');
-  if (list) {
-    list.querySelector('[data-consultation-mode="online"]').hidden = !online;
-    list.querySelector('[data-consultation-mode="offline"]').hidden = !offline;
-    list.hidden = !online && !offline;
-    card.querySelector('[data-consultation-empty]').hidden = online || offline;
-    count.hidden = true;
-  } else {
-    count.replaceChildren();
-    for (const [enabled, label, glyph] of [[online, 'Online', 'fa-video'], [offline, 'Offline', 'fa-house-medical']]) {
-      if (!enabled) continue;
-      const row = document.createElement('span');
-      row.className = 'profile-mode-row';
-      const icon = document.createElement('i');
-      icon.className = 'fa-solid ' + glyph;
-      icon.setAttribute('aria-hidden', 'true');
-      row.append(icon, document.createTextNode(label));
-      if (count.childNodes.length) count.append(' ');
-      count.append(row);
-    }
-    if (!count.childNodes.length) count.textContent = 'Not Enabled';
-  }
+function validProfilePhone(link) {
+  const {localCode, localPhone} = link.dataset;
+  return /^[1-9]\d{0,2}$/.test(localCode) && /^\d+$/.test(localPhone) &&
+    /[1-9]/.test(localPhone) && /^\d{6,15}$/.test(localCode + localPhone);
 }
 
 (function renderProfileFields() {
+  const languageLine = document.querySelector('.hero-section .languages');
+  if (languageLine && !profileValue(languageLine.textContent)) languageLine.hidden = true;
   const qualification = document.querySelector('[data-profile-awards]');
   if (qualification) {
     qualification.textContent = [qualification.dataset.profileAwards, qualification.dataset.profileEducation]
@@ -40,6 +19,11 @@ function showProfileModes(online, offline) {
   }
   const registration = document.querySelector('[data-profile-mci]');
   if (registration) registration.textContent = profileValue(registration.textContent) || 'NA';
+  const languages = document.querySelector('[data-languages-count]');
+  if (languages && !/^[1-9]\d*$/.test(profileValue(languages.textContent))) {
+    languages.textContent = 'NA';
+    languages.removeAttribute('data-counter');
+  }
   const since = document.querySelector('[data-practising-since]');
   if (since) {
     const year = profileValue(since.textContent).match(/\b(?:19|20)\d{2}\b/);
@@ -49,8 +33,14 @@ function showProfileModes(online, offline) {
   const modes = document.querySelector('[data-profile-mode-count]');
   if (modes) {
     const count = profileValue(modes.textContent);
-    if (count === '2') showProfileModes(true, true);
-    else modes.textContent = count === '1' ? '1 mode' : 'Not Enabled';
+    if (count === '1') {
+      modes.textContent = '1 mode';
+    } else {
+      modes.hidden = true;
+      const card = modes.closest('.consultation-stat');
+      card.querySelector('[data-consultation-modes]').hidden = count !== '2';
+      card.querySelector('[data-consultation-empty]').hidden = count === '2';
+    }
   }
 
   const address = document.querySelector('[data-profile-clinic]');
@@ -70,7 +60,7 @@ function showProfileModes(online, offline) {
     if (!address.textContent.trim()) address.textContent = 'NA';
   }
   const phone = document.querySelector('#contact-us [data-local-phone]');
-  if (phone && !/^[\dXx]{6,15}$/.test(profileValue(phone.dataset.localPhone).replace(/[\s().+-]/g, ''))) {
+  if (phone && !validProfilePhone(phone)) {
     phone.replaceWith('Phone number: NA');
     document.querySelectorAll('[data-contact-phone-cta]').forEach(link => link.remove());
   }
@@ -118,39 +108,17 @@ function showProfileModes(online, offline) {
 
 const API_BASE = "https://digidrapi.digidr.app";
 //const API_BASE = "https://localhost:7088";
-
-// Always start fresh on load/refresh: reset scroll position and strip any
-// URL hash left over from in-page nav so a reload never resumes mid-page.
-if ("scrollRestoration" in history) {
-  history.scrollRestoration = "manual";
-}
-
-if (window.location.hash) {
-  history.replaceState(null, "", window.location.pathname + window.location.search);
-}
-
-window.scrollTo(0, 0);
-
-// Intercept in-page anchor links so clicking them scrolls smoothly without
-// writing a hash into the URL (which would otherwise persist across refresh).
-document.addEventListener("click", (event) => {
-  const link = event.target.closest('a[href^="#"]');
-  if (!link) return;
-
-  const hash = link.getAttribute("href");
-  if (!hash || hash === "#") return;
-
-  const targetEl = document.querySelector(hash);
-  if (!targetEl) return;
-
-  event.preventDefault();
-  targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
-});
-
 async function compressImage(file) {
+
+    console.log("compressImage started");
+
     const bitmap = await createImageBitmap(file);
+
+    console.log("bitmap created");
+
     let width = bitmap.width;
     let height = bitmap.height;
+
     const maxWidth = 800;
     const maxHeight = 800;
 
@@ -163,6 +131,7 @@ async function compressImage(file) {
     const canvas = document.createElement("canvas");
     canvas.width = width;
     canvas.height = height;
+
     const ctx = canvas.getContext("2d");
     ctx.drawImage(bitmap, 0, 0, width, height);
 
@@ -177,137 +146,9 @@ async function compressImage(file) {
     );
 }
 
-const menuToggle = document.getElementById("menuToggle");
-const mainNav = document.getElementById("mainNav");
-
-if (menuToggle && mainNav) {
-    menuToggle.addEventListener("click", () => {
-        const isOpen = mainNav.classList.toggle("open");
-        menuToggle.setAttribute("aria-expanded", String(isOpen));
-    });
-
-    document.addEventListener("click", (event) => {
-        const target = event.target;
-        if (!(target instanceof Node)) return;
-
-        const clickedInsideNav = mainNav.contains(target);
-        const clickedToggle = menuToggle.contains(target);
-
-        if (!clickedInsideNav && !clickedToggle && mainNav.classList.contains("open")) {
-            mainNav.classList.remove("open");
-            menuToggle.setAttribute("aria-expanded", "false");
-        }
-    });
+function blobToFile(blob, fileName) {
+    return new File([blob], fileName, { type: "image/jpeg" });
 }
-
-// In-page anchor links: smooth-scroll without writing #section to the address bar,
-// and close the mobile menu once a nav link is chosen.
-document.addEventListener("click", (event) => {
-    const link = event.target instanceof Element ? event.target.closest('a[href^="#"]') : null;
-    if (!link) return;
-    const hash = link.getAttribute("href");
-    if (!hash || hash.length < 2) return;
-    let section = null;
-    try { section = document.querySelector(hash); } catch (e) { return; }
-    if (!section) return;
-
-    event.preventDefault();
-    if (menuToggle && mainNav && mainNav.classList.contains("open")) {
-        mainNav.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-    }
-    section.scrollIntoView({ behavior: "smooth", block: "start" });
-});
-
-// Gallery Lightbox
-(function () {
-  const lightbox = document.getElementById("galleryLightbox");
-  const lightboxImage = document.getElementById("galleryLightboxImage");
-  const closeBtn = document.getElementById("galleryLightboxClose");
-  const backdrop = document.getElementById("galleryLightboxBackdrop");
-  const galleryImages = document.querySelectorAll(".gallery-item img");
-
-  if (!lightbox || !lightboxImage || galleryImages.length === 0) return;
-
-  // Create prev and next buttons dynamically if not present
-  let prevBtn = document.getElementById("galleryLightboxPrev");
-  let nextBtn = document.getElementById("galleryLightboxNext");
-  if (!prevBtn) {
-    prevBtn = document.createElement("button");
-    prevBtn.id = "galleryLightboxPrev";
-    prevBtn.className = "gallery-lightbox-nav gallery-lightbox-prev";
-    prevBtn.setAttribute("aria-label", "Previous image");
-    prevBtn.innerHTML = "&lsaquo;";
-    lightbox.appendChild(prevBtn);
-  }
-  if (!nextBtn) {
-    nextBtn = document.createElement("button");
-    nextBtn.id = "galleryLightboxNext";
-    nextBtn.className = "gallery-lightbox-nav gallery-lightbox-next";
-    nextBtn.setAttribute("aria-label", "Next image");
-    nextBtn.innerHTML = "&rsaquo;";
-    lightbox.appendChild(nextBtn);
-  }
-
-  let currentIdx = -1;
-
-  function openLightbox(index) {
-    currentIdx = index;
-    const img = galleryImages[currentIdx];
-    if (img) {
-      lightboxImage.src = img.src;
-      lightboxImage.alt = img.alt || "Enlarged gallery image";
-      lightbox.classList.add("is-open");
-      lightbox.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden";
-    }
-  }
-
-  function closeLightbox() {
-    lightbox.classList.remove("is-open");
-    lightbox.setAttribute("aria-hidden", "true");
-    lightboxImage.src = "";
-    document.body.style.overflow = "";
-    currentIdx = -1;
-  }
-
-  function showPrev() {
-    if (currentIdx > 0) {
-      openLightbox(currentIdx - 1);
-    } else {
-      openLightbox(galleryImages.length - 1);
-    }
-  }
-
-  function showNext() {
-    if (currentIdx < galleryImages.length - 1) {
-      openLightbox(currentIdx + 1);
-    } else {
-      openLightbox(0);
-    }
-  }
-
-  galleryImages.forEach((img, idx) => {
-    img.style.cursor = "zoom-in";
-    img.addEventListener("click", () => openLightbox(idx));
-  });
-
-  if (closeBtn) closeBtn.addEventListener("click", closeLightbox);
-  if (backdrop) backdrop.addEventListener("click", closeLightbox);
-  if (prevBtn) prevBtn.addEventListener("click", (e) => { e.stopPropagation(); showPrev(); });
-  if (nextBtn) nextBtn.addEventListener("click", (e) => { e.stopPropagation(); showNext(); });
-
-  document.addEventListener("keydown", (event) => {
-    if (!lightbox.classList.contains("is-open")) return;
-    if (event.key === "Escape") {
-      closeLightbox();
-    } else if (event.key === "ArrowLeft") {
-      showPrev();
-    } else if (event.key === "ArrowRight") {
-      showNext();
-    }
-  });
-})();
 
 // Booking date picker (moved out of the testimonials carousel IIFE — it has
 // nothing to do with testimonials, and previously crashed on load because it
@@ -345,6 +186,7 @@ initPhonePlugin();
     const field = document.getElementById("preferredDateField");
     const calendar = document.getElementById("preferredDateCalendar");
     if (!form || !trigger || !hiddenInput || !field || !calendar) return;
+    if (!profileValue(form.dataset.userid)) return;
 
     const titleEl = calendar.querySelector("[data-cal-title]");
     const gridEl = calendar.querySelector("[data-cal-grid]");
@@ -488,13 +330,16 @@ initPhonePlugin();
     //    if (event.key === "Escape" && !calendar.hidden) close();
     //});
 
-    form.addEventListener("reset", () => {
+    // Full form reset, or just the date/time pair when the appointment type is switched.
+    function clearSelectedDate() {
         selectedDate = null;
         trigger.value = "";
         hiddenInput.value = "";
         viewDate = new Date(today.getFullYear(), today.getMonth(), 1);
         close();
-    });
+    }
+    form.addEventListener("reset", clearSelectedDate);
+    form.addEventListener("slotreset", clearSelectedDate);
 })();
 
 // Booking Modal & Form Validation
@@ -509,6 +354,10 @@ initPhonePlugin();
     // late (after several form.dataset.* reads), so a page missing the
     // booking modal/form would throw instead of quietly skipping this IIFE.
     if (!modal || !dialog || !form) return;
+    if (!profileValue(form.dataset.userid)) {
+        document.querySelectorAll(".cta-btn").forEach(button => { button.hidden = true; });
+        return;
+    }
 
     const consentCheckbox = document.getElementById("consentCheckbox");
     const submitBtnEl = document.getElementById("submitBtn") || form?.querySelector(".booking-submit-btn");
@@ -521,6 +370,7 @@ initPhonePlugin();
             // Programmatic syncs from the consent modal are reported by that
             // flow's own events — don't log them as user checkbox clicks.
             if (!event.isTrusted) return;
+            window.trackEvent?.("consent_checkbox_click", { checked: consentCheckbox.checked });
         });
 
         // Intercept disabled property sets to respect consent checkbox state
@@ -562,6 +412,7 @@ initPhonePlugin();
     (async () => {
         try {
 
+            if (!doctorId) return;
             const response = await fetch(`${API_BASE}/api/Patient_Appointment/getappointment?userid=${doctorId}`);
 
             if (!response.ok) {
@@ -570,10 +421,21 @@ initPhonePlugin();
             }
 
             const data = await response.json();
-            if (profileValue(document.querySelector('#bookingForm')?.dataset.userid)) showProfileModes(data?.online, data?.offline);
 
             isOnlineAvailable = data.online ?? true;
             isOfflineAvailable = data.offline ?? true;
+
+            // The hero uses confirmed settings; the initial availability display stays visible until then.
+            const card = document.querySelector(".consultation-stat");
+            if (card && typeof data.online === "boolean" && typeof data.offline === "boolean") {
+                const modes = card.querySelector("[data-consultation-modes]");
+                modes.querySelector('[data-consultation-mode="online"]').hidden = !data.online;
+                modes.querySelector('[data-consultation-mode="offline"]').hidden = !data.offline;
+                modes.hidden = !data.online && !data.offline;
+                card.querySelector("[data-consultation-empty]").hidden = data.online || data.offline;
+                const count = card.querySelector("[data-consultation-count]");
+                if (count) count.hidden = true;
+            }
 
             // hide online tab
             if (!isOnlineAvailable && onlineTab) {
@@ -743,7 +605,6 @@ initPhonePlugin();
     consentBackdrop?.addEventListener("click", () => closeConsentModal(false, "backdrop"));
     consentAgree?.addEventListener("click", () => closeConsentModal(true, "agree_button"));
 
-
     document.addEventListener("keydown", (event) => {
         if (event.key !== "Escape") return;
         // Consent modal sits on top of the booking form — it closes first.
@@ -754,8 +615,23 @@ initPhonePlugin();
         }
     });
 
+    // Slide the tab highlight under the active tab (measured, so it follows any tab width).
+    const tabsBar = clinicTab?.parentElement;
+    function moveTabIndicator() {
+        const current = [clinicTab, onlineTab].find((t) => t?.classList.contains("is-active"));
+        if (!tabsBar || !current || !current.offsetWidth) return;
+        tabsBar.style.setProperty("--tab-left", current.offsetLeft + "px");
+        tabsBar.style.setProperty("--tab-top", current.offsetTop + "px");
+        tabsBar.style.setProperty("--tab-width", current.offsetWidth + "px");
+        tabsBar.style.setProperty("--tab-height", current.offsetHeight + "px");
+        tabsBar.classList.add("is-positioned");
+    }
+    if (tabsBar && "ResizeObserver" in window) new ResizeObserver(moveTabIndicator).observe(tabsBar);
+    window.addEventListener("resize", moveTabIndicator);
+
     function setActiveTab(active) {
         if (!clinicTab || !onlineTab) return;
+        const alreadyActive = (active === "clinic" ? clinicTab : onlineTab).classList.contains("is-active");
         if (active === "clinic") {
             clinicTab.classList.add("is-active");
             onlineTab.classList.remove("is-active");
@@ -766,6 +642,19 @@ initPhonePlugin();
             onlineTab.classList.add("is-active");
             clinicTab.setAttribute("aria-selected", "false");
             onlineTab.setAttribute("aria-selected", "true");
+        }
+        moveTabIndicator();
+        if (!alreadyActive) {
+            // Available days/slots depend on the appointment type, so a date or slot chosen
+            // under the other type must not carry over. Name, phone, email etc. are kept.
+            form.dispatchEvent(new CustomEvent("slotreset"));
+            const timeSelect = document.getElementById("preferredTime");
+            if (timeSelect) timeSelect.innerHTML = '<option value="">Select Time Slot</option>';
+            showError("preferredDate", "");
+            showError("preferredTime", "");
+            form.classList.remove("is-switching");
+            void form.offsetWidth; // restart the animation
+            form.classList.add("is-switching");
         }
     }
 
@@ -827,12 +716,6 @@ initPhonePlugin();
             el.textContent = "";
         });
     }
-
-    form.fullName?.addEventListener("input", () => {
-        const el = form.fullName;
-        const sanitized = el.value.replace(/[^A-Za-z\s.'-]/g, "");
-        if (sanitized !== el.value) el.value = sanitized;
-    });
 
     function validateEmail(value) {
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -1258,147 +1141,120 @@ initPhonePlugin();
 
 })();
 
-/* ==========================================================================
-   DigiDr Visitor Counter (frontend placeholder)
-   No backend yet — count is tracked in this browser via localStorage and
-   is NOT shared across visitors/devices. Starts at 0; each new browser
-   session on this site adds 50. Swap getVisitorCount() for a real API
-   call once the backend endpoint exists.
-   ========================================================================== */
+// Always start fresh on load/refresh: reset scroll position and strip any
+// URL hash left over from in-page nav so a reload never resumes mid-page.
+if ("scrollRestoration" in history) {
+  history.scrollRestoration = "manual";
+}
+
+const incomingSectionHash = window.location.hash;
+if (window.location.hash) {
+  history.replaceState(null, "", window.location.pathname + window.location.search);
+}
+
+window.scrollTo(0, 0);
+
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
+
+if (menuToggle && mainNav) {
+  menuToggle.addEventListener("click", () => {
+    const isOpen = mainNav.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  document.addEventListener("click", (event) => {
+    const target = event.target;
+    if (!(target instanceof Node)) return;
+
+    const clickedInsideNav = mainNav.contains(target);
+    const clickedToggle = menuToggle.contains(target);
+
+    if (!clickedInsideNav && !clickedToggle && mainNav.classList.contains("open")) {
+      mainNav.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    }
+  });
+}
+
+// In-page anchor links: smooth-scroll without writing #section to the address bar,
+// and close the mobile menu once a nav link is chosen.
+document.addEventListener("click", (event) => {
+    const link = event.target instanceof Element ? event.target.closest('a[href^="#"]') : null;
+    if (!link) return;
+    const hash = link.getAttribute("href");
+    if (!hash || hash.length < 2) return;
+    let section = null;
+    try { section = document.querySelector(hash); } catch (e) { return; }
+    if (!section) return;
+
+    event.preventDefault();
+    if (menuToggle && mainNav && mainNav.classList.contains("open")) {
+        mainNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+    }
+    section.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+// DigiDr Stat Counter
 (function () {
-  var STORAGE_KEY = "digidrVisitorCount";
-  var SESSION_KEY = "digidrVisitorCounted";
-  var STYLE_ID = "digidr-visitor-badge-style";
+  const statEls = document.querySelectorAll("[data-counter]");
+  if (!statEls.length) return;
 
-  function getVisitorCount() {
-    var stored = parseInt(localStorage.getItem(STORAGE_KEY), 10);
-    var count = isNaN(stored) ? 0 : stored;
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const DURATION = 1400;
 
-    if (!sessionStorage.getItem(SESSION_KEY)) {
-      count += 50;
-      localStorage.setItem(STORAGE_KEY, String(count));
-      sessionStorage.setItem(SESSION_KEY, "1");
+  function parseTarget(text) {
+    const match = text.trim().match(/^([\d,]+)(.*)$/);
+    if (!match) return null;
+    const target = parseInt(match[1].replace(/,/g, ""), 10);
+    if (isNaN(target)) return null;
+    return { target, prefix: match[1], suffix: match[2] || "" };
+  }
+
+  function formatWithCommas(value, template) {
+    if (!template.includes(",")) return String(value);
+    return value.toLocaleString("en-US");
+  }
+
+  function animateCount(el) {
+    const original = el.textContent;
+    const parsed = parseTarget(original);
+    if (!parsed) return;
+
+    const { target, prefix, suffix } = parsed;
+
+    if (prefersReducedMotion) {
+      el.textContent = prefix + suffix;
+      return;
     }
 
-    return count;
+    el.textContent = "0" + suffix;
+
+    const start = performance.now();
+    function tick(now) {
+      const progress = Math.min((now - start) / DURATION, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.round(target * eased);
+      el.textContent = formatWithCommas(current, prefix) + suffix;
+      if (progress < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
   }
 
-  function injectStyles() {
-    if (document.getElementById(STYLE_ID)) return;
-    var style = document.createElement("style");
-    style.id = STYLE_ID;
-    style.textContent = [
-      ".footer-visitor-badge{display:inline-flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.32);box-shadow:0 2px 10px rgba(0,0,0,0.28);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-size:16px;line-height:1.4;max-width:100%;transition:background .25s ease,border-color .25s ease,transform .25s ease;}",
-      ".footer-visitor-badge:hover{background:rgba(255,255,255,0.24);border-color:rgba(255,255,255,0.44);transform:translateY(-1px);}",
-      ".footer-visitor-badge .footer-visitor-badge-icon{font-size:16px;color:#ffffff;}",
-      ".footer-visitor-badge .footer-visitor-badge-label{white-space:nowrap;color:#f1f5f9;font-weight:500;}",
-      ".footer-visitor-badge .footer-visitor-badge-count{font-weight:700;color:#ffffff;font-variant-numeric:tabular-nums;}",
-      "@media (max-width:480px){.footer-visitor-badge{font-size:16px;padding:9px 14px;gap:6px;margin-top:12px;}}"
-    ].join("");
-    document.head.appendChild(style);
-  }
+  const observer = new IntersectionObserver(
+    (entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          animateCount(entry.target);
+          obs.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.4 }
+  );
 
-  function findSocialContainer(footer) {
-    return (
-      footer.querySelector(".peds2-footer-social") ||
-      footer.querySelector(".alt-footer-social") ||
-      footer.querySelector(".footer-social") ||
-      footer.querySelector('[class*="footer-social"]')
-    );
-  }
-
-  function renderVisitorCounter() {
-    var footer = document.querySelector("footer");
-    if (!footer || footer.querySelector(".footer-visitor-badge")) return;
-
-    var social = findSocialContainer(footer);
-    if (!social || !social.parentNode) return;
-
-    injectStyles();
-
-    var count = getVisitorCount();
-
-    var badge = document.createElement("div");
-    badge.className = "footer-visitor-badge";
-    badge.setAttribute("role", "status");
-    badge.setAttribute(
-      "aria-label",
-      "No. of Visitor: " + count.toLocaleString("en-US")
-    );
-
-    var icon = document.createElement("i");
-    icon.className = "fa-solid fa-users footer-visitor-badge-icon";
-    icon.setAttribute("aria-hidden", "true");
-
-    var label = document.createElement("span");
-    label.className = "footer-visitor-badge-label";
-    label.textContent = "No. of Visitor:";
-
-    var countEl = document.createElement("span");
-    countEl.className = "footer-visitor-badge-count";
-    countEl.textContent = count.toLocaleString("en-US");
-
-    badge.appendChild(icon);
-    badge.appendChild(label);
-    badge.appendChild(countEl);
-
-    social.insertAdjacentElement("afterend", badge);
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", renderVisitorCounter);
-  } else {
-    renderVisitorCounter();
-  }
-})();
-
-(function () {
-  function checkTruncation(wrap) {
-    var btn = wrap.querySelector(".read-more-btn");
-    var content = wrap.querySelector(".read-more-content");
-    if (!btn || !content) return;
-
-    if (wrap.classList.contains("is-expanded")) { btn.style.display = ""; return; }
-    var isTruncated = content.scrollHeight > content.clientHeight + 2;
-    btn.style.display = isTruncated ? "" : "none";
-  }
-
-  function bindToggle(wrap) {
-    var btn = wrap.querySelector(".read-more-btn");
-    var label = btn && btn.querySelector("span");
-    if (!btn || btn.dataset.bound) return;
-    btn.dataset.bound = "true";
-    btn.addEventListener("click", function () {
-      var expanded = wrap.classList.toggle("is-expanded");
-      btn.setAttribute("aria-expanded", expanded ? "true" : "false");
-      if (label) label.textContent = expanded ? "Read Less" : "Read More";
-    });
-  }
-
-  function initReadMore(root) {
-    (root || document).querySelectorAll(".read-more-wrap").forEach(function (wrap) {
-      bindToggle(wrap);
-      checkTruncation(wrap);
-    });
-  }
-
-  window.DigiDrReadMore = { init: initReadMore, check: checkTruncation };
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", function () { initReadMore(); });
-  } else {
-    initReadMore();
-  }
-
-  function debounce(fn, wait) {
-    var t;
-    return function () {
-      clearTimeout(t);
-      t = setTimeout(fn, wait);
-    };
-  }
-
-  window.addEventListener("resize", debounce(function () { initReadMore(); }, 200));
+  statEls.forEach((el) => observer.observe(el));
 })();
 
 /* FAQ accordion — universal .faq-item / .faq-question / .faq-answer */
@@ -1425,76 +1281,6 @@ initPhonePlugin();
   });
 })();
 
-// DigiDr Stat Counter
-// Counts each [data-counter] element up from 0 to the number in its own text
-// (e.g. "15", "15+", "20k+", "20,000+"), keeping the suffix and commas.
-// The real value is in the HTML, so it shows without JS; text that doesn't
-// start with a number is left alone. Runs once, when the stat scrolls into
-// view. With prefers-reduced-motion the final value is shown straight away.
-(function () {
-  var els = document.querySelectorAll("[data-counter]");
-  if (!els.length) return;
-
-  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduceMotion || !("IntersectionObserver" in window)) return;
-
-  var DURATION = 1600;
-
-  function parse(el) {
-    var text = el.textContent.trim();
-    var match = text.match(/^(\d[\d,]*(?:\.\d+)?)(.*)$/);
-    if (!match) return null;
-    var numText = match[1];
-    var target = parseFloat(numText.replace(/,/g, ""));
-    if (!isFinite(target)) return null;
-    return {
-      target: target,
-      suffix: match[2],
-      commas: numText.indexOf(",") !== -1,
-      decimals: (numText.split(".")[1] || "").length,
-      original: text
-    };
-  }
-
-  function format(value, info) {
-    var text = info.decimals ? value.toFixed(info.decimals) : String(Math.round(value));
-    if (info.commas) {
-      var parts = text.split(".");
-      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-      text = parts.join(".");
-    }
-    return text + info.suffix;
-  }
-
-  function animate(el, info) {
-    var start = null;
-    function step(now) {
-      if (start === null) start = now;
-      var progress = Math.min((now - start) / DURATION, 1);
-      var eased = 1 - Math.pow(1 - progress, 3);
-      el.textContent = progress < 1 ? format(info.target * eased, info) : info.original;
-      if (progress < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-
-  var observer = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (!entry.isIntersecting) return;
-      observer.unobserve(entry.target);
-      animate(entry.target, entry.target.__digidrCounter);
-    });
-  }, { threshold: 0.4 });
-
-  els.forEach(function (el) {
-    var info = parse(el);
-    if (!info) return;
-    el.__digidrCounter = info;
-    el.textContent = format(0, info);
-    observer.observe(el);
-  });
-})();
-
 // Keep the clinic address and both contact rows visible when a value is missing.
 (function renderContactDetails() {
   const info = document.querySelector('[data-contact-info]');
@@ -1513,21 +1299,127 @@ initPhonePlugin();
   }
 })();
 
+// GA4 booking_submitted (AGENTS.md §40). The booking code calls this after a successful
+// booking with "online" or "offline"; without it the event is never sent.
+window.__trackBookingSuccess = function (type) {
+  window.trackEvent?.("booking_submitted", { appointment_type: type });
+};
+
+/* Hero: show only the year in "Practising since"; hide the fellowship line when empty */
+(function () {
+  var since = document.querySelector('[data-practising-since]');
+  if (since) {
+    var m = since.textContent.match(/\b(?:19|20)\d{2}\b/);
+    if (m) since.textContent = m[0];
+  }
+  var fel = document.querySelector('[data-hero-fellowship]');
+  if (fel && (!fel.textContent.replace(/Fellowship:/i, "").trim() || fel.textContent.indexOf("{" + "{") !== -1)) { fel.hidden = true; fel.style.display = "none"; }
+})();
+
+// Gallery Lightbox
+(function () {
+  const lightbox = document.getElementById("galleryLightbox");
+  const lightboxImage = document.getElementById("galleryLightboxImage");
+  const closeBtn = document.getElementById("galleryLightboxClose");
+  const backdrop = document.getElementById("galleryLightboxBackdrop");
+  const galleryImages = document.querySelectorAll(".gallery-item img");
+
+  if (!lightbox || !lightboxImage || galleryImages.length === 0) return;
+
+  // Create prev and next buttons dynamically if not present
+  let prevBtn = document.getElementById("galleryLightboxPrev");
+  let nextBtn = document.getElementById("galleryLightboxNext");
+  if (!prevBtn) {
+    prevBtn = document.createElement("button");
+    prevBtn.id = "galleryLightboxPrev";
+    prevBtn.className = "gallery-lightbox-nav gallery-lightbox-prev";
+    prevBtn.setAttribute("aria-label", "Previous image");
+    prevBtn.innerHTML = "&lsaquo;";
+    lightbox.appendChild(prevBtn);
+  }
+  if (!nextBtn) {
+    nextBtn = document.createElement("button");
+    nextBtn.id = "galleryLightboxNext";
+    nextBtn.className = "gallery-lightbox-nav gallery-lightbox-next";
+    nextBtn.setAttribute("aria-label", "Next image");
+    nextBtn.innerHTML = "&rsaquo;";
+    lightbox.appendChild(nextBtn);
+  }
+
+  let currentIdx = -1;
+
+  function openLightbox(index) {
+    currentIdx = index;
+    const img = galleryImages[currentIdx];
+    if (img) {
+      lightboxImage.src = img.src;
+      lightboxImage.alt = img.alt || "Enlarged gallery image";
+      lightbox.classList.add("is-open");
+      lightbox.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove("is-open");
+    lightbox.setAttribute("aria-hidden", "true");
+    lightboxImage.src = "";
+    document.body.style.overflow = "";
+    currentIdx = -1;
+  }
+
+  function showPrev() {
+    if (currentIdx > 0) {
+      openLightbox(currentIdx - 1);
+    } else {
+      openLightbox(galleryImages.length - 1);
+    }
+  }
+
+  function showNext() {
+    if (currentIdx < galleryImages.length - 1) {
+      openLightbox(currentIdx + 1);
+    } else {
+      openLightbox(0);
+    }
+  }
+
+  galleryImages.forEach((img, idx) => {
+    img.style.cursor = "zoom-in";
+    img.addEventListener("click", () => openLightbox(idx));
+  });
+
+  if (closeBtn) closeBtn.addEventListener("click", closeLightbox);
+  if (backdrop) backdrop.addEventListener("click", closeLightbox);
+  if (prevBtn) prevBtn.addEventListener("click", (e) => { e.stopPropagation(); showPrev(); });
+  if (nextBtn) nextBtn.addEventListener("click", (e) => { e.stopPropagation(); showNext(); });
+
+  document.addEventListener("keydown", (event) => {
+    if (!lightbox.classList.contains("is-open")) return;
+    if (event.key === "Escape") {
+      closeLightbox();
+    } else if (event.key === "ArrowLeft") {
+      showPrev();
+    } else if (event.key === "ArrowRight") {
+      showNext();
+    }
+  });
+})();
+
 // Facebook Posts Carousel — live embeds from the DigiDr social feed API.
 // Cards hold Facebook SDK embeds, which must never be cloned (a cloned embed
 // renders blank) nor re-parented (that reloads the iframe). So the DOM is built
 // once and left alone: paging only changes the container's scrollLeft, which
 // the browser handles natively without touching any card.
 (function () {
-    // Slug comes from <body data-slug="{{slug}}"> — only HTML pages are templated.
-    // An unreplaced "{{slug}}" counts as unset, so the section is hidden.
+    // Read the rendered slug from the page. Ignore unresolved template values.
     const RAW_SLUG = (document.body.dataset.slug || "").trim();
-    const DOCTOR_SLUG = RAW_SLUG.includes("{{") ? "" : RAW_SLUG;
+    const DOCTOR_SLUG = RAW_SLUG.includes("{" + "{") ? "" : RAW_SLUG;
     const API_BASE = "https://digidrapi.digidr.app";
     const FB_GRAPH_VERSION = "v23.0"; // Deprecated versions render blank, not errors — bump periodically.
     const MAX_CARDS = 5;
-    const MAX_POST_AGE_DAYS = 30;
-    const POSTS_PER_ACCOUNT = 10;
+    const MAX_POST_AGE_DAYS = 183; // ~6 months
+    const POSTS_PER_ACCOUNT = 50; // The filters below drop most posts, so ask for a deeper page.
     const FEED_TIMEOUT_MS = 7000; // No answer by then → section stays hidden, even if a reply arrives later.
 
     const section = document.getElementById("social-media");
@@ -1572,6 +1464,12 @@ initPhonePlugin();
         return (Date.now() - t) / 86400000 <= MAX_POST_AGE_DAYS;
     }
 
+    // Only posts whose text carries the #DigiDr hashtag (any casing) are shown.
+    const DIGIDR_TAG = /#digidr(?!\w)/i;
+    function hasDigiDrTag(message) {
+        return typeof message === "string" && DIGIDR_TAG.test(message);
+    }
+
     function fetchDoctorPosts(slug) {
         const url = API_BASE + "/api/MicrositeSocialFeed/" +
             encodeURIComponent(slug) + "?limit=" + POSTS_PER_ACCOUNT;
@@ -1586,6 +1484,7 @@ initPhonePlugin();
                     if (!post || !post.permalink) return;
                     if (isVideoPermalink(post.permalink)) return;
                     if (!isRecent(post.createdAt)) return;
+                    if (!hasDigiDrTag(post.message)) return;
                     entries.push({
                         accountName: (feed.accountName || "").trim(),
                         permalink: post.permalink,
@@ -1838,16 +1737,172 @@ initPhonePlugin();
     });
 })();
 
-/* Hero: show only the year in "Practising since"; hide the fellowship line when empty */
+﻿/* Presentation/accessibility integration. The shared booking API and payload stay unchanged. */
 (function () {
-  document.querySelectorAll("[data-practising-since]").forEach(function (el) {
-    var m = el.textContent.match(/(?:19|20)\d{2}/);
-    if (m) el.textContent = m[0];
+  document.addEventListener('click',event=>{
+    const link=event.target.closest?.('a[href]');if(!link)return;
+    const url=new URL(link.href,location.href);if(!url.hash||url.origin!==location.origin)return;
+    const normalize=p=>p.replace(/index\.html$/,'').replace(/\/$/,'');
+    if(normalize(url.pathname)!==normalize(location.pathname))return;
+    const target=document.getElementById(decodeURIComponent(url.hash.slice(1)));if(!target)return;
+    event.preventDefault();
+    target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+    document.getElementById('mainNav')?.classList.remove('open');document.getElementById('menuToggle')?.setAttribute('aria-expanded','false');
+    history.replaceState(null,'',location.pathname+location.search);
+  },true);
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape'){document.getElementById('mainNav')?.classList.remove('open');document.getElementById('menuToggle')?.setAttribute('aria-expanded','false');const popup=document.getElementById('customPopup');if(popup)document.getElementById('popupOkBtn')?.click();}
+    if((event.key==='Enter'||event.key===' ')&&event.target.matches('.gallery-item img')){event.preventDefault();event.target.click();}
+    if(event.key!=='Tab')return;
+    const dialog=document.getElementById('customPopup')||document.querySelector('#consentModal.is-open')||document.querySelector('#bookingModal.is-open')||document.querySelector('.gallery-lightbox.is-open');
+    if(!dialog)return;
+    const els=[...dialog.querySelectorAll('button,a[href],input:not([type="hidden"]),select,textarea,[tabindex="0"]')].filter(el=>!el.disabled&&el.getClientRects().length);
+    if(!els.length)return;const first=els[0],last=els.at(-1);
+    if(event.shiftKey&&(document.activeElement===first||!dialog.contains(document.activeElement))){event.preventDefault();last.focus();}
+    else if(!event.shiftKey&&(document.activeElement===last||!dialog.contains(document.activeElement))){event.preventDefault();first.focus();}
   });
-  var fel = document.querySelector("[data-hero-fellowship]");
-  if (fel && (!fel.textContent.replace(/Fellowship:/i, "").trim() || fel.textContent.indexOf("{{") !== -1)) { fel.hidden = true; fel.style.display = "none"; }
+  let lastDialog=null,lastFocused=null;
+  new MutationObserver(()=>{
+    const dialog=document.getElementById('customPopup')||document.querySelector('#consentModal.is-open')||document.querySelector('#bookingModal.is-open')||document.querySelector('.gallery-lightbox.is-open');
+    if(dialog===lastDialog)return;
+    if(dialog){if(!lastDialog && !dialog.contains(document.activeElement))lastFocused=document.activeElement;if(dialog.id==='customPopup'){dialog.setAttribute('role','dialog');dialog.setAttribute('aria-modal','true');dialog.setAttribute('aria-label','Appointment confirmation');}const target=lastDialog?.id==='consentModal'&&dialog.id==='bookingModal'?document.getElementById('consentCheckbox'):dialog.querySelector('button,input:not([type="hidden"])');queueMicrotask(()=>target?.focus());}
+    else if(lastFocused?.isConnected)lastFocused.focus();lastDialog=dialog;
+  }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+  const form=document.getElementById('bookingForm');if(!form)return;
+  const fullName=form.elements.fullName,phone=form.elements.phone,report=form.elements.report,preview=document.getElementById('filePreview');
+  const error=(key,message)=>{const el=form.querySelector('[data-error-for="'+key+'"]');if(el){el.textContent=message;el.setAttribute('role','alert');}};
+  fullName.addEventListener('input',()=>{fullName.value=fullName.value.replace(/[^\p{L}\p{M}\s'’-]/gu,'');});
+  document.querySelector('.booking-upload-btn')?.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();report.click();}});
+  report.addEventListener('change',event=>{const file=report.files[0];error('report','');if(!file)return;const valid=['application/pdf','image/jpeg','image/png'].includes(file.type);if(!valid||file.size>5*1024*1024){event.stopImmediatePropagation();report.value='';queueMicrotask(()=>{report.dispatchEvent(new Event('change',{bubbles:true}));error('report',!valid?'Choose a PDF, JPG or PNG file.':'Please choose a file no larger than 5 MB.');});}},true);
+  new MutationObserver(()=>{if(!report.files.length||!preview.querySelector('.preview-info')||preview.querySelector('.file-remove'))return;const remove=document.createElement('button');remove.type='button';remove.className='file-remove';remove.textContent='Remove report';remove.addEventListener('click',()=>{report.value='';report.dispatchEvent(new Event('change',{bubbles:true}));});preview.append(remove);}).observe(preview,{childList:true,subtree:true});
+  const tab=document.getElementById('onlineConsultTab'),tip=document.getElementById('onlineConsultTip');tab?.addEventListener('focus',()=>{if(tab.matches(':focus-visible'))tip.hidden=false;});tab?.addEventListener('blur',()=>tip.hidden=true);
+  form.addEventListener('submit',event=>{
+    const fail=[];const name=fullName.value.trim();
+    if(!name||!/^[\p{L}\p{M}\s'’-]+$/u.test(name))fail.push(['fullName','Please enter your full name using letters.']);
+    if(!form.elements.email.value||!form.elements.email.validity.valid)fail.push(['email','Please enter a valid email address.']);
+    if(typeof phoneUtilsReady==='undefined'||!phoneUtilsReady||!iti)fail.push(['phone','Phone validation is loading. Please try again in a moment.']);else if(!iti.isValidNumber())fail.push(['phone','Please enter a valid mobile number.']);
+    const date=form.elements.preferredDate.value,today=new Date();today.setHours(0,0,0,0);if(!date||new Date(date+'T00:00:00')<today)fail.push(['preferredDate','Please select an available date.']);
+    if(!form.elements.preferredTime.value)fail.push(['preferredTime','Please select a time slot.']);
+    if(form.elements.reason.value.trim().length<10)fail.push(['reason','Please describe your reason for visiting in at least 10 characters.']);
+    if(!form.elements.consentCheckbox.checked)fail.push(['consentCheckbox','Please read and agree to the consent notice.']);
+    if(preview.textContent.includes('Compressing image'))fail.push(['report','Please wait for your report to finish preparing.']);
+    if(fail.length){event.preventDefault();event.stopImmediatePropagation();form.querySelectorAll('.booking-error').forEach(el=>el.textContent='');fail.forEach(([key,message])=>error(key,message));const field=form.querySelector('[name="'+fail[0][0]+'"]');if(field?.type!=='hidden')field?.focus();}
+  },true);
 })();
 
+// Resolve cross-page section links after removing the fragment from the address bar.
+if(incomingSectionHash && performance.getEntriesByType('navigation')[0]?.type !== 'reload'){
+ window.addEventListener('load',()=>{const target=document.getElementById(decodeURIComponent(incomingSectionHash.slice(1)));requestAnimationFrame(()=>target?.scrollIntoView({behavior:'instant',block:'start'}));},{once:true});
+}
+
+(function () {
+  function checkTruncation(wrap) {
+    var btn = wrap.querySelector(".read-more-btn");
+    var content = wrap.querySelector(".read-more-content");
+    if (!btn || !content) return;
+    var isTruncated = content.scrollHeight > content.clientHeight + 2;
+    btn.style.display = isTruncated ? "" : "none";
+  }
+  function bindToggle(wrap) {
+    var btn = wrap.querySelector(".read-more-btn");
+    var label = btn && btn.querySelector("span");
+    if (!btn || btn.dataset.bound) return;
+    btn.dataset.bound = "true";
+    btn.addEventListener("click", function () {
+      var expanded = wrap.classList.toggle("is-expanded");
+      btn.setAttribute("aria-expanded", expanded ? "true" : "false");
+      if (label) label.textContent = expanded ? "Read Less" : "Read More";
+    });
+  }
+  function initReadMore(root) {
+    (root || document).querySelectorAll(".read-more-wrap").forEach(function (wrap) {
+      bindToggle(wrap);
+      checkTruncation(wrap);
+    });
+  }
+  window.DigiDrReadMore = { init: initReadMore, check: checkTruncation };
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () { initReadMore(); });
+  } else {
+    initReadMore();
+  }
+  function debounce(fn, wait) {
+    var t;
+    return function () {
+      clearTimeout(t);
+      t = setTimeout(fn, wait);
+    };
+  }
+  window.addEventListener("resize", debounce(function () { initReadMore(); }, 200));
+})();
+
+// Keep optional contact data meaningful in both legal pages and search metadata.
+(function syncPracticeContacts() {
+  const details = document.querySelector('[data-legal-credentials]');
+  if (details) {
+    const { awards, education, mci, council } = details.dataset;
+    const registration = profileValue(mci);
+    const parts = [profileValue(awards), profileValue(education)];
+    if (registration) parts.push('Registration No. ' + registration, profileValue(council));
+    const text = parts.filter(Boolean).join(', ');
+    details.textContent = text ? ', ' + text : '';
+  }
+
+  const address = document.querySelector('[data-legal-address]');
+  if (address) {
+    const { clinic, street, district, city, state, pincode } = address.dataset;
+    const place = profileValue(district) || profileValue(city);
+    const line = [clinic, street, place, state].map(profileValue).filter(Boolean).join(', ');
+    address.textContent = [line, profileValue(pincode)].filter(Boolean).join(' – ') || 'NA';
+  }
+
+  const legalPhone = document.querySelector('[data-legal-phone]');
+  if (legalPhone && !validProfilePhone(legalPhone)) legalPhone.replaceWith('NA');
+  const legalEmail = document.querySelector('[data-legal-email]');
+  if (legalEmail && !/^[^\s@{}]+@[^\s@{}]+\.[^\s@{}]+$/.test(legalEmail.textContent.trim())) {
+    legalEmail.replaceWith('NA');
+  }
+  const element = document.querySelector('script[data-physician-profile]');
+  if (!element) return;
+  // JSON-LD is raw text. Use the decoded values already bound to the page.
+  const profile = JSON.parse(element.textContent);
+  const header = document.querySelector('.navbar .brand');
+  if (header) {
+    profile.name = header.querySelector('.brand-name').textContent.trim();
+    profile.image = header.querySelector('.avatar img').getAttribute('src');
+  }
+  const form = document.getElementById('bookingForm');
+  if (profile.address && form) {
+    const { address, city, district, state, pincode } = form.dataset;
+    profile.address.streetAddress = profileValue(address);
+    profile.address.addressLocality = profileValue(city) || profileValue(district);
+    profile.address.addressRegion = profileValue(state);
+    profile.address.postalCode = profileValue(pincode);
+  }
+  // Myth Busters has the same profile but no contact section.
+  const { localCode, localPhone, email } = element.dataset;
+  if (validProfilePhone(element)) profile.telephone = '+' + localCode + localPhone;
+  else delete profile.telephone;
+  if (/^[^\s@{}]+@[^\s@{}]+\.[^\s@{}]+$/.test(email)) profile.email = email;
+  else delete profile.email;
+  element.textContent = JSON.stringify(profile, null, 2).replace(/</g, '\\u003c');
+})();
+
+// Keep the displayed dial code in the country selector's accessible name.
+(function labelCountryChooser() {
+  const input = document.getElementById('phone');
+  const button = input?.closest('.iti')?.querySelector('.iti__selected-country');
+  if (!button) return;
+  function update() {
+    const dial = button.querySelector('.iti__selected-dial-code')?.textContent.trim();
+    if (!dial) return;
+    const label = dial + ' Change country calling code, ' + button.title;
+    if (button.getAttribute('aria-label') !== label) button.setAttribute('aria-label', label);
+  }
+  update();
+  input.addEventListener('countrychange', () => queueMicrotask(update));
+  new MutationObserver(update).observe(button, { attributes:true, attributeFilter:['title','aria-label'], childList:true, subtree:true });
+})();
 
 (function () {
   const template = document.getElementById("doctor-faq-section");
@@ -1891,3 +1946,11 @@ initPhonePlugin();
   });
   template.replaceWith(template.content);
 })();
+
+// The shared toggle measures the full bio after a resize. Recheck the seven-line
+// version after collapse so it can be opened again when text still overflows.
+document.addEventListener('click', event => {
+  const toggle = event.target.closest('.read-more-btn[aria-expanded="false"]');
+  if (toggle) window.DigiDrReadMore.check(toggle.closest('.read-more-wrap'));
+});
+if (document.fonts) document.fonts.ready.then(() => window.DigiDrReadMore.init());
