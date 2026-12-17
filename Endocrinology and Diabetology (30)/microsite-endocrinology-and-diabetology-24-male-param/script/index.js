@@ -3,36 +3,15 @@ function profileValue(value) {
   return /\{\{|\}\}|%7b%7b|^(?:n\s*\/?\s*a|none|null|undefined|not (?:provided|available|specified|supplied|listed|enabled)|(?:clinic address )?to be configured|clinic address available on registration|0+|[-–—.,\s]+)$/i.test(text) ? '' : text;
 }
 
-function showProfileModes(online, offline) {
-  if (typeof online !== 'boolean' || typeof offline !== 'boolean') return;
-  const count = document.querySelector('[data-profile-mode-count]');
-  if (!count) return;
-  const card = count.parentElement;
-  const list = card.querySelector('[data-consultation-modes]');
-  if (list) {
-    list.querySelector('[data-consultation-mode="online"]').hidden = !online;
-    list.querySelector('[data-consultation-mode="offline"]').hidden = !offline;
-    list.hidden = !online && !offline;
-    card.querySelector('[data-consultation-empty]').hidden = online || offline;
-    count.hidden = true;
-  } else {
-    count.replaceChildren();
-    for (const [enabled, label, glyph] of [[online, 'Online', 'fa-video'], [offline, 'Offline', 'fa-house-medical']]) {
-      if (!enabled) continue;
-      const row = document.createElement('span');
-      row.className = 'profile-mode-row';
-      const icon = document.createElement('i');
-      icon.className = 'fa-solid ' + glyph;
-      icon.setAttribute('aria-hidden', 'true');
-      row.append(icon, document.createTextNode(label));
-      if (count.childNodes.length) count.append(' ');
-      count.append(row);
-    }
-    if (!count.childNodes.length) count.textContent = 'Not Enabled';
-  }
+function validProfilePhone(link) {
+  const {localCode, localPhone} = link.dataset;
+  return /^[1-9]\d{0,2}$/.test(localCode) && /^\d+$/.test(localPhone) &&
+    /[1-9]/.test(localPhone) && /^\d{6,15}$/.test(localCode + localPhone);
 }
 
 (function renderProfileFields() {
+  const languageLine = document.querySelector('.hero-section .languages');
+  if (languageLine && !profileValue(languageLine.textContent)) languageLine.hidden = true;
   const qualification = document.querySelector('[data-profile-awards]');
   if (qualification) {
     qualification.textContent = [qualification.dataset.profileAwards, qualification.dataset.profileEducation]
@@ -40,6 +19,11 @@ function showProfileModes(online, offline) {
   }
   const registration = document.querySelector('[data-profile-mci]');
   if (registration) registration.textContent = profileValue(registration.textContent) || 'NA';
+  const languages = document.querySelector('[data-languages-count]');
+  if (languages && !/^[1-9]\d*$/.test(profileValue(languages.textContent))) {
+    languages.textContent = 'NA';
+    languages.removeAttribute('data-counter');
+  }
   const since = document.querySelector('[data-practising-since]');
   if (since) {
     const year = profileValue(since.textContent).match(/\b(?:19|20)\d{2}\b/);
@@ -49,8 +33,14 @@ function showProfileModes(online, offline) {
   const modes = document.querySelector('[data-profile-mode-count]');
   if (modes) {
     const count = profileValue(modes.textContent);
-    if (count === '2') showProfileModes(true, true);
-    else modes.textContent = count === '1' ? '1 mode' : 'Not Enabled';
+    if (count === '1') {
+      modes.textContent = '1 mode';
+    } else {
+      modes.hidden = true;
+      const card = modes.closest('.consultation-stat');
+      card.querySelector('[data-consultation-modes]').hidden = count !== '2';
+      card.querySelector('[data-consultation-empty]').hidden = count === '2';
+    }
   }
 
   const address = document.querySelector('[data-profile-clinic]');
@@ -70,17 +60,9 @@ function showProfileModes(online, offline) {
     if (!address.textContent.trim()) address.textContent = 'NA';
   }
   const phone = document.querySelector('#contact-us [data-local-phone]');
-  if (phone) {
-    const code = profileValue(phone.dataset.contactCode);
-    const local = profileValue(phone.dataset.localPhone);
-    const full = code + local;
-    if (/^[1-9]\d{0,2}$/.test(code) && /^\d+$/.test(local) && /[1-9]/.test(local) && /^[1-9]\d{5,14}$/.test(full)) {
-      phone.href = 'tel:+' + full;
-      document.querySelectorAll('[data-contact-phone-cta]').forEach(link => {link.href = phone.href;});
-    } else {
-      phone.replaceWith('Phone number: NA');
-      document.querySelectorAll('[data-contact-phone-cta]').forEach(link => link.remove());
-    }
+  if (phone && !validProfilePhone(phone)) {
+    phone.replaceWith('Phone number: NA');
+    document.querySelectorAll('[data-contact-phone-cta]').forEach(link => link.remove());
   }
   const email = document.querySelector('#contact-us [data-contact-email]');
   if (email && !/^[^\s@{}]+@[^\s@{}]+\.[^\s@{}]+$/.test(profileValue(email.textContent))) email.replaceWith('Email: NA');
@@ -104,10 +86,7 @@ function showProfileModes(online, offline) {
       const img = item.querySelector('img');
       const src = profileValue(img?.getAttribute('data-gallery-src') || img?.getAttribute('src'));
       if (!src) item.remove();
-      else if (img.hasAttribute('data-gallery-src')) {
-        img.src = src;
-        img.removeAttribute('data-gallery-src');
-      }
+      else if (img.hasAttribute('data-gallery-src')) img.src = src;
     }
     if (!gallery.querySelector('.gallery-item img')) {
       gallery.remove();
@@ -115,186 +94,16 @@ function showProfileModes(online, offline) {
       document.querySelectorAll('a[href$="#gallery"]').forEach(link => link.remove());
     } else gallery.hidden = false;
   }
-  const shortcutRecords = document.getElementById('profile-shortcut-records')?.content;
-  const onProfile = Boolean(document.getElementById('contact-us'));
-  const faqAvailable = onProfile ? Boolean(faq?.querySelector('.faq-item')) :
-    Array.from(shortcutRecords?.querySelectorAll('[data-question]') || []).some(row =>
-      profileValue(row.dataset.question) && profileValue(row.dataset.answer));
-  const galleryAvailable = onProfile ? Boolean(gallery?.querySelector('.gallery-item img')) :
-    Array.from(shortcutRecords?.querySelectorAll('[data-image]') || []).some(row => profileValue(row.dataset.image));
-  document.querySelectorAll('[data-profile-faqs], [data-profile-images]').forEach(link => {
-    const available = link.hasAttribute('data-profile-faqs') ? faqAvailable : galleryAvailable;
-    if (available) link.hidden = false;
-    else link.remove();
-  });
-  document.getElementById('profile-shortcut-records')?.remove();
-})();
-
-// GA4 tracking lives in script/analytics.js (window.trackEvent + the
-// data-ga-event click delegation). Loaded before this file on every page.
-
-const entryFragment = window.location.hash;
-// Always start fresh on load/refresh: reset scroll position and strip any
-// URL hash left over from in-page nav so a reload never resumes mid-page.
-if ("scrollRestoration" in history) {
-  history.scrollRestoration = "manual";
-}
-
-if (window.location.hash) {
-  history.replaceState(null, "", window.location.pathname + window.location.search);
-}
-
-if (entryFragment && performance.getEntriesByType('navigation')[0]?.type !== 'reload') {
-  window.addEventListener('load', () => document.getElementById(entryFragment.slice(1))?.scrollIntoView());
-} else { window.scrollTo(0, 0); }
-
-const menuToggle = document.getElementById("menuToggle");
-const mainNav = document.getElementById("mainNav");
-
-if (menuToggle && mainNav) {
-  menuToggle.addEventListener("click", () => {
-    const isOpen = mainNav.classList.toggle("open");
-    menuToggle.setAttribute("aria-expanded", String(isOpen));
-  });
-
-  document.addEventListener("click", (event) => {
-    const target = event.target;
-    if (!(target instanceof Node)) return;
-
-    const clickedInsideNav = mainNav.contains(target);
-    const clickedToggle = menuToggle.contains(target);
-
-    if (!clickedInsideNav && !clickedToggle && mainNav.classList.contains("open")) {
-      mainNav.classList.remove("open");
-      menuToggle.setAttribute("aria-expanded", "false");
-    }
-  });
-
-  mainNav.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      mainNav.classList.remove("open");
-      menuToggle.setAttribute("aria-expanded", "false");
-    });
-  });
-}
-
-// In-page anchor links: smooth-scroll without writing #section to the address bar,
-// and close the mobile menu once a nav link is chosen.
-document.addEventListener("click", (event) => {
-    const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
-    if (!link) return;
-    const url = new URL(link.href, document.baseURI);
-    if (url.origin !== location.origin || url.pathname.replace(/(?:index\.html|\/)$/, '') !== location.pathname.replace(/(?:index\.html|\/)$/, '')) return;
-    const hash = url.hash;
-    if (!hash || hash.length < 2) return;
-    let section = null;
-    try { section = document.querySelector(hash); } catch (e) { return; }
-    if (!section) return;
-
-    event.preventDefault();
-    if (menuToggle && mainNav && mainNav.classList.contains("open")) {
-        mainNav.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-    }
-    section.scrollIntoView({ behavior: "smooth", block: "start" });
-});
-
-
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && mainNav?.classList.contains("open")) {
-    mainNav.classList.remove("open");
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.focus();
+  for (const link of document.querySelectorAll('[data-profile-faqs], [data-profile-images]')) {
+    const selector = link.hasAttribute('data-profile-faqs') ? 'faq' : 'gallery';
+    const available = document.getElementById('contact-us')
+      ? (selector === 'faq' ? !!faq?.querySelector('.faq-item') : !!gallery?.querySelector('.gallery-item img'))
+      : (selector === 'faq' ? link.dataset.profileFaqs.split('\n').some(line => {
+          const parts = line.split('|'); return parts.length >= 2 && profileValue(parts.shift()) && profileValue(parts.join('|'));
+        }) : link.dataset.profileImages.split('\n').some(profileValue));
+    if (!available) link.remove();
+    else link.hidden = false;
   }
-});
-
-// Gallery Lightbox
-(function () {
-  const lightbox = document.getElementById("galleryLightbox");
-  const lightboxImage = document.getElementById("galleryLightboxImage");
-  const closeBtn = document.getElementById("galleryLightboxClose");
-  const backdrop = document.getElementById("galleryLightboxBackdrop");
-  const galleryImages = document.querySelectorAll(".gallery-item img");
-
-  if (!lightbox || !lightboxImage || galleryImages.length === 0) return;
-
-  // Create prev and next buttons dynamically if not present
-  let prevBtn = document.getElementById("galleryLightboxPrev");
-  let nextBtn = document.getElementById("galleryLightboxNext");
-  if (!prevBtn) {
-    prevBtn = document.createElement("button");
-    prevBtn.id = "galleryLightboxPrev";
-    prevBtn.className = "gallery-lightbox-nav gallery-lightbox-prev";
-    prevBtn.setAttribute("aria-label", "Previous image");
-    prevBtn.innerHTML = "&lsaquo;";
-    lightbox.appendChild(prevBtn);
-  }
-  if (!nextBtn) {
-    nextBtn = document.createElement("button");
-    nextBtn.id = "galleryLightboxNext";
-    nextBtn.className = "gallery-lightbox-nav gallery-lightbox-next";
-    nextBtn.setAttribute("aria-label", "Next image");
-    nextBtn.innerHTML = "&rsaquo;";
-    lightbox.appendChild(nextBtn);
-  }
-
-  let currentIdx = 0;
-  let openingButton;
-  let previousOverflow;
-
-  function showImage(index) {
-    currentIdx = (index + galleryImages.length) % galleryImages.length;
-    const img = galleryImages[currentIdx];
-    lightboxImage.src = img.src;
-    lightboxImage.alt = img.alt;
-  }
-
-  function openLightbox(index, trigger) {
-    openingButton = trigger;
-    previousOverflow = document.body.style.overflow;
-    showImage(index);
-    lightbox.classList.add("is-open");
-    lightbox.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-    closeBtn.focus();
-  }
-
-  function closeLightbox() {
-    lightbox.classList.remove("is-open");
-    document.body.style.overflow = previousOverflow;
-    openingButton.focus({preventScroll: true});
-    lightbox.setAttribute("aria-hidden", "true");
-    lightboxImage.removeAttribute("src");
-  }
-
-  function showPrev() { showImage(currentIdx - 1); }
-  function showNext() { showImage(currentIdx + 1); }
-
-  galleryImages.forEach((img, index) => {
-    const trigger = img.closest(".gallery-item") || img;
-    const position = (index + 1) + " of " + galleryImages.length;
-    const subject = img.alt && img.alt !== "Gallery image" ? img.alt : "";
-    const label = "Enlarge practice photograph " + position;
-    trigger.setAttribute("aria-label", subject ? label + " — " + subject : label);
-    if (!img.alt || img.alt === "Gallery image") img.alt = "Practice photograph " + position;
-    trigger.addEventListener("click", () => openLightbox(index, trigger));
-  });
-
-  if (closeBtn) closeBtn.addEventListener("click", closeLightbox);
-  if (backdrop) backdrop.addEventListener("click", closeLightbox);
-  if (prevBtn) prevBtn.addEventListener("click", (e) => { e.stopPropagation(); showPrev(); });
-  if (nextBtn) nextBtn.addEventListener("click", (e) => { e.stopPropagation(); showNext(); });
-
-  document.addEventListener("keydown", (event) => {
-    if (!lightbox.classList.contains("is-open")) return;
-    if (event.key === "Escape") {
-      closeLightbox();
-    } else if (event.key === "ArrowLeft") {
-      showPrev();
-    } else if (event.key === "ArrowRight") {
-      showNext();
-    }
-  });
 })();
 
 const API_BASE = "https://digidrapi.digidr.app";
@@ -345,11 +154,6 @@ function blobToFile(blob, fileName) {
 // nothing to do with testimonials, and previously crashed on load because it
 // referenced a `form` variable that didn't exist in that scope)
 
-function safeText(value) {
-    const node = document.createElement("span");
-    node.textContent = String(value);
-    return node.innerHTML;
-}
 let iti = null;
 let phoneUtilsReady = false;
 
@@ -363,8 +167,6 @@ function initPhonePlugin() {
         countryOrder: ["in"],
         separateDialCode: true,
         loadUtils: () => import("https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/js/utils.js"),
-        uiTranslations: { selectedCountryAriaLabel: "${dialCode} ${countryName}. Change phone country." },
-        
     });
 
     iti.promise.then(() => { phoneUtilsReady = true; }).catch(() => { });
@@ -384,6 +186,7 @@ initPhonePlugin();
     const field = document.getElementById("preferredDateField");
     const calendar = document.getElementById("preferredDateCalendar");
     if (!form || !trigger || !hiddenInput || !field || !calendar) return;
+    if (!profileValue(form.dataset.userid)) return;
 
     const titleEl = calendar.querySelector("[data-cal-title]");
     const gridEl = calendar.querySelector("[data-cal-grid]");
@@ -402,21 +205,14 @@ initPhonePlugin();
     let selectedDate = null;
 
     const doctorId = form.dataset.userid;
-    if (!doctorId || doctorId.includes('{{')) return;
     let availableDays = null;
 
-    let availabilitySequence = 0;
     async function loadAvailableDays(type) {
-        const sequence = ++availabilitySequence;
-        availableDays = null;
-        render();
         try {
             const res = await fetch(`${API_BASE}/api/Patient_Appointment/getavailabledays?userid=${doctorId}&type=${type}`);
             const days = await res.json();
-            if (sequence !== availabilitySequence) return;
             availableDays = new Set((days || []).map(d => d.toLowerCase()));
         } catch (err) {
-            if (sequence !== availabilitySequence) return;
             console.warn("Failed to load available days:", err.message);
             availableDays = null;
         }
@@ -457,11 +253,11 @@ initPhonePlugin();
             btn.textContent = String(day);
 
             const dayName = cellDate.toLocaleDateString("en-US", { weekday: "long" }).toLowerCase();
-            const isUnconfiguredDay = !availableDays || !availableDays.has(dayName);
+            const isUnconfiguredDay = availableDays && availableDays.size > 0 && !availableDays.has(dayName);
 
             const isOutsideWindow = cellDate > maxBookableDate;
 
-            if (cellDate < today || isOutsideWindow || isUnconfiguredDay) {
+            if (cellDate < today || isUnconfiguredDay) {
                 btn.disabled = true;
                 btn.classList.add("is-disabled");
             }
@@ -546,7 +342,6 @@ initPhonePlugin();
     form.addEventListener("slotreset", clearSelectedDate);
 })();
 
-
 // Booking Modal & Form Validation
 (function () {
     const modal = document.getElementById("bookingModal");
@@ -559,6 +354,10 @@ initPhonePlugin();
     // late (after several form.dataset.* reads), so a page missing the
     // booking modal/form would throw instead of quietly skipping this IIFE.
     if (!modal || !dialog || !form) return;
+    if (!profileValue(form.dataset.userid)) {
+        document.querySelectorAll(".cta-btn").forEach(button => { button.hidden = true; });
+        return;
+    }
 
     const consentCheckbox = document.getElementById("consentCheckbox");
     const submitBtnEl = document.getElementById("submitBtn") || form?.querySelector(".booking-submit-btn");
@@ -605,10 +404,6 @@ initPhonePlugin();
     const clinicTab = document.getElementById("clinicVisitTab");
     const onlineTab = document.getElementById("onlineConsultTab");
     const openTriggers = document.querySelectorAll(".cta-btn");
-    if (!doctorId || doctorId.includes('{{')) {
-        openTriggers.forEach(button => { button.hidden = true; });
-        return;
-    }
 
     let isOnlineAvailable = true;
     let isOfflineAvailable = true;
@@ -617,6 +412,7 @@ initPhonePlugin();
     (async () => {
         try {
 
+            if (!doctorId) return;
             const response = await fetch(`${API_BASE}/api/Patient_Appointment/getappointment?userid=${doctorId}`);
 
             if (!response.ok) {
@@ -625,10 +421,21 @@ initPhonePlugin();
             }
 
             const data = await response.json();
-            if (profileValue(document.querySelector('#bookingForm')?.dataset.userid)) showProfileModes(data?.online, data?.offline);
 
             isOnlineAvailable = data.online ?? true;
             isOfflineAvailable = data.offline ?? true;
+
+            // The hero uses confirmed settings; the initial availability display stays visible until then.
+            const card = document.querySelector(".consultation-stat");
+            if (card && typeof data.online === "boolean" && typeof data.offline === "boolean") {
+                const modes = card.querySelector("[data-consultation-modes]");
+                modes.querySelector('[data-consultation-mode="online"]').hidden = !data.online;
+                modes.querySelector('[data-consultation-mode="offline"]').hidden = !data.offline;
+                modes.hidden = !data.online && !data.offline;
+                card.querySelector("[data-consultation-empty]").hidden = data.online || data.offline;
+                const count = card.querySelector("[data-consultation-count]");
+                if (count) count.hidden = true;
+            }
 
             // hide online tab
             if (!isOnlineAvailable && onlineTab) {
@@ -670,16 +477,13 @@ initPhonePlugin();
         document.body.style.overflow = disable ? "hidden" : "";
     }
 
-    let bookingTrigger;
     function openModal() {
         modal.classList.add("is-open");
         modal.setAttribute("aria-hidden", "false");
         setBodyScroll(true);
-        closeBtn?.focus();
     }
 
     function closeModal() {
-        if (!document.getElementById("customPopup")) bookingTrigger?.focus();
         modal.classList.remove("is-open");
         modal.setAttribute("aria-hidden", "true");
         setBodyScroll(false);
@@ -688,7 +492,6 @@ initPhonePlugin();
     openTriggers.forEach((btn) => {
         btn.addEventListener("click", (e) => {
             e.preventDefault();
-            bookingTrigger = btn;
             openModal();
         });
     });
@@ -802,7 +605,6 @@ initPhonePlugin();
     consentBackdrop?.addEventListener("click", () => closeConsentModal(false, "backdrop"));
     consentAgree?.addEventListener("click", () => closeConsentModal(true, "agree_button"));
 
-
     document.addEventListener("keydown", (event) => {
         if (event.key !== "Escape") return;
         // Consent modal sits on top of the booking form — it closes first.
@@ -827,33 +629,6 @@ initPhonePlugin();
     if (tabsBar && "ResizeObserver" in window) new ResizeObserver(moveTabIndicator).observe(tabsBar);
     window.addEventListener("resize", moveTabIndicator);
 
-    const rowRevealId = 'booking-row-reveal';
-    const reducedModeMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    function cancelModeTransition() {
-        for (const animation of form.getAnimations({ subtree: true })) {
-            if (animation.id === rowRevealId) animation.cancel();
-        }
-    }
-    reducedModeMotion.addEventListener('change', () => {
-        if (reducedModeMotion.matches) cancelModeTransition();
-    });
-    function animateModeChange() {
-        if (!modal.classList.contains('is-open') || reducedModeMotion.matches || !form.animate) return;
-        const groups = form.querySelectorAll(':scope > .booking-form-row, :scope > .booking-field, :scope > .booking-submit-btn');
-        let delay = 0;
-        for (const group of groups) {
-            if (!group.getClientRects().length) continue;
-            const previous = group.getAnimations().find(animation => animation.id === rowRevealId);
-            const opacity = previous ? getComputedStyle(group).opacity : .25;
-            previous?.cancel();
-            const reveal = group.animate([{ opacity }, { opacity: 1 }], {
-                duration: 210, delay, easing: 'ease-out', fill: 'backwards'
-            });
-            reveal.id = rowRevealId;
-            delay += 24;
-        }
-    }
-
     function setActiveTab(active) {
         if (!clinicTab || !onlineTab) return;
         const alreadyActive = (active === "clinic" ? clinicTab : onlineTab).classList.contains("is-active");
@@ -877,7 +652,9 @@ initPhonePlugin();
             if (timeSelect) timeSelect.innerHTML = '<option value="">Select Time Slot</option>';
             showError("preferredDate", "");
             showError("preferredTime", "");
-            animateModeChange();
+            form.classList.remove("is-switching");
+            void form.offsetWidth; // restart the animation
+            form.classList.add("is-switching");
         }
     }
 
@@ -900,8 +677,6 @@ initPhonePlugin();
       infoTip.hidden = !show;
       infoIcon.classList.toggle("is-open", show);
     }
-    onlineTab?.addEventListener("focus", () => toggleInfoTip(true));
-    onlineTab?.addEventListener("blur", () => toggleInfoTip(false));
     infoIcon?.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") toggleInfoTip(true); });
     infoIcon?.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") toggleInfoTip(false); });
     infoIcon?.addEventListener("click", () => toggleInfoTip(infoTip.hidden));
@@ -930,40 +705,15 @@ initPhonePlugin();
     }
 
     function showError(name, message) {
-        markFieldState(name, Boolean(message));
         const errorEl = form.querySelector(`.booking-error[data-error-for="${name}"]`);
         if (errorEl) {
             errorEl.textContent = message || "";
         }
     }
 
-    // Clear a field's previous feedback as soon as the correction is valid.
-    const correctedField = {
-        fullName: value => /\p{L}/u.test(value),
-        email: validateEmail,
-        phone: value => Boolean(value) && (!iti || !phoneUtilsReady || iti.isValidNumber()),
-        preferredDate: validateDateNotPast,
-        preferredTime: value => Boolean(value),
-        reason: value => value.length >= 10,
-        consentCheckbox: () => form.consentCheckbox.checked
-    };
-
-    function clearCorrectedError(event) {
-        const field = event.target;
-        if (!Object.hasOwn(correctedField, field.name)) return;
-        const feedback = form.querySelector(`.booking-error[data-error-for="${field.name}"]`);
-        if (feedback?.textContent && correctedField[field.name](field.value.trim())) {
-            showError(field.name, "");
-        }
-    }
-
-    form.addEventListener("input", clearCorrectedError);
-    form.addEventListener("change", clearCorrectedError);
-
     function clearErrors() {
         form.querySelectorAll(".booking-error").forEach((el) => {
             el.textContent = "";
-            markFieldState(el.dataset.errorFor, false);
         });
     }
 
@@ -981,16 +731,13 @@ initPhonePlugin();
         if (!value) return false;
         const today = new Date();
         today.setHours(0, 0, 0, 0);
-        const chosen = new Date(value + "T00:00:00");
+        const chosen = new Date(value);
         return chosen >= today;
     }
 
     const preferredDateInput = document.getElementById("preferredDate");
     const preferredTimeSelect = document.getElementById("preferredTime");
     const reportInput = document.getElementById("report");
-    form.fullName.addEventListener("input", () => {
-        form.fullName.value = form.fullName.value.replace(/[^\p{L}\p{M} '’\-]/gu, "");
-    });
     const filePreviewDiv = document.getElementById("filePreview");
     const bookingLoader = document.getElementById("bookingLoader");
     const submitBtn = document.getElementById("submitBtn");
@@ -1003,26 +750,17 @@ initPhonePlugin();
         preferredDateInput.setAttribute("min", `${yyyy}-${mm}-${dd}`);
     }
 
-    let reportProblem = "";
     // FILE PREVIEW
     reportInput?.addEventListener("change", (e) => {
         const file = e.target.files[0];
         filePreviewDiv.innerHTML = "";
         compressedFile = null;
 
-        reportProblem = "";
-        showError("report", "");
-        filePreviewDiv.style.display = file ? "block" : "none";
         if (!file) return;
 
-        const isImage = ["image/jpeg", "image/png"].includes(file.type);
+        const isImage = file.type.startsWith("image/");
         const isPdf = file.type === "application/pdf";
 
-        if ((!isImage && !isPdf) || file.size > 5 * 1024 * 1024) {
-            reportProblem = "Choose a JPEG, PNG or PDF of 5 MB or less.";
-            showError("report", reportProblem);
-            return;
-        }
         window.trackEvent?.("report_uploaded", {
             file_type: isPdf ? "pdf" : isImage ? "image" : "other"
         });
@@ -1042,9 +780,7 @@ initPhonePlugin();
                     // Compress the image
                     console.time("compression");
 
-                    const prepared = await compressImage(file);
-                    if (reportInput.files[0] !== file) return;
-                    compressedFile = prepared;
+                    compressedFile = await compressImage(file);
 
                     console.timeEnd("compression");
 
@@ -1062,12 +798,11 @@ initPhonePlugin();
                     // Create preview from compressed blob
                     const previewReader = new FileReader();
                     previewReader.onload = (event) => {
-                        if (reportInput.files[0] !== file) return;
                         filePreviewDiv.innerHTML = `
                         <div class="preview-container">
                             <img src="${event.target.result}" alt="Preview" class="preview-image" />
                             <div class="preview-info">
-                                <p class="preview-name">${safeText(fileName)}</p>
+                                <p class="preview-name">${fileName}</p>
                                 <p class="preview-size">${compressedSizeKB} KB</p>
                             </div>
                         </div>
@@ -1076,9 +811,7 @@ initPhonePlugin();
                     previewReader.readAsDataURL(compressedFile);
 
                 } catch (err) {
-                    if (reportInput.files[0] !== file) return;
-                    reportProblem = "The image could not be prepared. Choose another image or a PDF.";
-                    showError("report", reportProblem);
+                    console.error("Compression error:", err);
                     filePreviewDiv.innerHTML = `
                     <div class="preview-container">
                         <div style="text-align: center; padding: 20px; color: #f44336;">
@@ -1100,7 +833,7 @@ initPhonePlugin();
                         <i class="fa-solid fa-file-pdf"></i>
                     </div>
                     <div class="preview-info">
-                        <p class="preview-name">${safeText(file.name)}</p>
+                        <p class="preview-name">${file.name}</p>
                         <p class="preview-size">${fileSize} KB</p>
                     </div>
                 </div>
@@ -1112,8 +845,6 @@ initPhonePlugin();
     preferredDateInput?.addEventListener("change", async () => {
 
         const selectedDate = preferredDateInput.value;
-        const requestedType = appointmentType;
-        preferredTimeSelect.replaceChildren(new Option("Select Time Slot", ""));
 
         if (!selectedDate) return;
 
@@ -1129,11 +860,9 @@ initPhonePlugin();
                 method: "POST",
                 body: formData
             });
-            
+            console.log(response);
 
-            if (!response.ok) throw new Error("Time slots unavailable");
             const slots = await response.json();
-            if (requestedType !== appointmentType || selectedDate !== preferredDateInput.value) return;
 
             preferredTimeSelect.innerHTML =
                 `<option value="">Select Time Slot</option>`;
@@ -1147,9 +876,8 @@ initPhonePlugin();
             }
 
             slots.forEach(slot => {
-                const option = new Option(slot.label, slot.id);
-                option.dataset.label = slot.label;
-                preferredTimeSelect.add(option);
+                preferredTimeSelect.innerHTML +=
+                    `<option value="${slot.id}" data-label="${slot.label}">${slot.label}</option>`;
             });
 
         } catch (err) {
@@ -1159,12 +887,6 @@ initPhonePlugin();
         }
     });
 
-    form.addEventListener("reset", () => {
-        reportProblem = "";
-        compressedFile = null;
-        preferredTimeSelect.replaceChildren(new Option("Select Time Slot", ""));
-        filePreviewDiv.replaceChildren();
-    });
     let isSubmitting = false;
 
     form.addEventListener("submit", async (event) => {
@@ -1190,7 +912,7 @@ initPhonePlugin();
 
         let isValid = true;
 
-        if (!/\p{L}/u.test(fullName)) {
+        if (!fullName) {
             showError("fullName", "Please enter your full name.");
             isValid = false;
         }
@@ -1242,14 +964,7 @@ initPhonePlugin();
             isValid = false;
         }
 
-        if (reportProblem || (reportInput.files[0] && !compressedFile)) {
-            showError("report", reportProblem || "Please wait for the report preview to finish.");
-            isValid = false;
-        }
-        if (!isValid) {
-            form.querySelector('[aria-invalid="true"]:not([type="hidden"])')?.focus();
-            return;
-        }
+        if (!isValid) return;
 
         isSubmitting = true;
         submitBtn.disabled = true;
@@ -1267,7 +982,7 @@ initPhonePlugin();
             formData.append("Date", preferredDate);
             formData.append("Type", appointmentType);
 
-            const dayName = new Date(preferredDate + "T12:00:00").toLocaleDateString("en-US", { weekday: "long" });
+            const dayName = new Date(preferredDate).toLocaleDateString("en-US", { weekday: "long" });
 
             formData.append("Day", dayName);
             formData.append("SlotId", preferredTime);
@@ -1294,11 +1009,7 @@ initPhonePlugin();
             }
 
             const appointmentTypeResult = result?.data?.type ?? result?.type; // API now nests details under `data`
-            const addressMessage = safeText(result?.message || "");
-            if (!response.ok || result?.success === false || !["online", "offline"].includes(appointmentTypeResult)) {
-                showPopup(addressMessage || "The appointment could not be confirmed. Please try again.", false);
-                return;
-            }
+            const addressMessage = result?.message;
 
             if (appointmentTypeResult === "online") {
                 const meetLink = result?.data?.meetLink ?? result?.meetLink;
@@ -1310,11 +1021,11 @@ initPhonePlugin();
             } else if (appointmentTypeResult === "offline") {
                 const locationHtml = `
         <strong>Appointment Location:</strong><br/>
-        ${safeText(clinicName || "")}<br/>
-        ${safeText(clinicAddress || "")}<br/>
-        ${safeText(clinicDistrict || "")}${clinicState ? ", " + safeText(clinicState) : ""}${clinicPincode ? " – " + safeText(clinicPincode) : ""}
+        ${clinicName || ""}<br/>
+        ${clinicAddress || ""}<br/>
+        ${clinicDistrict || ""}${clinicState ? ", " + clinicState : ""}${clinicPincode ? " – " + clinicPincode : ""}
     `;
-                const msg = `Hello ${safeText(fullName)},<br/><br/>
+                const msg = `Hello ${fullName},<br/><br/>
     Your Appointment is Confirmed!<br/><br/>
     ${locationHtml}<br/><br/>
     Confirmation details have been sent to your registered email<br/>
@@ -1340,7 +1051,7 @@ initPhonePlugin();
         }
         finally {
             isSubmitting = false;
-            submitBtn.disabled = !consentCheckbox.checked;
+            submitBtn.disabled = false;
             submitBtn.style.display = "block";
             filePreviewDiv.style.display = "block";
             bookingLoader.setAttribute("aria-hidden", "true");
@@ -1356,79 +1067,194 @@ initPhonePlugin();
 
         popup.id = "customPopup";
 
-        popup.className = "result-overlay";
-        popup.setAttribute("role", "alertdialog");
-        popup.setAttribute("aria-modal", "true");
-        popup.setAttribute("aria-labelledby", "resultTitle");
-        popup.innerHTML = '<div class="result-dialog"><i aria-hidden="true" class="fa-solid ' + (success ? 'fa-circle-check' : 'fa-circle-xmark') + '"></i><h2 id="resultTitle">' + (success ? 'Success' : 'Booking update') + '</h2><p>' + message + '</p><button type="button" id="popupOkBtn">OK</button></div>';
+        popup.innerHTML = `
+    <div style="
+        position:fixed;
+        top:0;
+        left:0;
+        width:100%;
+        height:100%;
+        background:rgba(0,0,0,.5);
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        z-index:999999;
+    ">
+        <div style="
+            background:#fff;
+            width:800px;
+            max-width:90%;
+            border-radius:12px;
+            padding:30px;
+            text-align:center;
+            box-shadow:0 10px 30px rgba(0,0,0,.3);
+            animation:popupScale .25s ease;
+            font-family:Arial,sans-serif;
+        ">
+
+            <div style="
+                font-size:65px;
+                margin-bottom:15px;
+                color:${success ? "#28a745" : "#dc3545"};
+            ">
+                <i class="fa-solid ${success ? "fa-circle-check" : "fa-circle-xmark"}"></i>
+            </div>
+
+            <h2 style="
+                margin:0 0 15px;
+                color:#333;
+            ">
+                ${success ? "Success" : "Error"}
+            </h2>
+
+            <p style="
+                margin:0 0 25px;
+                color:#666;
+                line-height:1.5;
+            ">
+                ${message}
+            </p>
+
+            <button id="popupOkBtn"
+                style="
+                    background:${success ? "#28a745" : "#dc3545"};
+                    color:#fff;
+                    border:none;
+                    padding:10px 35px;
+                    border-radius:6px;
+                    cursor:pointer;
+                    font-size:15px;
+                ">
+                OK
+            </button>
+
+        </div>
+    </div>
+    `;
+
         document.body.appendChild(popup);
-        document.getElementById("popupOkBtn").focus();
 
         document.getElementById("popupOkBtn").onclick = () => {
             popup.remove();
-            bookingTrigger?.focus();
         };
     }
 
 })();
 
-window.__trackBookingSuccess = type => window.trackEvent?.("booking_submitted", { appointment_type: type });
-(function countVisit() {
-    const id = document.body.dataset.micrositeid;
-    const badge = document.getElementById("visitorCount");
-    if (!badge || !id) return;
-    fetch("https://digidrapi.digidr.app/api/Microsite/" + encodeURIComponent(id) + "/visit", {method: "POST"})
-      .then(response => response.ok ? response.json() : null)
-      .then(data => { if (Number.isFinite(data?.visitorCount)) badge.textContent = data.visitorCount.toLocaleString(); })
-      .catch(() => { badge.textContent = "—"; });
-})();
+// Always start fresh on load/refresh: reset scroll position and strip any
+// URL hash left over from in-page nav so a reload never resumes mid-page.
+if ("scrollRestoration" in history) {
+  history.scrollRestoration = "manual";
+}
+
+const incomingSectionHash = window.location.hash;
+if (window.location.hash) {
+  history.replaceState(null, "", window.location.pathname + window.location.search);
+}
+
+window.scrollTo(0, 0);
+
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
+
+if (menuToggle && mainNav) {
+  menuToggle.addEventListener("click", () => {
+    const isOpen = mainNav.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  document.addEventListener("click", (event) => {
+    const target = event.target;
+    if (!(target instanceof Node)) return;
+
+    const clickedInsideNav = mainNav.contains(target);
+    const clickedToggle = menuToggle.contains(target);
+
+    if (!clickedInsideNav && !clickedToggle && mainNav.classList.contains("open")) {
+      mainNav.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    }
+  });
+}
+
+// In-page anchor links: smooth-scroll without writing #section to the address bar,
+// and close the mobile menu once a nav link is chosen.
+document.addEventListener("click", (event) => {
+    const link = event.target instanceof Element ? event.target.closest('a[href^="#"]') : null;
+    if (!link) return;
+    const hash = link.getAttribute("href");
+    if (!hash || hash.length < 2) return;
+    let section = null;
+    try { section = document.querySelector(hash); } catch (e) { return; }
+    if (!section) return;
+
+    event.preventDefault();
+    if (menuToggle && mainNav && mainNav.classList.contains("open")) {
+        mainNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+    }
+    section.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+// DigiDr Stat Counter
 (function () {
-  function checkTruncation(wrap) {
-    var btn = wrap.querySelector(".read-more-btn");
-    var content = wrap.querySelector(".read-more-content");
-    if (!btn || !content) return;
+  const statEls = document.querySelectorAll("[data-counter]");
+  if (!statEls.length) return;
 
-    if (wrap.classList.contains("is-expanded")) { btn.style.display = ""; return; }
-    var isTruncated = content.scrollHeight > content.clientHeight + 2;
-    btn.style.display = isTruncated ? "" : "none";
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const DURATION = 1400;
+
+  function parseTarget(text) {
+    const match = text.trim().match(/^([\d,]+)(.*)$/);
+    if (!match) return null;
+    const target = parseInt(match[1].replace(/,/g, ""), 10);
+    if (isNaN(target)) return null;
+    return { target, prefix: match[1], suffix: match[2] || "" };
   }
 
-  function bindToggle(wrap) {
-    var btn = wrap.querySelector(".read-more-btn");
-    var label = btn && btn.querySelector("span");
-    if (!btn || btn.dataset.bound) return;
-    btn.dataset.bound = "true";
-    btn.addEventListener("click", function () {
-      var expanded = wrap.classList.toggle("is-expanded");
-      btn.setAttribute("aria-expanded", expanded ? "true" : "false");
-      if (label) label.textContent = expanded ? "Read Less" : "Read More";
-    });
+  function formatWithCommas(value, template) {
+    if (!template.includes(",")) return String(value);
+    return value.toLocaleString("en-US");
   }
 
-  function initReadMore(root) {
-    (root || document).querySelectorAll(".read-more-wrap").forEach(function (wrap) {
-      bindToggle(wrap);
-      checkTruncation(wrap);
-    });
+  function animateCount(el) {
+    const original = el.textContent;
+    const parsed = parseTarget(original);
+    if (!parsed) return;
+
+    const { target, prefix, suffix } = parsed;
+
+    if (prefersReducedMotion) {
+      el.textContent = prefix + suffix;
+      return;
+    }
+
+    el.textContent = "0" + suffix;
+
+    const start = performance.now();
+    function tick(now) {
+      const progress = Math.min((now - start) / DURATION, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.round(target * eased);
+      el.textContent = formatWithCommas(current, prefix) + suffix;
+      if (progress < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
   }
 
-  window.DigiDrReadMore = { init: initReadMore, check: checkTruncation };
+  const observer = new IntersectionObserver(
+    (entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          animateCount(entry.target);
+          obs.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.4 }
+  );
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", function () { initReadMore(); });
-  } else {
-    initReadMore();
-  }
-
-  function debounce(fn, wait) {
-    var t;
-    return function () {
-      clearTimeout(t);
-      t = setTimeout(fn, wait);
-    };
-  }
-
-  window.addEventListener("resize", debounce(function () { initReadMore(); }, 200));
+  statEls.forEach((el) => observer.observe(el));
 })();
 
 /* FAQ accordion — universal .faq-item / .faq-question / .faq-answer */
@@ -1455,17 +1281,129 @@ window.__trackBookingSuccess = type => window.trackEvent?.("booking_submitted", 
   });
 })();
 
-// Hide the chatbot launcher while the footer is on screen
-(function () {
-  const footer = document.querySelector(".site-footer");
-  if (!footer || !("IntersectionObserver" in window)) return;
+// Keep the clinic address and both contact rows visible when a value is missing.
+(function renderContactDetails() {
+  const info = document.querySelector('[data-contact-info]');
+  if (!info) return;
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      document.body.classList.toggle("footer-in-view", entry.isIntersecting);
-    });
+  const phone = info.querySelector('[data-contact-phone]');
+  const phoneDigits = phone ? phone.textContent.split('-').slice(1).join('').replace(/[^\dXx]/g, '') : '';
+  if (phoneDigits.length < 6) {
+    if (phone) phone.replaceWith('Phone number: NA');
+    document.querySelectorAll('[data-contact-phone-cta]').forEach((btn) => btn.remove());
+  }
+
+  const email = info.querySelector('[data-contact-email]');
+  if (email && !/^[^\s@{}]+@[^\s@{}]+\.[^\s@{}]+$/.test(email.textContent.trim())) {
+    email.replaceWith('Email: NA');
+  }
+})();
+
+// GA4 booking_submitted (AGENTS.md §40). The booking code calls this after a successful
+// booking with "online" or "offline"; without it the event is never sent.
+window.__trackBookingSuccess = function (type) {
+  window.trackEvent?.("booking_submitted", { appointment_type: type });
+};
+
+/* Hero: show only the year in "Practising since"; hide the fellowship line when empty */
+(function () {
+  var since = document.querySelector('[data-practising-since]');
+  if (since) {
+    var m = since.textContent.match(/\b(?:19|20)\d{2}\b/);
+    if (m) since.textContent = m[0];
+  }
+  var fel = document.querySelector('[data-hero-fellowship]');
+  if (fel && (!fel.textContent.replace(/Fellowship:/i, "").trim() || fel.textContent.indexOf("{" + "{") !== -1)) { fel.hidden = true; fel.style.display = "none"; }
+})();
+
+// Gallery Lightbox
+(function () {
+  const lightbox = document.getElementById("galleryLightbox");
+  const lightboxImage = document.getElementById("galleryLightboxImage");
+  const closeBtn = document.getElementById("galleryLightboxClose");
+  const backdrop = document.getElementById("galleryLightboxBackdrop");
+  const galleryImages = document.querySelectorAll(".gallery-item img");
+
+  if (!lightbox || !lightboxImage || galleryImages.length === 0) return;
+
+  // Create prev and next buttons dynamically if not present
+  let prevBtn = document.getElementById("galleryLightboxPrev");
+  let nextBtn = document.getElementById("galleryLightboxNext");
+  if (!prevBtn) {
+    prevBtn = document.createElement("button");
+    prevBtn.id = "galleryLightboxPrev";
+    prevBtn.className = "gallery-lightbox-nav gallery-lightbox-prev";
+    prevBtn.setAttribute("aria-label", "Previous image");
+    prevBtn.innerHTML = "&lsaquo;";
+    lightbox.appendChild(prevBtn);
+  }
+  if (!nextBtn) {
+    nextBtn = document.createElement("button");
+    nextBtn.id = "galleryLightboxNext";
+    nextBtn.className = "gallery-lightbox-nav gallery-lightbox-next";
+    nextBtn.setAttribute("aria-label", "Next image");
+    nextBtn.innerHTML = "&rsaquo;";
+    lightbox.appendChild(nextBtn);
+  }
+
+  let currentIdx = -1;
+
+  function openLightbox(index) {
+    currentIdx = index;
+    const img = galleryImages[currentIdx];
+    if (img) {
+      lightboxImage.src = img.src;
+      lightboxImage.alt = img.alt || "Enlarged gallery image";
+      lightbox.classList.add("is-open");
+      lightbox.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove("is-open");
+    lightbox.setAttribute("aria-hidden", "true");
+    lightboxImage.src = "";
+    document.body.style.overflow = "";
+    currentIdx = -1;
+  }
+
+  function showPrev() {
+    if (currentIdx > 0) {
+      openLightbox(currentIdx - 1);
+    } else {
+      openLightbox(galleryImages.length - 1);
+    }
+  }
+
+  function showNext() {
+    if (currentIdx < galleryImages.length - 1) {
+      openLightbox(currentIdx + 1);
+    } else {
+      openLightbox(0);
+    }
+  }
+
+  galleryImages.forEach((img, idx) => {
+    img.style.cursor = "zoom-in";
+    img.addEventListener("click", () => openLightbox(idx));
   });
-  observer.observe(footer);
+
+  if (closeBtn) closeBtn.addEventListener("click", closeLightbox);
+  if (backdrop) backdrop.addEventListener("click", closeLightbox);
+  if (prevBtn) prevBtn.addEventListener("click", (e) => { e.stopPropagation(); showPrev(); });
+  if (nextBtn) nextBtn.addEventListener("click", (e) => { e.stopPropagation(); showNext(); });
+
+  document.addEventListener("keydown", (event) => {
+    if (!lightbox.classList.contains("is-open")) return;
+    if (event.key === "Escape") {
+      closeLightbox();
+    } else if (event.key === "ArrowLeft") {
+      showPrev();
+    } else if (event.key === "ArrowRight") {
+      showNext();
+    }
+  });
 })();
 
 // Facebook Posts Carousel — live embeds from the DigiDr social feed API.
@@ -1474,15 +1412,14 @@ window.__trackBookingSuccess = type => window.trackEvent?.("booking_submitted", 
 // once and left alone: paging only changes the container's scrollLeft, which
 // the browser handles natively without touching any card.
 (function () {
-    // Slug comes from <body data-slug="{{slug}}"> — only HTML pages are templated.
-    // An unreplaced "{{slug}}" counts as unset, so the section is hidden.
+    // Read the rendered slug from the page. Ignore unresolved template values.
     const RAW_SLUG = (document.body.dataset.slug || "").trim();
-    const DOCTOR_SLUG = RAW_SLUG.includes("{{") ? "" : RAW_SLUG;
+    const DOCTOR_SLUG = RAW_SLUG.includes("{" + "{") ? "" : RAW_SLUG;
     const API_BASE = "https://digidrapi.digidr.app";
     const FB_GRAPH_VERSION = "v23.0"; // Deprecated versions render blank, not errors — bump periodically.
     const MAX_CARDS = 5;
-    const MAX_POST_AGE_DAYS = 183;
-    const POSTS_PER_ACCOUNT = 50;
+    const MAX_POST_AGE_DAYS = 183; // ~6 months
+    const POSTS_PER_ACCOUNT = 50; // The filters below drop most posts, so ask for a deeper page.
     const FEED_TIMEOUT_MS = 7000; // No answer by then → section stays hidden, even if a reply arrives later.
 
     const section = document.getElementById("social-media");
@@ -1527,6 +1464,12 @@ window.__trackBookingSuccess = type => window.trackEvent?.("booking_submitted", 
         return (Date.now() - t) / 86400000 <= MAX_POST_AGE_DAYS;
     }
 
+    // Only posts whose text carries the #DigiDr hashtag (any casing) are shown.
+    const DIGIDR_TAG = /#digidr(?!\w)/i;
+    function hasDigiDrTag(message) {
+        return typeof message === "string" && DIGIDR_TAG.test(message);
+    }
+
     function fetchDoctorPosts(slug) {
         const url = API_BASE + "/api/MicrositeSocialFeed/" +
             encodeURIComponent(slug) + "?limit=" + POSTS_PER_ACCOUNT;
@@ -1541,6 +1484,7 @@ window.__trackBookingSuccess = type => window.trackEvent?.("booking_submitted", 
                     if (!post || !post.permalink) return;
                     if (isVideoPermalink(post.permalink)) return;
                     if (!isRecent(post.createdAt)) return;
+                    if (!hasDigiDrTag(post.message)) return;
                     entries.push({
                         accountName: (feed.accountName || "").trim(),
                         permalink: post.permalink,
@@ -1709,10 +1653,13 @@ window.__trackBookingSuccess = type => window.trackEvent?.("booking_submitted", 
         }
 
         function syncButtons() {
+            // Nothing to page through when every card already fits.
             const fits = carousel.scrollWidth <= carousel.clientWidth + 1;
-            prevBtn.hidden = nextBtn.hidden = fits;
+            prevBtn.hidden = fits;
+            nextBtn.hidden = fits;
+            const maxScroll = carousel.scrollWidth - carousel.clientWidth - 1;
             prevBtn.disabled = carousel.scrollLeft <= 0;
-            nextBtn.disabled = carousel.scrollLeft >= carousel.scrollWidth - carousel.clientWidth - 1;
+            nextBtn.disabled = carousel.scrollLeft >= maxScroll;
         }
 
         prevBtn.addEventListener("click", () => {
@@ -1790,141 +1737,172 @@ window.__trackBookingSuccess = type => window.trackEvent?.("booking_submitted", 
     });
 })();
 
-// Keep the clinic address and both contact rows visible when a value is missing.
-(function renderContactDetails() {
-  const info = document.querySelector('[data-contact-info]');
-  if (!info) return;
-
-  const phone = info.querySelector('[data-contact-phone]');
-  const phoneDigits = phone ? phone.textContent.split('-').slice(1).join('').replace(/[^\dXx]/g, '') : '';
-  if (phoneDigits.length < 6) {
-    if (phone) phone.replaceWith('Phone number: NA');
-    document.querySelectorAll('[data-contact-phone-cta]').forEach((btn) => btn.remove());
-  }
-
-  const email = info.querySelector('[data-contact-email]');
-  if (email && !/^[^\s@{}]+@[^\s@{}]+\.[^\s@{}]+$/.test(email.textContent.trim())) {
-    email.replaceWith('Email: NA');
-  }
+﻿/* Presentation/accessibility integration. The shared booking API and payload stay unchanged. */
+(function () {
+  document.addEventListener('click',event=>{
+    const link=event.target.closest?.('a[href]');if(!link)return;
+    const url=new URL(link.href,location.href);if(!url.hash||url.origin!==location.origin)return;
+    const normalize=p=>p.replace(/index\.html$/,'').replace(/\/$/,'');
+    if(normalize(url.pathname)!==normalize(location.pathname))return;
+    const target=document.getElementById(decodeURIComponent(url.hash.slice(1)));if(!target)return;
+    event.preventDefault();
+    target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+    document.getElementById('mainNav')?.classList.remove('open');document.getElementById('menuToggle')?.setAttribute('aria-expanded','false');
+    history.replaceState(null,'',location.pathname+location.search);
+  },true);
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape'){document.getElementById('mainNav')?.classList.remove('open');document.getElementById('menuToggle')?.setAttribute('aria-expanded','false');const popup=document.getElementById('customPopup');if(popup)document.getElementById('popupOkBtn')?.click();}
+    if((event.key==='Enter'||event.key===' ')&&event.target.matches('.gallery-item img')){event.preventDefault();event.target.click();}
+    if(event.key!=='Tab')return;
+    const dialog=document.getElementById('customPopup')||document.querySelector('#consentModal.is-open')||document.querySelector('#bookingModal.is-open')||document.querySelector('.gallery-lightbox.is-open');
+    if(!dialog)return;
+    const els=[...dialog.querySelectorAll('button,a[href],input:not([type="hidden"]),select,textarea,[tabindex="0"]')].filter(el=>!el.disabled&&el.getClientRects().length);
+    if(!els.length)return;const first=els[0],last=els.at(-1);
+    if(event.shiftKey&&(document.activeElement===first||!dialog.contains(document.activeElement))){event.preventDefault();last.focus();}
+    else if(!event.shiftKey&&(document.activeElement===last||!dialog.contains(document.activeElement))){event.preventDefault();first.focus();}
+  });
+  let lastDialog=null,lastFocused=null;
+  new MutationObserver(()=>{
+    const dialog=document.getElementById('customPopup')||document.querySelector('#consentModal.is-open')||document.querySelector('#bookingModal.is-open')||document.querySelector('.gallery-lightbox.is-open');
+    if(dialog===lastDialog)return;
+    if(dialog){if(!lastDialog && !dialog.contains(document.activeElement))lastFocused=document.activeElement;if(dialog.id==='customPopup'){dialog.setAttribute('role','dialog');dialog.setAttribute('aria-modal','true');dialog.setAttribute('aria-label','Appointment confirmation');}const target=lastDialog?.id==='consentModal'&&dialog.id==='bookingModal'?document.getElementById('consentCheckbox'):dialog.querySelector('button,input:not([type="hidden"])');queueMicrotask(()=>target?.focus());}
+    else if(lastFocused?.isConnected)lastFocused.focus();lastDialog=dialog;
+  }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+  const form=document.getElementById('bookingForm');if(!form)return;
+  const fullName=form.elements.fullName,phone=form.elements.phone,report=form.elements.report,preview=document.getElementById('filePreview');
+  const error=(key,message)=>{const el=form.querySelector('[data-error-for="'+key+'"]');if(el){el.textContent=message;el.setAttribute('role','alert');}};
+  fullName.addEventListener('input',()=>{fullName.value=fullName.value.replace(/[^\p{L}\p{M}\s'’-]/gu,'');});
+  document.querySelector('.booking-upload-btn')?.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();report.click();}});
+  report.addEventListener('change',event=>{const file=report.files[0];error('report','');if(!file)return;const valid=['application/pdf','image/jpeg','image/png'].includes(file.type);if(!valid||file.size>5*1024*1024){event.stopImmediatePropagation();report.value='';queueMicrotask(()=>{report.dispatchEvent(new Event('change',{bubbles:true}));error('report',!valid?'Choose a PDF, JPG or PNG file.':'Please choose a file no larger than 5 MB.');});}},true);
+  new MutationObserver(()=>{if(!report.files.length||!preview.querySelector('.preview-info')||preview.querySelector('.file-remove'))return;const remove=document.createElement('button');remove.type='button';remove.className='file-remove';remove.textContent='Remove report';remove.addEventListener('click',()=>{report.value='';report.dispatchEvent(new Event('change',{bubbles:true}));});preview.append(remove);}).observe(preview,{childList:true,subtree:true});
+  const tab=document.getElementById('onlineConsultTab'),tip=document.getElementById('onlineConsultTip');tab?.addEventListener('focus',()=>{if(tab.matches(':focus-visible'))tip.hidden=false;});tab?.addEventListener('blur',()=>tip.hidden=true);
+  form.addEventListener('submit',event=>{
+    const fail=[];const name=fullName.value.trim();
+    if(!name||!/^[\p{L}\p{M}\s'’-]+$/u.test(name))fail.push(['fullName','Please enter your full name using letters.']);
+    if(!form.elements.email.value||!form.elements.email.validity.valid)fail.push(['email','Please enter a valid email address.']);
+    if(typeof phoneUtilsReady==='undefined'||!phoneUtilsReady||!iti)fail.push(['phone','Phone validation is loading. Please try again in a moment.']);else if(!iti.isValidNumber())fail.push(['phone','Please enter a valid mobile number.']);
+    const date=form.elements.preferredDate.value,today=new Date();today.setHours(0,0,0,0);if(!date||new Date(date+'T00:00:00')<today)fail.push(['preferredDate','Please select an available date.']);
+    if(!form.elements.preferredTime.value)fail.push(['preferredTime','Please select a time slot.']);
+    if(form.elements.reason.value.trim().length<10)fail.push(['reason','Please describe your reason for visiting in at least 10 characters.']);
+    if(!form.elements.consentCheckbox.checked)fail.push(['consentCheckbox','Please read and agree to the consent notice.']);
+    if(preview.textContent.includes('Compressing image'))fail.push(['report','Please wait for your report to finish preparing.']);
+    if(fail.length){event.preventDefault();event.stopImmediatePropagation();form.querySelectorAll('.booking-error').forEach(el=>el.textContent='');fail.forEach(([key,message])=>error(key,message));const field=form.querySelector('[name="'+fail[0][0]+'"]');if(field?.type!=='hidden')field?.focus();}
+  },true);
 })();
 
-// DigiDr Stat Counter
+// Resolve cross-page section links after removing the fragment from the address bar.
+if(incomingSectionHash && performance.getEntriesByType('navigation')[0]?.type !== 'reload'){
+ window.addEventListener('load',()=>{const target=document.getElementById(decodeURIComponent(incomingSectionHash.slice(1)));requestAnimationFrame(()=>target?.scrollIntoView({behavior:'instant',block:'start'}));},{once:true});
+}
+
 (function () {
-  const statEls = document.querySelectorAll("[data-counter]");
-  if (!statEls.length) return;
-
-  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const DURATION = 1400;
-
-  function parseTarget(text) {
-    const match = text.trim().match(/^([\d,]+)(.*)$/);
-    if (!match) return null;
-    const target = parseInt(match[1].replace(/,/g, ""), 10);
-    if (isNaN(target)) return null;
-    return { target, prefix: match[1], suffix: match[2] || "" };
+  function checkTruncation(wrap) {
+    var btn = wrap.querySelector(".read-more-btn");
+    var content = wrap.querySelector(".read-more-content");
+    if (!btn || !content) return;
+    var isTruncated = content.scrollHeight > content.clientHeight + 2;
+    btn.style.display = isTruncated ? "" : "none";
   }
-
-  function formatWithCommas(value, template) {
-    if (!template.includes(",")) return String(value);
-    return value.toLocaleString("en-US");
-  }
-
-  function animateCount(el) {
-    const original = el.textContent;
-    const parsed = parseTarget(original);
-    if (!parsed) return;
-
-    const { target, prefix, suffix } = parsed;
-
-    if (prefersReducedMotion) {
-      el.textContent = prefix + suffix;
-      return;
-    }
-
-    el.textContent = "0" + suffix;
-
-    const start = performance.now();
-    function tick(now) {
-      const progress = Math.min((now - start) / DURATION, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      const current = Math.round(target * eased);
-      el.textContent = formatWithCommas(current, prefix) + suffix;
-      if (progress < 1) requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-  }
-
-  const observer = new IntersectionObserver(
-    (entries, obs) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          animateCount(entry.target);
-          obs.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.4 }
-  );
-
-  statEls.forEach((el) => observer.observe(el));
-})();
-
-/* Hero: show only the year in "Practising since"; hide the fellowship line when empty */
-(function () {
-  var since = document.querySelector('[data-practising-since]');
-  if (since) {
-    var m = since.textContent.match(/\b(?:19|20)\d{2}\b/);
-    if (m) since.textContent = m[0];
-  }
-  var fel = document.querySelector('[data-hero-fellowship]');
-  if (fel && (!fel.textContent.replace(/Fellowship:/i, "").trim() || fel.textContent.indexOf("{{") !== -1)) { fel.hidden = true; fel.style.display = "none"; }
-})();
-
-/* Keyboard and attachment handling */
-(function () {
-    const date = document.getElementById("preferredDateText");
-    date?.addEventListener("keydown", event => {
-        if (event.key === "Enter" || event.key === " ") { event.preventDefault(); date.click(); }
+  function bindToggle(wrap) {
+    var btn = wrap.querySelector(".read-more-btn");
+    var label = btn && btn.querySelector("span");
+    if (!btn || btn.dataset.bound) return;
+    btn.dataset.bound = "true";
+    btn.addEventListener("click", function () {
+      var expanded = wrap.classList.toggle("is-expanded");
+      btn.setAttribute("aria-expanded", expanded ? "true" : "false");
+      if (label) label.textContent = expanded ? "Read Less" : "Read More";
     });
-    const form = document.getElementById("bookingForm");
-    const report = form?.querySelector("#report");
-    if (report) {
-        const clear = document.createElement("button");
-        clear.type = "button";
-        clear.className = "upload-clear";
-        clear.textContent = "Remove report";
-        clear.hidden = true;
-        report.closest(".booking-field").append(clear);
-        report.addEventListener("change", () => { clear.hidden = !report.files.length; });
-        form.addEventListener("reset", () => { clear.hidden = true; });
-        clear.addEventListener("click", () => { report.value = ""; report.dispatchEvent(new Event("change")); report.focus(); });
-    }
-    document.addEventListener("keydown", event => {
-        const dialog = document.getElementById("customPopup")
-            || document.querySelector(".booking-modal.is-open,.gallery-lightbox.is-open,.chatbot-fab-wrap.is-open .chatbot-window");
-        if (!dialog) return;
-        if (dialog.id === "customPopup" && event.key === "Escape") { document.getElementById("popupOkBtn")?.click(); return; }
-        if (event.key !== "Tab") return;
-        const controls = Array.from(dialog.querySelectorAll('a[href],button:not(:disabled),input:not(:disabled),textarea,select,[tabindex="0"]'))
-            .filter(el => el.getClientRects().length && getComputedStyle(el).visibility !== "hidden" && el.tabIndex >= 0);
-        const first = controls[0], last = controls[controls.length - 1];
-        if (!first) return;
-        if (event.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) {
-            event.preventDefault(); last.focus();
-        } else if (!event.shiftKey && (document.activeElement === last || !dialog.contains(document.activeElement))) {
-            event.preventDefault(); first.focus();
-        }
+  }
+  function initReadMore(root) {
+    (root || document).querySelectorAll(".read-more-wrap").forEach(function (wrap) {
+      bindToggle(wrap);
+      checkTruncation(wrap);
     });
+  }
+  window.DigiDrReadMore = { init: initReadMore, check: checkTruncation };
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () { initReadMore(); });
+  } else {
+    initReadMore();
+  }
+  function debounce(fn, wait) {
+    var t;
+    return function () {
+      clearTimeout(t);
+      t = setTimeout(fn, wait);
+    };
+  }
+  window.addEventListener("resize", debounce(function () { initReadMore(); }, 200));
 })();
 
-const uploadLabel = document.querySelector(".booking-upload-btn");
-uploadLabel?.addEventListener("keydown", event => {
-    if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        document.getElementById("report")?.click();
-    }
-});
+// Keep optional contact data meaningful in both legal pages and search metadata.
+(function syncPracticeContacts() {
+  const details = document.querySelector('[data-legal-credentials]');
+  if (details) {
+    const { awards, education, mci, council } = details.dataset;
+    const registration = profileValue(mci);
+    const parts = [profileValue(awards), profileValue(education)];
+    if (registration) parts.push('Registration No. ' + registration, profileValue(council));
+    const text = parts.filter(Boolean).join(', ');
+    details.textContent = text ? ', ' + text : '';
+  }
 
+  const address = document.querySelector('[data-legal-address]');
+  if (address) {
+    const { clinic, street, district, city, state, pincode } = address.dataset;
+    const place = profileValue(district) || profileValue(city);
+    const line = [clinic, street, place, state].map(profileValue).filter(Boolean).join(', ');
+    address.textContent = [line, profileValue(pincode)].filter(Boolean).join(' – ') || 'NA';
+  }
+
+  const legalPhone = document.querySelector('[data-legal-phone]');
+  if (legalPhone && !validProfilePhone(legalPhone)) legalPhone.replaceWith('NA');
+  const legalEmail = document.querySelector('[data-legal-email]');
+  if (legalEmail && !/^[^\s@{}]+@[^\s@{}]+\.[^\s@{}]+$/.test(legalEmail.textContent.trim())) {
+    legalEmail.replaceWith('NA');
+  }
+  const element = document.querySelector('script[data-physician-profile]');
+  if (!element) return;
+  // JSON-LD is raw text. Use the decoded values already bound to the page.
+  const profile = JSON.parse(element.textContent);
+  const header = document.querySelector('.navbar .brand');
+  if (header) {
+    profile.name = header.querySelector('.brand-name').textContent.trim();
+    profile.image = header.querySelector('.avatar img').getAttribute('src');
+  }
+  const form = document.getElementById('bookingForm');
+  if (profile.address && form) {
+    const { address, city, district, state, pincode } = form.dataset;
+    profile.address.streetAddress = profileValue(address);
+    profile.address.addressLocality = profileValue(city) || profileValue(district);
+    profile.address.addressRegion = profileValue(state);
+    profile.address.postalCode = profileValue(pincode);
+  }
+  // Myth Busters has the same profile but no contact section.
+  const { localCode, localPhone, email } = element.dataset;
+  if (validProfilePhone(element)) profile.telephone = '+' + localCode + localPhone;
+  else delete profile.telephone;
+  if (/^[^\s@{}]+@[^\s@{}]+\.[^\s@{}]+$/.test(email)) profile.email = email;
+  else delete profile.email;
+  element.textContent = JSON.stringify(profile, null, 2).replace(/</g, '\\u003c');
+})();
+
+// Keep the displayed dial code in the country selector's accessible name.
+(function labelCountryChooser() {
+  const input = document.getElementById('phone');
+  const button = input?.closest('.iti')?.querySelector('.iti__selected-country');
+  if (!button) return;
+  function update() {
+    const dial = button.querySelector('.iti__selected-dial-code')?.textContent.trim();
+    if (!dial) return;
+    const label = dial + ' Change country calling code, ' + button.title;
+    if (button.getAttribute('aria-label') !== label) button.setAttribute('aria-label', label);
+  }
+  update();
+  input.addEventListener('countrychange', () => queueMicrotask(update));
+  new MutationObserver(update).observe(button, { attributes:true, attributeFilter:['title','aria-label'], childList:true, subtree:true });
+})();
 
 (function () {
   const template = document.getElementById("doctor-faq-section");
@@ -1969,51 +1947,10 @@ uploadLabel?.addEventListener("keydown", event => {
   template.replaceWith(template.content);
 })();
 
-document.querySelectorAll('#mainNav a[href="#"],footer a[href="#"]').forEach(link => {if (link.textContent.trim() === 'Blog') link.addEventListener('click', e => e.preventDefault());});
-const languageCount = document.querySelector('[data-profile-language-count]');
-if (languageCount && !/^\d+$/.test(languageCount.textContent.trim())) {
-  languageCount.removeAttribute('data-counter');
-  languageCount.textContent = 'NA';
-}
-const spokenLanguages = document.querySelector('[data-profile-languages]');
-if (spokenLanguages && !spokenLanguages.textContent.trim()) spokenLanguages.textContent = 'NA';
-/* Balance the final service row after the doctor record is rendered. */
-(function arrange(groups,tone){
-  const grid=document.querySelector('#services .services-grid');
-  if(!grid)return;
-  const cards=Array.from(grid.children).filter(card=>card.classList.contains('service-card'));
-  let index=0,row=0;
-  while(index<cards.length){
-    const length=Math.min(groups[row%groups.length],cards.length-index);
-    const pair=[[5,7],[7,5],[6,6],[4,8],[8,4]][(tone+row)%5];
-    const triple=[[4,4,4],[3,5,4],[5,3,4],[4,5,3]][(tone+row)%4];
-    const spans=length===3?triple:length===2?pair:[12];
-    let start=1;
-    for(const span of spans){
-      const card=cards[index++];
-      const lone=index===cards.length&&length===1&&row>0;
-      const size=lone?8:span;
-      card.style.setProperty('--service-start',lone?3:start);
-      card.style.setProperty('--service-span',size);
-      card.classList.toggle('service-wide',size>=7);
-      start+=span;
-    }
-    row++;
-  }
-  grid.classList.add('services-composed');
-})([2,2,1],44);
-
-/* Visible practice artwork */
-(() => {
-  const artwork = document.querySelectorAll(".practice-photograph, #process .step-circle, #services, #process");
-  if (!artwork.length || !("IntersectionObserver" in window)) return;
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(({ target, isIntersecting }) => {
-      if (!isIntersecting) return;
-      if (!reduced.matches) target.classList.add("motion-played");
-      observer.unobserve(target);
-    });
-  }, { threshold: 0.08 });
-  artwork.forEach((element) => observer.observe(element));
-})();
+// The shared toggle measures the full bio after a resize. Recheck the seven-line
+// version after collapse so it can be opened again when text still overflows.
+document.addEventListener('click', event => {
+  const toggle = event.target.closest('.read-more-btn[aria-expanded="false"]');
+  if (toggle) window.DigiDrReadMore.check(toggle.closest('.read-more-wrap'));
+});
+if (document.fonts) document.fonts.ready.then(() => window.DigiDrReadMore.init());
