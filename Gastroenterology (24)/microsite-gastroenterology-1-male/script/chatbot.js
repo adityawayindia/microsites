@@ -1,7 +1,7 @@
 (function () {
     /* ── Config ── */
     var BOT_NAME = 'Assistant';
-    var BOT_ICON = 'https://storage.googleapis.com/digidr/chatbot-icon.svg';
+    var BOT_ICON = 'https://storage.googleapis.com/microsite_buck/microsite-ent-1/assets/chatbot-icon.svg';
     var API_BASE = 'https://digidrapi.digidr.app';
 
     var WELCOME_MSG = "Hi there! 👋 I'm your Assistant. How can I help you today?";
@@ -78,7 +78,7 @@
         '</div>' +
 
         /* Footer */
-        '<div class="chatbot-footer">Informational only, not medical advice.<br>Consult your doctor.</div>' +
+        '<div class="chatbot-footer">Informational only, not medical advice.<br>Consult your doctor</div>' +
 
         '</div>' +
 
