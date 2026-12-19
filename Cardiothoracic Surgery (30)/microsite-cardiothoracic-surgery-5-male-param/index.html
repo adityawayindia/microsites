@@ -56,7 +56,7 @@
 {{#hasresearchpaper}}<a href="#research-papers" data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}" data-ga-event="nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}
 <span class="nav-unavailable nav-research-unavailable" role="link" aria-disabled="true" aria-label="Research, no publications available" title="No publications available" tabindex="0">Research</span>
 <!-- Myth Busters shortcut is disabled. -->
-<a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a>
+<!-- <a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a> -->
 <a class="doc-login" href="https://web.digidr.app/" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
 </nav>
 <div class="nav-actions">
@@ -794,6 +794,7 @@
           <a href="/{{slug}}/#about" data-ga-event="footer_nav_link_click" data-ga-label="About">About</a>
           <a href="/{{slug}}/#services" data-ga-event="footer_nav_link_click" data-ga-label="Services">Services</a>
           <a href="/{{slug}}/#contact-us" data-ga-event="footer_nav_link_click" data-ga-label="Contact">Contact</a>
+          {{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}<a class="footer-research-unavailable" role="link" aria-disabled="true" title="No publications available">Research</a>
           <a href="/{{slug}}/#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery" hidden data-gallery-images="{{#images}}{{image}}&#10;{{/images}}" data-profile-images="{{#images}}{{image}}&#10;{{/images}}">Gallery</a>
         {{#hasdoctorfaq}}<a data-doctor-faq-link data-faq-pairs="{{#doctorfaq}}{{faqquestion}}|{{faqanswer}}&#10;{{/doctorfaq}}" href="/{{slug}}/#faq" data-ga-event="footer_nav_link_click" data-ga-label="FAQ" data-profile-faqs="{{#hasdoctorfaq}}{{#doctorfaq}}{{faqquestion}}|{{faqanswer}}&#10;{{/doctorfaq}}{{/hasdoctorfaq}}">FAQ</a>{{/hasdoctorfaq}}
           <!-- Myth Busters shortcut is disabled. -->

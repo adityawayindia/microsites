@@ -1819,3 +1819,10 @@ body main .hero-section .profile-layout .portrait .profile-photo{border:none;out
 body main .hero-section .practice-stage{background:linear-gradient(129deg,#164f48 19%,#d0f2ea 19.2%,#fff3da 90%)}
 body main .hero-section .profile-layout .identity{border-bottom:1px solid var(--brand);padding-bottom:16px}
 }
+
+#mainNav [data-paper-titles][hidden],
+.footer-nav [data-paper-titles][hidden],
+#mainNav [data-paper-titles]:not([hidden]) + .nav-research-unavailable,
+.footer-nav [data-paper-titles]:not([hidden]) + .footer-research-unavailable { display: none !important; }
+#mainNav .nav-research-unavailable,
+.footer-nav .footer-research-unavailable { cursor: not-allowed; text-decoration: none; }

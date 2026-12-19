@@ -1976,3 +1976,10 @@ body main .profile-layout .social-links .social.is-disabled{background:#ffffffed
 body main .hero-section .practice-stage .profile-layout .hero-actions .cta-btn{width:100%}body main .hero-section .practice-stage .profile-layout .social-links{justify-self:start}
 
 }
+
+#mainNav [data-paper-titles][hidden],
+.footer-nav [data-paper-titles][hidden],
+#mainNav [data-paper-titles]:not([hidden]) + .nav-research-unavailable,
+.footer-nav [data-paper-titles]:not([hidden]) + .footer-research-unavailable { display: none !important; }
+#mainNav .nav-research-unavailable,
+.footer-nav .footer-research-unavailable { cursor: not-allowed; text-decoration: none; }

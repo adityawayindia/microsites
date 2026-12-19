@@ -2,14 +2,20 @@
 <html lang="en">
 <head>
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PLACEHOLDER_MICROSITE_CARDIOLOGY_1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
+  <meta name="ga4-measurement-id" content="">
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  const measurementId = document.querySelector('meta[name="ga4-measurement-id"]').content.trim();
+  if (measurementId) {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(measurementId);
+    document.head.appendChild(script);
     gtag('js', new Date());
-
-    gtag('config', 'G-PLACEHOLDER_MICROSITE_CARDIOLOGY_1');
-  </script>
+    gtag('config', measurementId);
+  }
+</script>
 
   <!-- Microsoft Clarity -->
   <script type="text/javascript">
@@ -29,6 +35,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Dr. Arjun Mehta | Cardiologist</title>
+  <meta property="og:url" content="https://digidr.app/microsite-cardiology-1/" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Physician",
+  "name": "Dr. Arjun Mehta",
+  "medicalSpecialty": "Cardiovascular",
+  "image": "https://digidr.app/microsite-cardiology-1/assets/dr-arjun-mehta.png",
+  "url": "https://digidr.app/microsite-cardiology-1/"
+}
+</script>
     <meta name="description" content="Dr. Arjun Mehta, Cardiologist. Book a consultation online." />
 
     <!-- Open Graph -->
@@ -56,14 +73,14 @@
           referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="styles/banner-module.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/css/intlTelInput.css" />
-  <link rel="stylesheet" href="styles/style.css?v=310db1aab4" />
+  <link rel="stylesheet" href="styles/style.css?v=608c90c2a2" />
   <link rel="stylesheet" href="styles/chatbot.css?v=8c91854f1a" id="chatbot-css" />
 <link rel="stylesheet" href="./styles/profile-myths.css">
   <link rel="stylesheet" href="styles/publications-videos.css?v=bc7e838602">
 <link rel="canonical" href="https://digidr.app/microsite-cardiology-1/">
 <link rel="icon" href="assets/favicon.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@500;600;700;800&amp;display=swap">
-<link rel="stylesheet" href="styles/navigation.css?v=960768f492">
+<link rel="stylesheet" href="styles/navigation.css?v=88bc3015e7">
 <link rel="stylesheet" href="styles/type-scale.css?v=b6c35db24c">
 </head>
 <body data-micrositeid="microsite-cardiology-1" data-slug="microsite-cardiology-1">
@@ -80,7 +97,7 @@
 <nav class="nav-links" id="mainNav" aria-label="Main navigation"><a href="#services" data-ga-event="nav_link_click" data-ga-label="Services">Services</a><a href="#contact-us" data-ga-event="nav_link_click" data-ga-label="Contact">Contact</a>
         <a href="#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="nav_link_click" data-ga-label="Research" hidden>Research</a><span class="nav-research-unavailable" data-publication-unavailable role="link" aria-disabled="true">Research</span>
 <a href="myth-busters.html" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a>
-<a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a>
+<!-- <a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a> -->
         <a class="doc-login" href="https://web.digidr.app/" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
 </nav>
 <div class="nav-actions">
@@ -223,6 +240,33 @@
 
       </div>
 </div></section>
+
+<section class="social-media-section" id="social-media">
+  <div class="container">
+    <div class="services-header social-media-header">
+      <span class="services-kicker social-media-kicker">
+        <i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Latest Updates
+      </span>
+      <h2 class="services-title social-media-title">From My Social Media</h2>
+      <p class="services-subtitle social-media-subtitle">
+        The latest updates from the practice.
+      </p>
+    </div>
+
+    <div class="social-media-carousel-wrap">
+      <button type="button" class="social-carousel-btn social-carousel-prev" aria-label="Previous posts">
+        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="social-carousel-btn social-carousel-next" aria-label="Next posts">
+        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+      </button>
+
+      <div class="social-media-carousel" id="socialMediaCarousel">
+        <div class="social-media-track" id="socialMediaTrack"></div>
+      </div>
+    </div>
+  </div>
+</section>
 
 
   <section class="philosophy-section" id="philosophy">
@@ -694,6 +738,7 @@
   <script src="script/analytics.js"></script>
   <script src="script/publications-videos.js?v=4b12441986"></script>
   <script src="script/index.js?v=1c2864745b"></script>
+  <script src="./script/keyboard.js?v=1ff4e51aed" defer></script>
   <script src="script/chatbot.js?v=e6232c5d05" defer></script>
 
   <!-- Same as the live sites: record this visit and show the real visitor count. -->

@@ -1809,3 +1809,10 @@ body main .process-section{background:linear-gradient(106deg,#16362e,#195143)}
 @media(max-width:720px){body .practice-stage .profile-layout .object .cast{width:40%;bottom:0;right:-6%}body .hero-section .profile-layout .hero-stats{border-radius:24px}}
 
 @media(min-width:1111px){body main .philosophy-layout .philosophy-pillar{border-radius:26px 4px;background:linear-gradient(122deg,#e3efd6,#f9f4de)}body main .philosophy-layout .philosophy-visual{border-radius:4px 4px 60px 4px}}
+
+#mainNav [data-paper-titles][hidden],
+.footer-nav [data-paper-titles][hidden],
+#mainNav [data-paper-titles]:not([hidden]) + .nav-research-unavailable,
+.footer-nav [data-paper-titles]:not([hidden]) + .footer-research-unavailable { display: none !important; }
+#mainNav .nav-research-unavailable,
+.footer-nav .footer-research-unavailable { cursor: not-allowed; text-decoration: none; }

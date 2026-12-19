@@ -2,14 +2,20 @@
 <html lang="en">
 <head>
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PLACEHOLDER_MICROSITE_DENTIST_1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
+  <meta name="ga4-measurement-id" content="">
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  const measurementId = document.querySelector('meta[name="ga4-measurement-id"]').content.trim();
+  if (measurementId) {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(measurementId);
+    document.head.appendChild(script);
     gtag('js', new Date());
-
-    gtag('config', 'G-PLACEHOLDER_MICROSITE_DENTIST_1');
-  </script>
+    gtag('config', measurementId);
+  }
+</script>
 
   <!-- Microsoft Clarity -->
   <script type="text/javascript">
@@ -29,6 +35,19 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Privacy Policy | Dr. Arjun Mehta</title>
+  <link rel="canonical" href="https://digidr.app/microsite-dentist-1/privacy-policy.html" />
+  <meta property="og:url" content="https://digidr.app/microsite-dentist-1/privacy-policy.html" />
+  <meta name="description" content="How the practice of Dr. Arjun Mehta collects, uses and protects patient and website data." />
+  <meta name="robots" content="noindex, follow" />
+  <meta property="og:title" content="Privacy Policy | Dr. Arjun Mehta" />
+  <meta property="og:type" content="website" />
+  <meta property="og:description" content="How the practice of Dr. Arjun Mehta collects, uses and protects patient and website data." />
+  <meta property="og:site_name" content="Dr. Arjun Mehta" />
+  <meta property="og:image" content="assets/dr-arjun-mehta.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Privacy Policy | Dr. Arjun Mehta" />
+  <meta name="twitter:image" content="assets/dr-arjun-mehta.jpg" />
+  <meta name="twitter:description" content="How the practice of Dr. Arjun Mehta collects, uses and protects patient and website data." />
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230d7377'/%3E%3Cpath d='M32 46s-16-9.5-16-21a9 9 0 0 1 16-5.6A9 9 0 0 1 48 25c0 11.5-16 21-16 21z' fill='%23fff'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -40,15 +59,15 @@
           referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="./styles/foundation.css?v=2e9fbc7782">
     <link rel="stylesheet" href="styles/legal.css" />
-  <link rel="stylesheet" href="styles/chatbot.css" id="chatbot-css" />
+  <link rel="stylesheet" href="styles/chatbot.css?v=2cb6a06d4a" id="chatbot-css" />
   <link rel="stylesheet" href="styles/publications-videos.css">
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@500;600;700;800&amp;display=swap">
-<link rel="stylesheet" href="./styles/navigation.css?v=960768f492">
+<link rel="stylesheet" href="./styles/navigation.css?v=88bc3015e7">
 <link rel="stylesheet" href="./styles/type-scale.css?v=b6c35db24c">
 <link rel="stylesheet" href="./styles/practice.css?v=63581607d6">
 </head>
-<body data-micrositeid="microsite-dentist-1">
+<body data-micrositeid="microsite-dentist-1" data-slug="microsite-dentist-1">
   <main class="legal-page">
     <section class="blog-detail-section legal-section">
       <div class="container">
@@ -73,7 +92,7 @@
 
             <h2>1) Who We Are</h2>
             <p>
-              This is the personal microsite of <strong>Dr. Arjun Mehta</strong>, BDS, MDS (Conservative Dentistry), Registration No. [Registration No.], [Council]. It is hosted on technology provided by DigiDr (digidr.app).
+              This is the personal microsite of <strong>Dr. Arjun Mehta</strong>, BDS, MDS (Conservative Dentistry), Registration No. MCI-KA-2014-48217, MCI. It is hosted on technology provided by DigiDr (digidr.app).
             </p>
             <p>
               Dr. Arjun Mehta decides why and how your details are used for your consultation and is the Data Fiduciary under the Digital Personal Data Protection Act, 2023 ("DPDP Act"). DigiDr provides the technology and handles your details only on the doctor's instructions. DigiDr is not a healthcare provider.
@@ -258,7 +277,7 @@
   </footer>
 
   <script src="script/analytics.js"></script>
-  <script src="script/index.js?v=2f0d3a534a"></script>
+  <script src="script/index.js?v=40acd4f809"></script>
   <script src="script/chatbot.js?v=092d7cd27a" defer></script>
   <!-- Record this visit and show the real visitor count. -->
   <script>

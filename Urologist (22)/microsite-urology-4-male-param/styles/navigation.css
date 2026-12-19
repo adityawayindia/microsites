@@ -26,3 +26,42 @@
 
 
 .site-header #openBookingBtn .booking-label {display:inline;white-space:nowrap;}
+
+/* The measured compact state also applies above the default menu breakpoint. */
+body:has(#services) .site-header .navbar.nav-fit-compact #menuToggle {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  gap: 5px;
+}
+body:has(#services) .navbar.nav-fit-compact .nav-actions { margin-inline-start: auto; }
+body:has(#services) .navbar.nav-fit-compact #mainNav.open {
+  display: flex;
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+  max-height: calc(100dvh - 160px);
+  overflow-y: auto;
+}
+body:has(#services) .navbar.nav-fit-compact #mainNav.open a { min-height: 44px; }
+
+/* Each available consultation mode gets its own line, including on tablets. */
+body:has(#services) .consultation-stat [data-consultation-modes]:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 4px;
+}
+body:has(#services) .consultation-stat [hidden] { display: none !important; }
+body:has(#services) .consultation-stat [data-consultation-mode]:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  white-space: nowrap;
+}

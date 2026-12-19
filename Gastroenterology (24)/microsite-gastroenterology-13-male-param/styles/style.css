@@ -1978,3 +1978,10 @@ body main .hero-section .practice-stage .profile-layout .identity{align-self:end
 
 }
 body main #process.process-section{background:var(--bg)}body main #process.process-section :is(h2,h3,.step-marker i,.section-kicker,.step-number,.process-step p,.section-heading p){color:var(--brand-dark)}body main #process.process-section .process-step{background:transparent;border:0;border-top:2px solid var(--brand);border-radius:0;padding:20px 0;box-shadow:none}body main #process.process-section .step-marker{background:none;background-color:transparent}body main #process.process-section .step-marker :is(i,span){background:none;color:var(--brand)}
+
+#mainNav [data-paper-titles][hidden],
+.footer-nav [data-paper-titles][hidden],
+#mainNav [data-paper-titles]:not([hidden]) + .nav-research-unavailable,
+.footer-nav [data-paper-titles]:not([hidden]) + .footer-research-unavailable { display: none !important; }
+#mainNav .nav-research-unavailable,
+.footer-nav .footer-research-unavailable { cursor: not-allowed; text-decoration: none; }

@@ -61,8 +61,8 @@
     crossorigin="anonymous"
     referrerpolicy="no-referrer"
   />
-  <link rel="stylesheet" href="{{path}}/styles/style.css" />
-  <link rel="stylesheet" href="{{path}}/styles/chatbot.css" id="chatbot-css" />
+  <link rel="stylesheet" href="{{path}}/styles/style.css?v=c8a7ab56b2" />
+  <link rel="stylesheet" href="{{path}}/styles/chatbot.css?v=d190a804d2" id="chatbot-css" />
   <link rel="stylesheet" href="{{path}}/styles/legal.css" />
   <link rel="stylesheet" href="{{path}}/styles/practice.css?v=887bc74b3f">
   <link rel="stylesheet" href="{{path}}/styles/publications-videos.css">
@@ -153,9 +153,9 @@
             <h2>12) Contact Details</h2>
             <div class="legal-contact-card">
               <p><strong>Dr. {{full_name}}</strong></p>
-              <p>Email: <a href="mailto:{{email}}">{{email}}</a></p>
-              <p>Phone: <a href="tel:+{{code}}{{phone}}">+{{code}}-{{phone}}</a></p>
-              <p>Address: {{clinicname}}, {{address}}, {{district}}, {{state}} - {{pincode}}</p>
+              <p>Email: <a data-legal-email href="mailto:{{email}}">{{email}}</a></p>
+              <p>Phone: <a data-legal-phone data-local-code="{{code}}" data-local-phone="{{phone}}" href="tel:+{{code}}{{phone}}">+{{code}}-{{phone}}</a></p>
+              <p>Address: <span data-legal-address data-clinic="{{clinicname}}" data-street="{{address}}" data-district="{{district}}" data-city="{{city}}" data-state="{{state}}" data-pincode="{{pincode}}">{{clinicname}}, {{address}}, {{district}}, {{state}} – {{pincode}}</span></p>
             </div>
           </div>
         </article>
@@ -213,9 +213,11 @@
             <a data-ga-event="footer_nav_link_click" data-ga-label="About" href="/{{slug}}/#about">About</a>
             <a data-ga-event="footer_nav_link_click" data-ga-label="Services" href="/{{slug}}/#services">Services</a>
             <a data-ga-event="footer_nav_link_click" data-ga-label="Contact" href="/{{slug}}/#contact-us">Contact</a>
-        {{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}
+        {{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}<a class="footer-research-unavailable" role="link" aria-disabled="true" title="No publications available">Research</a>
             <a data-ga-event="footer_nav_link_click" data-ga-label="Gallery" href="/{{slug}}/#gallery" data-profile-images="{{#images}}{{image}}&#10;{{/images}}">Gallery</a>
-          </nav>
+
+<a href="/{{slug}}/#faq" data-ga-event="footer_nav_link_click" data-ga-label="FAQ" data-profile-faqs="{{#hasdoctorfaq}}{{#doctorfaq}}{{faqquestion}}|{{faqanswer}}&#10;{{/doctorfaq}}{{/hasdoctorfaq}}" hidden>FAQ</a>
+</nav>
         </div>
 
         <div class="peds2-footer-links-group">
@@ -241,8 +243,9 @@
   </footer>
 
   <script src="{{path}}/script/analytics.js"></script>
-  <script src="{{path}}/script/index.js"></script>
-  <script src="{{path}}/script/chatbot.js" defer></script>
+  <script src="{{path}}/script/index.js?v=26d8625ef5"></script>
+  <script src="{{path}}/script/profile-details.js?v=ba468280f5" defer></script>
+  <script src="{{path}}/script/chatbot.js?v=092d7cd27a" defer></script>
 
   <!-- Same as the live sites: record this visit and show the real visitor count. -->
   <script>

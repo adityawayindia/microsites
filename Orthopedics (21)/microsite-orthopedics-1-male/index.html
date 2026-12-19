@@ -2,14 +2,20 @@
 <html lang="en">
 <head>
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PLACEHOLDER_MICROSITE_ORTHOPEDICS_1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
+  <meta name="ga4-measurement-id" content="">
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  const measurementId = document.querySelector('meta[name="ga4-measurement-id"]').content.trim();
+  if (measurementId) {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(measurementId);
+    document.head.appendChild(script);
     gtag('js', new Date());
-
-    gtag('config', 'G-PLACEHOLDER_MICROSITE_ORTHOPEDICS_1');
-  </script>
+    gtag('config', measurementId);
+  }
+</script>
 
   <!-- Microsoft Clarity -->
   <script type="text/javascript">
@@ -21,7 +27,7 @@
   </script>
   <script>
     if (typeof clarity === "function") {
-      clarity('set', 'microsite', '{{slug}}');
+      clarity('set', 'microsite', 'microsite-orthopedics-1');
       clarity('set', 'specialty', 'orthopedics');
     }
   </script>
@@ -31,11 +37,11 @@
     <title>Dr. Kabir Malhotra | Orthopedics</title>
     <meta name="description" content="Dr. Kabir Malhotra is an orthopedic surgeon offering comprehensive musculoskeletal care." />
     <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://digidr.app/{{slug}}/" />
+    <link rel="canonical" href="https://digidr.app/microsite-orthopedics-1/" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://digidr.app/{{slug}}/" />
+    <meta property="og:url" content="https://digidr.app/microsite-orthopedics-1/" />
     <meta property="og:title" content="Dr. Kabir Malhotra | Orthopedic Surgeon" />
     <meta property="og:description" content="Dr. Kabir Malhotra, Orthopedic Surgeon." />
     <meta property="og:image" content="assets/dr-kabir-malhotra.png" />
@@ -61,16 +67,16 @@
           referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="./styles/banner-module.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/css/intlTelInput.css" />
-    <link rel="stylesheet" href="./styles/style.css?v=f7907bb036" />
-    <link rel="stylesheet" href="./styles/chatbot.css" id="chatbot-css" />
+    <link rel="stylesheet" href="./styles/style.css?v=6ae2ae5131" />
+    <link rel="stylesheet" href="./styles/chatbot.css?v=e5207f63b0" id="chatbot-css" />
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Physician",
       "name": "Dr. Kabir Malhotra",
       "medicalSpecialty": "Orthopedic",
-      "image": "https://digidr.app/{{slug}}/assets/dr-kabir-malhotra.png",
-      "url": "https://digidr.app/{{slug}}/",
+      "image": "https://digidr.app/microsite-orthopedics-1/assets/dr-kabir-malhotra.png",
+      "url": "https://digidr.app/microsite-orthopedics-1/",
       "telephone": "+91-2045678900",
       "email": "dr.kabir@motionortho.care",
       "address": {
@@ -86,7 +92,7 @@
 <link rel="stylesheet" href="./styles/profile-myths.css">
   <link rel="stylesheet" href="styles/publications-videos.css">
 </head>
-<body data-micrositeid="microsite-orthopedics-1" data-slug="{{slug}}">
+<body data-micrositeid="microsite-orthopedics-1" data-slug="microsite-orthopedics-1">
   <header class="site-header">
     <div class="container navbar">
       <a href="index.html" class="brand" aria-label="Dr. Kabir Malhotra">
@@ -122,17 +128,17 @@
           
           
       <a href="myth-busters.html" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a>
-      <a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a>
+      <!-- <a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a> -->
         <a class="doc-login" href="https://web.digidr.app/" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
 </nav>
 
-      <a href="#" class="cta-btn" data-ga-event="book_appointment_click" data-ga-label="Navbar">
+      <a href="#" class="cta-btn" data-ga-event="book_appointment_click" data-ga-label="Navbar" id="openBookingBtn">
         <span class="cta-text-desktop">Book Appointment</span>
-        <span class="cta-text-mobile">Appointment</span>
+        <span class="cta-text-mobile">Book Appointment</span>
       </a>
     </div>
 <div class="profile-side-rail" data-side-rail data-with-whatsapp data-share-scope role="group" aria-label="Profile quick actions">
- <button type="button" class="share-action" data-profile-share data-profile-url="" aria-label="Share profile" data-ga-event="profile_share_click">
+ <button type="button" class="share-action" data-profile-share data-profile-url="https://digidr.app/microsite-orthopedics-1/" aria-label="Share profile" data-ga-event="profile_share_click">
    <i class="fa-solid fa-share-nodes" aria-hidden="true">
      <svg class="share-copy-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
        <path d="M6 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2"/>
@@ -360,6 +366,33 @@
       </div>
     </div>
   </section>
+
+<section class="social-media-section" id="social-media">
+  <div class="container">
+    <div class="services-header social-media-header">
+      <span class="services-kicker social-media-kicker">
+        <i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Latest Updates
+      </span>
+      <h2 class="services-title social-media-title">From My Social Media</h2>
+      <p class="services-subtitle social-media-subtitle">
+        The latest updates from the practice.
+      </p>
+    </div>
+
+    <div class="social-media-carousel-wrap">
+      <button type="button" class="social-carousel-btn social-carousel-prev" aria-label="Previous posts">
+        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="social-carousel-btn social-carousel-next" aria-label="Next posts">
+        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+      </button>
+
+      <div class="social-media-carousel" id="socialMediaCarousel">
+        <div class="social-media-track" id="socialMediaTrack"></div>
+      </div>
+    </div>
+  </div>
+</section>
 
   
   <section class="philosophy-section" id="philosophy">
@@ -612,22 +645,22 @@
 
       <div class="gallery-grid">
           <figure class="gallery-item">
-              <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80" alt="Orthopedic consultation room" loading="lazy" decoding="async" width="600" height="400" />
+              <img tabindex="0" role="button" aria-label="Enlarge Orthopedic consultation room (1)" src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80" alt="Orthopedic consultation room" loading="lazy" decoding="async" width="600" height="400" />
           </figure>
           <figure class="gallery-item">
-              <img src="https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=600&q=80" alt="Joint and spine assessment area" loading="lazy" decoding="async" width="600" height="400" />
+              <img tabindex="0" role="button" aria-label="Enlarge Joint and spine assessment area (2)" src="https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=600&q=80" alt="Joint and spine assessment area" loading="lazy" decoding="async" width="600" height="400" />
           </figure>
           <figure class="gallery-item">
-              <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80" alt="Diagnostic imaging review desk" loading="lazy" decoding="async" width="600" height="400" />
+              <img tabindex="0" role="button" aria-label="Enlarge Diagnostic imaging review desk (3)" src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80" alt="Diagnostic imaging review desk" loading="lazy" decoding="async" width="600" height="400" />
           </figure>
           <figure class="gallery-item">
-              <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=600&q=80" alt="Rehabilitation and physiotherapy space" loading="lazy" decoding="async" width="600" height="400" />
+              <img tabindex="0" role="button" aria-label="Enlarge Rehabilitation and physiotherapy space (4)" src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=600&q=80" alt="Rehabilitation and physiotherapy space" loading="lazy" decoding="async" width="600" height="400" />
           </figure>
           <figure class="gallery-item">
-              <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=600&q=80" alt="Minor procedure room" loading="lazy" decoding="async" width="600" height="400" />
+              <img tabindex="0" role="button" aria-label="Enlarge Minor procedure room (5)" src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=600&q=80" alt="Minor procedure room" loading="lazy" decoding="async" width="600" height="400" />
           </figure>
           <figure class="gallery-item">
-              <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=600&q=80" alt="Clinic reception and waiting area" loading="lazy" decoding="async" width="600" height="400" />
+              <img tabindex="0" role="button" aria-label="Enlarge Clinic reception and waiting area (6)" src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=600&q=80" alt="Clinic reception and waiting area" loading="lazy" decoding="async" width="600" height="400" />
           </figure>
       </div>
     </div>
@@ -729,7 +762,7 @@
     </div>
   </section>
 
-  <div class="booking-modal" id="bookingModal" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="booking-modal" id="bookingModal" aria-label="Book an appointment" aria-hidden="true" role="dialog" aria-modal="true">
     <div class="booking-modal-backdrop" id="bookingModalBackdrop"></div>
     <div class="booking-modal-dialog" role="document">
       <div class="booking-modal-header">
@@ -926,9 +959,10 @@
   <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/js/intlTelInput.min.js"></script>
   <script src="./script/analytics.js"></script>
   <script src="script/publications-videos.js"></script>
-  <script src="./script/index.js"></script>
+  <script src="./script/index.js?v=30ca24bf76"></script>
+  <script src="./script/keyboard.js?v=f186ac1619" defer></script>
   <script src="./script/banner-module.js"></script>
-  <script src="./script/chatbot.js" defer></script>
+  <script src="./script/chatbot.js?v=092d7cd27a" defer></script>
 
   <script>
     (function () {

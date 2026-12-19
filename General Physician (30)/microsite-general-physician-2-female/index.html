@@ -2,14 +2,20 @@
 <html lang="en">
 <head>
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PLACEHOLDER_MICROSITE_GENERAL_MEDICINE_1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
+  <meta name="ga4-measurement-id" content="">
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  const measurementId = document.querySelector('meta[name="ga4-measurement-id"]').content.trim();
+  if (measurementId) {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(measurementId);
+    document.head.appendChild(script);
     gtag('js', new Date());
-
-    gtag('config', 'G-PLACEHOLDER_MICROSITE_GENERAL_MEDICINE_1');
-  </script>
+    gtag('config', measurementId);
+  }
+</script>
 
   <!-- Microsoft Clarity -->
   <script type="text/javascript">
@@ -29,6 +35,18 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Dr. Sarah Jenkins | General Physician</title>
+  <link rel="canonical" href="https://digidr.app/dr-sarah-jenkins/" />
+  <meta property="og:url" content="https://digidr.app/dr-sarah-jenkins/" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Physician",
+  "name": "Dr. Sarah Jenkins",
+  "medicalSpecialty": "PrimaryCare",
+  "image": "https://digidr.app/dr-sarah-jenkins/assets/dr-sarah-jenkins.png",
+  "url": "https://digidr.app/dr-sarah-jenkins/"
+}
+</script>
     <meta name="description" content="Dr. Sarah Jenkins, General Physician, offering comprehensive primary care, chronic disease management, and preventive health services." />
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230f766e'/%3E%3Cpath d='M12 32h8l4-11 6 22 5-16 3 5h14' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
     <meta name="robots" content="index, follow" />
@@ -54,8 +72,8 @@
           referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="./styles/banner-module.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/css/intlTelInput.css" />
-  <link rel="stylesheet" href="./styles/style.css?v=0b80e9beaa" />
-  <link rel="stylesheet" href="./styles/chatbot.css?v=defe197990" id="chatbot-css" />
+  <link rel="stylesheet" href="./styles/style.css?v=d19e11d362" />
+  <link rel="stylesheet" href="./styles/chatbot.css?v=6225cf4d04" id="chatbot-css" />
 <link rel="stylesheet" href="./styles/profile-myths.css">
   <link rel="stylesheet" href="styles/publications-videos.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -98,7 +116,7 @@
 
           <!-- <a href="#faq">FAQ</a> -->
       <a href="myth-busters.html" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a>
-      <a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a>
+      <!-- <a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a> -->
         <a class="doc-login" href="https://web.digidr.app/" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
 </nav>
 
@@ -126,6 +144,34 @@
 
   <main id="main-content">
   <section id="home" class="hero-section">
+<div
+      class="digidr-banner-module single-image-banner-section"
+      id="digidrBannerModule"
+      data-banner-active="false"
+      data-banner-start="2026-01-01"
+      data-banner-end="2099-12-31"
+      aria-label="Main Clinic Banner"
+      data-banner-src="assets/practice-banner.svg"
+      data-banner-src-mobile="assets/practice-banner-mobile.svg"
+      data-banner-alt="Practice updates"
+    >
+      <div class="container digidr-banner-container single-image-banner-container">
+        <div>
+          <div class="digidr-banner-wrap single-image-banner-wrap">
+            <picture>
+              <source media="(max-width: 768px)" srcset="assets/practice-banner-mobile.svg" />
+              <img
+                src="assets/practice-banner.svg"
+                alt="Practice updates"
+                class="digidr-banner-img single-image-banner-img"
+                id="digidrBannerImg"
+                loading="eager"
+              />
+            </picture>
+          </div>
+        </div>
+      </div>
+    </div>
     <!-- ==========================================================================
          DIGIDR MODULAR BANNER MODULE (Hero Banner)
          ==========================================================================
@@ -153,7 +199,7 @@
   </ul><strong data-consultation-empty hidden>Not Enabled</strong><span>Consultation Modes</span>
  </div>
 </div>
-<div class="social-links" aria-label="Social media links"> <a href="https://www.facebook.com/" class="social social-facebook" aria-label="Facebook Page" data-tooltip="Facebook Page"><i class="fa-brands fa-facebook-f"></i></a> <a href="https://www.facebook.com/" class="social social-facebook-alt" aria-label="Facebook Profile" data-tooltip="Facebook Profile"><i class="fa-brands fa-facebook"></i></a> <a href="https://www.instagram.com/" class="social social-instagram" aria-label="Instagram" data-tooltip="Instagram"><i class="fa-brands fa-instagram"></i></a> <a href="https://x.com/" class="social social-x" aria-label="X" data-tooltip="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a> <a href="https://www.linkedin.com/" class="social social-linkedin" aria-label="LinkedIn" data-tooltip="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a> <a href="https://www.example.com/" class="social social-website" aria-label="Website" data-tooltip="Website"><i class="fa-solid fa-globe"></i></a> <a href="https://wa.me/918045678901" class="social social-whatsapp" aria-label="WhatsApp" data-tooltip="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a> <a href="https://www.youtube.com/" class="social social-youtube" aria-label="YouTube" data-tooltip="YouTube"><i class="fa-brands fa-youtube"></i></a> </div>
+<div class="social-links" aria-label="Social media links"> <a href="https://www.facebook.com/" class="social social-facebook" aria-label="Facebook Page" data-tooltip="Facebook Page"><i class="fa-brands fa-facebook-f"></i></a> <a href="https://www.facebook.com/" class="social social-facebook-alt" aria-label="Facebook Profile" data-tooltip="Facebook Profile"><i class="fa-brands fa-facebook"></i></a> <a href="https://www.instagram.com/" class="social social-instagram" aria-label="Instagram" data-tooltip="Instagram"><i class="fa-brands fa-instagram"></i></a> <a href="https://x.com/" class="social social-x" aria-label="X" data-tooltip="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a> <a href="https://www.linkedin.com/" class="social social-linkedin" aria-label="LinkedIn" data-tooltip="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a> <span class="social social-website is-disabled" role="link" aria-label="Website" aria-disabled="true" data-tooltip="Not Enabled"><i class="fa-solid fa-globe"></i></span> <a href="https://wa.me/918045678901" class="social social-whatsapp" aria-label="WhatsApp" data-tooltip="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a> <a href="https://www.youtube.com/" class="social social-youtube" aria-label="YouTube" data-tooltip="YouTube"><i class="fa-brands fa-youtube"></i></a> </div>
 
 </div></div></section>
 
@@ -609,15 +655,15 @@ Known for a thorough diagnostic approach and empathetic consultations, Dr. Sarah
 
       <div class="gallery-grid">
           <figure class="gallery-item">
-              <img src="assets/about-bg.png" alt="Inside the clinic" loading="lazy" />
+              <img tabindex="0" role="button" aria-label="Enlarge practice photograph (1)" src="assets/about-bg.png" alt="Inside the clinic" loading="lazy" />
               <span class="gallery-item-overlay" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
           </figure>
           <figure class="gallery-item">
-              <img src="assets/contact-bg.png" alt="Inside the clinic" loading="lazy" />
+              <img tabindex="0" role="button" aria-label="Enlarge practice photograph (2)" src="assets/contact-bg.png" alt="Inside the clinic" loading="lazy" />
               <span class="gallery-item-overlay" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
           </figure>
           <figure class="gallery-item">
-              <img src="assets/philosophy-workspace.png" alt="Inside the clinic" loading="lazy" />
+              <img tabindex="0" role="button" aria-label="Enlarge practice photograph (3)" src="assets/philosophy-workspace.png" alt="Inside the clinic" loading="lazy" />
               <span class="gallery-item-overlay" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
           </figure>
       </div>
@@ -721,7 +767,7 @@ Known for a thorough diagnostic approach and empathetic consultations, Dr. Sarah
   </section>
 
   </main>
-  <div class="booking-modal" id="bookingModal" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="booking-modal" id="bookingModal" aria-label="Book an appointment" aria-hidden="true" role="dialog" aria-modal="true">
     <div class="booking-modal-backdrop" id="bookingModalBackdrop"></div>
     <div class="booking-modal-dialog" role="document">
       <div class="booking-modal-header">
@@ -901,7 +947,7 @@ Known for a thorough diagnostic approach and empathetic consultations, Dr. Sarah
           <a href="https://www.linkedin.com/" class="footer-social-icon footer-social-linkedin" aria-label="LinkedIn" data-tooltip="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
 
 
-          <a href="https://www.example.com/" class="footer-social-icon footer-social-website" aria-label="Website" data-tooltip="Website"><i class="fa-solid fa-globe"></i></a>
+          <span class="footer-social-icon footer-social-website is-disabled" role="link" aria-label="Website" aria-disabled="true" data-tooltip="Not Enabled"><i class="fa-solid fa-globe"></i></span>
 
 
           <a href="https://wa.me/918045678901" class="footer-social-icon footer-social-whatsapp" aria-label="WhatsApp" data-tooltip="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
@@ -933,7 +979,8 @@ Known for a thorough diagnostic approach and empathetic consultations, Dr. Sarah
   <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/js/intlTelInput.min.js"></script>
   <script src="./script/analytics.js"></script>
   <script src="script/publications-videos.js"></script>
-  <script src="./script/index.js?v=41d70d4ef9"></script>
+  <script src="./script/index.js?v=81b8e6ffa4"></script>
+  <script src="./script/keyboard.js?v=7425d10be4" defer></script>
   <script src="./script/chatbot.js?v=e6232c5d05" defer></script>
 
   <!-- Same as the live sites: record this visit and show the real visitor count. -->

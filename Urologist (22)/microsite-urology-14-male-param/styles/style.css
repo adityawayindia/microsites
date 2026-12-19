@@ -1821,3 +1821,10 @@ body main .hero-section .practice-stage .trace{width:110%;aspect-ratio:1;border-
 body main .hero-section .profile-layout .hero-stats{border:0;border-block:1px solid var(--brand);border-radius:0;background:none;box-shadow:none}
 body main .hero-section .profile-layout .portrait .profile-photo{border:4px double white}
 }
+
+#mainNav [data-paper-titles][hidden],
+.footer-nav [data-paper-titles][hidden],
+#mainNav [data-paper-titles]:not([hidden]) + .nav-research-unavailable,
+.footer-nav [data-paper-titles]:not([hidden]) + .footer-research-unavailable { display: none !important; }
+#mainNav .nav-research-unavailable,
+.footer-nav .footer-research-unavailable { cursor: not-allowed; text-decoration: none; }

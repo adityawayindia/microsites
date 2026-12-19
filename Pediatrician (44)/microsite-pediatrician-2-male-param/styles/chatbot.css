@@ -814,3 +814,18 @@ body:has(.gallery-lightbox.is-open) .chatbot-fab-wrap {
     visibility: hidden;
     pointer-events: none;
 }
+
+/* Keep the composer inside the visible viewport while typing. */
+@media (max-width: 480px) {
+    .chatbot-fab-wrap.is-kb-open {
+        bottom: var(--chatbot-kb-offset, 0px);
+        left: 0;
+        right: 0;
+    }
+
+    .chatbot-fab-wrap.is-kb-open .chatbot-window {
+        height: min(580px, calc(var(--chatbot-vvh, 100dvh) - 8px));
+        max-height: min(580px, calc(var(--chatbot-vvh, 100dvh) - 8px));
+        border-radius: 20px 20px 0 0;
+    }
+}

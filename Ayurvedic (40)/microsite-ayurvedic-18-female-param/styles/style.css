@@ -1814,3 +1814,10 @@ body .practice-stage .profile-layout .portrait .cast{bottom:2%;right:-3%;left:au
 @media(min-width:1111px){body main #services .services-grid>.service-card:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 10px)}}
 
 @media(min-width:1111px){body .practice-stage .profile-layout .profile-details{align-self:end}body .practice-stage .profile-layout{grid-template-rows:auto 1fr 1fr auto}body .practice-stage .profile-layout .social-links{max-width:100%;justify-self:start}}
+
+#mainNav [data-paper-titles][hidden],
+.footer-nav [data-paper-titles][hidden],
+#mainNav [data-paper-titles]:not([hidden]) + .nav-research-unavailable,
+.footer-nav [data-paper-titles]:not([hidden]) + .footer-research-unavailable { display: none !important; }
+#mainNav .nav-research-unavailable,
+.footer-nav .footer-research-unavailable { cursor: not-allowed; text-decoration: none; }

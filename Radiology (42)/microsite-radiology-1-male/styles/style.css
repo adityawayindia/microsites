@@ -3744,3 +3744,149 @@ footer .footer-disclaimer {
   :is(body,#main-content) #faq .faq-item .faq-question {padding-block:15px; gap:12px; font-size:calc(21px * var(--type-scale,.855))}
   #faq.faq-section .faq-item .faq-question i {width:28px; height:28px}
 }
+
+/* Keep a complete post in view when switching to a narrow viewport. */
+@media (max-width: 900px) {
+  #socialMediaCarousel { scroll-snap-type: x mandatory; container-type: inline-size; }
+  #socialMediaTrack .social-post-card { scroll-snap-align: center; max-width: 100cqw; }
+}
+
+/* Give the full name room to wrap and keep the appointment control reachable. */
+body:has(#services) header :is(.brand, [class$="-brand"], [class$="brand-text"]) {
+  min-width: 0;
+  max-width: 100%;
+}
+body:has(#services) header :is([class$="brand-name"], [class$="brand-role"]) {
+  display: block;
+  max-width: none;
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+  -webkit-line-clamp: unset;
+}
+body:has(#services) header :is(#openBookingBtn, #menuToggle) {
+  min-height: 44px;
+  flex-shrink: 0;
+}
+body:has(#services) header #menuToggle { min-width: 44px; }
+body:has(#services) header #openBookingBtn[hidden] { display: none !important; }
+body:has(#services) :is(.hero-content, .peds5-hero-content, .hero-text-col, .hero-layout, .peds5-hero-grid) { min-width: 0; }
+body:has(#services) h1 {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  text-wrap: wrap;
+}
+@media (max-width: 540px) {
+  body:has(#services) header [class$="navbar"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px;
+    grid-template-rows: auto;
+    gap: 6px 10px;
+    align-items: center;
+    padding-block: 7px;
+  }
+  body:has(#services) header [class$="navbar"] > :is(.brand, [class$="-brand"]) {
+    grid-area: 1 / 1;
+    width: 100%;
+    justify-self: start;
+    justify-content: flex-start;
+    margin: 0;
+  }
+  body:has(#services) header :is([class$="nav-actions"], .navbar-actions) { display: contents; }
+  body:has(#services) header #menuToggle {
+    position: static;
+    grid-area: 1 / 2;
+    margin: 0;
+    justify-self: end;
+  }
+  body:has(#services) header #openBookingBtn:not([hidden]) {
+    position: static;
+    grid-area: 2 / 1 / auto / -1;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    justify-content: center;
+    white-space: nowrap;
+  }
+  body:has(#services) header #mainNav.open {
+    max-height: calc(100dvh - 222px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+/* Legal and profile footers share the same links and variable-length names. */
+body:has(#services, .legal-page) footer :is([class$="footer-inner"], [class$="footer-inner"] > *, [class*="footer-links"], [class*="footer-brand"], [class$="footer-social-wrap"], [class$="footer-copy"], .brand, [class$="brand-text"]) {
+  min-width: 0;
+  max-width: 100%;
+}
+body:has(#services, .legal-page) footer :is([class$="brand-name"], [class$="brand-role"], [class$="footer-copy"], [class$="footer-copy"] > *, [class$="footer-tagline"]) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  overflow: visible;
+  text-overflow: clip;
+  -webkit-line-clamp: unset;
+}
+body:has(#services, .legal-page) footer nav {
+  display: flex;
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  flex-flow: row wrap;
+  align-items: center;
+  gap: 2px 16px;
+  overflow: visible;
+}
+body:has(#services, .legal-page) footer nav a {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  min-height: 44px;
+  white-space: normal;
+}
+body:has(#services, .legal-page) footer nav a[hidden] { display: none; }
+body:has(#services, .legal-page) footer :is([class$="footer-copy"], [class$="footer-social"]) { flex-wrap: wrap; }
+
+@media (max-width: 1280px) {
+  body:has(#services) header .navbar { position: relative; }
+  body:has(#services) header #menuToggle {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+  body:has(#services) header #mainNav:not(.open) { display: none; }
+  body:has(#services) header #mainNav.open {
+    display: flex;
+    position: absolute;
+    inset: 100% 0 auto;
+    z-index: 5;
+    margin: 0;
+    width: 100%;
+    padding: 10px 16px;
+    flex-direction: column;
+    align-items: stretch;
+    color: var(--text, #213241);
+    background: var(--surface, #fff);
+    box-shadow: 0 12px 20px rgb(18 44 67 / 12%);
+    overflow-y: auto;
+    max-height: calc(100dvh - 180px);
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  body:has(#services) header #mainNav.open a { color: inherit; min-height: 44px; }
+}
+
+body:has(#services, .legal-page) .site-footer .footer-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+@media (max-width: 980px) {
+  body:has(#services, .legal-page) .site-footer .footer-inner { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Profile values share the light ink of their labels on the navy hero. */
+.hero-section :is(.hero-credentials, .hero-reg-id) :is([data-profile-awards], [data-profile-mci]) { color: #f3faff; }

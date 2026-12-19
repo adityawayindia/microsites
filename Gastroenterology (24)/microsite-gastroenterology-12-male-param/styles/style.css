@@ -1978,3 +1978,10 @@ body main .profile-layout .social-links .social.is-disabled{background:#ffffffed
 body main .hero-section .practice-stage .profile-layout .object{min-height:145px}body main .hero-section .practice-stage .profile-layout .profile-details{padding:18px}
 body main #process.process-section .container{display:grid;grid-template-columns:minmax(0,32fr) minmax(0,68fr);align-items:center;gap:5%}body main #process.process-section .journey-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}body main #process.process-section .section-heading{margin:0}body main #process.process-section .process-step{border:0;border-left:1px solid #ffffff59;padding:0 0 0 24px;background:none;border-radius:0}
 }
+
+#mainNav [data-paper-titles][hidden],
+.footer-nav [data-paper-titles][hidden],
+#mainNav [data-paper-titles]:not([hidden]) + .nav-research-unavailable,
+.footer-nav [data-paper-titles]:not([hidden]) + .footer-research-unavailable { display: none !important; }
+#mainNav .nav-research-unavailable,
+.footer-nav .footer-research-unavailable { cursor: not-allowed; text-decoration: none; }

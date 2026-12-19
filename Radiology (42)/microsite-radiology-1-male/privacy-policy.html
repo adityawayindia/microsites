@@ -2,14 +2,20 @@
 <html lang="en">
 <head>
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PLACEHOLDER_MICROSITE_RADIOLOGY_1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
+  <meta name="ga4-measurement-id" content="">
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  const measurementId = document.querySelector('meta[name="ga4-measurement-id"]').content.trim();
+  if (measurementId) {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(measurementId);
+    document.head.appendChild(script);
     gtag('js', new Date());
-
-    gtag('config', 'G-PLACEHOLDER_MICROSITE_RADIOLOGY_1');
-  </script>
+    gtag('config', measurementId);
+  }
+</script>
 
   <!-- Microsoft Clarity -->
   <script type="text/javascript">
@@ -32,14 +38,14 @@
   <meta name="description" content="Privacy policy for Dr. Vikram Rao's diagnostic imaging practice, covering how patient and website data is collected, used, and protected." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230b1a2c'/%3E%3Cg fill='none' stroke='%2322d3ee' stroke-width='3' stroke-linecap='round'%3E%3Ccircle cx='32' cy='32' r='16' stroke-dasharray='4 6'/%3E%3Cpath d='M32 15v11M32 38v11M15 32h11M38 32h11'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='4.5' fill='%2322d3ee'/%3E%3C/svg%3E" />
   <meta name="robots" content="noindex, follow" />
-  <link rel="canonical" href="https://www.example.com/radiology-1/privacy-policy.html" /><!-- TODO: replace with live production domain before launch -->
+  <link rel="canonical" href="https://digidr.app/radiology-1/privacy-policy.html" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Dr. Vikram Rao Diagnostic Imaging" />
   <meta property="og:title" content="Privacy Policy | Dr. Vikram Rao Diagnostic Imaging" />
   <meta property="og:description" content="Privacy policy for Dr. Vikram Rao's diagnostic imaging practice, covering how patient and website data is collected, used, and protected." />
-  <meta property="og:url" content="https://www.example.com/radiology-1/privacy-policy.html" />
+  <meta property="og:url" content="https://digidr.app/radiology-1/privacy-policy.html" />
   <meta property="og:image" content="assets/dr-arjun-mehta.jpg" />
   <meta property="og:locale" content="en_US" />
 
@@ -61,8 +67,8 @@
     crossorigin="anonymous"
     referrerpolicy="no-referrer"
   />
-  <link rel="stylesheet" href="styles/style.css" />
-  <link rel="stylesheet" href="styles/chatbot.css" id="chatbot-css" />
+  <link rel="stylesheet" href="styles/style.css?v=76fa89e754" />
+  <link rel="stylesheet" href="styles/chatbot.css?v=8df03f42a2" id="chatbot-css" />
   <link rel="stylesheet" href="styles/legal.css" />
   <link rel="stylesheet" href="styles/publications-videos.css">
 </head>
@@ -289,8 +295,8 @@
   </footer>
 
   <script src="script/analytics.js"></script>
-  <script src="script/index.js"></script>
-  <script src="script/chatbot.js" defer></script>
+  <script src="script/index.js?v=8ec07cbacb"></script>
+  <script src="script/chatbot.js?v=092d7cd27a" defer></script>
 
   <!-- Same as the live sites: record this visit and show the real visitor count. -->
   <script>

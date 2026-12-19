@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Dr. Dev Malhotra | Urologist</title>
+  <meta property="og:image:alt" content="Dr. Dev Malhotra" />
 <meta name="description" content="Reconstructive urology with Dr. Dev Malhotra. View consultation details and book a clinic or online appointment.">
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://digidr.app/demo-urology-7/">
@@ -45,10 +46,10 @@
   <link rel="stylesheet" href="styles/publications-videos.css?v=bc7e838602">
 <link rel="icon" href="assets/favicon.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Fraunces:wght@500;600;700;800&amp;display=swap">
-<link rel="stylesheet" href="styles/navigation.css?v=960768f492">
+<link rel="stylesheet" href="styles/navigation.css?v=88bc3015e7">
 <link rel="stylesheet" href="styles/type-scale.css?v=b6c35db24c">
 </head>
-<body class="leaf" data-micrositeid="" data-slug="">
+<body class="leaf" data-micrositeid="microsite-urology-7-male" data-slug="microsite-urology-7-male">
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header class="site-header">
 <div class="container navbar">
@@ -69,7 +70,7 @@
 
 
 <a href="myth-busters.html" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a>
-<a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a>
+<!-- <a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a> -->
         <a class="doc-login" href="https://web.digidr.app/" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
 </nav>
 <div class="nav-actions">
@@ -744,6 +745,7 @@
 <script src="script/publications-videos.js?v=4b12441986"></script>
   <script src="./script/index.js?v=1c2864745b">
 </script>
+  <script src="./script/keyboard.js?v=1ff4e51aed" defer></script>
 <script src="./script/banner-module.js">
 </script>
 <script src="./script/chatbot.js?v=e6232c5d05">
@@ -776,5 +778,21 @@
 <script defer src="./script/myths-invitation.js"></script>
 
 <script defer src="script/header-fit.js"></script>
+<script>
+  (function () {
+    const micrositeId = document.body.dataset.micrositeid;
+    const el = document.getElementById("visitorCount");
+    if (!micrositeId || !el) return;
+
+    fetch(`https://digidrapi.digidr.app/api/Microsite/${micrositeId}/visit`, {
+      method: "POST"
+    })
+      .then(res => res.ok ? res.json() : Promise.reject(res.status))
+      .then(data => {
+        el.textContent = data.visitorCount.toLocaleString();
+      })
+      .catch(err => console.error("Visitor count error:", err));
+  })();
+</script>
 </body>
 </html>

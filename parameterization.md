@@ -80,7 +80,7 @@ Rules that apply to every conversion:
   footer, legal-page back button, consent modal) is `/{{slug}}/<page-name>`, e.g. `/{{slug}}`,
   `/{{slug}}/#services`, `/{{slug}}/privacy-policy`, `/{{slug}}/terms-of-service`. See §6.
 - Keep the hero registration label visible. Wrap the number in the existing `hasmic` flag and display `NA` when the flag or number is missing.
-- **Blog:** keep the header placeholder `<a href="#">Blog</a>` with its navigation analytics. It needs no page, route or `{{#hasBlog}}` flag.
+- Keep the **Blog** anchor and its analytics attributes inside an HTML comment between Mythbuster and Dr Login in every full header, including Myth Busters. Preserve `<!-- <a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a> -->` when converting the source to `-param`. Rendering must leave Blog out of both desktop and mobile navigation. No page, route or `{{#hasBlog}}` flag is needed.
 - **Verify each template** by rendering it with sample data (long name, `15+`, `20,000+`, some
   `has*`/`no*` flags each way, some `has_`/`no_` section texts each way) and checking no `{{…}}`
   is left and every section opens/closes in balance.
@@ -3015,7 +3015,7 @@ Keep the public section ID `research-papers` and repeat the entire article for e
 
 | Parameter | Binding |
 |---|---|
-| `hasresearchpaper` | Boolean. True when at least one record has a nonblank title. Gate the section and active Research links with this flag. The disabled header label below covers the empty state. |
+| `hasresearchpaper` | Boolean. True when at least one record has a nonblank title. Gate the section and active Research links with this flag. Keep the disabled header and footer labels outside this flag. |
 | `researchpaper` | Ordered list of publication objects. Use an empty list when there are none. Filter out null records before rendering. |
 | `title` | Required plain-text title. Use the complete title for the heading, link name and event label. CSS limits the visible heading to two lines. |
 | `journal`, `year`, `coauthor` | Optional plain text. Keep the supplied co-author names together. Omit each missing field along with its icon or label. |
@@ -3160,7 +3160,9 @@ For a template-owned research backdrop, set the custom property on the section i
          style="--research-bg-image: url('https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/research-backdrop.webp')">
 ```
 
-Place the first anchor and its adjacent fallback together after Contact in the home header. The fallback sits outside the flag, keeping Research in third position when no titled publications render. Use the last anchor in the footer. On secondary pages with header navigation, use the same profile-qualified destination as the footer. Include the title-list attribute on every shortcut so pages without the section can also detect an empty list.
+Place the first pair after Contact in the full header and mobile menu. Use the second pair in every footer, including Myth Busters and legal pages. Secondary pages with full navigation use the same profile-qualified destination as the footer. Keep the legal Back-to-Home header unchanged.
+
+Keep each disabled label immediately after its corresponding `{{/hasresearchpaper}}`, outside the flag and without an `href` or click handler. Enable both shortcuts only when the doctor’s home page Research section has a titled publication. Use the current doctor’s titles in `data-paper-titles` on each active link so secondary pages can also detect empty or blank records.
 
 ```html
 {{#hasresearchpaper}}
@@ -3173,13 +3175,18 @@ Place the first anchor and its adjacent fallback together after Contact in the h
 <a href="/{{slug}}/#research-papers" data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}"
    data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>
 {{/hasresearchpaper}}
+<a class="footer-research-unavailable" role="link" aria-disabled="true" title="No publications available">Research</a>
 ```
 
-Include the fallback in the header link typography and spacing rules. The CSS below keeps exactly one Research label visible as the initializer reveals or removes the active link.
+Match each disabled label to the typography and spacing of its neighbouring links. Keep exactly one Research label visible in each navigation area as the initializer reveals or removes the active link.
 
 ```css
-[data-paper-titles][hidden],
-#mainNav [data-paper-titles]:not([hidden]) + .nav-research-unavailable { display: none; }
+#mainNav [data-paper-titles][hidden],
+.footer-nav [data-paper-titles][hidden],
+#mainNav [data-paper-titles]:not([hidden]) + .nav-research-unavailable,
+.footer-nav [data-paper-titles]:not([hidden]) + .footer-research-unavailable { display: none !important; }
+#mainNav .nav-research-unavailable,
+.footer-nav .footer-research-unavailable { cursor: not-allowed; text-decoration: none; }
 .nav-research-unavailable { color: var(--muted); }
 ```
 
@@ -3240,7 +3247,7 @@ Use this test payload for a complete publication and one with optional fields om
 }
 ```
 
-Repeat with `{"hasresearchpaper":false,"researchpaper":[]}` and with the flag true but the list empty. See [verification.md](verification.md#research-and-articles).
+With the populated payload, verify that each Research link opens the doctor’s home page section. Repeat with missing parameters, a false flag, and a true flag with an empty list or only blank titles. In each empty case, verify that the section is absent and exactly one disabled Research label remains in each full header, mobile menu and footer. Check that neither mouse nor keyboard can activate it. Include Myth Busters and legal footers. See [verification.md](verification.md#research-and-articles).
 
 ---
 

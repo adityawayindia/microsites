@@ -16,37 +16,43 @@
     }
   </script>
 
-  <!-- Google tag (gtag.js) — TODO: replace G-XXXXXXXXXX with this microsite's real GA4 Measurement ID -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
+  <!-- Set ga4-measurement-id when assigned. -->
+  <meta name="ga4-measurement-id" content="">
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  const measurementId = document.querySelector('meta[name="ga4-measurement-id"]').content.trim();
+  if (measurementId) {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(measurementId);
+    document.head.appendChild(script);
     gtag('js', new Date());
-
-    gtag('config', 'G-XXXXXXXXXX');
-  </script>
+    gtag('config', measurementId);
+  }
+</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Terms of Service | Dr. Arjun Mehta ENT Care</title>
   <meta name="description" content="Terms of service governing use of Dr. Arjun Mehta's ENT care website and appointment booking services." />
 
   <meta name="robots" content="noindex, follow" />
-  <link rel="canonical" href="https://www.example.com/ent-2/terms-of-service.html" /><!-- TODO: replace with live production domain before launch -->
+  <link rel="canonical" href="https://digidr.app/microsite-ent-2/terms-of-service.html" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Dr. Arjun Mehta ENT Care" />
   <meta property="og:title" content="Terms of Service | Dr. Arjun Mehta ENT Care" />
   <meta property="og:description" content="Terms of service governing use of Dr. Arjun Mehta's ENT care website and appointment booking services." />
-  <meta property="og:url" content="https://www.example.com/ent-2/terms-of-service.html" />
-  <meta property="og:image" content="https://www.example.com/ent-2/assets/dr-arjun-mehta.jpg" />
+  <meta property="og:url" content="https://digidr.app/microsite-ent-2/terms-of-service.html" />
+  <meta property="og:image" content="https://digidr.app/microsite-ent-2/assets/dr-arjun-mehta.jpg" />
   <meta property="og:locale" content="en_US" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Terms of Service | Dr. Arjun Mehta ENT Care" />
   <meta name="twitter:description" content="Terms of service governing use of Dr. Arjun Mehta's ENT care website and appointment booking services." />
-  <meta name="twitter:image" content="https://www.example.com/ent-2/assets/dr-arjun-mehta.jpg" />
+  <meta name="twitter:image" content="https://digidr.app/microsite-ent-2/assets/dr-arjun-mehta.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
@@ -63,10 +69,10 @@
   <link rel="stylesheet" href="styles/publications-videos.css?v=bc7e838602">
 <link rel="icon" href="assets/favicon.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap">
-<link rel="stylesheet" href="styles/navigation.css?v=960768f492">
+<link rel="stylesheet" href="styles/navigation.css?v=88bc3015e7">
 <link rel="stylesheet" href="styles/type-scale.css?v=b6c35db24c">
 </head>
-<body>
+<body data-micrositeid="microsite-ent-2" data-slug="microsite-ent-2">
   <main class="legal-page">
     <section class="blog-detail-section legal-section">
       <div class="container">
@@ -85,7 +91,7 @@
 
           <div class="blog-detail-content">
             <p>
-              These Terms of Service ("Terms") govern your use of the website and services provided by <strong>[Doctor/Clinic Name]</strong> ("we", "our", "us"). By using this website, you agree to these Terms.
+              These Terms of Service ("Terms") govern your use of the website and services provided by <strong>Dr. Arjun Mehta</strong> ("we", "our", "us"). By using this website, you agree to these Terms.
             </p>
 
             <h2>1) Website Purpose</h2>
@@ -121,7 +127,7 @@
 
             <h2>6) Intellectual Property</h2>
             <p>
-              Unless stated otherwise, all website content (text, graphics, branding, and layout) belongs to [Doctor/Clinic Name] and is protected by applicable intellectual property laws. Reproduction or commercial use requires prior written permission.
+              Unless stated otherwise, all website content (text, graphics, branding, and layout) belongs to Dr. Arjun Mehta and is protected by applicable intellectual property laws. Reproduction or commercial use requires prior written permission.
             </p>
 
             <h2>7) Third-Party Tools and Links</h2>
@@ -131,7 +137,7 @@
 
             <h2>8) Limitation of Liability</h2>
             <p>
-              To the extent permitted by law, [Doctor/Clinic Name] is not liable for any direct, indirect, incidental, or consequential losses arising from use of this website, reliance on its content, or inability to access services.
+              To the extent permitted by law, Dr. Arjun Mehta is not liable for any direct, indirect, incidental, or consequential losses arising from use of this website, reliance on its content, or inability to access services.
             </p>
 
             <h2>9) Privacy</h2>
@@ -151,10 +157,10 @@
 
             <h2>12) Contact Details</h2>
             <div class="legal-contact-card">
-              <p><strong>[Doctor/Clinic Name]</strong></p>
-              <p>Email: [Insert Email]</p>
-              <p>Phone: [Insert Phone Number]</p>
-              <p>Address: [Insert Clinic Address]</p>
+              <p><strong>Dr. Arjun Mehta</strong></p>
+              <p>Email: NA</p>
+              <p>Phone: +91-9068935572</p>
+              <p>Address: 1800 Orchids Lane, Walt Disney World, Bay Lake, Orlando, FL 32805</p>
             </div>
           </div>
         </article>
@@ -210,11 +216,7 @@
           </nav>
         </div>
 
-        <div class="footer-visitor-badge" role="status" aria-label="No. of Visitor: 500">
-          <i class="fa-solid fa-users footer-visitor-badge-icon" aria-hidden="true"></i>
-          <span class="footer-visitor-badge-label">No. of Visitor:</span>
-          <span class="footer-visitor-badge-count">500</span>
-        </div>
+        <div class="footer-visitor-badge" role="status" aria-label="Visitors"><i class="fa-solid fa-users footer-visitor-badge-icon" aria-hidden="true"></i> <span class="footer-visitor-badge-label">No. of Visitors</span> <strong class="footer-visitor-badge-count" id="visitorCount">0</strong></div>
       </div>
     </div>
 
@@ -224,10 +226,27 @@
       <p class="footer-disclaimer">Information, not advice. Content on this site is for general public awareness. It is not medical advice, does not create a doctor–patient relationship and does not replace a consultation.<br>In an emergency, call 112 or go to the nearest hospital.</p>
   </footer>
 
+  <script src="./script/analytics.js"></script>
   <script src="./script/index.js?v=1c2864745b"></script>
   <script src="./script/chatbot.js?v=e6232c5d05" defer></script>
 <template id="publication-shortcut-records"><span>Hearing aids for mild to moderate hearing loss in adults</span></template>
   <script src="script/publications-videos.js?v=4b12441986"></script>
 <script defer src="script/header-fit.js"></script>
+<script>
+  (function () {
+    const micrositeId = document.body.dataset.micrositeid;
+    const el = document.getElementById("visitorCount");
+    if (!micrositeId || !el) return;
+
+    fetch(`https://digidrapi.digidr.app/api/Microsite/${micrositeId}/visit`, {
+      method: "POST"
+    })
+      .then(res => res.ok ? res.json() : Promise.reject(res.status))
+      .then(data => {
+        el.textContent = data.visitorCount.toLocaleString();
+      })
+      .catch(err => console.error("Visitor count error:", err));
+  })();
+</script>
 </body>
 </html>

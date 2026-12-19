@@ -112,7 +112,7 @@
         <a href="#contact-us" data-ga-event="nav_link_click" data-ga-label="Contact">Contact</a>
         {{#hasresearchpaper}}<a href="#research-papers" data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}" data-ga-event="nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}<span class="nav-research-unavailable" role="link" aria-disabled="true">Research</span>
         <a href="/{{slug}}/myth-busters" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a>
-        <a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a>
+        <!-- <a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a> -->
         <a href="https://web.digidr.app/" class="doc-login" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
       </nav>
 
@@ -888,7 +888,7 @@
             <a href="/{{slug}}/#contact-us" data-ga-event="footer_nav_link_click" data-ga-label="Contact">Contact</a>
             <a href="/{{slug}}/#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery" data-profile-images hidden>Gallery</a>
             <a href="/{{slug}}/#faq" data-ga-event="footer_nav_link_click" data-ga-label="FAQ" data-profile-faqs hidden>FAQ</a>
-            {{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}
+            {{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}<a class="footer-research-unavailable" role="link" aria-disabled="true" title="No publications available">Research</a>
             <a href="/{{slug}}/myth-busters" data-ga-event="footer_nav_link_click" data-ga-label="Myth Busters">Myth Busters</a>
           </nav>
         </div>

@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Dr. {{full_name}} | {{speciality}}</title>
+  <meta property="og:image:alt" content="Dr. {{full_name}}, {{speciality}}" />
 <meta name="description" content="Cardiology consultations with Dr. {{full_name}}. Explore the practice and book a clinic or online appointment.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://digidr.app/{{slug}}/">
@@ -23,7 +24,7 @@
 <link rel="stylesheet" href="{{path}}/styles/banner-module.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<link rel="stylesheet" href="{{path}}/styles/style.css?v=310db1aab4">
+<link rel="stylesheet" href="{{path}}/styles/style.css?v=608c90c2a2">
 <link rel="stylesheet" href="{{path}}/styles/chatbot.css?v=8c91854f1a" id="chatbot-css">
 <!-- GA4 measurement ID placeholder retained as requested. -->
 <script async src="https://www.googletagmanager.com/gtag/js?id={{googleanalyticsid}}"></script>
@@ -34,7 +35,7 @@
   <link rel="stylesheet" href="{{path}}/styles/publications-videos.css?v=bc7e838602">
 <link rel="icon" href="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/favicon.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@500;600;700;800&amp;display=swap">
-<link rel="stylesheet" href="{{path}}/styles/navigation.css?v=960768f492">
+<link rel="stylesheet" href="{{path}}/styles/navigation.css?v=88bc3015e7">
 <link rel="stylesheet" href="{{path}}/styles/type-scale.css?v=b6c35db24c">
 </head>
 <body class="cardiology-1" data-micrositeid="{{micrositeId}}" data-slug="{{slug}}"><a class="skip-link" href="#main-content">Skip to content</a>
@@ -44,7 +45,7 @@
 <nav class="nav-links" id="mainNav" aria-label="Main navigation"><a href="#services" data-ga-event="nav_link_click" data-ga-label="Services">Services</a><a href="#contact-us" data-ga-event="nav_link_click" data-ga-label="Contact">Contact</a>
         {{#hasresearchpaper}}<a href="#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}<span class="nav-research-unavailable" data-publication-unavailable role="link" aria-disabled="true">Research</span>
 <a href="/{{slug}}/myth-busters" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a>
-<a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a>
+<!-- <a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a> -->
         <a class="doc-login" href="https://web.digidr.app/" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
 </nav>
 <div class="nav-actions">
@@ -165,6 +166,33 @@
           {{/services}}
       </div>
 </div></section>
+
+<section class="social-media-section" id="social-media">
+  <div class="container">
+    <div class="services-header social-media-header">
+      <span class="services-kicker social-media-kicker">
+        <i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Latest Updates
+      </span>
+      <h2 class="services-title social-media-title">From My Social Media</h2>
+      <p class="services-subtitle social-media-subtitle">
+        The latest updates from the practice.
+      </p>
+    </div>
+
+    <div class="social-media-carousel-wrap">
+      <button type="button" class="social-carousel-btn social-carousel-prev" aria-label="Previous posts">
+        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="social-carousel-btn social-carousel-next" aria-label="Next posts">
+        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+      </button>
+
+      <div class="social-media-carousel" id="socialMediaCarousel">
+        <div class="social-media-track" id="socialMediaTrack"></div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="philosophy-section" id="philosophy">
 <div class="container philosophy-layout"><figure class="philosophy-visual"><div class="detail-plate"><img class="" src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/care-study.webp" width="1200" height="800" alt="Electrocardiogram printed on ruled paper" loading="lazy" decoding="async"></div></figure>
@@ -318,7 +346,7 @@
             {{#no_gallery_section_subtitle}}A glimpse into my modern Cardiology clinic, patient areas, and advanced cardiac treatment facilities.{{/no_gallery_section_subtitle}}</p></div>
 <div class="gallery-grid">{{#images}}
           <figure class="gallery-item">
-              <img data-gallery-src="{{image}}" alt="Inside the clinic" />
+              <img tabindex="0" role="button" aria-label="Enlarge practice photograph" data-gallery-src="{{image}}" alt="Inside the clinic" />
           </figure>
           {{/images}}</div></div></section>
 {{#hasdoctorfaq}}
@@ -524,7 +552,7 @@
           <a href="#about" data-ga-event="footer_nav_link_click" data-ga-label="About">About</a>
           <a href="#services" data-ga-event="footer_nav_link_click" data-ga-label="Services">Services</a>
           <a href="#contact-us" data-ga-event="footer_nav_link_click" data-ga-label="Contact">Contact</a>
-        {{#hasresearchpaper}}<a href="#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}
+        {{#hasresearchpaper}}<a href="#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}<a class="footer-research-unavailable" role="link" aria-disabled="true" title="No publications available">Research</a>
           <a href="#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery" data-profile-images="" hidden>Gallery</a>
         <a href="#faq" data-ga-event="footer_nav_link_click" data-ga-label="FAQ" data-profile-faqs="" hidden>FAQ</a>
 <a href="/{{slug}}/myth-busters" data-ga-event="footer_nav_link_click" data-ga-label="Myth Busters">Myth Busters</a>
@@ -557,6 +585,7 @@
 <script src="{{path}}/script/analytics.js"></script>
 <script src="{{path}}/script/publications-videos.js?v=4b12441986"></script>
   <script src="{{path}}/script/index.js?v=1a35693bc9"></script>
+  <script src="{{path}}/script/keyboard.js?v=1ff4e51aed" defer></script>
 <script src="{{path}}/script/banner-module.js"></script>
 <script src="{{path}}/script/chatbot.js?v=e6232c5d05"></script>
 <script>

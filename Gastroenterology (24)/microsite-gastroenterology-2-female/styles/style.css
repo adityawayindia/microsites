@@ -1978,3 +1978,9 @@ body main .profile-layout .social-links .social.is-disabled{background:#ffffffed
 body main .hero-section .practice-stage .profile-layout .identity{align-self:end}body main .hero-section .practice-stage .profile-layout .social-links{justify-self:start;align-self:start;max-width:394px}body main .hero-section .practice-stage .profile-layout .object{min-height:142px}
 
 }
+
+/* Keep a complete post in view when switching to a narrow viewport. */
+@media (max-width: 900px) {
+  #socialMediaCarousel { scroll-snap-type: x mandatory; container-type: inline-size; }
+  #socialMediaTrack .social-post-card { scroll-snap-align: center; max-width: 100cqw; }
+}

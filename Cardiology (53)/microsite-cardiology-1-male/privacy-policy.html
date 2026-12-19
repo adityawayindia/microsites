@@ -2,14 +2,20 @@
 <html lang="en">
 <head>
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PLACEHOLDER_MICROSITE_CARDIOLOGY_1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
+  <meta name="ga4-measurement-id" content="">
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  const measurementId = document.querySelector('meta[name="ga4-measurement-id"]').content.trim();
+  if (measurementId) {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(measurementId);
+    document.head.appendChild(script);
     gtag('js', new Date());
-
-    gtag('config', 'G-PLACEHOLDER_MICROSITE_CARDIOLOGY_1');
-  </script>
+    gtag('config', measurementId);
+  }
+</script>
 
   <!-- Microsoft Clarity -->
   <script type="text/javascript">
@@ -29,6 +35,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Privacy Policy | Dr. Arjun Mehta</title>
+  <meta property="og:url" content="https://digidr.app/microsite-cardiology-1/privacy-policy" />
+  <meta name="robots" content="noindex, follow" />
+  <meta property="og:title" content="Privacy Policy | Dr. Arjun Mehta" />
+  <meta property="og:type" content="website" />
+  <meta property="og:description" content="Privacy Policy for the practice of Dr. Arjun Mehta, Cardiologist." />
+  <meta property="og:site_name" content="Dr. Arjun Mehta" />
+  <meta property="og:image" content="assets/dr-arjun-mehta.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Privacy Policy | Dr. Arjun Mehta" />
+  <meta name="twitter:image" content="assets/dr-arjun-mehta.png" />
+  <meta name="twitter:description" content="Privacy Policy for the practice of Dr. Arjun Mehta, Cardiologist." />
     <meta name="description" content="Privacy Policy for the practice of Dr. Arjun Mehta, Cardiologist." />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -39,14 +56,14 @@
           integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
           crossorigin="anonymous"
           referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="styles/style.css?v=310db1aab4" />
+    <link rel="stylesheet" href="styles/style.css?v=608c90c2a2" />
     <link rel="stylesheet" href="styles/legal.css?v=30d9ff7752" />
     <link rel="stylesheet" href="styles/chatbot.css?v=8c91854f1a" id="chatbot-css" />
   <link rel="stylesheet" href="styles/publications-videos.css?v=bc7e838602">
 <link rel="canonical" href="https://digidr.app/microsite-cardiology-1/privacy-policy">
 <link rel="icon" href="assets/favicon.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@500;600;700;800&amp;display=swap">
-<link rel="stylesheet" href="styles/navigation.css?v=960768f492">
+<link rel="stylesheet" href="styles/navigation.css?v=88bc3015e7">
 <link rel="stylesheet" href="styles/type-scale.css?v=b6c35db24c">
 </head>
 <body data-micrositeid="microsite-cardiology-1" data-slug="microsite-cardiology-1">
@@ -74,7 +91,7 @@
 
             <h2>1) Who We Are</h2>
             <p>
-              This is the personal microsite of <strong>Dr. Arjun Mehta</strong>, [Qualifications], Registration No. MCI-CARD-2010-58241, MCI. It is hosted on technology provided by DigiDr (digidr.app).
+              This is the personal microsite of <strong>Dr. Arjun Mehta</strong>, MD, DM (Cardiology), Registration No. MCI-CARD-2010-58241, MCI. It is hosted on technology provided by DigiDr (digidr.app).
             </p>
             <p>
               Dr. Arjun Mehta decides why and how your details are used for your consultation and is the Data Fiduciary under the Digital Personal Data Protection Act, 2023 ("DPDP Act"). DigiDr provides the technology and handles your details only on the doctor's instructions. DigiDr is not a healthcare provider.
@@ -278,5 +295,21 @@
 <template id="publication-shortcut-records"><span>2024 ESC Guidelines for the management of elevated blood pressure and hypertension</span></template>
   <script src="script/publications-videos.js?v=4b12441986"></script>
 <script defer src="script/header-fit.js"></script>
+<script>
+  (function () {
+    const micrositeId = document.body.dataset.micrositeid;
+    const el = document.getElementById("visitorCount");
+    if (!micrositeId || !el) return;
+
+    fetch(`https://digidrapi.digidr.app/api/Microsite/${micrositeId}/visit`, {
+      method: "POST"
+    })
+      .then(res => res.ok ? res.json() : Promise.reject(res.status))
+      .then(data => {
+        el.textContent = data.visitorCount.toLocaleString();
+      })
+      .catch(err => console.error("Visitor count error:", err));
+  })();
+</script>
 </body>
 </html>

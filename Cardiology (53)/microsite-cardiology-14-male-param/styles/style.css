@@ -1503,3 +1503,10 @@ body .contact-item > div,body .philosophy-pillar > div {min-width:0;overflow-wra
 body main .research-card h3{font-size:calc(22px * var(--type-scale))}
 @media(max-width:640px){body main .research-card h3{font-size:calc(21px * var(--type-scale))}}
 @media(min-width:701px){body .hero-stat-box .consultation-modes li i{font-size:calc(18px * var(--type-scale))}}
+
+#mainNav [data-paper-titles][hidden],
+.footer-nav [data-paper-titles][hidden],
+#mainNav [data-paper-titles]:not([hidden]) + .nav-research-unavailable,
+.footer-nav [data-paper-titles]:not([hidden]) + .footer-research-unavailable { display: none !important; }
+#mainNav .nav-research-unavailable,
+.footer-nav .footer-research-unavailable { cursor: not-allowed; text-decoration: none; }

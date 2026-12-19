@@ -61,8 +61,8 @@
     crossorigin="anonymous"
     referrerpolicy="no-referrer"
   />
-  <link rel="stylesheet" href="{{path}}/styles/style.css" />
-  <link rel="stylesheet" href="{{path}}/styles/chatbot.css" id="chatbot-css" />
+  <link rel="stylesheet" href="{{path}}/styles/style.css?v=346ea35419" />
+  <link rel="stylesheet" href="{{path}}/styles/chatbot.css?v=08a6956644" id="chatbot-css" />
   <link rel="stylesheet" href="{{path}}/styles/legal.css" />
   <!-- Static image URLs are rendered here; external stylesheets only consume these values. -->
   <style id="static-image-urls">
@@ -98,7 +98,7 @@
 
             <h2>1) Who We Are</h2>
             <p>
-              This is the personal microsite of <strong>Dr. {{full_name}}</strong>, {{awards}},{{education}}{{#hasmic}}, Registration No. {{mci}}, {{council}}{{/hasmic}}. It is hosted on technology provided by DigiDr (digidr.app).
+              This is the personal microsite of <strong>Dr. {{full_name}}</strong><span data-legal-credentials data-awards="{{awards}}" data-education="{{education}}"{{#hasmic}} data-mci="{{mci}}" data-council="{{council}}"{{/hasmic}}>, {{awards}},{{education}}{{#hasmic}}, Registration No. {{mci}}, {{council}}{{/hasmic}}</span>. It is hosted on technology provided by DigiDr (digidr.app).
             </p>
             <p>
               Dr. {{full_name}} decides why and how your details are used for your consultation and is the Data Fiduciary under the Digital Personal Data Protection Act, 2023 ("DPDP Act"). DigiDr provides the technology and handles your details only on the doctor's instructions. DigiDr is not a healthcare provider.
@@ -205,9 +205,9 @@
             <h2>14) Contact Us</h2>
             <div class="legal-contact-card">
               <p><strong>Dr. {{full_name}}</strong></p>
-              <p>Email: <a href="mailto:{{email}}">{{email}}</a></p>
-              <p>Phone: <a href="tel:+{{code}}{{phone}}">+{{code}}-{{phone}}</a></p>
-              <p>Address: {{clinicname}}, {{address}}, {{district}}, {{state}} - {{pincode}}</p>
+              <p>Email: <a data-legal-email href="mailto:{{email}}">{{email}}</a></p>
+              <p>Phone: <a data-legal-phone data-local-code="{{code}}" data-local-phone="{{phone}}" href="tel:+{{code}}{{phone}}">+{{code}}-{{phone}}</a></p>
+              <p>Address: <span data-legal-address data-clinic="{{clinicname}}" data-street="{{address}}" data-district="{{district}}" data-city="{{city}}" data-state="{{state}}" data-pincode="{{pincode}}">{{clinicname}}, {{address}}, {{district}}, {{state}} – {{pincode}}</span></p>
             </div>
             <p>
               To report an error or a concern about this site, or to raise a privacy grievance with DigiDr, write to <a href="mailto:info@digidr.app">info@digidr.app</a>.
@@ -268,9 +268,11 @@
             <a data-ga-event="footer_nav_link_click" data-ga-label="About" href="/{{slug}}/#about">About</a>
             <a data-ga-event="footer_nav_link_click" data-ga-label="Services" href="/{{slug}}/#services">Services</a>
             <a data-ga-event="footer_nav_link_click" data-ga-label="Contact" href="/{{slug}}/#contact-us">Contact</a>
-        {{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}
+        {{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}<a class="footer-research-unavailable" role="link" aria-disabled="true" title="No publications available">Research</a>
             <a data-ga-event="footer_nav_link_click" data-ga-label="Gallery" href="/{{slug}}/#gallery" data-profile-images="{{#images}}{{image}}&#10;{{/images}}">Gallery</a>
-          </nav>
+
+<a href="/{{slug}}/#faq" data-ga-event="footer_nav_link_click" data-ga-label="FAQ" data-profile-faqs="{{#hasdoctorfaq}}{{#doctorfaq}}{{faqquestion}}|{{faqanswer}}&#10;{{/doctorfaq}}{{/hasdoctorfaq}}" hidden>FAQ</a>
+</nav>
         </div>
 
         <div class="alt-footer-links-group">
@@ -314,8 +316,9 @@
   </script>
 
   <script src="{{path}}/script/analytics.js"></script>
-  <script src="{{path}}/script/index.js"></script>
-  <script src="{{path}}/script/chatbot.js" defer></script>
+  <script src="{{path}}/script/index.js?v=95cd638dd7"></script>
+  <script src="{{path}}/script/profile-details.js?v=ba468280f5" defer></script>
+  <script src="{{path}}/script/chatbot.js?v=092d7cd27a" defer></script>
 <template id="publication-shortcut-records">{{#hasresearchpaper}}{{#researchpaper}}<span>{{title}}</span>{{/researchpaper}}{{/hasresearchpaper}}</template>
   <script src="{{path}}/script/publications-videos.js"></script>
 </body>

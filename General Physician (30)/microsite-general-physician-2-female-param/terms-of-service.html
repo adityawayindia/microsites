@@ -29,6 +29,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Terms of Service | Dr. {{full_name}}</title>
+  <meta name="robots" content="noindex, follow" />
+  <meta property="og:description" content="Terms of service for Dr. {{full_name}}'s website, including medical disclaimers and appointment request terms." />
+  <meta property="og:site_name" content="Dr. {{full_name}}" />
     <meta name="description" content="Terms of service for Dr. {{full_name}}'s website, including medical disclaimers and appointment request terms." />
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230f766e'/%3E%3Cpath d='M12 32h8l4-11 6 22 5-16 3 5h14' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
     <link rel="stylesheet"
@@ -36,9 +39,9 @@
           integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
           crossorigin="anonymous"
           referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="{{path}}/styles/style.css?v=8aaa23f6dd" />
+    <link rel="stylesheet" href="{{path}}/styles/style.css?v=59e272f0e8" />
     <link rel="stylesheet" href="{{path}}/styles/legal.css" />
-  <link rel="stylesheet" href="{{path}}/styles/chatbot.css?v=defe197990" id="chatbot-css" />
+  <link rel="stylesheet" href="{{path}}/styles/chatbot.css?v=6225cf4d04" id="chatbot-css" />
   <!-- Static image URLs are rendered here; external stylesheets only consume these values. -->
   <style id="static-image-urls">
     :root {
@@ -162,7 +165,7 @@
         <a href="/{{slug}}/#about">About</a>
         <a href="/{{slug}}/#services">Services</a>
         <a href="/{{slug}}/#contact-us">Contact</a>
-        {{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}
+        {{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}<a class="footer-research-unavailable" role="link" aria-disabled="true" title="No publications available">Research</a>
       <a href="/{{slug}}/#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery" data-profile-images="{{#images}}{{image}}&#10;{{/images}}">Gallery</a>
         <a href="/{{slug}}/#faq" data-ga-event="footer_nav_link_click" data-ga-label="FAQ" data-profile-faqs="{{#hasdoctorfaq}}{{#doctorfaq}}{{faqquestion}}|{{faqanswer}}&#10;{{/doctorfaq}}{{/hasdoctorfaq}}">FAQ</a></nav>
       <div class="footer-social-wrap">
@@ -209,7 +212,7 @@
   </footer>
 
   <script src="{{path}}/script/analytics.js"></script>
-  <script src="{{path}}/script/index.js?v=97c59b2b90"></script>
+  <script src="{{path}}/script/index.js?v=c91c9200f6"></script>
   <script src="{{path}}/script/chatbot.js?v=e6232c5d05" defer></script>
   <!-- Same as the live sites: record this visit and show the real visitor count. -->
   <script>

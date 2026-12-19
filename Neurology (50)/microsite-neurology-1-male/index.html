@@ -2,14 +2,20 @@
 <html lang="en">
 <head>
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PLACEHOLDER_MICROSITE_NEUROLOGY_1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
+  <meta name="ga4-measurement-id" content="">
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  const measurementId = document.querySelector('meta[name="ga4-measurement-id"]').content.trim();
+  if (measurementId) {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(measurementId);
+    document.head.appendChild(script);
     gtag('js', new Date());
-
-    gtag('config', 'G-PLACEHOLDER_MICROSITE_NEUROLOGY_1');
-  </script>
+    gtag('config', measurementId);
+  }
+</script>
 
   <!-- Microsoft Clarity -->
   <script type="text/javascript">
@@ -21,7 +27,7 @@
   </script>
   <script>
     if (typeof clarity === "function") {
-      clarity('set', 'microsite', '{{slug}}');
+      clarity('set', 'microsite', 'microsite-neurology-1-male');
       clarity('set', 'specialty', 'neurology');
     }
   </script>
@@ -29,6 +35,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Neurology Microsite</title>
+  <link rel="canonical" href="https://digidr.app/microsite-neurology-1-male/" />
+  <meta property="og:url" content="https://digidr.app/microsite-neurology-1-male/" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Physician",
+  "name": "Dr. Arjun Mehta",
+  "medicalSpecialty": "Neurologic",
+  "image": "https://digidr.app/microsite-neurology-1-male/assets/dr-arjun-mehta.jpg",
+  "url": "https://digidr.app/microsite-neurology-1-male/"
+}
+</script>
   <meta name="description" content="Dr. Arjun Mehta is a neurologist offering comprehensive neurological care." />
 
   <!-- Open Graph -->
@@ -61,11 +79,12 @@
     referrerpolicy="no-referrer"
   />
   <link rel="stylesheet" href="./styles/banner-module.css" />
-  <link rel="stylesheet" href="./styles/style.css?v=98751c3661" />
+  <link rel="stylesheet" href="./styles/style.css?v=a806a761ea" />
 <link rel="stylesheet" href="./styles/profile-myths.css">
   <link rel="stylesheet" href="styles/publications-videos.css">
+<link rel="stylesheet" href="styles/chatbot.css?v=79dc7ca71b" id="chatbot-css">
 </head>
-<body>
+<body data-micrositeid="microsite-neurology-1-male" data-slug="microsite-neurology-1-male">
   <header class="site-header">
     <div class="container navbar">
       <a href="#" class="brand" aria-label="Dr. Arjun Mehta">
@@ -101,17 +120,17 @@
         
         
       <a href="myth-busters.html" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a>
-      <a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a>
+      <!-- <a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a> -->
         <a class="doc-login" href="https://web.digidr.app/" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
 </nav>
 
-      <a href="#" class="cta-btn">
+      <a href="#" class="cta-btn" id="openBookingBtn" data-ga-event="book_appointment_click" data-ga-label="Navbar">
         <span class="cta-text-desktop">Book Appointment</span>
-        <span class="cta-text-mobile">Appointment</span>
+        <span class="cta-text-mobile">Book Appointment</span>
       </a>
     </div>
 <div class="profile-side-rail" data-side-rail data-with-whatsapp data-share-scope role="group" aria-label="Profile quick actions">
- <button type="button" class="share-action" data-profile-share data-profile-url="" aria-label="Share profile" data-ga-event="profile_share_click">
+ <button type="button" class="share-action" data-profile-share data-profile-url="https://digidr.app/microsite-neurology-1-male/" aria-label="Share profile" data-ga-event="profile_share_click">
    <i class="fa-solid fa-share-nodes" aria-hidden="true">
      <svg class="share-copy-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
        <path d="M6 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2"/>
@@ -182,15 +201,18 @@
 
         <div class="hero-stats">
           <article class="stat-card">
-            <h3 data-practising-since>{{practising_since}}</h3>
+            <h3 data-practising-since>NA</h3>
             <p>Practising since</p>
           </article>
           <article class="stat-card">
-            <h3>{{languages_count}}</h3>
+            <h3>3</h3>
             <p>Languages</p>
           </article>
-          <article class="stat-card">
-            <h3 data-profile-mode-count>{{consultation_modes_count}}</h3>
+          <article class="stat-card consultation-stat">
+            <ul class="consultation-modes" data-consultation-modes aria-label="Available consultation modes">
+    <li data-consultation-mode="online"><i class="fa-solid fa-video" aria-hidden="true"></i>Online</li>
+    <li data-consultation-mode="offline"><i class="fa-solid fa-house-medical" aria-hidden="true"></i>Offline</li>
+  </ul>
             <p>Consultation modes</p>
           </article>
         </div>
@@ -325,6 +347,33 @@
       </div>
     </div>
   </section>
+
+<section class="social-media-section" id="social-media">
+  <div class="container">
+    <div class="services-header social-media-header">
+      <span class="services-kicker social-media-kicker">
+        <i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Latest Updates
+      </span>
+      <h2 class="services-title social-media-title">From My Social Media</h2>
+      <p class="services-subtitle social-media-subtitle">
+        The latest updates from the practice.
+      </p>
+    </div>
+
+    <div class="social-media-carousel-wrap">
+      <button type="button" class="social-carousel-btn social-carousel-prev" aria-label="Previous posts">
+        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="social-carousel-btn social-carousel-next" aria-label="Next posts">
+        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+      </button>
+
+      <div class="social-media-carousel" id="socialMediaCarousel">
+        <div class="social-media-track" id="socialMediaTrack"></div>
+      </div>
+    </div>
+  </div>
+</section>
 
   
   <section class="philosophy-section" id="philosophy">
@@ -562,126 +611,31 @@
 
   <!--
   <section class="social-media-section" id="social-media">
-    <div class="container">
-      <div class="social-media-header">
-        <h2 class="social-media-title">Social Media Presence</h2>
-        <p class="social-media-subtitle">
-          Stay connected with Dr. Arjun Mehta for expert brain health tips, clinic updates, and educational content across all major social media platforms.
-        </p>
-      </div>
+  <div class="container">
+    <div class="services-header social-media-header">
+      <span class="services-kicker social-media-kicker">
+        <i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Latest Updates
+      </span>
+      <h2 class="services-title social-media-title">From My Social Media</h2>
+      <p class="services-subtitle social-media-subtitle">
+        The latest updates from the practice.
+      </p>
+    </div>
 
-      <div class="social-media-carousel-wrap">
-        <button class="carousel-btn carousel-btn--prev social-carousel-prev" aria-label="Previous posts">
-          <i class="fa-solid fa-chevron-left"></i>
-        </button>
-        <button class="carousel-btn carousel-btn--next social-carousel-next" aria-label="Next posts">
-          <i class="fa-solid fa-chevron-right"></i>
-        </button>
+    <div class="social-media-carousel-wrap">
+      <button type="button" class="social-carousel-btn social-carousel-prev" aria-label="Previous posts">
+        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="social-carousel-btn social-carousel-next" aria-label="Next posts">
+        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+      </button>
 
-        <div class="social-media-carousel" id="socialMediaCarousel">
-          <div class="social-media-track" id="socialMediaTrack">
-            <article class="social-post-card social-post-card--facebook">
-              <div class="social-post-header social-post-header--bar">
-                <div class="social-post-avatar social-post-avatar--facebook">
-                  <i class="fa-brands fa-facebook-f"></i>
-                </div>
-                <div class="social-post-header-main">
-                  <span class="social-post-username">Dr. Arjun Mehta</span>
-                  <span class="social-post-meta-text">Neurologist · <i class="fa-solid fa-earth-americas"></i></span>
-                </div>
-                <span class="social-post-time social-post-time--inline">3 hrs</span>
-              </div>
-              <p class="social-post-text">Frequent headaches at work? You’re not imagining it. Here’s when persistent headaches need a neurology evaluation.</p>
-              <div class="social-post-image">
-                <img src="https://images.unsplash.com/photo-1519689680058-324335c77eba?w=600&h=400&fit=crop" alt="Child health" />
-              </div>
-              <div class="social-post-actions social-post-actions--facebook">
-                <span><i class="fa-regular fa-thumbs-up"></i> 2.5K</span>
-                <span>·</span>
-                <span>320 Comments</span>
-                <span>·</span>
-                <span>45 Shares</span>
-              </div>
-            </article>
-
-            <article class="social-post-card social-post-card--instagram">
-              <div class="social-post-header">
-                <div class="social-post-avatar social-post-avatar--instagram">
-                  <i class="fa-brands fa-instagram"></i>
-                </div>
-                <div class="social-post-header-main">
-                  <span class="social-post-username">dr.mehta.neurology</span>
-                  <span class="social-post-meta-text">Orlando, Florida</span>
-                </div>
-                <i class="fa-solid fa-ellipsis-vertical social-post-options"></i>
-              </div>
-              <div class="social-post-image social-post-image--square">
-                <img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=600&h=600&fit=crop" alt="Brain healthy foods" />
-              </div>
-              <div class="social-post-actions social-post-actions--instagram">
-                <div class="social-post-actions-left">
-                  <span><i class="fa-regular fa-heart"></i></span>
-                  <span><i class="fa-regular fa-comment"></i></span>
-                  <span><i class="fa-regular fa-paper-plane"></i></span>
-                </div>
-                <span><i class="fa-regular fa-bookmark"></i></span>
-              </div>
-              <p class="social-post-text"><strong>1,842 likes</strong></p>
-              <p class="social-post-text">5 brain-friendly foods I recommend to almost every patient. Save this for your next grocery run. <span class="more">more</span></p>
-              <span class="social-post-time">2 HOURS AGO</span>
-            </article>
-
-            <article class="social-post-card social-post-card--twitter">
-              <div class="social-post-header">
-                <div class="social-post-avatar social-post-avatar--twitter">
-                  <i class="fa-brands fa-twitter"></i>
-                </div>
-                <div class="social-post-header-main">
-                  <span class="social-post-username">Dr. Arjun Mehta <i class="fa-solid fa-circle-check"></i></span>
-                  <span class="social-post-meta-text">@dr_mehta · 1h</span>
-                </div>
-              </div>
-              <p class="social-post-text">3 warning signs your brain needs attention: recurrent headaches, sudden numbness, and brief speech difficulty. Don’t ignore the whispers.</p>
-              <div class="social-post-image">
-                <img src="https://images.unsplash.com/photo-1559757175-5700dde675bc?w=800&h=450&fit=crop" alt="Neurological monitoring" />
-              </div>
-              <p class="social-post-hashtags">#BrainHealth #Neurology #ListenToYourBody</p>
-              <div class="social-post-actions social-post-actions--twitter">
-                <span><i class="fa-regular fa-comment"></i> 220</span>
-                <span><i class="fa-solid fa-retweet"></i> 1,1K</span>
-                <span><i class="fa-regular fa-heart"></i> 5,8K</span>
-                <span><i class="fa-solid fa-chart-simple"></i> 120K</span>
-              </div>
-            </article>
-
-            <article class="social-post-card social-post-card--linkedin">
-              <div class="social-post-header">
-                <div class="social-post-avatar social-post-avatar--linkedin">
-                  <i class="fa-brands fa-linkedin-in"></i>
-                </div>
-                <div class="social-post-header-main">
-                  <span class="social-post-username">Dr. Arjun Mehta</span>
-                  <span class="social-post-meta-text">Consultant Neurologist | Stroke & Headache Specialist</span>
-                </div>
-              </div>
-              <p class="social-post-text">Migraine or warning stroke symptom? In clinic, I see this confusion every week. Here’s a simple framework I share with patients to decide when to seek urgent care.</p>
-              <div class="social-post-image">
-                <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&h=450&fit=crop" alt="Doctor discussing with patient" />
-              </div>
-              <div class="social-post-actions social-post-actions--linkedin">
-                <span><i class="fa-regular fa-thumbs-up"></i> 1,021</span>
-                <span><i class="fa-regular fa-comment"></i> 94</span>
-                <span><i class="fa-solid fa-repeat"></i> 37</span>
-                <span><i class="fa-regular fa-paper-plane"></i></span>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <div class="carousel-dots" id="socialCarouselDots" aria-label="Social media carousel pagination"></div>
+      <div class="social-media-carousel" id="socialMediaCarousel">
+        <div class="social-media-track" id="socialMediaTrack"></div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
   -->
 
   <section class="gallery-section" id="gallery">
@@ -695,22 +649,22 @@
 
       <div class="gallery-grid">
         <figure class="gallery-item">
-          <img src="https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=600&q=80" alt="Modern clinic exterior" />
+          <img tabindex="0" role="button" aria-label="Enlarge Modern clinic exterior (1)" src="https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=600&q=80" alt="Modern clinic exterior" />
         </figure>
         <figure class="gallery-item">
-          <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80" alt="Clinic reception and waiting area" />
+          <img tabindex="0" role="button" aria-label="Enlarge Clinic reception and waiting area (2)" src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80" alt="Clinic reception and waiting area" />
         </figure>
         <figure class="gallery-item">
-          <img src="https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=600&q=80" alt="Clinic consultation room" />
+          <img tabindex="0" role="button" aria-label="Enlarge Clinic consultation room (3)" src="https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=600&q=80" alt="Clinic consultation room" />
         </figure>
         <figure class="gallery-item">
-          <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=600&q=80" alt="Clinic corridor and seating" />
+          <img tabindex="0" role="button" aria-label="Enlarge Clinic corridor and seating (4)" src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=600&q=80" alt="Clinic corridor and seating" />
         </figure>
         <figure class="gallery-item">
-          <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=600&q=80" alt="Diagnostic equipment area" />
+          <img tabindex="0" role="button" aria-label="Enlarge Diagnostic equipment area (5)" src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=600&q=80" alt="Diagnostic equipment area" />
         </figure>
         <figure class="gallery-item">
-          <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80" alt="Treatment room" />
+          <img tabindex="0" role="button" aria-label="Enlarge Treatment room (6)" src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80" alt="Treatment room" />
         </figure>
       </div>
     </div>
@@ -813,7 +767,7 @@
   </section>
 
   <!-- Booking Form Modal -->
-  <div class="booking-modal" id="bookingModal" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="booking-modal" id="bookingModal" aria-label="Book an appointment" aria-hidden="true" role="dialog" aria-modal="true">
     <div class="booking-modal-backdrop" id="bookingModalBackdrop"></div>
     <div class="booking-modal-dialog" role="document">
       <div class="booking-modal-header">
@@ -1017,7 +971,9 @@
         <a href="#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>
         <a href="#faq">FAQ</a>
 <a href="myth-busters.html" data-ga-event="footer_nav_link_click" data-ga-label="Myth Busters">Myth Busters</a>
-      </nav>
+
+<a href="#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery">Gallery</a>
+</nav>
 
       <div class="footer-social-wrap">
         <span class="footer-social-label">Follow me on:</span>
@@ -1058,12 +1014,15 @@
       <p class="footer-copy">Dr. Arjun Mehta. All rights reserved</p>
     </div>
       <p class="footer-disclaimer">Information, not advice. Content on this site is for general public awareness. It is not medical advice, does not create a doctor–patient relationship and does not replace a consultation.<br>In an emergency, call 112 or go to the nearest hospital.</p>
-  </footer>
+
+<div class="footer-visitor-badge" role="status" aria-label="Visitors"><i class="fa-solid fa-users footer-visitor-badge-icon" aria-hidden="true"></i> <span class="footer-visitor-badge-label">No. of Visitors</span> <strong class="footer-visitor-badge-count" id="visitorCount">0</strong></div>
+</footer>
 
   <script src="./script/banner-module.js"></script>
   <script src="./script/analytics.js"></script>
   <script src="script/publications-videos.js"></script>
-  <script src="./script/index.js"></script>
+  <script src="./script/index.js?v=55143b06ea"></script>
+  <script src="./script/keyboard.js?v=7425d10be4" defer></script>
 <script src="./script/profile-share.js?v=dd3fe5d17b"></script>
 <aside class="myths-peek" aria-label="Neurology Myth Busters" hidden>
   <div class="myths-peek-head">
@@ -1089,6 +1048,23 @@
   </a>
 </aside>
 <script defer src="./script/myths-invitation.js"></script>
-  
+
+<script defer src="script/chatbot.js?v=e6232c5d05"></script>
+<script>
+  (function () {
+    const micrositeId = document.body.dataset.micrositeid;
+    const el = document.getElementById("visitorCount");
+    if (!micrositeId || !el) return;
+
+    fetch(`https://digidrapi.digidr.app/api/Microsite/${micrositeId}/visit`, {
+      method: "POST"
+    })
+      .then(res => res.ok ? res.json() : Promise.reject(res.status))
+      .then(data => {
+        el.textContent = data.visitorCount.toLocaleString();
+      })
+      .catch(err => console.error("Visitor count error:", err));
+  })();
+</script>
 </body>
 </html>

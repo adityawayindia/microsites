@@ -1820,3 +1820,10 @@ body main .hero-section .profile-layout .identity .hero-role{padding:6px 13px;bo
 body main .hero-section .profile-layout .portrait .profile-photo{border-width:0;border-radius:10px 80px 10px 10px}
 body main .hero-section .profile-layout .profile-details{border-block:1px solid var(--brand);padding-block:16px}
 }
+
+#mainNav [data-paper-titles][hidden],
+.footer-nav [data-paper-titles][hidden],
+#mainNav [data-paper-titles]:not([hidden]) + .nav-research-unavailable,
+.footer-nav [data-paper-titles]:not([hidden]) + .footer-research-unavailable { display: none !important; }
+#mainNav .nav-research-unavailable,
+.footer-nav .footer-research-unavailable { cursor: not-allowed; text-decoration: none; }

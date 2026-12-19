@@ -2,14 +2,20 @@
 <html lang="en">
 <head>
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PLACEHOLDER_MICROSITE_PEDIATRICIAN_2"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
+  <meta name="ga4-measurement-id" content="">
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  const measurementId = document.querySelector('meta[name="ga4-measurement-id"]').content.trim();
+  if (measurementId) {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(measurementId);
+    document.head.appendChild(script);
     gtag('js', new Date());
-
-    gtag('config', 'G-PLACEHOLDER_MICROSITE_PEDIATRICIAN_2');
-  </script>
+    gtag('config', measurementId);
+  }
+</script>
 
   <!-- Microsoft Clarity -->
   <script type="text/javascript">
@@ -32,7 +38,8 @@
   <meta name="description" content="Compassionate pediatric care by Dr. Arjun Mehta focused on your child's health, growth, development, nutrition, and overall well-being." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23f05a28'/%3E%3Cpath d='M32 46s-16-9.5-16-21a9 9 0 0 1 16-5.6A9 9 0 0 1 48 25c0 11.5-16 21-16 21z' fill='%23fff'/%3E%3C/svg%3E" />
   <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://www.example.com/microsite-pediatrician-2/" /><!-- TODO: replace with live production domain before launch -->
+  <link rel="canonical" href="https://digidr.app/microsite-pediatrician-2/" />
+    <meta property="og:url" content="https://digidr.app/microsite-pediatrician-2/" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
@@ -64,8 +71,8 @@
   />
   <link rel="stylesheet" href="styles/banner-module.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/css/intlTelInput.css" />
-  <link rel="stylesheet" href="styles/style.css?v=4d62eded7a" />
-  <link rel="stylesheet" href="styles/chatbot.css" id="chatbot-css" />
+  <link rel="stylesheet" href="styles/style.css?v=18a46572b2" />
+  <link rel="stylesheet" href="styles/chatbot.css?v=08a6956644" id="chatbot-css" />
 
   <script type="application/ld+json">
   {
@@ -74,7 +81,7 @@
     "name": "Dr. Arjun Mehta",
     "medicalSpecialty": "Pediatrician",
     "image": "assets/dr-arjun-mehta.jpg",
-    "url": "https://www.example.com/microsite-pediatrician-2/",
+    "url": "https://digidr.app/microsite-pediatrician-2/",
     "telephone": "+91-9068935571",
     "email": "dr.mehta@minneasotahospitals.com",
     "address": {
@@ -114,14 +121,14 @@
         
         
       <a href="myth-busters.html" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a>
-      <a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a>
+      <!-- <a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a> -->
         <a class="doc-login" href="https://web.digidr.app/" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
 </nav>
 
       <div class="alt-nav-actions">
         <a data-ga-event="book_appointment_click" data-ga-label="Navbar" href="#" class="alt-cta-btn cta-btn" id="openBookingBtn">
           <span class="cta-text-desktop">Book Appointment</span>
-          <span class="cta-text-mobile">Appointment</span>
+          <span class="cta-text-mobile">Book Appointment</span>
         </a>
 
         <button class="alt-menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mainNav">
@@ -213,21 +220,8 @@
         <a href="#services" class="alt-btn-ghost">Explore Pediatric Care</a>
       </div>
 
-      <!-- Floating stat orbs -->
-      <!-- <div class="alt-hero-stats" aria-label="Doctor highlights">
-        <div class="alt-stat-orb alt-stat-orb--yellow">
-          <span class="alt-stat-num" data-practising-since>2010</span>
-          <span class="alt-stat-lbl">Practising since</span>
-        </div>
-        <div class="alt-stat-orb alt-stat-orb--teal">
-          <span class="alt-stat-num">3</span>
-          <span class="alt-stat-lbl">Languages</span>
-        </div>
-        <div class="alt-stat-orb alt-stat-orb--coral">
-          <span class="alt-stat-num">2</span>
-          <span class="alt-stat-lbl">Consultation modes</span>
-        </div>
-      </div> -->
+
+
     </div>
 
     <!-- Social strip at bottom of hero -->
@@ -274,10 +268,7 @@
         <p class="alt-about-qualification"><i class="fa-solid fa-graduation-cap"></i> MBBS, MD (Pediatrics)</p>
         <p class="alt-about-qualification" data-hero-fellowship><i class="fa-solid fa-award" aria-hidden="true"></i> Fellowship: Neonatal &amp; Child Health</p>
         <p class="alt-about-reg"><i class="fa-solid fa-id-card"></i> Medical Regd. No. 48213</p>
-        <br>
-        <!-- <p class="alt-about-lead">
-          Providing thoughtful, evidence-based pediatric care with a child-friendly and family-first approach.
-        </p> -->
+        <p class="alt-about-lead">Providing thoughtful, evidence-based pediatric care with a child-friendly and family-first approach.</p>
         <div class="read-more-wrap">
           <div class="read-more-content">
             <p class="alt-about-body">
@@ -403,6 +394,33 @@
       </div>
     </div>
   </section>
+
+<section class="social-media-section" id="social-media">
+  <div class="container">
+    <div class="services-header social-media-header">
+      <span class="services-kicker social-media-kicker">
+        <i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Latest Updates
+      </span>
+      <h2 class="services-title social-media-title">From My Social Media</h2>
+      <p class="services-subtitle social-media-subtitle">
+        The latest updates from the practice.
+      </p>
+    </div>
+
+    <div class="social-media-carousel-wrap">
+      <button type="button" class="social-carousel-btn social-carousel-prev" aria-label="Previous posts">
+        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="social-carousel-btn social-carousel-next" aria-label="Next posts">
+        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+      </button>
+
+      <div class="social-media-carousel" id="socialMediaCarousel">
+        <div class="social-media-track" id="socialMediaTrack"></div>
+      </div>
+    </div>
+  </div>
+</section>
 
   <!-- ====== CARE PHILOSOPHY ====== -->
   <section class="alt-philosophy" id="philosophy">
@@ -668,22 +686,22 @@
 
       <div class="alt-gallery-grid">
           <figure class="alt-gallery-item gallery-item">
-          <img src="./assets/clinic-waiting.webp" alt="Child-sized chairs in a sunlit waiting room" loading="lazy" decoding="async" />
+          <img tabindex="0" role="button" aria-label="Enlarge Child-sized chairs in a sunlit waiting room (1)" src="./assets/clinic-waiting.webp" alt="Child-sized chairs in a sunlit waiting room" loading="lazy" decoding="async" />
         </figure>
         <figure class="alt-gallery-item gallery-item">
-          <img src="./assets/clinic-examination.webp" alt="Pediatric examination room with a low examination couch" loading="lazy" decoding="async" />
+          <img tabindex="0" role="button" aria-label="Enlarge Pediatric examination room with a low examination couch (2)" src="./assets/clinic-examination.webp" alt="Pediatric examination room with a low examination couch" loading="lazy" decoding="async" />
         </figure>
         <figure class="alt-gallery-item gallery-item">
-          <img src="./assets/gallery-pediatric-kit.webp" alt="Stethoscope and otoscope on a sage surface" loading="lazy" decoding="async" />
+          <img tabindex="0" role="button" aria-label="Enlarge Stethoscope and otoscope on a sage surface (3)" src="./assets/gallery-pediatric-kit.webp" alt="Stethoscope and otoscope on a sage surface" loading="lazy" decoding="async" />
         </figure>
         <figure class="alt-gallery-item gallery-item">
-          <img src="./assets/gallery-development-play.webp" alt="Wooden stacking rings and blocks for developmental play" loading="lazy" decoding="async" />
+          <img tabindex="0" role="button" aria-label="Enlarge Wooden stacking rings and blocks for developmental play (4)" src="./assets/gallery-development-play.webp" alt="Wooden stacking rings and blocks for developmental play" loading="lazy" decoding="async" />
         </figure>
         <figure class="alt-gallery-item gallery-item">
-          <img src="./assets/gallery-growth-notes.webp" alt="Growth notebook, measuring tape and baby booties" loading="lazy" decoding="async" />
+          <img tabindex="0" role="button" aria-label="Enlarge Growth notebook, measuring tape and baby booties (5)" src="./assets/gallery-growth-notes.webp" alt="Growth notebook, measuring tape and baby booties" loading="lazy" decoding="async" />
         </figure>
         <figure class="alt-gallery-item gallery-item">
-          <img src="./assets/family-consultation.webp" alt="A child and parent in conversation with a clinician" loading="lazy" decoding="async" />
+          <img tabindex="0" role="button" aria-label="Enlarge A child and parent in conversation with a clinician (6)" src="./assets/family-consultation.webp" alt="A child and parent in conversation with a clinician" loading="lazy" decoding="async" />
         </figure>
       </div>
     </div>
@@ -785,7 +803,7 @@
   </section>
 
   <!-- ====== BOOKING MODAL ====== -->
-  <div class="booking-modal" id="bookingModal" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="booking-modal" id="bookingModal" aria-label="Book an appointment" aria-hidden="true" role="dialog" aria-modal="true">
     <div class="booking-modal-backdrop" id="bookingModalBackdrop"></div>
     <div class="booking-modal-dialog" role="document">
       <div class="booking-modal-header">
@@ -982,7 +1000,9 @@
         <a href="#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>
             <a data-ga-event="footer_nav_link_click" data-ga-label="Gallery" href="#gallery">Gallery</a>
 <a href="myth-busters.html" data-ga-event="footer_nav_link_click" data-ga-label="Myth Busters">Myth Busters</a>
-          </nav>
+
+<a href="#faq" data-ga-event="footer_nav_link_click" data-ga-label="FAQ">FAQ</a>
+</nav>
         </div>
 
         <div class="alt-footer-links-group">
@@ -1011,9 +1031,10 @@
   <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/js/intlTelInput.min.js"></script>
   <script src="script/analytics.js"></script>
   <script src="script/publications-videos.js"></script>
-  <script src="script/index.js"></script>
+  <script src="script/index.js?v=51f5ee5810"></script>
+  <script src="./script/keyboard.js?v=7425d10be4" defer></script>
   <script defer src="script/practice-motion.js?v=ec253b4780"></script>
-  <script src="script/chatbot.js" defer></script>
+  <script src="script/chatbot.js?v=092d7cd27a" defer></script>
 
   <!-- Same as the live sites: record this visit and show the real visitor count. -->
   <script>

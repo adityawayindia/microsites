@@ -1955,3 +1955,10 @@ body main .hero-section .practice-stage .profile-layout{
 
 /* Portrait crop and action spacing */
 @media(min-width:1111px){body main .hero-section .practice-stage .profile-layout{grid-template-columns:minmax(0,51fr) minmax(0,18fr) minmax(0,31fr);& .portrait{min-height:clamp(462px,45vw,631px);width:min(100%,560px);justify-self:center}}}body main .hero-section .practice-stage .profile-layout{& .portrait .cast{max-width:27%;bottom:-1%}}
+
+#mainNav [data-paper-titles][hidden],
+.footer-nav [data-paper-titles][hidden],
+#mainNav [data-paper-titles]:not([hidden]) + .nav-research-unavailable,
+.footer-nav [data-paper-titles]:not([hidden]) + .footer-research-unavailable { display: none !important; }
+#mainNav .nav-research-unavailable,
+.footer-nav .footer-research-unavailable { cursor: not-allowed; text-decoration: none; }

@@ -2,14 +2,20 @@
 <html lang="en">
 <head>
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PLACEHOLDER_MICROSITE_ORTHOPEDICS_1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
+  <meta name="ga4-measurement-id" content="">
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  const measurementId = document.querySelector('meta[name="ga4-measurement-id"]').content.trim();
+  if (measurementId) {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(measurementId);
+    document.head.appendChild(script);
     gtag('js', new Date());
-
-    gtag('config', 'G-PLACEHOLDER_MICROSITE_ORTHOPEDICS_1');
-  </script>
+    gtag('config', measurementId);
+  }
+</script>
 
   <!-- Microsoft Clarity -->
   <script type="text/javascript">
@@ -21,7 +27,7 @@
   </script>
   <script>
     if (typeof clarity === "function") {
-      clarity('set', 'microsite', '{{slug}}');
+      clarity('set', 'microsite', 'microsite-orthopedics-1');
       clarity('set', 'specialty', 'orthopedics');
     }
   </script>
@@ -29,8 +35,19 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Terms of Service | Dr. Kabir Malhotra</title>
+  <meta property="og:url" content="https://digidr.app/microsite-orthopedics-1/terms-of-service.html" />
+  <meta name="robots" content="noindex, follow" />
+  <meta property="og:title" content="Terms of Service | Dr. Kabir Malhotra" />
+  <meta property="og:type" content="website" />
+  <meta property="og:description" content="Terms of Service for Dr. Kabir Malhotra, Orthopedic Surgeon: website use, appointment requests and medical-service limitations." />
+  <meta property="og:site_name" content="Dr. Kabir Malhotra" />
+  <meta property="og:image" content="assets/dr-kabir-malhotra.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Terms of Service | Dr. Kabir Malhotra" />
+  <meta name="twitter:image" content="assets/dr-kabir-malhotra.png" />
+  <meta name="twitter:description" content="Terms of Service for Dr. Kabir Malhotra, Orthopedic Surgeon: website use, appointment requests and medical-service limitations." />
     <meta name="description" content="Terms of Service for Dr. Kabir Malhotra, Orthopedic Surgeon: website use, appointment requests and medical-service limitations." />
-    <link rel="canonical" href="https://digidr.app/{{slug}}/terms-of-service.html" />
+    <link rel="canonical" href="https://digidr.app/microsite-orthopedics-1/terms-of-service.html" />
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%233730a3'/%3E%3Cpath d='M32 46s-16-9.5-16-21a9 9 0 0 1 16-5.6A9 9 0 0 1 48 25c0 11.5-16 21-16 21z' fill='%23fff'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -41,11 +58,12 @@
           integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
           crossorigin="anonymous"
           referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="styles/style.css" />
+    <link rel="stylesheet" href="styles/style.css?v=6ae2ae5131" />
     <link rel="stylesheet" href="styles/legal.css" />
   <link rel="stylesheet" href="styles/publications-videos.css">
+    <link rel="stylesheet" href="./styles/chatbot.css?v=e5207f63b0" id="chatbot-css" />
 </head>
-<body data-micrositeid="microsite-orthopedics-1" data-slug="{{slug}}">
+<body data-micrositeid="microsite-orthopedics-1" data-slug="microsite-orthopedics-1">
   <main class="legal-page">
     <section class="blog-detail-section legal-section">
       <div class="container">
@@ -184,6 +202,7 @@
   </footer>
 
   <script src="./script/analytics.js"></script>
+    <script src="./script/index.js?v=30ca24bf76"></script>
 
   <script>
     (function () {
@@ -203,5 +222,6 @@
   </script>
 <template id="publication-shortcut-records"><span>Exercise for osteoarthritis of the knee</span></template>
   <script src="script/publications-videos.js"></script>
+    <script src="./script/chatbot.js?v=092d7cd27a" defer></script>
 </body>
 </html>

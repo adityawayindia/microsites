@@ -2,14 +2,20 @@
 <html lang="en">
 <head>
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PLACEHOLDER_MICROSITE_INTENSIVIST_1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
+  <meta name="ga4-measurement-id" content="">
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  const measurementId = document.querySelector('meta[name="ga4-measurement-id"]').content.trim();
+  if (measurementId) {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(measurementId);
+    document.head.appendChild(script);
     gtag('js', new Date());
-
-    gtag('config', 'G-PLACEHOLDER_MICROSITE_INTENSIVIST_1');
-  </script>
+    gtag('config', measurementId);
+  }
+</script>
 
   <!-- Microsoft Clarity -->
   <script type="text/javascript">
@@ -21,7 +27,7 @@
   </script>
   <script>
     if (typeof clarity === "function") {
-      clarity('set', 'microsite', '{{slug}}');
+      clarity('set', 'microsite', 'microsite-intensivist-1-male');
       clarity('set', 'specialty', 'intensivist');
     }
   </script>
@@ -29,6 +35,19 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Terms of Service | Dr. Arjun Mehta</title>
+  <link rel="canonical" href="https://digidr.app/microsite-intensivist-1-male/terms-of-service.html" />
+  <meta property="og:url" content="https://digidr.app/microsite-intensivist-1-male/terms-of-service.html" />
+  <meta name="description" content="Terms of service for the practice of Dr. Arjun Mehta, including consultations and use of this website." />
+  <meta name="robots" content="noindex, follow" />
+  <meta property="og:title" content="Terms of Service | Dr. Arjun Mehta" />
+  <meta property="og:type" content="website" />
+  <meta property="og:description" content="Terms of service for the practice of Dr. Arjun Mehta, including consultations and use of this website." />
+  <meta property="og:site_name" content="Dr. Arjun Mehta" />
+  <meta property="og:image" content="assets/dr-arjun-mehta.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Terms of Service | Dr. Arjun Mehta" />
+  <meta name="twitter:image" content="assets/dr-arjun-mehta.jpg" />
+  <meta name="twitter:description" content="Terms of service for the practice of Dr. Arjun Mehta, including consultations and use of this website." />
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230f2a3d'/%3E%3Cpath d='M12 32h8l4-11 6 22 5-16 3 5h14' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -39,12 +58,12 @@
           integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
           crossorigin="anonymous"
           referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="styles/style.css" />
+    <link rel="stylesheet" href="styles/style.css?v=4a6041d505" />
     <link rel="stylesheet" href="styles/legal.css" />
-  <link rel="stylesheet" href="styles/chatbot.css" id="chatbot-css" />
+  <link rel="stylesheet" href="styles/chatbot.css?v=9e9ce56f32" id="chatbot-css" />
   <link rel="stylesheet" href="styles/publications-videos.css">
 </head>
-<body>
+<body data-micrositeid="microsite-intensivist-1-male" data-slug="microsite-intensivist-1-male">
   <main class="legal-page">
     <section class="blog-detail-section legal-section">
       <div class="container">
@@ -147,7 +166,11 @@
         <a href="index.html#services">Services</a>
         <a href="index.html#contact-us">Contact</a>
         <a href="index.html#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>
-      </nav>
+
+<a href="index.html#faq" data-ga-event="footer_nav_link_click" data-ga-label="FAQ">FAQ</a>
+
+<a href="index.html#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery">Gallery</a>
+</nav>
       <div class="footer-social-wrap">
         <span class="footer-social-label">Follow me on:</span>
         <div class="footer-social" aria-label="Footer social links">
@@ -169,13 +192,31 @@
       <p class="footer-copy"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i> Dr. Arjun Mehta. All rights reserved</p>
     </div>
       <p class="footer-disclaimer">Information, not advice. Content on this site is for general public awareness. It is not medical advice, does not create a doctor–patient relationship and does not replace a consultation.<br>In an emergency, call 112 or go to the nearest hospital.</p>
-  </footer>
+
+<div class="footer-visitor-badge" role="status" aria-label="Visitors"><i class="fa-solid fa-users footer-visitor-badge-icon" aria-hidden="true"></i> <span class="footer-visitor-badge-label">No. of Visitors</span> <strong class="footer-visitor-badge-count" id="visitorCount">0</strong></div>
+</footer>
 
   <script src="script/analytics.js"></script>
-  <script src="script/index.js"></script>
-  <script src="script/chatbot.js" defer></script>
+  <script src="script/index.js?v=895d366d6c"></script>
+  <script src="script/chatbot.js?v=092d7cd27a" defer></script>
 <template id="publication-shortcut-records"><span>Intensive care</span></template>
   <script src="script/publications-videos.js"></script>
+<script>
+  (function () {
+    const micrositeId = document.body.dataset.micrositeid;
+    const el = document.getElementById("visitorCount");
+    if (!micrositeId || !el) return;
+
+    fetch(`https://digidrapi.digidr.app/api/Microsite/${micrositeId}/visit`, {
+      method: "POST"
+    })
+      .then(res => res.ok ? res.json() : Promise.reject(res.status))
+      .then(data => {
+        el.textContent = data.visitorCount.toLocaleString();
+      })
+      .catch(err => console.error("Visitor count error:", err));
+  })();
+</script>
 </body>
 </html>
 

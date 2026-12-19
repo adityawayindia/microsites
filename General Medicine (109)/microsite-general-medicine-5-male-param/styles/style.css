@@ -1948,3 +1948,10 @@ body main .hero-section .practice-stage .profile-layout{
  body main #services .section-heading .service-study{height:clamp(166px,69vw,308px)}
  body main #services .services-grid .service-card{box-shadow:none;border:0;border-top:1px solid var(--border);border-radius:0;background:transparent;display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px 16px;padding:18px 0}body main #services .services-grid .service-icon{grid-row:1/span 2}
 }
+
+#mainNav [data-paper-titles][hidden],
+.footer-nav [data-paper-titles][hidden],
+#mainNav [data-paper-titles]:not([hidden]) + .nav-research-unavailable,
+.footer-nav [data-paper-titles]:not([hidden]) + .footer-research-unavailable { display: none !important; }
+#mainNav .nav-research-unavailable,
+.footer-nav .footer-research-unavailable { cursor: not-allowed; text-decoration: none; }

@@ -16,37 +16,43 @@
     }
   </script>
 
-  <!-- Google tag (gtag.js) — TODO: replace G-XXXXXXXXXX with this microsite's real GA4 Measurement ID -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
+  <!-- Set ga4-measurement-id when assigned. -->
+  <meta name="ga4-measurement-id" content="">
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  const measurementId = document.querySelector('meta[name="ga4-measurement-id"]').content.trim();
+  if (measurementId) {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(measurementId);
+    document.head.appendChild(script);
     gtag('js', new Date());
-
-    gtag('config', 'G-XXXXXXXXXX');
-  </script>
+    gtag('config', measurementId);
+  }
+</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy | Dr. Arjun Mehta ENT Care</title>
   <meta name="description" content="Privacy policy for Dr. Arjun Mehta's ENT care practice, covering how patient and website data is collected, used, and protected." />
 
   <meta name="robots" content="noindex, follow" />
-  <link rel="canonical" href="https://www.example.com/ent-3/privacy-policy.html" /><!-- TODO: replace with live production domain before launch -->
+  <link rel="canonical" href="https://digidr.app/microsite-ent-3/privacy-policy.html" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Dr. Arjun Mehta ENT Care" />
   <meta property="og:title" content="Privacy Policy | Dr. Arjun Mehta ENT Care" />
   <meta property="og:description" content="Privacy policy for Dr. Arjun Mehta's ENT care practice, covering how patient and website data is collected, used, and protected." />
-  <meta property="og:url" content="https://www.example.com/ent-3/privacy-policy.html" />
-  <meta property="og:image" content="https://www.example.com/ent-3/assets/dr-arjun-mehta.jpg" />
+  <meta property="og:url" content="https://digidr.app/microsite-ent-3/privacy-policy.html" />
+  <meta property="og:image" content="https://digidr.app/microsite-ent-3/assets/dr-arjun-mehta.jpg" />
   <meta property="og:locale" content="en_US" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Privacy Policy | Dr. Arjun Mehta ENT Care" />
   <meta name="twitter:description" content="Privacy policy for Dr. Arjun Mehta's ENT care practice, covering how patient and website data is collected, used, and protected." />
-  <meta name="twitter:image" content="https://www.example.com/ent-3/assets/dr-arjun-mehta.jpg" />
+  <meta name="twitter:image" content="https://digidr.app/microsite-ent-3/assets/dr-arjun-mehta.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
@@ -63,10 +69,10 @@
   <link rel="stylesheet" href="styles/publications-videos.css?v=bc7e838602">
 <link rel="icon" href="assets/favicon.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Fraunces:wght@500;600;700;800&amp;display=swap">
-<link rel="stylesheet" href="styles/navigation.css?v=960768f492">
+<link rel="stylesheet" href="styles/navigation.css?v=88bc3015e7">
 <link rel="stylesheet" href="styles/type-scale.css?v=b6c35db24c">
 </head>
-<body>
+<body data-micrositeid="microsite-ent-3" data-slug="microsite-ent-3">
   <main class="legal-page">
     <section class="blog-detail-section legal-section">
       <div class="container">
@@ -91,10 +97,10 @@
 
             <h2>1) Who We Are</h2>
             <p>
-              This is the personal microsite of <strong>[Doctor/Clinic Name]</strong>, MBBS, MS (ENT), Registration No. 71934, MCI. It is hosted on technology provided by DigiDr (digidr.app).
+              This is the personal microsite of <strong>Dr. Arjun Mehta</strong>, MBBS, MS (ENT), Registration No. 71934, MCI. It is hosted on technology provided by DigiDr (digidr.app).
             </p>
             <p>
-              [Doctor/Clinic Name] decides why and how your details are used for your consultation and is the Data Fiduciary under the Digital Personal Data Protection Act, 2023 ("DPDP Act"). DigiDr provides the technology and handles your details only on the doctor's instructions. DigiDr is not a healthcare provider.
+              Dr. Arjun Mehta decides why and how your details are used for your consultation and is the Data Fiduciary under the Digital Personal Data Protection Act, 2023 ("DPDP Act"). DigiDr provides the technology and handles your details only on the doctor's instructions. DigiDr is not a healthcare provider.
             </p>
 
             <h2>2) Information We Collect</h2>
@@ -133,7 +139,7 @@
 
             <h2>5) AI-Assisted Content</h2>
             <p>
-              Where health education on this site is drafted with AI, it is reviewed and approved by [Doctor/Clinic Name] before publication and labelled as AI-assisted. Details you submit in forms or documents are not used to create public content.
+              Where health education on this site is drafted with AI, it is reviewed and approved by Dr. Arjun Mehta before publication and labelled as AI-assisted. Details you submit in forms or documents are not used to create public content.
             </p>
 
             <h2>6) Sharing of Information</h2>
@@ -177,7 +183,7 @@
               <li>Nominate another person to exercise your rights if you die or cannot act</li>
             </ul>
             <p>
-              To use any of these rights, write to [Doctor/Clinic Name] using the details below, or to DigiDr at <a href="mailto:info@digidr.app">info@digidr.app</a>. If your grievance is not resolved, you may complain to the Data Protection Board of India.
+              To use any of these rights, write to Dr. Arjun Mehta using the details below, or to DigiDr at <a href="mailto:info@digidr.app">info@digidr.app</a>. If your grievance is not resolved, you may complain to the Data Protection Board of India.
             </p>
 
             <h2>11) Children</h2>
@@ -197,10 +203,10 @@
 
             <h2>14) Contact Us</h2>
             <div class="legal-contact-card">
-              <p><strong>[Doctor/Clinic Name]</strong></p>
-              <p>Email: [Insert Email]</p>
-              <p>Phone: [Insert Phone Number]</p>
-              <p>Address: [Insert Clinic Address]</p>
+              <p><strong>Dr. Arjun Mehta</strong></p>
+              <p>Email: NA</p>
+              <p>Phone: +91-9068935572</p>
+              <p>Address: 1800 Orchids Lane, Walt Disney World, Bay Lake, Orlando, FL 32805</p>
             </div>
             <p>
               To report an error or a concern about this site, or to raise a privacy grievance with DigiDr, write to <a href="mailto:info@digidr.app">info@digidr.app</a>.
@@ -259,11 +265,7 @@
           </nav>
         </div>
 
-        <div class="footer-visitor-badge" role="status" aria-label="No. of Visitor: 500">
-          <i class="fa-solid fa-users footer-visitor-badge-icon" aria-hidden="true"></i>
-          <span class="footer-visitor-badge-label">No. of Visitor:</span>
-          <span class="footer-visitor-badge-count">500</span>
-        </div>
+        <div class="footer-visitor-badge" role="status" aria-label="Visitors"><i class="fa-solid fa-users footer-visitor-badge-icon" aria-hidden="true"></i> <span class="footer-visitor-badge-label">No. of Visitors</span> <strong class="footer-visitor-badge-count" id="visitorCount">0</strong></div>
       </div>
     </div>
 
@@ -273,10 +275,27 @@
       <p class="footer-disclaimer">Information, not advice. Content on this site is for general public awareness. It is not medical advice, does not create a doctor–patient relationship and does not replace a consultation.<br>In an emergency, call 112 or go to the nearest hospital.</p>
   </footer>
 
+  <script src="./script/analytics.js"></script>
   <script src="./script/index.js?v=1c2864745b"></script>
   <script src="./script/chatbot.js?v=e6232c5d05" defer></script>
 <template id="publication-shortcut-records"><span>Hearing aids for mild to moderate hearing loss in adults</span></template>
   <script src="script/publications-videos.js?v=4b12441986"></script>
 <script defer src="script/header-fit.js"></script>
+<script>
+  (function () {
+    const micrositeId = document.body.dataset.micrositeid;
+    const el = document.getElementById("visitorCount");
+    if (!micrositeId || !el) return;
+
+    fetch(`https://digidrapi.digidr.app/api/Microsite/${micrositeId}/visit`, {
+      method: "POST"
+    })
+      .then(res => res.ok ? res.json() : Promise.reject(res.status))
+      .then(data => {
+        el.textContent = data.visitorCount.toLocaleString();
+      })
+      .catch(err => console.error("Visitor count error:", err));
+  })();
+</script>
 </body>
 </html>

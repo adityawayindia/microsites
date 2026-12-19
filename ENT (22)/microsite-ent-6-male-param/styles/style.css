@@ -2048,3 +2048,10 @@ body main .about-section .about-photo img{object-position:50% 43%}
  body main #services .service-card .service-icon{transition:translate .3s ease}
  body main #services .service-card:hover .service-icon{translate:0 -3px}
 }
+
+#mainNav [data-paper-titles][hidden],
+.footer-nav [data-paper-titles][hidden],
+#mainNav [data-paper-titles]:not([hidden]) + .nav-research-unavailable,
+.footer-nav [data-paper-titles]:not([hidden]) + .footer-research-unavailable { display: none !important; }
+#mainNav .nav-research-unavailable,
+.footer-nav .footer-research-unavailable { cursor: not-allowed; text-decoration: none; }

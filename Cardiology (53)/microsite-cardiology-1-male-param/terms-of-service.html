@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Terms of Service | Dr. {{full_name}}</title>
+  <meta property="og:site_name" content="Dr. {{full_name}}" />
 <meta name="description" content="Read the terms of service for the practice of Dr. {{full_name}}.">
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://digidr.app/{{slug}}/terms-of-service">
@@ -19,11 +20,11 @@
 <meta name="theme-color" content="#503c30">
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/css/intlTelInput.css">
-<link rel="stylesheet" href="{{path}}/styles/banner-module.css">
+
+
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<link rel="stylesheet" href="{{path}}/styles/style.css?v=310db1aab4">
+<link rel="stylesheet" href="{{path}}/styles/style.css?v=608c90c2a2">
 <link rel="stylesheet" href="{{path}}/styles/legal.css?v=30d9ff7752">
 <link rel="stylesheet" href="{{path}}/styles/chatbot.css?v=8c91854f1a" id="chatbot-css">
 <!-- GA4 measurement ID placeholder retained as requested. -->
@@ -33,7 +34,7 @@
   <link rel="stylesheet" href="{{path}}/styles/publications-videos.css?v=bc7e838602">
 <link rel="icon" href="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/favicon.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@500;600;700;800&amp;display=swap">
-<link rel="stylesheet" href="{{path}}/styles/navigation.css?v=960768f492">
+<link rel="stylesheet" href="{{path}}/styles/navigation.css?v=88bc3015e7">
 <link rel="stylesheet" href="{{path}}/styles/type-scale.css?v=b6c35db24c">
 </head>
 <body class="cardiology-1 legal-page" data-micrositeid="{{micrositeId}}" data-slug="{{slug}}"><a class="skip-link" href="#main-content">Skip to content</a>
@@ -111,7 +112,7 @@
           <a href="/{{slug}}/#about" data-ga-event="footer_nav_link_click" data-ga-label="About">About</a>
           <a href="/{{slug}}/#services" data-ga-event="footer_nav_link_click" data-ga-label="Services">Services</a>
           <a href="/{{slug}}/#contact-us" data-ga-event="footer_nav_link_click" data-ga-label="Contact">Contact</a>
-        {{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}
+        {{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}<a class="footer-research-unavailable" role="link" aria-disabled="true" title="No publications available">Research</a>
           <a href="/{{slug}}/#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery" data-profile-images="{{#images}}{{image}}&#10;{{/images}}">Gallery</a>
         <a href="/{{slug}}/#faq" data-ga-event="footer_nav_link_click" data-ga-label="FAQ" data-profile-faqs="{{#hasdoctorfaq}}{{#doctorfaq}}{{faqquestion}}|{{faqanswer}}&#10;{{/doctorfaq}}{{/hasdoctorfaq}}">FAQ</a>
 </nav>
@@ -139,10 +140,10 @@
   <p class="footer-disclaimer">Information, not advice. Content on this site is for general public awareness. It is not medical advice, does not create a doctor–patient relationship and does not replace a consultation.<br>In an emergency, call 112 or go to the nearest hospital.</p>
 </footer>
 <div id="chatbot-mount"></div>
-<script src="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/js/intlTelInput.min.js"></script>
+
 <script src="{{path}}/script/analytics.js"></script>
 <script src="{{path}}/script/index.js?v=1a35693bc9"></script>
-<script src="{{path}}/script/banner-module.js"></script>
+
 <script src="{{path}}/script/chatbot.js?v=e6232c5d05"></script>
 <script>
   (function () {

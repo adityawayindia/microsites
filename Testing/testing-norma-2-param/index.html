@@ -110,7 +110,7 @@
         <a href="#contact-us" data-ga-event="nav_link_click" data-ga-label="Contact" data-l10n="home.contact">Contact</a>
         {{#hasresearchpaper}}<a href="#research-papers" data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}" data-ga-event="nav_link_click" data-ga-label="Research" hidden data-l10n="home.research">Research</a>{{/hasresearchpaper}}<span class="nav-research-unavailable" role="link" aria-disabled="true" data-l10n="home.research">Research</span>
         <!-- <a href="/{{slug}}/myth-busters" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a> -->
-        <a href="#" data-ga-event="nav_link_click" data-ga-label="Blog" data-l10n="home.blog">Blog</a>
+        <!-- <a href="#" data-ga-event="nav_link_click" data-ga-label="Blog" data-l10n="home.blog">Blog</a> -->
         <a href="https://web.digidr.app/" class="doc-login" data-ga-event="nav_link_click" data-ga-label="Dr Login" data-l10n="home.dr_login">Dr Login</a>
               <div class="menu-language-row"><span class="menu-language-label" data-l10n="home.language">Language</span><div class="language-picker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="siteLanguage" aria-label="Website language"><option value="en" lang="en">English</option><option value="hi" lang="hi">हिन्दी</option><option value="or" lang="or">ଓଡ଼ିଆ</option><option value="bn" lang="bn">বাংলা</option></select></div></div><span id="languageStatus" role="status"></span>
       </nav>
@@ -854,7 +854,7 @@
             <a href="/{{slug}}/#contact-us" data-ga-event="footer_nav_link_click" data-ga-label="Contact" data-l10n="home.contact">Contact</a>
             <a href="/{{slug}}/#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery" data-profile-images hidden data-l10n="home.gallery">Gallery</a>
             <a href="/{{slug}}/#faq" data-ga-event="footer_nav_link_click" data-ga-label="FAQ" data-profile-faqs hidden data-l10n="home.faq">FAQ</a>
-            {{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden data-l10n="home.research">Research</a>{{/hasresearchpaper}}
+            {{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden data-l10n="home.research">Research</a>{{/hasresearchpaper}}<a class="footer-research-unavailable" role="link" aria-disabled="true" title="No publications available">Research</a>
             <!-- <a href="/{{slug}}/myth-busters" data-ga-event="footer_nav_link_click" data-ga-label="Myth Busters">Myth Busters</a> -->
           </nav>
         </div>

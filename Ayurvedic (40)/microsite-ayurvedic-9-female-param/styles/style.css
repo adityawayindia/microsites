@@ -1806,3 +1806,10 @@ body .practice-stage .profile-layout .portrait .cast{bottom:2%;right:-3%;left:au
 }
 
 @media(min-width:1111px){body main #services .services-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}body main #services .services-grid>.service-card{flex:0 0 calc((100% - 40px)/3)}}
+
+#mainNav [data-paper-titles][hidden],
+.footer-nav [data-paper-titles][hidden],
+#mainNav [data-paper-titles]:not([hidden]) + .nav-research-unavailable,
+.footer-nav [data-paper-titles]:not([hidden]) + .footer-research-unavailable { display: none !important; }
+#mainNav .nav-research-unavailable,
+.footer-nav .footer-research-unavailable { cursor: not-allowed; text-decoration: none; }

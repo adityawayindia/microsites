@@ -2,14 +2,20 @@
 <html lang="en">
 <head>
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PLACEHOLDER_MICROSITE_RADIOLOGY_1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
+  <meta name="ga4-measurement-id" content="">
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  const measurementId = document.querySelector('meta[name="ga4-measurement-id"]').content.trim();
+  if (measurementId) {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(measurementId);
+    document.head.appendChild(script);
     gtag('js', new Date());
-
-    gtag('config', 'G-PLACEHOLDER_MICROSITE_RADIOLOGY_1');
-  </script>
+    gtag('config', measurementId);
+  }
+</script>
 
   <!-- Microsoft Clarity -->
   <script type="text/javascript">
@@ -32,7 +38,8 @@
   <meta name="description" content="Consultant Radiologist Dr. Vikram Rao reports MRI, CT, digital X-ray, ultrasound and mammography studies, and performs image-guided interventional procedures, with clear, structured reports." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230b1a2c'/%3E%3Cg fill='none' stroke='%2322d3ee' stroke-width='3' stroke-linecap='round'%3E%3Ccircle cx='32' cy='32' r='16' stroke-dasharray='4 6'/%3E%3Cpath d='M32 15v11M32 38v11M15 32h11M38 32h11'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='4.5' fill='%2322d3ee'/%3E%3C/svg%3E" />
   <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://www.example.com/radiology-1/" /><!-- TODO: replace with live production domain before launch -->
+  <link rel="canonical" href="https://digidr.app/radiology-1/" />
+    <meta property="og:url" content="https://digidr.app/radiology-1/" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
@@ -57,8 +64,8 @@
     crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="stylesheet" href="styles/banner-module.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/css/intlTelInput.css" />
-  <link rel="stylesheet" href="styles/style.css?v=1e02bd35c8" />
-  <link rel="stylesheet" href="styles/chatbot.css" id="chatbot-css" />
+  <link rel="stylesheet" href="styles/style.css?v=76fa89e754" />
+  <link rel="stylesheet" href="styles/chatbot.css?v=8df03f42a2" id="chatbot-css" />
 
   <script type="application/ld+json">
   {
@@ -67,7 +74,7 @@
     "name": "Dr. Vikram Rao",
     "medicalSpecialty": "Radiography",
     "image": "assets/dr-arjun-mehta.jpg",
-    "url": "https://www.example.com/radiology-1/",
+    "url": "https://digidr.app/radiology-1/",
     "telephone": "+91-9068935572",
     "email": "dr.rao@wayindiahospitals.com",
     "address": {
@@ -83,7 +90,7 @@
 <link rel="stylesheet" href="./styles/profile-myths.css">
   <link rel="stylesheet" href="styles/publications-videos.css">
 </head>
-<body data-micrositeid="microsite-radiology-1" data-slug="dhara-sharma">
+<body data-micrositeid="microsite-radiology-1" data-slug="microsite-radiology-1">
 
   <!-- ====== HEADER ====== -->
   <header class="site-header">
@@ -107,14 +114,14 @@
         <!-- <a href="#faq">FAQ</a> -->
         
       <a href="myth-busters.html" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a>
-      <a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a>
+      <!-- <a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a> -->
         <a class="doc-login" href="https://web.digidr.app/" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
 </nav>
 
       <div class="nav-actions">
         <a href="#" class="cta-btn cta-btn" id="openBookingBtn">
           <span class="cta-text-desktop">Book Appointment</span>
-          <span class="cta-text-mobile">Appointment</span>
+          <span class="cta-text-mobile">Book Appointment</span>
         </a>
 
         <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mainNav">
@@ -141,6 +148,34 @@
 
   <!-- ====== HERO — back-lit reading-room viewport ====== -->
   <section class="hero-section" id="home">
+<div
+      class="digidr-banner-module single-image-banner-section"
+      id="digidrBannerModule"
+      data-banner-active="false"
+      data-banner-start="2026-01-01"
+      data-banner-end="2099-12-31"
+      aria-label="Main Clinic Banner"
+      data-banner-src="assets/practice-banner.svg"
+      data-banner-src-mobile="assets/practice-banner-mobile.svg"
+      data-banner-alt="Practice updates"
+    >
+      <div class="container digidr-banner-container single-image-banner-container">
+        <div>
+          <div class="digidr-banner-wrap single-image-banner-wrap">
+            <picture>
+              <source media="(max-width: 768px)" srcset="assets/practice-banner-mobile.svg" />
+              <img
+                src="assets/practice-banner.svg"
+                alt="Practice updates"
+                class="digidr-banner-img single-image-banner-img"
+                id="digidrBannerImg"
+                loading="eager"
+              />
+            </picture>
+          </div>
+        </div>
+      </div>
+    </div>
     <!-- ==========================================================================
          DIGIDR MODULAR BANNER MODULE (Hero Banner)
          ==========================================================================
@@ -633,27 +668,27 @@
       <div class="gallery-grid">
         
         <figure class="gallery-item gallery-item">
-          <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=1400&q=80" alt="Procedure and intervention room at the imaging centre" loading="lazy" />
+          <img tabindex="0" role="button" aria-label="Enlarge Procedure and intervention room at the imaging centre (1)" src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=1400&q=80" alt="Procedure and intervention room at the imaging centre" loading="lazy" />
         </figure>
         
         <figure class="gallery-item gallery-item">
-          <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1400&q=80" alt="Reception and waiting area" loading="lazy" />
+          <img tabindex="0" role="button" aria-label="Enlarge Reception and waiting area (2)" src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1400&q=80" alt="Reception and waiting area" loading="lazy" />
         </figure>
         
         <figure class="gallery-item gallery-item">
-          <img src="https://images.unsplash.com/photo-1666214280352-db292c05fd80?auto=format&fit=crop&w=1400&q=80" alt="Scanner suite with the patient table prepared for a study" loading="lazy" />
+          <img tabindex="0" role="button" aria-label="Enlarge Scanner suite with the patient table prepared for a study (3)" src="https://images.unsplash.com/photo-1666214280352-db292c05fd80?auto=format&fit=crop&w=1400&q=80" alt="Scanner suite with the patient table prepared for a study" loading="lazy" />
         </figure>
         
         <figure class="gallery-item gallery-item">
-          <img src="https://images.unsplash.com/photo-1666214282459-c7dff167ecc0?auto=format&fit=crop&w=1400&q=80" alt="The gantry of an imaging scanner in the scan room" loading="lazy" />
+          <img tabindex="0" role="button" aria-label="Enlarge The gantry of an imaging scanner in the scan room (4)" src="https://images.unsplash.com/photo-1666214282459-c7dff167ecc0?auto=format&fit=crop&w=1400&q=80" alt="The gantry of an imaging scanner in the scan room" loading="lazy" />
         </figure>
         
         <figure class="gallery-item gallery-item">
-          <img src="https://images.unsplash.com/photo-1666214275099-0ca566aefe26?auto=format&fit=crop&w=1400&q=80" alt="A radiographer positioning a patient for a scan" loading="lazy" />
+          <img tabindex="0" role="button" aria-label="Enlarge A radiographer positioning a patient for a scan (5)" src="https://images.unsplash.com/photo-1666214275099-0ca566aefe26?auto=format&fit=crop&w=1400&q=80" alt="A radiographer positioning a patient for a scan" loading="lazy" />
         </figure>
         
         <figure class="gallery-item gallery-item">
-          <img src="https://images.unsplash.com/photo-1758574437877-68a1ec5fafc3?auto=format&fit=crop&w=1400&q=80" alt="Radiologists reviewing X-ray films on a light board" loading="lazy" />
+          <img tabindex="0" role="button" aria-label="Enlarge Radiologists reviewing X-ray films on a light board (6)" src="https://images.unsplash.com/photo-1758574437877-68a1ec5fafc3?auto=format&fit=crop&w=1400&q=80" alt="Radiologists reviewing X-ray films on a light board" loading="lazy" />
         </figure>
         
       </div>
@@ -669,7 +704,6 @@
     <button class="gallery-lightbox-close" id="galleryLightboxClose" aria-label="Close image">&times;</button>
   </div>
 
-  <!-- FAQ SECTION (commented out; uncomment later)
   <section class="faq-section" id="faq">
     <div class="container">
       <div class="faq-header">
@@ -681,11 +715,11 @@
 
       <div class="faq-list">
         <div class="faq-item is-active">
-          <button type="button" class="faq-question" aria-expanded="true">
+          <button type="button" class="faq-question" aria-expanded="true" id="faq-question-1" aria-controls="faq-answer-1">
             <span>What imaging services do you offer?</span>
             <i class="fa-solid fa-chevron-down faq-icon" aria-hidden="true"></i>
           </button>
-          <div class="faq-answer">
+          <div class="faq-answer" id="faq-answer-1" aria-labelledby="faq-question-1">
             <div class="faq-answer-inner">
               <p>We provide X-ray, ultrasound, CT scan, MRI, and mammography services, along with detailed diagnostic reporting for referring physicians and patients.</p>
             </div>
@@ -693,11 +727,11 @@
         </div>
 
         <div class="faq-item">
-          <button type="button" class="faq-question" aria-expanded="false">
+          <button type="button" class="faq-question" aria-expanded="false" id="faq-question-2" aria-controls="faq-answer-2">
             <span>Do I need a referral to book a scan?</span>
             <i class="fa-solid fa-chevron-down faq-icon" aria-hidden="true"></i>
           </button>
-          <div class="faq-answer">
+          <div class="faq-answer" id="faq-answer-2" aria-labelledby="faq-question-2">
             <div class="faq-answer-inner">
               <p>A referral from your doctor is recommended for most scans so we can tailor the imaging to your symptoms, but you can also book directly for select scans or a second-opinion review.</p>
             </div>
@@ -705,11 +739,11 @@
         </div>
 
         <div class="faq-item">
-          <button type="button" class="faq-question" aria-expanded="false">
+          <button type="button" class="faq-question" aria-expanded="false" id="faq-question-3" aria-controls="faq-answer-3">
             <span>What should I bring to my appointment?</span>
             <i class="fa-solid fa-chevron-down faq-icon" aria-hidden="true"></i>
           </button>
-          <div class="faq-answer">
+          <div class="faq-answer" id="faq-answer-3" aria-labelledby="faq-question-3">
             <div class="faq-answer-inner">
               <p>Please bring your doctor's referral (if any), prior scan or study reports for comparison, and a valid ID. For MRI, avoid wearing metal accessories.</p>
             </div>
@@ -717,11 +751,11 @@
         </div>
 
         <div class="faq-item">
-          <button type="button" class="faq-question" aria-expanded="false">
+          <button type="button" class="faq-question" aria-expanded="false" id="faq-question-4" aria-controls="faq-answer-4">
             <span>Do you offer second opinions on existing scans?</span>
             <i class="fa-solid fa-chevron-down faq-icon" aria-hidden="true"></i>
           </button>
-          <div class="faq-answer">
+          <div class="faq-answer" id="faq-answer-4" aria-labelledby="faq-question-4">
             <div class="faq-answer-inner">
               <p>Yes, you can send us an existing study for a second-opinion review. Select the appropriate option when booking or contact the clinic directly.</p>
             </div>
@@ -729,11 +763,11 @@
         </div>
 
         <div class="faq-item">
-          <button type="button" class="faq-question" aria-expanded="false">
+          <button type="button" class="faq-question" aria-expanded="false" id="faq-question-5" aria-controls="faq-answer-5">
             <span>Is emergency or urgent imaging available?</span>
             <i class="fa-solid fa-chevron-down faq-icon" aria-hidden="true"></i>
           </button>
-          <div class="faq-answer">
+          <div class="faq-answer" id="faq-answer-5" aria-labelledby="faq-question-5">
             <div class="faq-answer-inner">
               <p>Urgent imaging is available where clinically appropriate — call the clinic directly to check availability for your specific scan.</p>
             </div>
@@ -741,10 +775,10 @@
         </div>
       </div>
     </div>
-  </section> -->
+  </section>
 
   <!-- ====== BOOKING MODAL ====== -->
-  <div class="booking-modal" id="bookingModal" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="booking-modal" id="bookingModal" aria-label="Book an appointment" aria-hidden="true" role="dialog" aria-modal="true">
     <div class="booking-modal-backdrop" id="bookingModalBackdrop"></div>
     <div class="booking-modal-dialog" role="document">
       <div class="booking-modal-header">
@@ -952,8 +986,10 @@
         <a href="#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>
             <a href="#gallery">Gallery</a>
 <a href="myth-busters.html" data-ga-event="footer_nav_link_click" data-ga-label="Myth Busters">Myth Busters</a>
-            <!-- <a href="#faq">FAQ</a> -->
-          </nav>
+
+
+<a href="#faq" data-ga-event="footer_nav_link_click" data-ga-label="FAQ">FAQ</a>
+</nav>
         </div>
 
         <div class="footer-links-group">
@@ -981,8 +1017,9 @@
   <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/js/intlTelInput.min.js"></script>
   <script src="script/analytics.js"></script>
   <script src="script/publications-videos.js"></script>
-  <script src="script/index.js"></script>
-  <script src="script/chatbot.js" defer></script>
+  <script src="script/index.js?v=8ec07cbacb"></script>
+  <script src="./script/keyboard.js?v=7425d10be4" defer></script>
+  <script src="script/chatbot.js?v=092d7cd27a" defer></script>
 
   <!-- Same as the live sites: record this visit and show the real visitor count. -->
   <script>

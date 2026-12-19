@@ -339,130 +339,6 @@ document.addEventListener("click", (event) => {
   });
 })();
 
-// Social Media Carousel
-(function () {
-  const track = document.getElementById("socialMediaTrack");
-  const carousel = document.getElementById("socialMediaCarousel");
-  const dotsContainer = document.getElementById("socialCarouselDots");
-  const prevBtn = document.querySelector(".social-carousel-prev");
-  const nextBtn = document.querySelector(".social-carousel-next");
-  const cards = track ? track.querySelectorAll(".social-post-card") : [];
-  const totalCards = cards.length;
-
-  if (!track || totalCards === 0) return;
-
-  const AUTO_INTERVAL = 5000;
-  let currentIndex = 0;
-  let autoTimer = null;
-  let touchStartX = 0;
-  let touchEndX = 0;
-
-  function getCardsPerView() {
-    const w = window.innerWidth;
-    if (w <= 640) return 1;
-    if (w <= 900) return 2;
-    return 3;
-  }
-
-  function getMaxIndex() {
-    return Math.max(0, totalCards - getCardsPerView());
-  }
-
-  function goTo(index) {
-    currentIndex = Math.max(0, Math.min(index, getMaxIndex()));
-    const targetCard = cards[currentIndex];
-    // offsetLeft is relative to the nearest positioned ancestor (the
-    // carousel wrap), not the track itself — using it directly pulls in the
-    // wrap's own offset/padding and misaligns/jumps the slide. Measure the
-    // card's position relative to the track instead.
-    const offset = targetCard ? -(targetCard.offsetLeft - track.offsetLeft) : 0;
-    track.style.transform = `translateX(${offset}px)`;
-    setActiveDot();
-    resetAutoPlay();
-  }
-
-  // Rebuilds the dot buttons — only needed on init/resize, when the dot
-  // count itself can change. Calling this from goTo() on every click was
-  // tearing down and re-creating the whole row each time, causing a brief
-  // reflow that nudged mobile scroll position after tapping prev/next.
-  function buildDots() {
-    if (!dotsContainer) return;
-    dotsContainer.innerHTML = "";
-    const maxIndex = getMaxIndex();
-    for (let i = 0; i <= maxIndex; i++) {
-      const dot = document.createElement("button");
-      dot.type = "button";
-      dot.className = "carousel-dot" + (i === currentIndex ? " active" : "");
-      dot.setAttribute("aria-label", `Go to slide ${i + 1}`);
-      dot.addEventListener("click", () => goTo(i));
-      dotsContainer.appendChild(dot);
-    }
-  }
-
-  function setActiveDot() {
-    if (!dotsContainer) return;
-    dotsContainer.querySelectorAll(".carousel-dot").forEach((dot, i) => {
-      dot.classList.toggle("active", i === currentIndex);
-    });
-  }
-
-  function resetAutoPlay() {
-    if (autoTimer) clearInterval(autoTimer);
-    autoTimer = setInterval(() => {
-      const max = getMaxIndex();
-      if (currentIndex >= max) {
-        goTo(0);
-      } else {
-        goTo(currentIndex + 1);
-      }
-    }, AUTO_INTERVAL);
-  }
-
-  function stopAutoPlay() {
-    if (autoTimer) {
-      clearInterval(autoTimer);
-      autoTimer = null;
-    }
-  }
-
-  if (prevBtn) {
-    prevBtn.addEventListener("click", () => goTo(currentIndex - 1));
-  }
-  if (nextBtn) {
-    nextBtn.addEventListener("click", () => goTo(currentIndex + 1));
-  }
-
-  const carouselWrap = carousel?.closest(".social-media-carousel-wrap");
-  const touchTarget = carouselWrap || carousel || track;
-
-  touchTarget.addEventListener("touchstart", (e) => {
-    touchStartX = e.changedTouches[0].screenX;
-    stopAutoPlay();
-  }, { passive: true });
-
-  touchTarget.addEventListener("touchend", (e) => {
-    touchEndX = e.changedTouches[0].screenX;
-    const diff = touchStartX - touchEndX;
-    if (Math.abs(diff) > 50) {
-      if (diff > 0) goTo(currentIndex + 1);
-      else goTo(currentIndex - 1);
-    }
-    resetAutoPlay();
-  }, { passive: true });
-
-  touchTarget.addEventListener("mousedown", () => stopAutoPlay());
-  touchTarget.addEventListener("mouseup", () => resetAutoPlay());
-  touchTarget.addEventListener("mouseleave", () => resetAutoPlay());
-
-  window.addEventListener("resize", () => {
-    goTo(Math.min(currentIndex, getMaxIndex()));
-    buildDots();
-  });
-
-  goTo(0);
-  buildDots();
-})();
-
 // Booking Modal & Form Validation
 (function () {
   const modal = document.getElementById("bookingModal");
@@ -1542,21 +1418,27 @@ document.addEventListener("click", (event) => {
   }
 })();
 
+/* Hero: show only the year in "Practising since" */
+(function () {
+  document.querySelectorAll("[data-practising-since]").forEach(function (el) {
+    var m = el.textContent.match(/(?:19|20)d{2}/);
+    if (m) el.textContent = m[0];
+  });
+})();
+
 // Facebook Posts Carousel — live embeds from the DigiDr social feed API.
 // Cards hold Facebook SDK embeds, which must never be cloned (a cloned embed
 // renders blank) nor re-parented (that reloads the iframe). So the DOM is built
 // once and left alone: paging only changes the container's scrollLeft, which
 // the browser handles natively without touching any card.
 (function () {
-    // Slug comes from <body data-slug="{{slug}}"> — only HTML pages are templated.
-    // An unreplaced "{{slug}}" counts as unset, so the section is hidden.
     const RAW_SLUG = (document.body.dataset.slug || "").trim();
-    const DOCTOR_SLUG = RAW_SLUG.includes("{{") ? "" : RAW_SLUG;
+    const DOCTOR_SLUG = RAW_SLUG.includes("{" + "{") ? "" : RAW_SLUG;
     const API_BASE = "https://digidrapi.digidr.app";
     const FB_GRAPH_VERSION = "v23.0"; // Deprecated versions render blank, not errors — bump periodically.
     const MAX_CARDS = 5;
-    const MAX_POST_AGE_DAYS = 30;
-    const POSTS_PER_ACCOUNT = 10;
+    const MAX_POST_AGE_DAYS = 183; // ~6 months
+    const POSTS_PER_ACCOUNT = 50; // The filters below drop most posts, so ask for a deeper page.
     const FEED_TIMEOUT_MS = 7000; // No answer by then → section stays hidden, even if a reply arrives later.
 
     const section = document.getElementById("social-media");
@@ -1601,6 +1483,12 @@ document.addEventListener("click", (event) => {
         return (Date.now() - t) / 86400000 <= MAX_POST_AGE_DAYS;
     }
 
+    // Only posts whose text carries the #DigiDr hashtag (any casing) are shown.
+    const DIGIDR_TAG = /#digidr(?!\w)/i;
+    function hasDigiDrTag(message) {
+        return typeof message === "string" && DIGIDR_TAG.test(message);
+    }
+
     function fetchDoctorPosts(slug) {
         const url = API_BASE + "/api/MicrositeSocialFeed/" +
             encodeURIComponent(slug) + "?limit=" + POSTS_PER_ACCOUNT;
@@ -1615,6 +1503,7 @@ document.addEventListener("click", (event) => {
                     if (!post || !post.permalink) return;
                     if (isVideoPermalink(post.permalink)) return;
                     if (!isRecent(post.createdAt)) return;
+                    if (!hasDigiDrTag(post.message)) return;
                     entries.push({
                         accountName: (feed.accountName || "").trim(),
                         permalink: post.permalink,
@@ -1865,12 +1754,4 @@ document.addEventListener("click", (event) => {
         }
         renderPosts(entries);
     });
-})();
-
-/* Hero: show only the year in "Practising since" */
-(function () {
-  document.querySelectorAll("[data-practising-since]").forEach(function (el) {
-    var m = el.textContent.match(/(?:19|20)d{2}/);
-    if (m) el.textContent = m[0];
-  });
 })();

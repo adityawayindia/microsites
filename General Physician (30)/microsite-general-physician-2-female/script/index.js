@@ -1428,20 +1428,27 @@ document.addEventListener("click", (event) => {
   if (fel && (!fel.textContent.replace(/Fellowship:/i, "").trim() || fel.textContent.indexOf("{{") !== -1)) { fel.hidden = true; fel.style.display = "none"; }
 })();
 
+/* Hero: show only the year in "Practising since" */
+(function () {
+  document.querySelectorAll("[data-practising-since]").forEach(function (el) {
+    var m = el.textContent.match(/(?:19|20)d{2}/);
+    if (m) el.textContent = m[0];
+  });
+})();
+
 // Facebook Posts Carousel — live embeds from the DigiDr social feed API.
 // Cards hold Facebook SDK embeds, which must never be cloned (a cloned embed
 // renders blank) nor re-parented (that reloads the iframe). So the DOM is built
 // once and left alone: paging only changes the container's scrollLeft, which
 // the browser handles natively without touching any card.
 (function () {
-    // Ignore unresolved values in the profile slug.
     const RAW_SLUG = (document.body.dataset.slug || "").trim();
-    const DOCTOR_SLUG = RAW_SLUG.includes("{{") ? "" : RAW_SLUG;
+    const DOCTOR_SLUG = RAW_SLUG.includes("{" + "{") ? "" : RAW_SLUG;
     const API_BASE = "https://digidrapi.digidr.app";
     const FB_GRAPH_VERSION = "v23.0"; // Deprecated versions render blank, not errors — bump periodically.
     const MAX_CARDS = 5;
-    const MAX_POST_AGE_DAYS = 30;
-    const POSTS_PER_ACCOUNT = 10;
+    const MAX_POST_AGE_DAYS = 183; // ~6 months
+    const POSTS_PER_ACCOUNT = 50; // The filters below drop most posts, so ask for a deeper page.
     const FEED_TIMEOUT_MS = 7000; // No answer by then → section stays hidden, even if a reply arrives later.
 
     const section = document.getElementById("social-media");
@@ -1486,6 +1493,12 @@ document.addEventListener("click", (event) => {
         return (Date.now() - t) / 86400000 <= MAX_POST_AGE_DAYS;
     }
 
+    // Only posts whose text carries the #DigiDr hashtag (any casing) are shown.
+    const DIGIDR_TAG = /#digidr(?!\w)/i;
+    function hasDigiDrTag(message) {
+        return typeof message === "string" && DIGIDR_TAG.test(message);
+    }
+
     function fetchDoctorPosts(slug) {
         const url = API_BASE + "/api/MicrositeSocialFeed/" +
             encodeURIComponent(slug) + "?limit=" + POSTS_PER_ACCOUNT;
@@ -1500,6 +1513,7 @@ document.addEventListener("click", (event) => {
                     if (!post || !post.permalink) return;
                     if (isVideoPermalink(post.permalink)) return;
                     if (!isRecent(post.createdAt)) return;
+                    if (!hasDigiDrTag(post.message)) return;
                     entries.push({
                         accountName: (feed.accountName || "").trim(),
                         permalink: post.permalink,
@@ -1750,12 +1764,4 @@ document.addEventListener("click", (event) => {
         }
         renderPosts(entries);
     });
-})();
-
-/* Hero: show only the year in "Practising since" */
-(function () {
-  document.querySelectorAll("[data-practising-since]").forEach(function (el) {
-    var m = el.textContent.match(/(?:19|20)d{2}/);
-    if (m) el.textContent = m[0];
-  });
 })();

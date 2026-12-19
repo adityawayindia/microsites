@@ -7308,7 +7308,7 @@ section.faq-section {
 }
 
 /* ============================================================
-   SOCIAL ICONS — disabled ({{#no*}}) state + tooltips
+   SOCIAL ICONS — disabled state + tooltips
    Backend renders a <span class="… is-disabled" data-tooltip="Not Enabled">
    for each unlinked network, and an <a data-tooltip="Name"> for linked ones.
    Dim the glyph + surface rather than the whole element: element-level
@@ -7468,7 +7468,7 @@ section.faq-section {
 }
 
 /* ============================================================
-   Hero name is {{full_name}} now — let long names wrap on desktop
+   Hero name is the doctor name now — let long names wrap on desktop
    too instead of overflowing the text column.
    ============================================================ */
 .hero-v2-title {
@@ -7480,7 +7480,7 @@ section.faq-section {
 /* ============================================================
    Services leftover-row centering (AGENTS.md §23, class names swapped
    to .services-grid-new / .service-card-new). Cards come from the
-   {{#services}} loop, so the count varies per doctor. !important only
+   services loop, so the count varies per doctor. !important only
    on the track definition, to beat the earlier !important 3-column
    override in this file.
    ============================================================ */
@@ -7534,7 +7534,7 @@ section.faq-section {
    Gallery leftover-row centering (same 12-track mechanism as the
    other param templates / AGENTS.md §23). A 4th/5th/7th image stays
    the same size as the others and is centred on its row instead of
-   hugging the left edge. Images come from the {{#images}} loop.
+   hugging the left edge. Images come from the gallery loop.
    ============================================================ */
 .gallery-grid {
   grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
@@ -7568,7 +7568,7 @@ section.faq-section {
 }
 
 /* ============================================================
-   Section text is backend-supplied ({{#has_*}} keys) now — let the
+   Section text is backend-supplied (section flags) now — let the
    philosophy/process grid and flex children shrink so a long word
    wraps instead of widening the column past the viewport.
    ============================================================ */
@@ -7584,7 +7584,7 @@ section.faq-section {
 }
 
 /* ============================================================
-   Header brand — {{full_name}} / {{speciality}} can be long, so clamp
+   Header brand — the doctor name / specialty can be long, so clamp
    the name to 2 lines and the specialty to 1 on every width (mobile
    already clamped the name at <=900px). Full text stays available
    via the title attributes on the spans.
@@ -8196,4 +8196,94 @@ footer .footer-disclaimer {
   :is(body,#main-content) #faq.faq-section h2 {font-size:calc(31px * var(--type-scale,.855))}
   :is(body,#main-content) #faq .faq-item .faq-question {padding-block:15px; gap:12px; font-size:calc(21px * var(--type-scale,.855))}
   #faq.faq-section .faq-item .faq-question i {width:28px; height:28px}
+}
+
+/* Keep a complete post in view when switching to a narrow viewport. */
+@media (max-width: 900px) {
+  #socialMediaCarousel { scroll-snap-type: x mandatory; container-type: inline-size; }
+  #socialMediaTrack .social-post-card { scroll-snap-align: center; max-width: 100cqw; }
+}
+
+/* Give the full name room to wrap and keep the appointment control reachable. */
+body:has(#services) header :is(.brand, [class$="-brand"], [class$="brand-text"]) {
+  min-width: 0;
+  max-width: 100%;
+}
+body:has(#services) header :is([class$="brand-name"], [class$="brand-role"]) {
+  display: block;
+  max-width: none;
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+  -webkit-line-clamp: unset;
+}
+body:has(#services) header :is(#openBookingBtn, #menuToggle) {
+  min-height: 44px;
+  flex-shrink: 0;
+}
+body:has(#services) header #menuToggle { min-width: 44px; }
+body:has(#services) header #openBookingBtn[hidden] { display: none !important; }
+body:has(#services) :is(.hero-content, .peds5-hero-content, .hero-text-col, .hero-layout, .peds5-hero-grid) { min-width: 0; }
+body:has(#services) h1 {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  text-wrap: wrap;
+}
+@media (max-width: 540px) {
+  body:has(#services) header [class$="navbar"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px;
+    grid-template-rows: auto;
+    gap: 6px 10px;
+    align-items: center;
+    padding-block: 7px;
+  }
+  body:has(#services) header [class$="navbar"] > :is(.brand, [class$="-brand"]) {
+    grid-area: 1 / 1;
+    width: 100%;
+    justify-self: start;
+    justify-content: flex-start;
+    margin: 0;
+  }
+  body:has(#services) header :is([class$="nav-actions"], .navbar-actions) { display: contents; }
+  body:has(#services) header #menuToggle {
+    position: static;
+    grid-area: 1 / 2;
+    margin: 0;
+    justify-self: end;
+  }
+  body:has(#services) header #openBookingBtn:not([hidden]) {
+    position: static;
+    grid-area: 2 / 1 / auto / -1;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    justify-content: center;
+    white-space: nowrap;
+  }
+  body:has(#services) header #mainNav.open {
+    max-height: calc(100dvh - 222px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+/* Each available consultation mode gets its own line, including on tablets. */
+body:has(#services) .consultation-stat [data-consultation-modes]:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 4px;
+}
+body:has(#services) .consultation-stat [hidden] { display: none !important; }
+body:has(#services) .consultation-stat [data-consultation-mode]:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  white-space: nowrap;
 }

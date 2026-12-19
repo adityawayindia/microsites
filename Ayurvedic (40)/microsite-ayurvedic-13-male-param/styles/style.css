@@ -1817,3 +1817,10 @@ body .practice-stage .profile-layout .portrait .cast{bottom:2%;right:-3%;left:au
 }
 @media(max-width:720px){body .practice-stage .profile-layout .portrait{aspect-ratio:.96}}
 @media(min-width:1111px){body .practice-stage .profile-layout .object .cast{transform:scale(1.06);height:128px;margin-top:0}body .practice-stage .profile-layout .hero-stats{padding-top:52px}}
+
+#mainNav [data-paper-titles][hidden],
+.footer-nav [data-paper-titles][hidden],
+#mainNav [data-paper-titles]:not([hidden]) + .nav-research-unavailable,
+.footer-nav [data-paper-titles]:not([hidden]) + .footer-research-unavailable { display: none !important; }
+#mainNav .nav-research-unavailable,
+.footer-nav .footer-research-unavailable { cursor: not-allowed; text-decoration: none; }

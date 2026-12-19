@@ -1821,3 +1821,10 @@ body main .hero-section .profile-layout .identity :is(.hero-role,h1){color:white
 body main .hero-section .practice-stage .trace{width:98%;aspect-ratio:1;border-radius:50%;top:70px;right:-17%;border:1px solid #fffa;box-shadow:0 0 0 17px #ffffff2b,0 0 0 18px #fff9,0 0 0 43px #ffffff2e,0 0 0 44px #fff6}
 body main .hero-section .profile-layout .profile-details{border-left:3px solid var(--brand);padding-left:15px}
 }
+
+#mainNav [data-paper-titles][hidden],
+.footer-nav [data-paper-titles][hidden],
+#mainNav [data-paper-titles]:not([hidden]) + .nav-research-unavailable,
+.footer-nav [data-paper-titles]:not([hidden]) + .footer-research-unavailable { display: none !important; }
+#mainNav .nav-research-unavailable,
+.footer-nav .footer-research-unavailable { cursor: not-allowed; text-decoration: none; }

@@ -20,8 +20,8 @@
 <meta name="theme-color" content="#803e52">
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/css/intlTelInput.css">
-<link rel="stylesheet" href="./styles/banner-module.css">
+
+
 <link rel="stylesheet" href="./styles/style.css?v=af1bbbdb24">
 <link rel="stylesheet" href="./styles/chatbot.css?v=8c91854f1a" id="chatbot-css">
 <!-- Set the practice's GA4 property here when assigned. -->
@@ -44,10 +44,10 @@
   <link rel="stylesheet" href="styles/publications-videos.css?v=bc7e838602">
 <link rel="icon" href="assets/favicon.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Fraunces:wght@500;600;700;800&amp;display=swap">
-<link rel="stylesheet" href="styles/navigation.css?v=960768f492">
+<link rel="stylesheet" href="styles/navigation.css?v=88bc3015e7">
 <link rel="stylesheet" href="styles/type-scale.css?v=b6c35db24c">
 </head>
-<body class="petal legal-page" data-micrositeid="" data-slug="">
+<body class="petal legal-page" data-micrositeid="microsite-urology-10-female" data-slug="microsite-urology-10-female">
 <a class="skip-link" href="#main-content">Skip to content</a>
 <main class="legal-page" id="main-content">
 <section class="blog-detail-section legal-section">
@@ -225,19 +225,33 @@
 </footer>
 <div id="chatbot-mount" data-icon="assets/chatbot-icon.svg">
 </div>
-<script src="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/js/intlTelInput.min.js">
-</script>
+
 <script src="./script/analytics.js">
 </script>
 <script src="./script/index.js?v=1c2864745b">
 </script>
-<script src="./script/banner-module.js">
-</script>
+
 <script src="./script/chatbot.js?v=e6232c5d05">
 </script>
 
 <template id="publication-shortcut-records"><span>Cystoscopy &amp; Ureteroscopy</span></template>
   <script src="script/publications-videos.js?v=4b12441986"></script>
 <script defer src="script/header-fit.js"></script>
+<script>
+  (function () {
+    const micrositeId = document.body.dataset.micrositeid;
+    const el = document.getElementById("visitorCount");
+    if (!micrositeId || !el) return;
+
+    fetch(`https://digidrapi.digidr.app/api/Microsite/${micrositeId}/visit`, {
+      method: "POST"
+    })
+      .then(res => res.ok ? res.json() : Promise.reject(res.status))
+      .then(data => {
+        el.textContent = data.visitorCount.toLocaleString();
+      })
+      .catch(err => console.error("Visitor count error:", err));
+  })();
+</script>
 </body>
 </html>

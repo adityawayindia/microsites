@@ -2,14 +2,20 @@
 <html lang="en">
 <head>
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PLACEHOLDER_MICROSITE_GENERAL_MEDICINE_1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
+  <meta name="ga4-measurement-id" content="">
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  const measurementId = document.querySelector('meta[name="ga4-measurement-id"]').content.trim();
+  if (measurementId) {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(measurementId);
+    document.head.appendChild(script);
     gtag('js', new Date());
-
-    gtag('config', 'G-PLACEHOLDER_MICROSITE_GENERAL_MEDICINE_1');
-  </script>
+    gtag('config', measurementId);
+  }
+</script>
 
   <!-- Microsoft Clarity -->
   <script type="text/javascript">
@@ -29,6 +35,18 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Privacy Policy | Dr. Sarah Jenkins</title>
+  <link rel="canonical" href="https://digidr.app/dr-sarah-jenkins/privacy-policy.html" />
+  <meta property="og:url" content="https://digidr.app/dr-sarah-jenkins/privacy-policy.html" />
+  <meta name="robots" content="noindex, follow" />
+  <meta property="og:title" content="Privacy Policy | Dr. Sarah Jenkins" />
+  <meta property="og:type" content="website" />
+  <meta property="og:description" content="Privacy policy for Dr. Sarah Jenkins's practice, covering how patient and website data is collected, used, and protected." />
+  <meta property="og:site_name" content="Dr. Sarah Jenkins" />
+  <meta property="og:image" content="assets/dr-sarah-jenkins.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Privacy Policy | Dr. Sarah Jenkins" />
+  <meta name="twitter:image" content="assets/dr-sarah-jenkins.png" />
+  <meta name="twitter:description" content="Privacy policy for Dr. Sarah Jenkins's practice, covering how patient and website data is collected, used, and protected." />
     <meta name="description" content="Privacy policy for Dr. Sarah Jenkins's practice, covering how patient and website data is collected, used, and protected." />
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230f766e'/%3E%3Cpath d='M12 32h8l4-11 6 22 5-16 3 5h14' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
     <link rel="stylesheet"
@@ -36,9 +54,9 @@
           integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
           crossorigin="anonymous"
           referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="./styles/style.css?v=0b80e9beaa" />
+    <link rel="stylesheet" href="./styles/style.css?v=d19e11d362" />
     <link rel="stylesheet" href="./styles/legal.css" />
-  <link rel="stylesheet" href="./styles/chatbot.css?v=defe197990" id="chatbot-css" />
+  <link rel="stylesheet" href="./styles/chatbot.css?v=6225cf4d04" id="chatbot-css" />
   <link rel="stylesheet" href="styles/publications-videos.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Fraunces:wght@500;600;700;800&amp;display=swap">
@@ -216,7 +234,7 @@
           <a href="https://www.linkedin.com/" class="footer-social-icon footer-social-linkedin" aria-label="LinkedIn" data-tooltip="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
 
 
-          <a href="https://www.example.com/" class="footer-social-icon footer-social-website" aria-label="Website" data-tooltip="Website"><i class="fa-solid fa-globe"></i></a>
+          <span class="footer-social-icon footer-social-website is-disabled" role="link" aria-label="Website" aria-disabled="true" data-tooltip="Not Enabled"><i class="fa-solid fa-globe"></i></span>
 
 
           <a href="https://wa.me/918045678901" class="footer-social-icon footer-social-whatsapp" aria-label="WhatsApp" data-tooltip="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
@@ -242,7 +260,7 @@
   </footer>
 
   <script src="./script/analytics.js"></script>
-  <script src="./script/index.js?v=41d70d4ef9"></script>
+  <script src="./script/index.js?v=81b8e6ffa4"></script>
   <script src="./script/chatbot.js?v=e6232c5d05" defer></script>
   <!-- Same as the live sites: record this visit and show the real visitor count. -->
   <script>

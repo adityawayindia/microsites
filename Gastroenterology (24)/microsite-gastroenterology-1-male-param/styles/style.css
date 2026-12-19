@@ -1984,3 +1984,16 @@ body main .profile-layout .social-links .social.is-disabled{background:#ffffffed
 body main .hero-section .practice-stage .profile-layout .identity{align-self:end}body main .hero-section .practice-stage .profile-layout .hero-actions,body main .hero-section .practice-stage .profile-layout .social-links{align-self:start}body main .hero-section .practice-stage .profile-layout .portrait{min-height:clamp(420px,36vw,530px)}
 
 }
+
+/* Keep a complete post in view when switching to a narrow viewport. */
+@media (max-width: 900px) {
+  #socialMediaCarousel { scroll-snap-type: x mandatory; container-type: inline-size; }
+  #socialMediaTrack .social-post-card { scroll-snap-align: center; max-width: 100cqw; }
+}
+
+#mainNav [data-paper-titles][hidden],
+.footer-nav [data-paper-titles][hidden],
+#mainNav [data-paper-titles]:not([hidden]) + .nav-research-unavailable,
+.footer-nav [data-paper-titles]:not([hidden]) + .footer-research-unavailable { display: none !important; }
+#mainNav .nav-research-unavailable,
+.footer-nav .footer-research-unavailable { cursor: not-allowed; text-decoration: none; }

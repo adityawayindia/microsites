@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="{{path}}/styles/banner-module.css?v=7d8e84b22e">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<link rel="stylesheet" href="{{path}}/styles/style.css?v=3030ed79e5">
+<link rel="stylesheet" href="{{path}}/styles/style.css?v=518c700a3a">
 <link rel="stylesheet" href="{{path}}/styles/chatbot.css?v=8c91854f1a" id="chatbot-css">
 <!-- GA4 measurement ID placeholder retained as requested. -->
 <script async src="https://www.googletagmanager.com/gtag/js?id={{googleanalyticsid}}"></script>
@@ -36,7 +36,7 @@
 
 <link rel="icon" href="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/favicon.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Fraunces:wght@500;600;700;800&amp;display=swap">
-<link rel="stylesheet" href="{{path}}/styles/navigation.css?v=960768f492">
+<link rel="stylesheet" href="{{path}}/styles/navigation.css?v=88bc3015e7">
 <link rel="stylesheet" href="{{path}}/styles/type-scale.css?v=b6c35db24c">
 </head>
 <body class="gastroenterology-1" data-micrositeid="{{micrositeId}}" data-slug="{{slug}}"><a class="skip-link" href="#main-content">Skip to content</a>
@@ -46,7 +46,7 @@
 <nav class="nav-links" id="mainNav" aria-label="Main navigation"><a href="#services" data-ga-event="nav_link_click" data-ga-label="Services">Services</a><a href="#contact-us" data-ga-event="nav_link_click" data-ga-label="Contact">Contact</a>
         {{#hasresearchpaper}}<a href="#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}<span class="nav-research-unavailable" data-publication-unavailable role="link" aria-disabled="true">Research</span>
 <a href="/{{slug}}/myth-busters" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a>
-<a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a>
+<!-- <a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a> -->
         <a class="doc-login" href="https://web.digidr.app/" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
 </nav>
 <div class="nav-actions">
@@ -152,6 +152,33 @@
 <div class="service-study"><img class="" src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/service-study.webp" width="1200" height="800" alt="A gloved hand preparing equipment" loading="lazy" decoding="async"></div></div>
 <div class="services-grid">{{#services}}<article class="service-card"><span class="service-icon"><i class="fa-solid fa-pills" aria-hidden="true"></i></span><h3>{{title}}</h3><p>{{description}}</p></article>{{/services}}</div>
 </div></section>
+
+<section class="social-media-section" id="social-media">
+  <div class="container">
+    <div class="services-header social-media-header">
+      <span class="services-kicker social-media-kicker">
+        <i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Latest Updates
+      </span>
+      <h2 class="services-title social-media-title">From My Social Media</h2>
+      <p class="services-subtitle social-media-subtitle">
+        The latest updates from the practice.
+      </p>
+    </div>
+
+    <div class="social-media-carousel-wrap">
+      <button type="button" class="social-carousel-btn social-carousel-prev" aria-label="Previous posts">
+        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="social-carousel-btn social-carousel-next" aria-label="Next posts">
+        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+      </button>
+
+      <div class="social-media-carousel" id="socialMediaCarousel">
+        <div class="social-media-track" id="socialMediaTrack"></div>
+      </div>
+    </div>
+  </div>
+</section>
 <section class="visit-guide philosophy-section" id="philosophy" data-scene="0"><div class="container guide-layout"><div class="guide-heading"><span class="section-kicker">Approach to care</span><h2>{{#has_philosophy_section_title}}{{philosophy_section_title}}{{/has_philosophy_section_title}}{{#no_philosophy_section_title}}Digestive Health & Metabolic Wellness{{/no_philosophy_section_title}}</h2><p>{{#has_philosophy_section_subtitle}}{{philosophy_section_subtitle}}{{/has_philosophy_section_subtitle}}{{#no_philosophy_section_subtitle}}Focused on comprehensive gastrointestinal care, gut microbiota balance, and liver health.{{/no_philosophy_section_subtitle}}</p></div>
 <div class="guide-object" aria-hidden="true"><img loading="lazy" class="guide-image" src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/philosophy-workspace.png" alt=""><img loading="lazy" class="guide-image" src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/about-study.webp" alt=""><img loading="lazy" class="guide-image" src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/gastro-hero-bg.png" alt=""></div>
 <div class="guide-steps"><article class="guide-step"><h3><button type="button" data-guide-step="0" aria-pressed="true"><i class="fa-solid fa-bacteria" aria-hidden="true"></i>{{#has_philosophy_section_pillar_text_1}}{{philosophy_section_pillar_text_1}}{{/has_philosophy_section_pillar_text_1}}{{#no_philosophy_section_pillar_text_1}}Accurate Gut Diagnostics{{/no_philosophy_section_pillar_text_1}}</button></h3><p>{{#has_philosophy_section_pillar_subtext_1}}{{philosophy_section_pillar_subtext_1}}{{/has_philosophy_section_pillar_subtext_1}}{{#no_philosophy_section_pillar_subtext_1}}Advanced evaluation for acid reflux, IBS, fatty liver, and digestive disorders.{{/no_philosophy_section_pillar_subtext_1}}</p></article>
@@ -445,7 +472,7 @@
           <a href="#about" data-ga-event="footer_nav_link_click" data-ga-label="About">About</a>
           <a href="#services" data-ga-event="footer_nav_link_click" data-ga-label="Services">Services</a>
           <a href="#contact-us" data-ga-event="footer_nav_link_click" data-ga-label="Contact">Contact</a>
-        {{#hasresearchpaper}}<a href="#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}
+        {{#hasresearchpaper}}<a href="#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}<a class="footer-research-unavailable" role="link" aria-disabled="true" title="No publications available">Research</a>
           <a href="#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery" data-profile-images="" hidden>Gallery</a>
         <a href="#faq" data-ga-event="footer_nav_link_click" data-ga-label="FAQ" data-profile-faqs="" hidden>FAQ</a>
 <a href="/{{slug}}/myth-busters" data-ga-event="footer_nav_link_click" data-ga-label="Myth Busters">Myth Busters</a>
@@ -509,6 +536,7 @@
 <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/js/intlTelInput.min.js"></script>
 <script src="{{path}}/script/analytics.js?v=f2a7558c7f"></script>
 <script src="{{path}}/script/index.js?v=d54dc9cabf"></script>
+  <script src="{{path}}/script/keyboard.js?v=1ff4e51aed" defer></script>
 <script src="{{path}}/script/profile-share.js?v=dd3fe5d17b"></script>
 <script defer src="{{path}}/script/chatbot.js?v=e6232c5d05"></script>
 <script src="{{path}}/script/publications-videos.js?v=4b12441986"></script>

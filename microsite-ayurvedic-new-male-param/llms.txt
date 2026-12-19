@@ -1,7 +1,20 @@
-# Ayurveda-02 template deployment draft
+# NOTE: llms.txt (see llmstxt.org) only takes effect at the domain root
+# (digidr.app/llms.txt). This file is a per-microsite draft — backend team
+# must merge every microsite's entry into ONE combined llms.txt served at
+# digidr.app/llms.txt, one line per doctor under the "Doctors" section below.
+# Path below assumes this microsite is served at digidr.app/{{slug}}/
 
-> Populate doctor-owned content with tools/render.py before publication.
+# Dr. {{full_name}}
 
-This template has three pages: profile, Privacy Policy, and Terms of Service.
-Merge the generated doctor entry into the shared domain discovery document.
-- [Ayurveda Myth Busters](https://digidr.app/{{slug}}/myth-busters)
+> Dr. {{full_name}}, {{speciality}}, on DigiDr. Book a consultation online.
+
+- Specialty: {{speciality}}
+- Book a consultation: https://digidr.app/{{slug}}/
+
+## Pages
+
+- [Profile](https://digidr.app/{{slug}}/): Dr. {{full_name}}'s profile — about, services, care philosophy, consultation journey, and practice gallery.
+- [Privacy Policy](https://digidr.app/{{slug}}/privacy-policy)
+- [Terms of Service](https://digidr.app/{{slug}}/terms-of-service)
+
+- [Myth Busters](https://digidr.app/{{slug}}/myth-busters)

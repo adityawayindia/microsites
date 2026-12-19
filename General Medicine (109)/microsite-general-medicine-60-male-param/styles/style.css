@@ -1951,3 +1951,10 @@ body main .hero-section .practice-stage .profile-layout{
 
 /* Portrait crop and action spacing */
 @media(max-width:1110px){body main .hero-section .practice-stage .profile-layout{& .object .cast{width:min(28%,104px);inset:auto 0 1% auto}& .portrait .cast{width:min(30%,108px)}}}@media(max-width:720px){body main .hero-section .practice-stage .profile-layout{& .portrait{aspect-ratio:.88}}}@media(min-width:1111px){body main .hero-section .practice-stage .profile-layout{& .hero-stats .hero-stat-box:first-child{background:var(--brand);border:1px solid #fff6}}}
+
+#mainNav [data-paper-titles][hidden],
+.footer-nav [data-paper-titles][hidden],
+#mainNav [data-paper-titles]:not([hidden]) + .nav-research-unavailable,
+.footer-nav [data-paper-titles]:not([hidden]) + .footer-research-unavailable { display: none !important; }
+#mainNav .nav-research-unavailable,
+.footer-nav .footer-research-unavailable { cursor: not-allowed; text-decoration: none; }

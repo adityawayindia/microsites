@@ -70,11 +70,10 @@ with the full name does not satisfy this requirement.
    | 2 | Contact | Lands on `#contact-us`. |
    | 3 | Research | Lands on `#research-papers` when publications exist. With empty data, exactly one disabled Research label remains in third position. |
    | 4 | Mythbuster | Opens this doctor’s Myth Busters page. Check `myth-busters.html` on the static site, `/{{slug}}/myth-busters` after slug substitution on the rendered site, and `aria-current="page"` on the destination. The page and link are required for new builds and Myth Busters additions; run section V. |
-   | 5 | Blog | Its literal `href` is `#`. Both the visible and accessible name are exactly **Blog**. Activation keeps the page in place. |
-   | 6 | Dr Login | Opens `https://web.digidr.app/`. Verify the visible label and a computed font weight of at least 700, heavier than its neighbours, in the desktop header and open mobile menu. |
-   | 7 | Book Appointment | Primary action opens the existing booking dialog when enabled. Check this full label at 320px and 375px too. Exercise the existing booking-availability rule. |
+   | 5 | Dr Login | Opens `https://web.digidr.app/`. Verify the visible label and a computed font weight of at least 700, heavier than its neighbours, in the desktop header and open mobile menu. |
+   | 6 | Book Appointment | Primary action opens the existing booking dialog when enabled. Check this full label at 320px and 375px too. Exercise the existing booking-availability rule. |
 
-   Open the mobile menu with the keyboard, choose a section and verify it closes. Repeat with Blog. Confirm section navigation lands below the sticky header, clears the hash, and works from secondary pages for the same doctor. Check footer destinations separately and preserve Back to Home on legal pages.
+   Open the mobile menu with the keyboard, choose a section and verify it closes. Confirm section navigation lands below the sticky header, clears the hash, and works from secondary pages for the same doctor. Check footer destinations separately and preserve Back to Home on legal pages.
 
 ### Header quick-action rail
 
@@ -297,7 +296,7 @@ Use the [source example](AGENTS.md#a7a-research-and-articles) and the [parameter
 
 | Check | Expected result |
 |---|---|
-| No research | With the flag omitted or false, the section and active shortcuts are absent. The header shows exactly one disabled Research label. Repeat with a true flag and a missing list, an empty list or only blank titles. Check the home and secondary pages. |
+| No research | Test with `hasresearchpaper` omitted or false, then true with a missing list, an empty list or only blank titles. Verify that the section and active shortcuts are absent. On the home and Myth Busters pages, check the desktop header and expanded mobile menu. Check every footer, including legal pages. Each navigation area must show exactly one disabled **Research** label with `aria-disabled="true"` and no `href`. Confirm that clicking, tapping or using the keyboard cannot activate it. |
 | Data fidelity | Render a full record, a title-only record and a blank-title record. Exactly two cards appear in backend order. Compare their titles and supplied fields against the payload, including punctuation and an ampersand. No raw template markers, empty badges, metadata labels or empty bottom dividers appear. |
 | Publication links | Valid absolute HTTP(S) URLs produce one **View** link with the book icon, a descriptive accessible name, visible keyboard focus, a new tab and `rel="noopener noreferrer"`. Empty, relative, unresolved and non-HTTP(S) URLs produce no link. Clicking a valid link emits one `research_publication_click` with its publication title. |
 | Layout and theme | Test one, two, three and five publications, including a long title and journal. Above 1100px expect two equal-height cards per row. A single publication aligns left. With three or more publications, centre an unpaired final card. From 1100px down expect one per row. Inspect the opaque surface, 46px dark book marker, year pill, journal, two-line title and divided footer with the View action aligned right. At 640px and below the marker disappears, the padding is 20px and the footer stacks left. Use the browser check below. Check contrast and focus with optional imagery disabled. |
@@ -530,7 +529,7 @@ gallery counts and run the additional grid stress checks below.
 37. Check the page against the §21 inventory and the site's chosen reading order. Each required section is present and each data field renders in its owning section. Check optional modules against their flags, all anchor destinations and keyboard reading order.
 38. robots.txt, sitemap.xml and llms.txt follow AGENTS.md §29 and Appendix A.15. URLs and doctor
     details match this microsite, with no leftover text from the source template or another specialty.
-39. Verify the header Blog placeholder against item 2, including its accessible name and literal `href="#"`.
+39. Inspect every full header in the source and `-param` files, including Myth Busters. Verify that the Blog anchor and its analytics attributes remain inside an HTML comment between Mythbuster and Dr Login. On both the static and rendered pages, confirm that the desktop header and open mobile menu contain no Blog link in the DOM, accessibility tree or keyboard tab order.
 40. No leftover strings from the source template. grep for its doctor name(s) and specialty wording
     (for example "ENT" when the source was an ENT site), "Lorem", "TODO", "example.com", "[Doctor",
     "[Insert" (outside the legal-page placeholders the doctor will fill) and any `{{ }}` template tags.
@@ -679,7 +678,7 @@ IIFE (AGENTS.md Appendix A.18 (C)).
 
 | Element | `data-ga-event` | Expected count / label |
 |---|---|---|
-| Header nav links (Services, Contact, Research, Mythbuster, Blog, Dr Login) | `nav_link_click` | one per link, label = link name |
+| Header nav links (Services, Contact, Research, Mythbuster, Dr Login) | `nav_link_click` | one per link, label = link name |
 | Header "Book Appointment" CTA | `book_appointment_click` | label "Navbar"; every other Book CTA on the page also carries it with its own label |
 | Hero social icons | `hero_social_link_click` | one per social icon (8) |
 | About Read More button | `read_more_click` | 1 |
@@ -820,7 +819,7 @@ catalogue and bundle when the practice is not Gastroenterology.
 
 | Item | Acceptance check |
 |---|---|
-| MB1 — Page and navigation | `myth-busters.html` exists and loads without missing assets or console errors. **Mythbuster** appears after Research and before Blog in desktop and mobile navigation. Home header, invitation and footer open the same practice's page; its header link has `aria-current="page"`. Back to profile and home-section links return to the correct home page/anchor. |
+| MB1 — Page and navigation | `myth-busters.html` exists and loads without missing assets or console errors. **Mythbuster** appears after Research and before Dr Login in desktop and mobile navigation. Home header, invitation and footer open the same practice's page; its header link has `aria-current="page"`. Back to profile and home-section links return to the correct home page/anchor. |
 | MB2 — Source and template | The source uses `myth-busters.html`; the rendered template resolves `/{{slug}}/myth-busters` and `{{path}}` assets correctly. No reference doctor, raw placeholder or hardcoded unrelated slug remains. Widget `storage-key` is unique to this practice, using `{{slug}}` in the template. |
 | MB3 — Home card and trigger | Exactly one `.myths-peek` exists on `index.html`, outside its sections and initially `hidden`. It appears after the hero passes under the sticky header, hides when returning to the hero and recalculates when the header resizes. It is absent on the Myth Busters and legal pages. |
 | MB4 — Rooted bottom edge | At rest, during and after hover/focus, the visible card reaches the viewport bottom with no strip of page showing beneath it. Preserve negative `bottom` plus compensating padding, square bottom corners, safe-area spacing and mobile rules. Run the measurement helper below after the arrival animation settles; also inspect a screenshot. |

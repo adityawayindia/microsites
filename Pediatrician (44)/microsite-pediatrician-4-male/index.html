@@ -32,7 +32,8 @@
   <meta name="description" content="Expert pediatric care from Dr. Arjun Mehta — newborn checkups, immunizations, growth monitoring, and evidence-based treatment plans for growing families." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%231a6faa'/%3E%3Cpath d='M32 46s-16-9.5-16-21a9 9 0 0 1 16-5.6A9 9 0 0 1 48 25c0 11.5-16 21-16 21z' fill='%23fff'/%3E%3C/svg%3E" />
   <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://www.example.com/microsite-pediatrician-4/" /><!-- TODO: replace with live production domain before launch -->
+  <link rel="canonical" href="https://digidr.app/microsite-pediatrician-4/" />
+    <meta property="og:url" content="https://digidr.app/microsite-pediatrician-4/" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
@@ -57,8 +58,8 @@
     crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="stylesheet" href="styles/banner-module.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/css/intlTelInput.css" />
-  <link rel="stylesheet" href="styles/style.css?v=239d0afa0a" />
-  <link rel="stylesheet" href="styles/chatbot.css" id="chatbot-css" />
+  <link rel="stylesheet" href="styles/style.css?v=1ba503650a" />
+  <link rel="stylesheet" href="styles/chatbot.css?v=22a3d6359e" id="chatbot-css" />
 
   <script type="application/ld+json">
   {
@@ -67,7 +68,7 @@
     "name": "Dr. Arjun Mehta",
     "medicalSpecialty": "Pediatrician",
     "image": "assets/dr-arjun-mehta.jpg",
-    "url": "https://www.example.com/microsite-pediatrician-4/",
+    "url": "https://digidr.app/microsite-pediatrician-4/",
     "telephone": "+91-9068935571",
     "email": "dr.mehta@minneasotahospitals.com",
     "address": {
@@ -107,14 +108,14 @@
         
         
       <a href="myth-busters.html" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a>
-      <a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a>
+      <!-- <a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a> -->
         <a class="doc-login" href="https://web.digidr.app/" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
 </nav>
 
       <div class="peds4-nav-actions">
         <a data-ga-event="book_appointment_click" data-ga-label="Navbar" href="#" class="peds4-cta-btn cta-btn" id="openBookingBtn">
           <span class="cta-text-desktop">Book Appointment</span>
-          <span class="cta-text-mobile">Appointment</span>
+          <span class="cta-text-mobile">Book Appointment</span>
         </a>
 
         <button class="peds4-menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mainNav">
@@ -359,6 +360,33 @@
       </div>
     </div>
   </section>
+
+<section class="social-media-section" id="social-media">
+  <div class="container">
+    <div class="services-header social-media-header">
+      <span class="services-kicker social-media-kicker">
+        <i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Latest Updates
+      </span>
+      <h2 class="services-title social-media-title">From My Social Media</h2>
+      <p class="services-subtitle social-media-subtitle">
+        The latest updates from the practice.
+      </p>
+    </div>
+
+    <div class="social-media-carousel-wrap">
+      <button type="button" class="social-carousel-btn social-carousel-prev" aria-label="Previous posts">
+        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="social-carousel-btn social-carousel-next" aria-label="Next posts">
+        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+      </button>
+
+      <div class="social-media-carousel" id="socialMediaCarousel">
+        <div class="social-media-track" id="socialMediaTrack"></div>
+      </div>
+    </div>
+  </div>
+</section>
 
   <!-- ====== CARE PHILOSOPHY (light split panel, image right) ====== -->
   <section class="peds4-philosophy" id="philosophy">
@@ -648,23 +676,23 @@
       <div class="peds4-gallery-grid">
           
           <figure class="gallery-item peds4-gallery-item">
-              <img src="./assets/gallery-pediatric-kit.webp" alt="Stethoscope and otoscope on a sage surface" loading="lazy" decoding="async" />
+              <img tabindex="0" role="button" aria-label="Enlarge Stethoscope and otoscope on a sage surface (1)" src="./assets/gallery-pediatric-kit.webp" alt="Stethoscope and otoscope on a sage surface" loading="lazy" decoding="async" />
           </figure>
           
           <figure class="gallery-item peds4-gallery-item">
-              <img src="./assets/gallery-development-play.webp" alt="Wooden stacking rings and blocks for developmental play" loading="lazy" decoding="async" />
+              <img tabindex="0" role="button" aria-label="Enlarge Wooden stacking rings and blocks for developmental play (2)" src="./assets/gallery-development-play.webp" alt="Wooden stacking rings and blocks for developmental play" loading="lazy" decoding="async" />
           </figure>
           
           <figure class="gallery-item peds4-gallery-item">
-              <img src="./assets/gallery-growth-notes.webp" alt="Growth notebook, measuring tape and baby booties" loading="lazy" decoding="async" />
+              <img tabindex="0" role="button" aria-label="Enlarge Growth notebook, measuring tape and baby booties (3)" src="./assets/gallery-growth-notes.webp" alt="Growth notebook, measuring tape and baby booties" loading="lazy" decoding="async" />
           </figure>
           
           <figure class="gallery-item peds4-gallery-item">
-              <img src="./assets/family-consultation.webp" alt="A child and parent in conversation with a clinician" loading="lazy" decoding="async" />
+              <img tabindex="0" role="button" aria-label="Enlarge A child and parent in conversation with a clinician (4)" src="./assets/family-consultation.webp" alt="A child and parent in conversation with a clinician" loading="lazy" decoding="async" />
           </figure>
           
           <figure class="gallery-item peds4-gallery-item">
-              <img src="./assets/clinic-waiting.webp" alt="Child-sized chairs in a sunlit waiting room" loading="lazy" decoding="async" />
+              <img tabindex="0" role="button" aria-label="Enlarge Child-sized chairs in a sunlit waiting room (5)" src="./assets/clinic-waiting.webp" alt="Child-sized chairs in a sunlit waiting room" loading="lazy" decoding="async" />
           </figure>
           
       </div>
@@ -680,8 +708,6 @@
     <button class="gallery-lightbox-close" id="galleryLightboxClose" aria-label="Close image">&times;</button>
   </div>
 
-  <!-- ====== FAQ SECTION (disabled — remove the comment wrapper to re-enable) ====== -->
-  <!--
   <section class="faq-section" id="faq">
     <div class="container">
       <div class="faq-header">
@@ -693,11 +719,11 @@
 
       <div class="faq-list">
         <div class="faq-item is-active">
-          <button type="button" class="faq-question" aria-expanded="true">
+          <button type="button" class="faq-question" aria-expanded="true" id="faq-question-1" aria-controls="faq-answer-1">
             <span>Why is the measles vaccine so important?</span>
             <i class="fa-solid fa-chevron-down faq-icon" aria-hidden="true"></i>
           </button>
-          <div class="faq-answer">
+          <div class="faq-answer" id="faq-answer-1" aria-labelledby="faq-question-1">
             <div class="faq-answer-inner">
               <p>Measles can cause pneumonia, brain swelling and death. Two doses give strong lifelong protection.</p>
             </div>
@@ -705,11 +731,11 @@
         </div>
 
         <div class="faq-item">
-          <button type="button" class="faq-question" aria-expanded="false">
+          <button type="button" class="faq-question" aria-expanded="false" id="faq-question-2" aria-controls="faq-answer-2">
             <span>What causes rickets in children?</span>
             <i class="fa-solid fa-chevron-down faq-icon" aria-hidden="true"></i>
           </button>
-          <div class="faq-answer">
+          <div class="faq-answer" id="faq-answer-2" aria-labelledby="faq-question-2">
             <div class="faq-answer-inner">
               <p>Lack of vitamin D, calcium or sunlight softens bones, causing bowed legs and delayed walking. Supplements and sunlight prevent and treat it.</p>
             </div>
@@ -717,11 +743,11 @@
         </div>
 
         <div class="faq-item">
-          <button type="button" class="faq-question" aria-expanded="false">
+          <button type="button" class="faq-question" aria-expanded="false" id="faq-question-3" aria-controls="faq-answer-3">
             <span>How do I prevent obesity in children?</span>
             <i class="fa-solid fa-chevron-down faq-icon" aria-hidden="true"></i>
           </button>
-          <div class="faq-answer">
+          <div class="faq-answer" id="faq-answer-3" aria-labelledby="faq-question-3">
             <div class="faq-answer-inner">
               <p>Offer home cooked meals, limit sugary drinks and snacks and encourage an hour of play daily. Family habits matter most.</p>
             </div>
@@ -729,11 +755,11 @@
         </div>
 
         <div class="faq-item">
-          <button type="button" class="faq-question" aria-expanded="false">
+          <button type="button" class="faq-question" aria-expanded="false" id="faq-question-4" aria-controls="faq-answer-4">
             <span>What are the signs of bronchiolitis in babies?</span>
             <i class="fa-solid fa-chevron-down faq-icon" aria-hidden="true"></i>
           </button>
-          <div class="faq-answer">
+          <div class="faq-answer" id="faq-answer-4" aria-labelledby="faq-question-4">
             <div class="faq-answer-inner">
               <p>Fast breathing, wheeze and feeding difficulty after a cold suggest it. Babies who breathe hard or feed poorly need quick medical care.</p>
             </div>
@@ -741,11 +767,11 @@
         </div>
 
         <div class="faq-item">
-          <button type="button" class="faq-question" aria-expanded="false">
+          <button type="button" class="faq-question" aria-expanded="false" id="faq-question-5" aria-controls="faq-answer-5">
             <span>What are early signs of ADHD?</span>
             <i class="fa-solid fa-chevron-down faq-icon" aria-hidden="true"></i>
           </button>
-          <div class="faq-answer">
+          <div class="faq-answer" id="faq-answer-5" aria-labelledby="faq-question-5">
             <div class="faq-answer-inner">
               <p>Constant restlessness, trouble focusing and impulsive behaviour beyond what is expected for age may suggest ADHD. Early assessment guides support at home and school.</p>
             </div>
@@ -753,11 +779,11 @@
         </div>
 
         <div class="faq-item">
-          <button type="button" class="faq-question" aria-expanded="false">
+          <button type="button" class="faq-question" aria-expanded="false" id="faq-question-6" aria-controls="faq-answer-6">
             <span>When should my child start brushing teeth?</span>
             <i class="fa-solid fa-chevron-down faq-icon" aria-hidden="true"></i>
           </button>
-          <div class="faq-answer">
+          <div class="faq-answer" id="faq-answer-6" aria-labelledby="faq-question-6">
             <div class="faq-answer-inner">
               <p>Begin as soon as the first tooth appears, using a rice grain sized smear of fluoride paste. Limit sweets and avoid bottles at bedtime to prevent cavities.</p>
             </div>
@@ -766,10 +792,9 @@
       </div>
     </div>
   </section>
-  -->
 
   <!-- ====== BOOKING MODAL ====== -->
-  <div class="booking-modal" id="bookingModal" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="booking-modal" id="bookingModal" aria-label="Book an appointment" aria-hidden="true" role="dialog" aria-modal="true">
     <div class="booking-modal-backdrop" id="bookingModalBackdrop"></div>
     <div class="booking-modal-dialog" role="document">
       <div class="booking-modal-header">
@@ -966,7 +991,9 @@
         <a href="#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>
             <a data-ga-event="footer_nav_link_click" data-ga-label="Gallery" href="#gallery">Gallery</a>
 <a href="myth-busters.html" data-ga-event="footer_nav_link_click" data-ga-label="Myth Busters">Myth Busters</a>
-          </nav>
+
+<a href="#faq" data-ga-event="footer_nav_link_click" data-ga-label="FAQ">FAQ</a>
+</nav>
         </div>
 
         <div class="peds4-footer-links-group">
@@ -995,9 +1022,10 @@
   <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/js/intlTelInput.min.js"></script>
   <script src="script/analytics.js"></script>
   <script src="script/publications-videos.js"></script>
-  <script src="script/index.js"></script>
+  <script src="script/index.js?v=6420bd301d"></script>
+  <script src="./script/keyboard.js?v=7425d10be4" defer></script>
   <script defer src="script/practice-motion.js?v=ec253b4780"></script>
-  <script src="script/chatbot.js" defer></script>
+  <script src="script/chatbot.js?v=092d7cd27a" defer></script>
 
   <!-- Same as the live sites: record this visit and show the real visitor count. -->
   <script>

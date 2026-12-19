@@ -1975,3 +1975,10 @@ body main .profile-layout .social-links .social.is-disabled{background:#ffffffed
 
 body main #process.process-section .container{display:block}body main #process.process-section .journey-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}body main #process.process-section .process-step:nth-child(even){translate:0 22px}body main #process.process-section .process-step{border-radius:22px;background:#ffffff12;padding:24px;border:1px solid #ffffff36;backdrop-filter:blur(12px)}
 }
+
+#mainNav [data-paper-titles][hidden],
+.footer-nav [data-paper-titles][hidden],
+#mainNav [data-paper-titles]:not([hidden]) + .nav-research-unavailable,
+.footer-nav [data-paper-titles]:not([hidden]) + .footer-research-unavailable { display: none !important; }
+#mainNav .nav-research-unavailable,
+.footer-nav .footer-research-unavailable { cursor: not-allowed; text-decoration: none; }

@@ -1821,3 +1821,10 @@ body main .hero-section .profile-layout .identity{text-align:left;border-bottom:
 body main .hero-section .profile-layout .hero-stats{border-radius:12px 12px 76px 12px}
 body main .hero-section .practice-stage{background:linear-gradient(115deg,#fbfcf3 32%,#c8dc9d 32%,#d9f4e2 65%)}
 }
+
+#mainNav [data-paper-titles][hidden],
+.footer-nav [data-paper-titles][hidden],
+#mainNav [data-paper-titles]:not([hidden]) + .nav-research-unavailable,
+.footer-nav [data-paper-titles]:not([hidden]) + .footer-research-unavailable { display: none !important; }
+#mainNav .nav-research-unavailable,
+.footer-nav .footer-research-unavailable { cursor: not-allowed; text-decoration: none; }

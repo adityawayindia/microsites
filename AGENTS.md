@@ -263,17 +263,18 @@ Choose content widths and gutters that support the composition at each viewport.
 
 ## 3. Header / Navigation
 
-The main header shows **Services → Contact → Research → Mythbuster → Blog → Dr Login → Book Appointment** in that order on the home page and any secondary page with the full navigation. Book Appointment is the primary action and opens the existing booking dialog. Keep the same labels in the mobile menu and header CTA. Legal pages retain their Back-to-Home header.
+The main header shows **Services → Contact → Research → Mythbuster → Dr Login → Book Appointment** in that order on the home page and any secondary page with the full navigation. Book Appointment is the primary action and opens the existing booking dialog. Keep the same labels in the mobile menu and header CTA. Legal pages retain their Back-to-Home header.
 
 | Label | Destination or action |
 |---|---|
 | Services | `#services` |
 | Contact | `#contact-us` |
-| Research | `#research-papers` when publications exist. Otherwise show a disabled Research label in the same position. |
+| Research | Link to `#research-papers` only when the section displays at least one titled publication. Otherwise keep Research visible and disabled here, in the mobile menu and in the footer (§12). |
 | Mythbuster | Create the current practice’s Myth Busters page and link it here (§46). Use `myth-busters.html` in static sites and `/{{slug}}/myth-busters` in templates. Mark the link `aria-current="page"` on the destination. |
-| Blog | Plain `href="#"` placeholder with the single visible and accessible label **Blog**. |
 | Dr Login | `https://web.digidr.app/`. Give this link a heavier weight than the neighbouring links in both desktop and mobile navigation. |
 | Book Appointment | Primary `#openBookingBtn` booking trigger. Follow the existing appointment-availability rules. |
+
+Keep the **Blog** anchor commented out between Mythbuster and Dr Login in every full header, including Myth Busters, in both source and `-param` files. Preserve its markup and analytics attributes inside the HTML comment shown in A.2. Blog must stay out of the desktop navigation, mobile menu and keyboard tab order.
 
 Keep About, Gallery and FAQ out of the desktop header and mobile menu. Their sections retain their anchor IDs. Footer shortcuts for Gallery and FAQ follow the rendered availability of each section.
 
@@ -580,6 +581,8 @@ design mock and only shows up once real text is typed into a live input.
 ## 12. Footer
 
 Design one footer for the microsite and reuse it across its home and legal pages (§36). Keep the brand identity and small portrait, tagline, social links, quick and legal links, visitor count, copyright and bottom disclaimer together here. Choose the grouping, alignment and responsive treatment for the site. Preserve the footer disclaimer wording and its 11.97px type with AA contrast on every page. Footer navigation and copyright use the §0.1 body size.
+
+Keep **Research** in Quick Links on every page, including Myth Busters and legal pages. Match the availability of the same doctor’s home page Research section. When unavailable, show exactly one disabled label in its usual position, with the same typography and spacing as the other links. Use `<a class="footer-research-unavailable" role="link" aria-disabled="true" title="No publications available">Research</a>` without an `href` or click handler. See [parameterization.md §5d](parameterization.md#5d-research-and-articles) for the template.
 
 ---
 
@@ -1004,7 +1007,7 @@ Use the following inventory to keep content in its named section. The numbering 
 | 5 | Social Media widget | Optional Facebook-posts carousel, hidden when there are no qualifying posts | §30, §30.1, A.4 |
 | 6–7 | Static specialty sections | Care Philosophy followed by Consultation Journey by default. Keep both, replace either, or replace both with one or more specialty-specific sections. | §39 (choice and design), §7/A.5 and §8/A.6 (defaults) |
 | 8 | Contact | Dedicated address/phone/email card (mandatory section) | §18.1, §35, A.7 |
-| 8a | Research & Articles | Optional publication cards after Contact, with conditional Research shortcuts | [A.7a](#a7a-research-and-articles) |
+| 8a | Research & Articles | Optional publication cards after Contact. Keep header and footer Research labels visible and disable them when the section is absent. | [A.7a](#a7a-research-and-articles) |
 | 8b | YouTube videos | Optional videos with inline playback and expansion from three to six | [A.7b](#a7b-youtube-videos) |
 | 9 | Practice Gallery | Practice images and accessible lightbox | §10, §23, A.8 |
 | 10 | FAQ | Accessible accordion in `#faq`. Source demos use specialty FAQs. Parameterized sites show the doctor's complete pairs when supplied. | §39, A.9 |
@@ -2249,7 +2252,7 @@ a `data-ga-label` where several elements share an event):
 
 | Element | `data-ga-event` |
 |---|---|
-| Header nav links (Services, Contact, Research, Mythbuster, Blog, Dr Login) | `nav_link_click` |
+| Header nav links (Services, Contact, Research, Mythbuster, Dr Login) | `nav_link_click` |
 | Header "Book Appointment" CTA, and every other Book CTA | `book_appointment_click` |
 | Hero social icons | `hero_social_link_click` |
 | About Read More button | `read_more_click` |
@@ -2544,8 +2547,8 @@ Contact card:
 - When building from an existing microsite, remove all of its leftover wording: its doctor
   name(s) and specialty terms, plus "Lorem", "TODO", "example.com" and every unreplaced `[…]`
   placeholder from Appendix A (the legal-page `[Insert …]` fields excepted until the doctor
-  supplies them). Each section link must resolve to an existing ID. Blog uses the literal `#` placeholder.
-- The header includes the **Blog** placeholder from §3. A Blog page and route are unnecessary.
+  supplies them). Each section link must resolve to an existing ID.
+- Keep the header’s **Blog** anchor commented out as shown in A.2. A Blog page and route are unnecessary.
 - Accessibility: every image has alt text (decorative ones `alt=""`), every icon-only
   link/button has an `aria-label`, form fields have labels, the booking and consent modals have
   `role="dialog"` and `aria-modal`, and the page is fully keyboard navigable. External links use
@@ -2649,7 +2652,7 @@ For every new microsite, and whenever adding Myth Busters to an existing microsi
 deliver all three parts in the source and its `-param` counterpart:
 
 1. Create `myth-busters.html` and add **Mythbuster** to the desktop and mobile header
-   navigation, after Research and before Blog (§3). Use the same practice header,
+   navigation, after Research and before Dr Login (§3). Use the same practice header,
    quick-action rail, booking and consent dialogs, chatbot and footer on this page.
    Home-section links on the secondary page must return to the matching home anchors.
 2. Add the floating **Myth Busters invitation card to `index.html`, rooted to the
@@ -2855,7 +2858,7 @@ JSON-LD and no banner/intl-tel-input files, plus `./styles/legal.css` after `sty
       <a href="#contact-us" data-ga-event="nav_link_click" data-ga-label="Contact">Contact</a>
       <a href="#research-papers" data-ga-event="nav_link_click" data-ga-label="Research">Research</a>
       <a href="myth-busters.html" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a>
-      <a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a>
+      <!-- <a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a> -->
       <a class="doc-login" href="https://web.digidr.app/" target="_blank" rel="noopener noreferrer" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
     </nav>
 
@@ -4290,7 +4293,7 @@ keeps both rows visible. A missing phone displays `Phone number: NA` and a missi
 
 ### A.7a Research and articles
 
-Place this optional section after Contact on the home page. Use **Research** as the header and footer link label. Include sample cards in the standalone site so this section is visible during review. The example below shows one complete publication. Repeat the list item for additional records. Use the doctor’s own publication records in their supplied order. Omit an unavailable metadata field with its label. A titled publication can appear without a link. Align a single publication to the left. For odd counts of three or more, centre the final publication. With zero titled publications, omit the section and footer shortcut. Keep the header’s Research label in the unavailable state described in §3.
+Place this optional section after Contact on the home page. Use **Research** as the header and footer link label. Include sample cards in the standalone site so this section is visible during review. The example below shows one complete publication. Repeat the list item for additional records. Use the doctor’s own publication records in their supplied order. Omit an unavailable metadata field with its label. A titled publication can appear without a link. Align a single publication to the left. For odd counts of three or more, centre the final publication. With zero nonblank publication titles, omit the section and keep Research visible and disabled in the full header, mobile menu and footer (§3 and §12). Enable these links together only when the section is available.
 
 ```html
 <section class="research-section" id="research-papers" aria-labelledby="research-title">
@@ -5650,6 +5653,7 @@ Adapt this example to the site's footer design, then reuse that footer across it
           <a href="#about" data-ga-event="footer_nav_link_click" data-ga-label="About">About</a>
           <a href="#services" data-ga-event="footer_nav_link_click" data-ga-label="Services">Services</a>
           <a href="#contact-us" data-ga-event="footer_nav_link_click" data-ga-label="Contact">Contact</a>
+          <a href="#research-papers" data-ga-event="footer_nav_link_click" data-ga-label="Research">Research</a>
           <a href="#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery">Gallery</a>
         </nav>
       </div>
@@ -6058,15 +6062,6 @@ document.addEventListener("click", (event) => {
     const link = event.target instanceof Element ? event.target.closest('a[href^="#"]') : null;
     if (!link) return;
     const hash = link.getAttribute("href");
-    if (hash === "#" && link.matches('#mainNav [data-ga-label="Blog"]')) {
-      event.preventDefault();
-      if (mainNav?.classList.contains("open")) {
-        mainNav.classList.remove("open");
-        menuToggle?.setAttribute("aria-expanded", "false");
-        menuToggle?.focus();
-      }
-      return;
-    }
     if (!hash || hash.length < 2) return;
     let section = null;
     try { section = document.querySelector(hash); } catch (e) { return; }
@@ -6081,7 +6076,7 @@ document.addEventListener("click", (event) => {
 });
 ```
 
-The handler keeps same-page section navigation out of the address bar. On arrival from another page, it scrolls to the destination and clears the hash. Blog closes an open mobile menu and keeps the current scroll position.
+The handler keeps same-page section navigation out of the address bar. On arrival from another page, it scrolls to the destination and clears the hash.
 
 Stat counter (§4, §33). It reads the target from the element's own text (`15`, `15+`, `20k+`,
 `20,000+`), so it works unchanged after parameterization:

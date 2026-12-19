@@ -2015,3 +2015,10 @@ body main #process .journey-grid .process-step{
 }
 body main #process .journey-grid .process-step:first-child{background:var(--brand-dark);border-color:var(--brand-dark)}
 body main #process .journey-grid .process-step:first-child :is(h3,p,.step-number,.step-marker i){color:white;border-color:white}
+
+#mainNav [data-paper-titles][hidden],
+.footer-nav [data-paper-titles][hidden],
+#mainNav [data-paper-titles]:not([hidden]) + .nav-research-unavailable,
+.footer-nav [data-paper-titles]:not([hidden]) + .footer-research-unavailable { display: none !important; }
+#mainNav .nav-research-unavailable,
+.footer-nav .footer-research-unavailable { cursor: not-allowed; text-decoration: none; }

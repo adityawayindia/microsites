@@ -85,10 +85,10 @@
 <link rel="stylesheet" href="./styles/profile-myths.css?v=039e2bcce4">
 <link rel="icon" href="assets/favicon.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Outfit:wght@500;600;700;800&amp;display=swap">
-<link rel="stylesheet" href="styles/navigation.css?v=960768f492">
+<link rel="stylesheet" href="styles/navigation.css?v=88bc3015e7">
 <link rel="stylesheet" href="styles/type-scale.css?v=b6c35db24c">
 </head>
-<body data-micrositeid="" data-slug="microsite-endocrinology-and-diabetology-25-male">
+<body data-micrositeid="microsite-endocrinology-and-diabetology-25-male" data-slug="microsite-endocrinology-and-diabetology-25-male">
 
   <!-- ====== HEADER ====== -->
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -109,7 +109,7 @@
         <a href="#contact-us" data-ga-event="nav_link_click" data-ga-label="Contact">Contact</a>
         <a href="#research-papers" data-paper-titles="2. Diagnosis and Classification of Diabetes: Standards of Care in Diabetes-2025 " data-ga-event="nav_link_click" data-ga-label="Research" hidden>Research</a><span class="nav-research-unavailable" role="link" aria-disabled="true">Research</span>
         <a href="myth-busters.html" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a>
-        <a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a>
+        <!-- <a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a> -->
         <a href="https://web.digidr.app/" class="doc-login" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
       </nav>
 
@@ -666,6 +666,7 @@
   <div id="chatbot-mount" data-icon="assets/assistant.svg"></div>
   <script src="./script/analytics.js?v=b81cbefeec"></script>
   <script src="./script/index.js?v=1c2864745b"></script>
+  <script src="./script/keyboard.js?v=1ff4e51aed" defer></script>
   <script src="./script/chatbot.js?v=e6232c5d05" defer></script>
 
 <script src="./script/profile-share.js?v=dd3fe5d17b"></script>
@@ -696,5 +697,21 @@
   <script defer src="./script/publications-videos.js?v=4b12441986"></script>
 
 <script defer src="script/visit-guide.js?v=3e45fc1026"></script>
+<script>
+  (function () {
+    const micrositeId = document.body.dataset.micrositeid;
+    const el = document.getElementById("visitorCount");
+    if (!micrositeId || !el) return;
+
+    fetch(`https://digidrapi.digidr.app/api/Microsite/${micrositeId}/visit`, {
+      method: "POST"
+    })
+      .then(res => res.ok ? res.json() : Promise.reject(res.status))
+      .then(data => {
+        el.textContent = data.visitorCount.toLocaleString();
+      })
+      .catch(err => console.error("Visitor count error:", err));
+  })();
+</script>
 </body>
 </html>

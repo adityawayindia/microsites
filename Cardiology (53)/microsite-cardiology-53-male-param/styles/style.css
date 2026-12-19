@@ -1624,3 +1624,10 @@ body.legal-page .legal-effective-date {flex-wrap:wrap}
  .contact-section .contact-item-icon {margin-bottom:14px}
  .contact-section .contact-item .cta-btn {white-space:normal}
 }
+
+#mainNav [data-paper-titles][hidden],
+.footer-nav [data-paper-titles][hidden],
+#mainNav [data-paper-titles]:not([hidden]) + .nav-research-unavailable,
+.footer-nav [data-paper-titles]:not([hidden]) + .footer-research-unavailable { display: none !important; }
+#mainNav .nav-research-unavailable,
+.footer-nav .footer-research-unavailable { cursor: not-allowed; text-decoration: none; }
