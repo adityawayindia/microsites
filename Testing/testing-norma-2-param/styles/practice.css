@@ -13,6 +13,7 @@
   --border:#cfd4e6; --border-light:#e2e5f1;
   --rail-brand:var(--brand); --rail-dark:var(--deep); --rail-light:var(--brand-light);
   --rail-call-fill:#ccedff; --rail-call-ink:#142e73;
+  --hero-glow-start:#b6b2ff; --hero-glow-end:#88ecfc;
   --shadow-card:0 12px 40px -25px #15225c42;
   --radius:24px; --radius-lg:22px; --radius-xl:30px;
   --measure:min(90%,1296px); --pace:clamp(48px,5.5vw,90px);
@@ -62,7 +63,7 @@ body .navbar.nav-fit-compact .nav-actions {margin-left:auto}
 #home .hero-image {display:block;width:100%;height:100%;border:0;object-fit:cover;object-position:50% 33%;border-radius:inherit}
 #home .hero-content {
   grid-area:intro;max-width:none;position:relative;isolation:isolate;overflow:clip;
-  background:radial-gradient(ellipse at 90% 82%,#88ecfc 0,transparent 44%),radial-gradient(ellipse at 96% 5%,#b6b2ff,transparent 55%),linear-gradient(115deg,#eeeaff,#dddfff 60%,#a6c5ff);
+  background:radial-gradient(ellipse at 90% 82%,var(--hero-glow-end) 0,transparent 44%),radial-gradient(ellipse at 96% 5%,var(--hero-glow-start),transparent 55%),linear-gradient(115deg,#eeeaff,#dddfff 60%,#a6c5ff);
   padding:clamp(32px,3.4vw,58px) clamp(28px,3.6vw,58px);min-height:clamp(474px,36.5vw,562px);
   display:flex;flex-direction:column;align-items:start;justify-content:center;
 }
