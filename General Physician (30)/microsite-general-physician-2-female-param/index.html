@@ -54,7 +54,7 @@
           referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="{{path}}/styles/banner-module.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/css/intlTelInput.css" />
-  <link rel="stylesheet" href="{{path}}/styles/style.css?v=59e272f0e8" />
+  <link rel="stylesheet" href="{{path}}/styles/style.css?v=0344cbc0ee" />
   <link rel="stylesheet" href="{{path}}/styles/chatbot.css?v=6225cf4d04" id="chatbot-css" />
   <!-- Static image URLs are rendered here; external stylesheets only consume these values. -->
   <style id="static-image-urls">
@@ -104,7 +104,7 @@
 
           <a href="#services">Services</a>
           <a href="#contact-us">Contact</a>
-        {{#hasresearchpaper}}<a href="#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}<span class="nav-research-unavailable" data-publication-unavailable role="link" aria-disabled="true">Research</span>
+        {{#hasresearchpaper}}<a href="#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}
 
           <!-- <a href="#faq">FAQ</a> -->
       <a href="/{{slug}}/myth-busters" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a>
@@ -513,7 +513,7 @@
   </section>
 
 {{#hasresearchpaper}}
-<section class="research-section" id="research-papers" aria-labelledby="research-title" hidden>
+<section class="research-section" id="research-papers" aria-labelledby="research-title" style="--research-bg-image: url('https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/research-backdrop.webp')" hidden>
   <div class="container">
     <div class="section-heading">
       <span class="section-kicker">Publications</span>

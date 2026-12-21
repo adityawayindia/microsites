@@ -11,3 +11,7 @@ The following [Pexels photographs](https://www.pexels.com/license/) illustrate c
 - photo-1.webp · [Sunlight in a waiting area](https://www.pexels.com/photo/modern-waiting-room-with-natural-light-34002026/)
 - photo-2.webp · [A tray of instruments in a treatment room](https://www.pexels.com/photo/surgical-instruments-on-operating-table-33172527/)
 - photo-3.webp · [Interior of an operating room](https://www.pexels.com/photo/interior-of-an-operating-room-17092745/)
+
+## Research & Articles
+
+research-backdrop.webp — Laboratory tubes by [Testalize.me](https://unsplash.com/photos/white-and-orange-plastic-tube-KWb_41kG0GE).

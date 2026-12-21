@@ -1,6 +1,10 @@
-# Per-microsite draft for backend root merge.
+# NOTE: robots.txt only takes effect at the domain root (digidr.app/robots.txt).
+# This file is a per-microsite draft — backend team must merge all microsites'
+# rules into ONE robots.txt served at digidr.app/robots.txt, and point the
+# Sitemap line at the single combined sitemap (see sitemap.xml note in this folder).
+# Path below assumes this microsite is served at digidr.app/dr-vivek-nanda/
+
 User-agent: *
-Allow: /dr-vivek-nanda/
-Disallow: /dr-vivek-nanda/privacy-policy.html
-Disallow: /dr-vivek-nanda/terms-of-service.html
-Sitemap: https://digidr.app/dr-vivek-nanda/sitemap.xml
+Allow: /
+
+Sitemap: https://digidr.app/sitemap.xml

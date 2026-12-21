@@ -11,3 +11,7 @@ The following [Pexels photographs](https://www.pexels.com/license/) illustrate c
 - photo-1.webp · [Surgical instruments on a trolley](https://www.pexels.com/photo/surgical-instruments-on-a-table-24193882/)
 - photo-2.webp · [Surgical instruments on sterile blue drape](https://www.pexels.com/photo/surgical-instruments-on-sterile-blue-drape-28727572/)
 - photo-3.webp · [Reception and seating in a clinic](https://www.pexels.com/photo/waiting-room-in-a-hospital-8459996/)
+
+## Research & Articles
+
+research-backdrop.webp — Research section photograph. https://unsplash.com/photos/a-stethoscope-sitting-on-top-of-a-pile-of-books-00heEp9LFP0

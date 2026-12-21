@@ -11,3 +11,7 @@ The following [Pexels photographs](https://www.pexels.com/license/) illustrate c
 - photo-1.webp · [Ultrasound machine](https://www.pexels.com/photo/ultrasound-machine-7108402/)
 - photo-2.webp · [Collection tubes in a laboratory](https://www.pexels.com/photo/two-test-tubes-954585/)
 - photo-3.webp · [Reception and seating in a clinic](https://www.pexels.com/photo/waiting-room-in-a-hospital-8459996/)
+
+## Research & Articles
+
+research-backdrop.webp — Research section photograph. https://www.pexels.com/photo/doctor-handing-a-document-8413294/

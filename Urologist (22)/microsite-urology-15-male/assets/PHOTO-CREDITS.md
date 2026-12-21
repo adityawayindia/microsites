@@ -11,3 +11,7 @@ The following [Pexels photographs](https://www.pexels.com/license/) illustrate c
 - photo-1.webp · [A gloved hand preparing equipment](https://www.pexels.com/photo/close-up-of-a-surgeon-holding-steel-medical-instruments-19328506/)
 - photo-2.webp · [Surgical instruments laid out on a sterile field](https://www.pexels.com/photo/sterile-surgical-equipment-7108122/)
 - photo-3.webp · [A hallway of a hospital](https://www.pexels.com/photo/a-hallway-of-a-hospital-5203593/)
+
+## Research & Articles
+
+research-backdrop.jpg — Ultrasound probes, project-generated still life from Urology 3 (see IMAGE-SOURCES.txt).

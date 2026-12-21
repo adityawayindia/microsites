@@ -52,7 +52,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
     integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
     crossorigin="anonymous" referrerpolicy="no-referrer" />
@@ -95,6 +95,8 @@
   </style>
 <link rel="stylesheet" href="{{path}}/styles/profile-myths.css">
   <link rel="stylesheet" href="{{path}}/styles/publications-videos.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Fraunces:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="{{path}}/styles/radiology.css?v=cbc30323a1">
 </head>
 <body data-micrositeid="{{micrositeId}}" data-slug="{{slug}}">
 
@@ -115,7 +117,7 @@
 
         <a href="#services">Services</a>
         <a href="#contact-us">Contact</a>
-        {{#hasresearchpaper}}<a href="#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}<span class="nav-research-unavailable" data-publication-unavailable role="link" aria-disabled="true">Research</span>
+        {{#hasresearchpaper}}<a href="#research-papers" data-publication-shortcut data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}" data-ga-event="nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}<span class="nav-research-unavailable" role="link" aria-disabled="true">Research</span>
 
         <!-- <a href="#faq">FAQ</a> -->
       <a href="/{{slug}}/myth-busters" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a>
@@ -153,7 +155,8 @@
 </header>
 
   <!-- ====== HERO — back-lit reading-room viewport ====== -->
-  <section class="hero-section" id="home">
+  <main id="main-content">
+<section class="hero-section" id="home">
     <!-- ==========================================================================
          DIGIDR MODULAR BANNER MODULE (Hero Banner)
          ==========================================================================
@@ -178,7 +181,7 @@
       data-banner-alt="{{banner_alt}}"
     >
       <div class="container digidr-banner-container single-image-banner-container">
-        <div>
+        <a class="digidr-banner-link" id="digidrBannerLink">
           <div class="digidr-banner-wrap single-image-banner-wrap">
             <picture>
               <source media="(max-width: 768px)" srcset="{{banner_src_mobile}}" />
@@ -191,45 +194,39 @@
               />
             </picture>
           </div>
-        </div>
+        </a>
       </div>
     </div>
     {{/has_banner}}
     <!-- END OF MODULAR BANNER MODULE -->
 
-    <div class="hero-grid-bg" aria-hidden="true"></div>
-    <div class="hero-scanline" aria-hidden="true"></div>
-    <div class="hero-mesh" aria-hidden="true"></div>
 
-    <div class="container hero-layout">
-      <div class="hero-content">
-        <h1 class="hero-title">Dr. {{full_name}}</h1>
-        <p class="hero-credentials"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> <span data-profile-awards="{{awards}}" data-profile-education="{{education}}">{{awards}}, {{education}}</span></p>
+<div class="scan-layout">
+<div class="scan-name"><span class="hero-role"><i class="fa-solid fa-x-ray" aria-hidden="true"></i> {{speciality}}</span><h1 class="hero-title">Dr. {{full_name}}</h1></div>
+<figure class="scan-image"><img src="{{profile}}" alt="Dr. {{full_name}}, radiologist, portrait" fetchpriority="high" /></figure>
+<div class="scan-data"><p class="hero-credentials"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span> <span data-profile-awards="{{awards}}" data-profile-education="{{education}}">{{awards}}, {{education}}</span></span></p>
         <!-- {{#hasFellowship}} -->
-        <p class="hero-credentials" data-hero-fellowship><i class="fa-solid fa-award" aria-hidden="true"></i> Fellowship: {{fellowship}}</p>
+        <p class="hero-credentials" data-hero-fellowship><i class="fa-solid fa-award" aria-hidden="true"></i><span> Fellowship: {{fellowship}}</span></p>
         <!-- {{/hasFellowship}} -->
-        <p class="hero-reg-id"><i class="fa-solid fa-id-card" aria-hidden="true"></i> Medical Regd. No.: <span data-profile-mci>{{#hasmic}}{{mci}}{{/hasmic}}</span></p>
-        <div class="hero-stats-grid">
+        <p class="hero-reg-id"><i class="fa-solid fa-id-card" aria-hidden="true"></i><span> Medical Regd. No.: <span data-profile-mci>{{#hasmic}}{{mci}}{{/hasmic}}</span></span></p><p class="languages"><i class="fa-solid fa-language" aria-hidden="true"></i><span> <strong>Languages:</strong> {{languages}}</span></p></div>
+<div class="scan-facts"><div class="scan-fact-row">
           <article class="hero-stat-box">
             <i class="fa-solid fa-briefcase-medical" aria-hidden="true"></i>
-            <strong class="stat-card-num" data-practising-since>{{practising_since}}</strong>
+            <strong class="stat-card-num" data-counter data-practising-since>{{practising_since}}</strong>
             <span>Practising since</span>
           </article>
           <article class="hero-stat-box">
             <i class="fa-solid fa-file-waveform" aria-hidden="true"></i>
-            <strong class="stat-card-num">{{languages_count}}</strong>
+            <strong class="stat-card-num" data-counter data-languages-count>{{languages_count}}</strong>
             <span>Languages</span>
           </article>
-          <article class="hero-stat-box">
+          <article class="hero-stat-box consultation-stat">
             <i class="fa-solid fa-stopwatch" aria-hidden="true"></i>
-            <strong class="stat-card-num" data-profile-mode-count>{{consultation_modes_count}}</strong>
+            <strong class="stat-card-num" data-consultation-count data-profile-mode-count>{{consultation_modes_count}}</strong><ul class="consultation-modes" data-consultation-modes aria-label="Available consultation modes" hidden><li data-consultation-mode="online"><i class="fa-solid fa-video" aria-hidden="true"></i><strong>Online</strong></li><li data-consultation-mode="offline"><i class="fa-solid fa-house-medical" aria-hidden="true"></i><strong>Offline</strong></li></ul><span data-consultation-empty hidden>Not Enabled</span>
             <span>Consultation modes</span>
           </article>
-        </div>
-
-        <p class="languages"><i class="fa-solid fa-language" aria-hidden="true"></i> <strong>Languages:</strong> {{languages}}</p>
-
-        <div class="social-links" aria-label="Social media links">
+        </div></div>
+<div class="scan-links"><button type="button" class="cta-btn" data-ga-event="book_appointment_click" data-ga-label="Hero">Book Appointment <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button><div class="social-links" aria-label="Social media links">
           {{#hasFacebookPage}}<a href="{{facebookpage}}" class="social" aria-label="Facebook Page" data-tooltip="Facebook Page" data-ga-event="hero_social_link_click" data-ga-label="Facebook Page"><i class="fa-brands fa-facebook-f"></i></a>{{/hasFacebookPage}}
           {{#noFacebookPage}}<span class="social is-disabled" aria-label="Facebook page not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="-1"><i class="fa-brands fa-facebook-f"></i></span>{{/noFacebookPage}}
 
@@ -253,28 +250,15 @@
 
           {{#hasYoutube}}<a href="{{youtube}}" class="social" aria-label="YouTube" data-tooltip="YouTube" data-ga-event="hero_social_link_click" data-ga-label="YouTube"><i class="fa-brands fa-youtube"></i></a>{{/hasYoutube}}
           {{#noYoutube}}<span class="social is-disabled" aria-label="YouTube not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="-1"><i class="fa-brands fa-youtube"></i></span>{{/noYoutube}}
-        </div>
-      </div>
-
-      <div class="hero-visual">
-        <div class="hero-visual-blob" aria-hidden="true"></div>
-
-        <!-- Sized to match .hero-portrait exactly (not the wider flex
-             container it sits in) so the reticle brackets and modality
-             chips anchor to the photo's own corners instead of drifting
-             into the empty flex space beside it. -->
-        <div class="hero-portrait-frame">
-          <div class="hero-portrait">
-            <img src="{{profile}}" alt="Dr. {{full_name}}, radiologist, portrait" class="hero-image" />
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+        </div></div>
+<div class="scan-art" aria-hidden="true"><img src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/optical-study.webp" alt="" width="500" height="500" decoding="async"></div>
+</div>
+</section>
 
   <!-- ====== ABOUT — executive, icon-free typography ====== -->
   <section class="about-section" id="about">
     <div class="container about-layout">
+      <div class="about-aside"><div class="about-photo"><img src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/scan-suite.webp" alt="Scanner in a medical imaging room" loading="lazy" decoding="async"></div></div>
       <div class="about-content">
         <span class="about-kicker">About the Practice</span>
         <h2 class="about-title">
@@ -318,7 +302,8 @@
         </p>
       </div>
 
-      <div class="services-grid">
+      <figure class="clinical-view" aria-hidden="true" style="margin:0"><img loading="lazy" src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/imaging-room.webp" alt="" decoding="async"></figure>
+<div class="services-grid">
         {{#services}}
         <article class="service-card">
           <div class="service-icon"><i class="fa-solid fa-x-ray" aria-hidden="true"></i></div>
@@ -549,7 +534,7 @@
   </section>
 
 {{#hasresearchpaper}}
-<section class="research-section" id="research-papers" aria-labelledby="research-title" hidden>
+<section class="research-section" style="--research-bg-image:url('https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/reading.webp')" id="research-papers" aria-labelledby="research-title" hidden>
   <div class="container">
     <div class="section-heading">
       <span class="section-kicker">Publications</span>
@@ -621,7 +606,7 @@
 
 
   <!-- ====== GALLERY ====== -->
-  <section class="gallery-section" id="gallery">
+  <section class="gallery-section" id="gallery" hidden>
     <div class="container">
       <div class="gallery-header">
         <h2 class="gallery-title">
@@ -749,7 +734,8 @@
     </div>
   </section> -->
 
-  <!-- ====== BOOKING MODAL ====== -->
+  </main>
+<!-- ====== BOOKING MODAL ====== -->
   <div class="booking-modal" id="bookingModal" aria-label="Book an appointment" aria-hidden="true" role="dialog" aria-modal="true">
     <div class="booking-modal-backdrop" id="bookingModalBackdrop"></div>
     <div class="booking-modal-dialog" role="document">
@@ -955,7 +941,7 @@
             <a href="#about">About</a>
             <a href="#services">Services</a>
             <a href="#contact-us">Contact</a>
-        {{#hasresearchpaper}}<a href="#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}<a class="footer-research-unavailable" role="link" aria-disabled="true" title="No publications available">Research</a>
+        {{#hasresearchpaper}}<a href="#research-papers" data-publication-shortcut data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}<a class="footer-research-unavailable" role="link" aria-disabled="true" title="No publications available">Research</a>
             <a href="#gallery" data-profile-images="" hidden>Gallery</a>
 <a href="/{{slug}}/myth-busters" data-ga-event="footer_nav_link_click" data-ga-label="Myth Busters">Myth Busters</a>
             <!-- <a href="#faq">FAQ</a> -->
@@ -989,7 +975,7 @@
   <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/js/intlTelInput.min.js"></script>
   <script src="{{path}}/script/analytics.js"></script>
   <script src="{{path}}/script/publications-videos.js"></script>
-  <script src="{{path}}/script/index.js?v=ea02299345"></script>
+  <script src="{{path}}/script/index.js?v=01f723479a"></script>
   <script src="{{path}}/script/profile-details.js?v=ba468280f5" defer></script>
   <script src="{{path}}/script/keyboard.js?v=7425d10be4" defer></script>
   <script src="{{path}}/script/chatbot.js?v=092d7cd27a" defer></script>

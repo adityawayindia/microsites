@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/css/intlTelInput.css">
 <link rel="stylesheet" href="{{path}}/styles/banner-module.css">
-<link rel="stylesheet" href="{{path}}/styles/style.css?v=be92178ab1">
+<link rel="stylesheet" href="{{path}}/styles/style.css?v=e4173156ac">
 <link rel="stylesheet" href="{{path}}/styles/chatbot.css?v=558090d938" id="chatbot-css">
 <!-- Template configuration: replace the GA4 draft measurement ID before deployment. -->
 <script async src="https://www.googletagmanager.com/gtag/js?id={{googleanalyticsid}}">
@@ -53,7 +53,7 @@
 
 <a href="/{{slug}}/#services" data-ga-event="nav_link_click" data-ga-label="Services">Services</a>
 <a href="/{{slug}}/#contact-us" data-ga-event="nav_link_click" data-ga-label="Contact">Contact</a>
-        {{#hasresearchpaper}}<a href="#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}<span class="nav-research-unavailable" data-publication-unavailable role="link" aria-disabled="true">Research</span>
+        {{#hasresearchpaper}}<a href="#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}
 
 
 <a href="/{{slug}}/myth-busters" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a>
@@ -347,7 +347,7 @@
 </section>
 
 {{#hasresearchpaper}}
-<section class="research-section" id="research-papers" aria-labelledby="research-title" hidden>
+<section class="research-section" id="research-papers" aria-labelledby="research-title" style="--research-bg-image: url('https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/research-backdrop.jpg')" hidden>
   <div class="container">
     <div class="section-heading">
       <span class="section-kicker">Publications</span>

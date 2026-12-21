@@ -11,3 +11,7 @@ The following [Pexels photographs](https://www.pexels.com/license/) illustrate c
 - photo-1.webp · [An ultrasound console in an examination room](https://www.pexels.com/photo/technology-computer-health-hospital-7089029/)
 - photo-2.webp · [Reception and seating in a clinic](https://www.pexels.com/photo/waiting-room-in-a-hospital-8459996/)
 - photo-3.webp · [Surgical instruments laid out on a sterile field](https://www.pexels.com/photo/sterile-surgical-equipment-7108122/)
+
+## Research & Articles
+
+research-backdrop.jpg — Ultrasound probes, project-generated still life from Urology 3 (see IMAGE-SOURCES.txt).

@@ -11,3 +11,7 @@ The following [Pexels photographs](https://www.pexels.com/license/) illustrate c
 - photo-1.webp · [Sunlight in a waiting area](https://www.pexels.com/photo/modern-waiting-room-with-natural-light-34002026/)
 - photo-2.webp · [An ultrasound console and monitor](https://www.pexels.com/photo/photo-of-ultrasound-scanner-7089304/)
 - photo-3.webp · [Notebook in sunlight](https://www.pexels.com/photo/notebook-in-sunlight-16404309/)
+
+## Research & Articles
+
+research-backdrop.webp — Project-generated still life of reference books and a notebook. Source: microsite-aditya-ruia/assets/research-books.webp

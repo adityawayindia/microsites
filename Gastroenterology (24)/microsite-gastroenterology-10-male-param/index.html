@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="{{path}}/styles/banner-module.css?v=7d8e84b22e">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<link rel="stylesheet" href="{{path}}/styles/style.css?v=ac76d8a765">
+<link rel="stylesheet" href="{{path}}/styles/style.css?v=6c0a6665a4">
 <link rel="stylesheet" href="{{path}}/styles/chatbot.css?v=8c91854f1a" id="chatbot-css">
 <!-- GA4 measurement ID placeholder retained as requested. -->
 <script async src="https://www.googletagmanager.com/gtag/js?id={{googleanalyticsid}}"></script>
@@ -44,7 +44,7 @@
 <div class="container navbar"><a href="/{{slug}}" class="brand"><span class="avatar">
 <img src="{{profile}}" alt="" width="46" height="46" /></span><span class="brand-text"><span class="brand-name">Dr. {{full_name}}</span><span class="brand-role">{{speciality}}</span></span></a>
 <nav class="nav-links" id="mainNav" aria-label="Main navigation"><a href="#services" data-ga-event="nav_link_click" data-ga-label="Services">Services</a><a href="#contact-us" data-ga-event="nav_link_click" data-ga-label="Contact">Contact</a>
-        {{#hasresearchpaper}}<a href="#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}<span class="nav-research-unavailable" data-publication-unavailable role="link" aria-disabled="true">Research</span>
+        {{#hasresearchpaper}}<a href="#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}
 <a href="/{{slug}}/myth-busters" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a>
 <!-- <a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a> -->
         <a class="doc-login" href="https://web.digidr.app/" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
@@ -196,7 +196,7 @@
 <div class="contact-item" data-contact-info><span class="contact-item-icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></span><div><h3>Get in touch</h3><p><a href="tel:+{{code}}{{phone}}" data-contact-phone data-ga-event="phone_number_click" data-local-code="{{code}}" data-local-phone="{{phone}}">+{{code}}-{{phone}}</a><br><a href="mailto:{{email}}" data-contact-email data-ga-event="email_click">{{email}}</a></p></div></div></div></div></div></section>
 
 {{#hasresearchpaper}}
-<section class="research-section" id="research-papers" aria-labelledby="research-title" hidden>
+<section class="research-section" id="research-papers" aria-labelledby="research-title" style="--research-bg-image: url('https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/research-backdrop.jpg')" hidden>
   <div class="container">
     <div class="section-heading">
       <span class="section-kicker">Publications</span>

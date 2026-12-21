@@ -11,3 +11,7 @@ The following [Pexels photographs](https://www.pexels.com/license/) illustrate c
 - photo-1.webp · [A white notebook with a pen on top of it](https://www.pexels.com/photo/a-white-notebook-with-a-pen-on-top-of-it-28353100/)
 - photo-2.webp · [Reception and seating in a clinic](https://www.pexels.com/photo/waiting-room-in-a-hospital-8459996/)
 - photo-3.webp · [An ultrasound console in an examination room](https://www.pexels.com/photo/technology-computer-health-hospital-7089029/)
+
+## Research & Articles
+
+research-backdrop.webp — Project-generated still life of reference books and a notebook. Source: microsite-aditya-ruia/assets/research-books.webp

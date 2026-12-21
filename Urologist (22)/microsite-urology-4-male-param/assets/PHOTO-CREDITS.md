@@ -11,3 +11,7 @@ The following [Pexels photographs](https://www.pexels.com/license/) illustrate c
 - photo-1.webp · [An ultrasound console and monitor](https://www.pexels.com/photo/photo-of-ultrasound-scanner-7089304/)
 - photo-2.webp · [Sunlight in a waiting area](https://www.pexels.com/photo/modern-waiting-room-with-natural-light-34002026/)
 - photo-3.webp · [Close up of notebook and pen on wooden desk](https://www.pexels.com/photo/close-up-of-notebook-and-pen-on-wooden-desk-29614952/)
+
+## Research & Articles
+
+research-backdrop.webp — Research section photograph. https://unsplash.com/photos/a-stethoscope-sitting-on-top-of-a-pile-of-books-00heEp9LFP0

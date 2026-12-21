@@ -58,7 +58,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
     integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
     crossorigin="anonymous" referrerpolicy="no-referrer" />
@@ -89,8 +89,10 @@
   </script>
 <link rel="stylesheet" href="./styles/profile-myths.css">
   <link rel="stylesheet" href="styles/publications-videos.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Fraunces:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="styles/radiology.css?v=cbc30323a1">
 </head>
-<body data-micrositeid="microsite-radiology-2" data-slug="microsite-radiology-2">
+<body data-micrositeid="microsite-radiology-2" data-slug="radiology-2">
 
   <!-- ====== HEADER ====== -->
   <header class="site-header">
@@ -106,13 +108,13 @@
       </a>
 
       <nav class="nav-links" id="mainNav" aria-label="Main Navigation">
-        
+
         <a href="#services">Services</a>
         <a href="#contact-us">Contact</a>
-        <a href="#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="nav_link_click" data-ga-label="Research" hidden>Research</a><span class="nav-research-unavailable" data-publication-unavailable role="link" aria-disabled="true">Research</span>
-        
+        <a href="#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="nav_link_click" data-ga-label="Research" hidden>Research</a>
+
         <!-- <a href="#faq">FAQ</a> -->
-        
+
       <a href="myth-busters.html" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a>
       <!-- <a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a> -->
         <a class="doc-login" href="https://web.digidr.app/" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
@@ -147,7 +149,8 @@
 </header>
 
   <!-- ====== HERO — back-lit reading-room viewport ====== -->
-  <section class="hero-section" id="home">
+  <main id="main-content">
+<section class="hero-section" id="home">
 <div
       class="digidr-banner-module single-image-banner-section"
       id="digidrBannerModule"
@@ -160,7 +163,7 @@
       data-banner-alt="Practice updates"
     >
       <div class="container digidr-banner-container single-image-banner-container">
-        <div>
+        <a class="digidr-banner-link" id="digidrBannerLink">
           <div class="digidr-banner-wrap single-image-banner-wrap">
             <picture>
               <source media="(max-width: 768px)" srcset="assets/practice-banner-mobile.svg" />
@@ -173,7 +176,7 @@
               />
             </picture>
           </div>
-        </div>
+        </a>
       </div>
     </div>
     <!-- ==========================================================================
@@ -187,22 +190,18 @@
             - Call DigiDrBanner.setBanner({ src: '...', active: true })
             - Or DigiDrBanner.loadFromEndpoint('/api/v1/banner');
          ========================================================================== -->
-    
+
     <!-- END OF MODULAR BANNER MODULE -->
 
-    <div class="hero-grid-bg" aria-hidden="true"></div>
-    <div class="hero-scanline" aria-hidden="true"></div>
-    <div class="hero-mesh" aria-hidden="true"></div>
 
-    <div class="container hero-layout">
-      <div class="hero-content">
-        <h1 class="hero-title">Dr. Vikram Rao</h1>
-        <p class="hero-credentials"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> MBBS, MD (Radiodiagnosis)</p>
-        <p class="hero-credentials"><i class="fa-solid fa-award" aria-hidden="true"></i> Fellowship: FACR (Fellow of the American College of Radiology), USA; EDiR (European Diploma in Radiology), Europe</p>
-        
-        <p class="hero-reg-id"><i class="fa-solid fa-id-card" aria-hidden="true"></i> Medical Regd. No.: 58210</p>
-        
-        <div class="hero-stats-grid">
+<div class="scan-layout">
+<div class="scan-name"><span class="hero-role"><i class="fa-solid fa-x-ray" aria-hidden="true"></i> Radiologist</span><h1 class="hero-title">Dr. Vikram Rao</h1></div>
+<figure class="scan-image"><img src="assets/dr-arjun-mehta.jpg" alt="Dr. Vikram Rao, radiologist, portrait" fetchpriority="high" /></figure>
+<div class="scan-data"><p class="hero-credentials"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span> MBBS, MD (Radiodiagnosis)</span></p>
+        <p class="hero-credentials"><i class="fa-solid fa-award" aria-hidden="true"></i><span> Fellowship: FACR (Fellow of the American College of Radiology), USA; EDiR (European Diploma in Radiology), Europe</span></p>
+
+        <p class="hero-reg-id"><i class="fa-solid fa-id-card" aria-hidden="true"></i><span> Medical Regd. No.: 58210</span></p><p class="languages"><i class="fa-solid fa-language" aria-hidden="true"></i><span> <strong>Languages:</strong> English &bull; Hindi &bull; Kannada</span></p></div>
+<div class="scan-facts"><div class="scan-fact-row">
           <article class="hero-stat-box">
             <i class="fa-solid fa-briefcase-medical" aria-hidden="true"></i>
             <strong data-practising-since class="stat-card-num">2012</strong>
@@ -210,72 +209,56 @@
           </article>
           <article class="hero-stat-box">
             <i class="fa-solid fa-file-waveform" aria-hidden="true"></i>
-            <strong class="stat-card-num">3</strong>
+            <strong class="stat-card-num" data-counter data-languages-count>3</strong>
             <span>Languages</span>
           </article>
-          <article class="hero-stat-box">
+          <article class="hero-stat-box consultation-stat">
             <i class="fa-solid fa-stopwatch" aria-hidden="true"></i>
-            <strong class="stat-card-num" data-profile-mode-count>2</strong>
+            <strong class="stat-card-num" data-consultation-count data-profile-mode-count>2</strong><ul class="consultation-modes" data-consultation-modes aria-label="Available consultation modes" hidden><li data-consultation-mode="online"><i class="fa-solid fa-video" aria-hidden="true"></i><strong>Online</strong></li><li data-consultation-mode="offline"><i class="fa-solid fa-house-medical" aria-hidden="true"></i><strong>Offline</strong></li></ul><span data-consultation-empty hidden>Not Enabled</span>
             <span>Consultation modes</span>
           </article>
-        </div>
-
-        <p class="languages"><i class="fa-solid fa-language" aria-hidden="true"></i> <strong>Languages:</strong> English &bull; Hindi &bull; Kannada</p>
-
-        <div class="social-links" aria-label="Social media links">
+        </div></div>
+<div class="scan-links"><button type="button" class="cta-btn" data-ga-event="book_appointment_click" data-ga-label="Hero">Book Appointment <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button><div class="social-links" aria-label="Social media links">
           <a href="#" class="social" aria-label="Facebook Page" data-tooltip="Facebook Page" data-ga-event="hero_social_link_click" data-ga-label="Facebook Page"><i class="fa-brands fa-facebook-f"></i></a>
-          
+
 
           <a href="#" class="social" aria-label="Facebook Profile" data-tooltip="Facebook Profile" data-ga-event="hero_social_link_click" data-ga-label="Facebook Profile"><i class="fa-brands fa-facebook"></i></a>
-          
+
 
           <a href="#" class="social" aria-label="Instagram" data-tooltip="Instagram" data-ga-event="hero_social_link_click" data-ga-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-          
+
 
           <a href="#" class="social" aria-label="X" data-tooltip="X (Twitter)" data-ga-event="hero_social_link_click" data-ga-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
-          
+
 
           <a href="#" class="social" aria-label="LinkedIn" data-tooltip="LinkedIn" data-ga-event="hero_social_link_click" data-ga-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-          
+
 
           <a href="#" class="social" aria-label="Website" data-tooltip="Website" data-ga-event="hero_social_link_click" data-ga-label="Website"><i class="fa-solid fa-globe"></i></a>
-          
+
 
           <a href="https://wa.me/919068935572" class="social" aria-label="WhatsApp" data-tooltip="WhatsApp" data-ga-event="hero_social_link_click" data-ga-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-          
+
 
           <a href="#" class="social" aria-label="YouTube" data-tooltip="YouTube" data-ga-event="hero_social_link_click" data-ga-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-          
-        </div>
-      </div>
 
-      <div class="hero-visual">
-        <div class="hero-visual-blob" aria-hidden="true"></div>
-
-        <!-- Sized to match .hero-portrait exactly (not the wider flex
-             container it sits in) so the reticle brackets and modality
-             chips anchor to the photo's own corners instead of drifting
-             into the empty flex space beside it. -->
-        <div class="hero-portrait-frame">
-          <div class="hero-portrait">
-            <img src="assets/dr-arjun-mehta.jpg" alt="Dr. Vikram Rao, radiologist, portrait" class="hero-image" />
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+        </div></div>
+<div class="scan-art" aria-hidden="true"><img src="assets/optical-study.webp" alt="" width="500" height="500" decoding="async"></div>
+</div>
+</section>
 
   <!-- ====== ABOUT — executive, icon-free typography ====== -->
   <section class="about-section" id="about">
     <div class="container about-layout">
+      <div class="about-aside"><div class="about-photo"><img src="assets/scan-suite.webp" alt="Scanner in a medical imaging room" loading="lazy" decoding="async"></div></div>
       <div class="about-content">
         <span class="about-kicker">About the Practice</span>
         <h2 class="about-title">
-          
+
           Imaging That Answers the Clinical Question
         </h2>
         <p class="about-description">
-          
+
           Safe, accurate scans with clear reports you can understand.
         </p>
         <div class="read-more-wrap">
@@ -306,53 +289,54 @@
           <i class="fa-solid fa-radiation" aria-hidden="true"></i> Imaging Services
         </span>
         <h2 class="services-title">
-          
+
           A Full Diagnostic Imaging Suite
         </h2>
         <p class="services-subtitle">
-          
+
           Every major modality under one roof, protocolled by a consultant and reported clearly.
         </p>
       </div>
 
-      <div class="services-grid">
-        
+      <figure class="clinical-view" aria-hidden="true" style="margin:0"><img loading="lazy" src="assets/imaging-room.webp" alt="" decoding="async"></figure>
+<div class="services-grid">
+
         <article class="service-card">
-          <div class="service-icon"><i class="fa-solid fa-brain" aria-hidden="true"></i></div>
+          <div class="service-icon"><i class="fa-solid fa-x-ray" aria-hidden="true"></i></div>
           <h3>MRI &amp; Neuroimaging</h3>
           <p>High-field MRI of the brain, spine, joints and abdomen, with sequences tailored to the referring question rather than a default protocol list.</p>
         </article>
-        
+
         <article class="service-card">
-          <div class="service-icon"><i class="fa-solid fa-circle-radiation" aria-hidden="true"></i></div>
+          <div class="service-icon"><i class="fa-solid fa-x-ray" aria-hidden="true"></i></div>
           <h3>CT &amp; CT Angiography</h3>
           <p>Multi-slice CT, contrast studies and vascular angiography acquired at the lowest diagnostic dose using dose-modulated protocols.</p>
         </article>
-        
+
         <article class="service-card">
           <div class="service-icon"><i class="fa-solid fa-x-ray" aria-hidden="true"></i></div>
           <h3>Digital X-Ray &amp; Fluoroscopy</h3>
           <p>Digital radiography and fluoroscopic studies, including barium and contrast series, with instant image review.</p>
         </article>
-        
+
         <article class="service-card">
-          <div class="service-icon"><i class="fa-solid fa-wave-square" aria-hidden="true"></i></div>
+          <div class="service-icon"><i class="fa-solid fa-x-ray" aria-hidden="true"></i></div>
           <h3>Ultrasound &amp; Doppler</h3>
           <p>Abdominal, obstetric, small-parts and colour Doppler studies performed and reported by the consultant at the console.</p>
         </article>
-        
+
         <article class="service-card">
-          <div class="service-icon"><i class="fa-solid fa-syringe" aria-hidden="true"></i></div>
+          <div class="service-icon"><i class="fa-solid fa-x-ray" aria-hidden="true"></i></div>
           <h3>Interventional Radiology</h3>
           <p>Image-guided biopsies, drainages, aspirations and pain-management injections carried out under ultrasound or CT guidance.</p>
         </article>
-        
+
         <article class="service-card">
-          <div class="service-icon"><i class="fa-solid fa-file-waveform" aria-hidden="true"></i></div>
+          <div class="service-icon"><i class="fa-solid fa-x-ray" aria-hidden="true"></i></div>
           <h3>Screening &amp; Second Opinions</h3>
           <p>Mammography, whole-body screening packages and independent second-opinion reporting on studies acquired elsewhere.</p>
         </article>
-        
+
       </div>
     </div>
   </section>
@@ -389,7 +373,7 @@
     <div class="container philosophy-layout">
       <div class="philosophy-visual">
         <div class="philosophy-img-frame">
-          <img src="https://images.unsplash.com/photo-1666214275099-0ca566aefe26?auto=format&fit=crop&w=1200&q=80" alt="A radiographer positioning a patient for a scan" loading="lazy" />
+          <img src="assets/rad-photo-1666214275099-0ca566aefe26.jpg" alt="A radiographer positioning a patient for a scan" loading="lazy" />
         </div>
       </div>
 
@@ -398,11 +382,11 @@
           <i class="fa-solid fa-heart-pulse" aria-hidden="true"></i> Imaging Philosophy
         </span>
         <h2 class="philosophy-title">
-          
+
           The Right Study, Read the Right Way
         </h2>
         <p class="philosophy-subtitle">
-          
+
           Committed to vetted protocols, the lowest safe radiation dose, and reports that read clearly.
         </p>
 
@@ -411,11 +395,11 @@
             <div class="pillar-icon"><i class="fa-solid fa-list-check" aria-hidden="true"></i><span class="pillar-index">01</span></div>
             <div class="pillar-body">
               <h3>
-                
+
                 Protocol-Led Acquisition
               </h3>
               <p>
-                
+
                 Each request is vetted against the clinical question, so the study performed is the one that will actually answer it.
               </p>
             </div>
@@ -424,11 +408,11 @@
             <div class="pillar-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span class="pillar-index">02</span></div>
             <div class="pillar-body">
               <h3>
-                
+
                 Lowest Safe Dose
               </h3>
               <p>
-                
+
                 Dose-modulated CT, non-ionising alternatives wherever they suffice, and strict paediatric weight-based protocols.
               </p>
             </div>
@@ -437,11 +421,11 @@
             <div class="pillar-icon"><i class="fa-solid fa-file-lines" aria-hidden="true"></i><span class="pillar-index">03</span></div>
             <div class="pillar-body">
               <h3>
-                
+
                 Reports You Can Act On
               </h3>
               <p>
-                
+
                 Structured reporting with a plain-language impression, key images flagged, and a direct call for urgent findings.
               </p>
             </div>
@@ -460,11 +444,11 @@
           <i class="fa-solid fa-route" aria-hidden="true"></i> Scan Journey
         </span>
         <h2 class="process-title" style="text-align:center;">
-          
+
           From Referral to Report
         </h2>
         <p class="process-subtitle" style="text-align:center; max-width:700px; margin:0 auto;">
-          
+
           A clear 4-step pathway, from booking your slot to talking your results through.
         </p>
       </div>
@@ -477,11 +461,11 @@
           <div class="process-step-card">
             <span class="step-number" aria-hidden="true">01</span>
             <h3>
-              
+
               Booking &amp; Preparation
             </h3>
             <p>
-              
+
               Book online or by phone. You receive fasting, contrast and metal-safety instructions before you arrive.
             </p>
           </div>
@@ -494,11 +478,11 @@
           <div class="process-step-card">
             <span class="step-number" aria-hidden="true">02</span>
             <h3>
-              
+
               Protocol Review
             </h3>
             <p>
-              
+
               Your request and history are vetted by the consultant, and the sequences are set to your clinical question.
             </p>
           </div>
@@ -511,11 +495,11 @@
           <div class="process-step-card">
             <span class="step-number" aria-hidden="true">03</span>
             <h3>
-              
+
               Scan Acquisition
             </h3>
             <p>
-              
+
               The study is acquired at the lowest safe dose, with images checked for quality before you leave the suite.
             </p>
           </div>
@@ -528,11 +512,11 @@
           <div class="process-step-card">
             <span class="step-number" aria-hidden="true">04</span>
             <h3>
-              
+
               Reporting &amp; Follow-Up
             </h3>
             <p>
-              
+
               A structured report, shared digitally, with a sit-down review of your images on request.
             </p>
           </div>
@@ -548,7 +532,7 @@
         <div class="contact-header">
           <h2>Contact Us</h2>
           <p>
-            
+
             Book a scan, send a study for a second opinion, or ask which imaging test you actually need.
           </p>
         </div>
@@ -579,7 +563,7 @@
     </div>
   </section>
 
-<section class="research-section" id="research-papers" aria-labelledby="research-title" hidden>
+<section class="research-section" style="--research-bg-image:url('../assets/reading.webp')" id="research-papers" aria-labelledby="research-title" hidden>
   <div class="container">
     <div class="section-heading">
       <span class="section-kicker">Independent reading</span>
@@ -591,12 +575,12 @@
           <div class="research-marker" aria-hidden="true"><i class="fa-solid fa-book-open"></i></div>
           <div class="research-content">
             <div class="research-meta">
-              
+
               <p class="research-journal"><strong>Publisher:</strong> <span data-paper-value>RadiologyInfo.org</span></p>
             </div>
             <h3>Magnetic Resonance Imaging (MRI) of the Body</h3>
             <div class="research-card-bottom">
-              
+
               <a class="research-link" href="https:&#x2F;&#x2F;www.radiologyinfo.org&#x2F;en&#x2F;info&#x2F;bodymr" target="_blank" rel="noopener noreferrer"
                  aria-label="View Magnetic Resonance Imaging (MRI) of the Body (opens in a new tab)"
                  data-ga-event="research_publication_click" data-ga-label="Magnetic Resonance Imaging (MRI) of the Body">View <i class="fa-solid fa-book-open" aria-hidden="true"></i></a>
@@ -612,7 +596,7 @@
   <div class="container">
     <div class="video-heading">
       <h2 id="heart-videos-title">Videos</h2>
-      
+
     </div>
     <ul class="video-list" id="heart-video-list" role="list">
       <li class="video-widget" data-video-id="CLdLgMqVBrI">
@@ -649,41 +633,41 @@
     <div class="container">
       <div class="gallery-header">
         <h2 class="gallery-title">
-          
+
           Practice Gallery
         </h2>
         <p class="gallery-subtitle">
-          
+
           A glimpse of my scanner suites, reporting room and patient areas.
         </p>
       </div>
 
       <div class="gallery-grid">
-        
+
         <figure class="gallery-item gallery-item">
-          <img tabindex="0" role="button" aria-label="Enlarge Procedure and intervention room at the imaging centre (1)" src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=1400&q=80" alt="Procedure and intervention room at the imaging centre" loading="lazy" />
+          <img tabindex="0" role="button" aria-label="Enlarge Procedure and intervention room at the imaging centre (1)" src="assets/rad-view-9.webp" alt="Procedure and intervention room at the imaging centre" loading="lazy" />
         </figure>
-        
+
         <figure class="gallery-item gallery-item">
-          <img tabindex="0" role="button" aria-label="Enlarge Reception and waiting area (2)" src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1400&q=80" alt="Reception and waiting area" loading="lazy" />
+          <img tabindex="0" role="button" aria-label="Enlarge Reception and waiting area (2)" src="assets/rad-view-13.webp" alt="Reception and waiting area" loading="lazy" />
         </figure>
-        
+
         <figure class="gallery-item gallery-item">
-          <img tabindex="0" role="button" aria-label="Enlarge Scanner suite with the patient table prepared for a study (3)" src="https://images.unsplash.com/photo-1666214280352-db292c05fd80?auto=format&fit=crop&w=1400&q=80" alt="Scanner suite with the patient table prepared for a study" loading="lazy" />
+          <img tabindex="0" role="button" aria-label="Enlarge Scanner suite with the patient table prepared for a study (3)" src="assets/rad-photo-1666214280352-db292c05fd80.jpg" alt="Scanner suite with the patient table prepared for a study" loading="lazy" />
         </figure>
-        
+
         <figure class="gallery-item gallery-item">
-          <img tabindex="0" role="button" aria-label="Enlarge The gantry of an imaging scanner in the scan room (4)" src="https://images.unsplash.com/photo-1666214282459-c7dff167ecc0?auto=format&fit=crop&w=1400&q=80" alt="The gantry of an imaging scanner in the scan room" loading="lazy" />
+          <img tabindex="0" role="button" aria-label="Enlarge The gantry of an imaging scanner in the scan room (4)" src="assets/rad-photo-1666214282459-c7dff167ecc0.jpg" alt="The gantry of an imaging scanner in the scan room" loading="lazy" />
         </figure>
-        
+
         <figure class="gallery-item gallery-item">
-          <img tabindex="0" role="button" aria-label="Enlarge A radiographer positioning a patient for a scan (5)" src="https://images.unsplash.com/photo-1666214275099-0ca566aefe26?auto=format&fit=crop&w=1400&q=80" alt="A radiographer positioning a patient for a scan" loading="lazy" />
+          <img tabindex="0" role="button" aria-label="Enlarge A radiographer positioning a patient for a scan (5)" src="assets/rad-photo-1666214275099-0ca566aefe26.jpg" alt="A radiographer positioning a patient for a scan" loading="lazy" />
         </figure>
-        
+
         <figure class="gallery-item gallery-item">
-          <img tabindex="0" role="button" aria-label="Enlarge Radiologists reviewing X-ray films on a light board (6)" src="https://images.unsplash.com/photo-1758574437877-68a1ec5fafc3?auto=format&fit=crop&w=1400&q=80" alt="Radiologists reviewing X-ray films on a light board" loading="lazy" />
+          <img tabindex="0" role="button" aria-label="Enlarge Radiologists reviewing X-ray films on a light board (6)" src="assets/rad-photo-1758574437877-68a1ec5fafc3.jpg" alt="Radiologists reviewing X-ray films on a light board" loading="lazy" />
         </figure>
-        
+
       </div>
     </div>
   </section>
@@ -770,7 +754,8 @@
     </div>
   </section>
 
-  <!-- ====== BOOKING MODAL ====== -->
+  </main>
+<!-- ====== BOOKING MODAL ====== -->
   <div class="booking-modal" id="bookingModal" aria-label="Book an appointment" aria-hidden="true" role="dialog" aria-modal="true">
     <div class="booking-modal-backdrop" id="bookingModalBackdrop"></div>
     <div class="booking-modal-dialog" role="document">
@@ -943,28 +928,28 @@
           <span class="footer-social-label">Follow me on:</span>
           <div class="footer-social">
             <a href="#" aria-label="Facebook Page" data-tooltip="Facebook Page" data-ga-event="footer_social_link_click" data-ga-label="Facebook Page"><i class="fa-brands fa-facebook-f"></i></a>
-            
+
 
             <a href="#" aria-label="Facebook Profile" data-tooltip="Facebook Profile" data-ga-event="footer_social_link_click" data-ga-label="Facebook Profile"><i class="fa-brands fa-facebook"></i></a>
-            
+
 
             <a href="#" aria-label="Instagram" data-tooltip="Instagram" data-ga-event="footer_social_link_click" data-ga-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-            
+
 
             <a href="#" aria-label="X" data-tooltip="X (Twitter)" data-ga-event="footer_social_link_click" data-ga-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
-            
+
 
             <a href="#" aria-label="LinkedIn" data-tooltip="LinkedIn" data-ga-event="footer_social_link_click" data-ga-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-            
+
 
             <a href="#" aria-label="Website" data-tooltip="Website" data-ga-event="footer_social_link_click" data-ga-label="Website"><i class="fa-solid fa-globe"></i></a>
-            
+
 
             <a href="https://wa.me/919068935572" aria-label="WhatsApp" data-tooltip="WhatsApp" data-ga-event="footer_social_link_click" data-ga-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-            
+
 
             <a href="#" aria-label="YouTube" data-tooltip="YouTube" data-ga-event="footer_social_link_click" data-ga-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-            
+
           </div>
         </div>
       </div>
@@ -1010,7 +995,7 @@
   <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/js/intlTelInput.min.js"></script>
   <script src="script/analytics.js"></script>
   <script src="script/publications-videos.js"></script>
-  <script src="script/index.js?v=8ec07cbacb"></script>
+  <script src="script/index.js?v=9095f1d449"></script>
   <script src="./script/keyboard.js?v=7425d10be4" defer></script>
   <script src="script/chatbot.js?v=092d7cd27a" defer></script>
 
@@ -1056,6 +1041,6 @@
   </a>
 </aside>
 <script defer src="./script/myths-invitation.js"></script>
-  
+
 </body>
 </html>

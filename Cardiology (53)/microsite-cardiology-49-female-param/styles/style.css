@@ -1511,3 +1511,35 @@ body main .research-card h3{font-size:calc(22px * var(--type-scale))}
 .footer-nav [data-paper-titles]:not([hidden]) + .footer-research-unavailable { display: none !important; }
 #mainNav .nav-research-unavailable,
 .footer-nav .footer-research-unavailable { cursor: not-allowed; text-decoration: none; }
+
+/* Research photography · keep publication cards on their own surface. */
+body main #research-papers .section-heading .section-kicker { display: inline-flex; align-items: center; gap: 8px; }
+body main #research-papers.research-section {
+  --paper-ground: color-mix(in srgb, var(--brand, var(--brand-dark, #27586b)) 14%, white);
+  --paper-veil: color-mix(in srgb, var(--paper-ground) 93%, transparent);
+  --paper-light: color-mix(in srgb, var(--paper-ground) 10%, transparent);
+  background:
+    linear-gradient(91deg, var(--paper-ground) 5%, var(--paper-veil) 40%, var(--paper-light) 80%),
+    var(--research-bg-image) center 48% / cover no-repeat var(--paper-ground);
+}
+body main #research-papers .section-heading :is(.section-kicker, h2) {
+  color: #152331;
+  background: transparent;
+}
+@media (max-width: 1100px) {
+  body main #research-papers.research-section {
+    background:
+      linear-gradient(90deg, var(--paper-ground), var(--paper-veil) 52%, var(--paper-light) 90%),
+      linear-gradient(transparent 120px, var(--paper-ground) 310px),
+      var(--research-bg-image) center 30% / cover no-repeat var(--paper-ground);
+  }
+}
+@media (max-width: 640px) {
+  body main #research-papers.research-section {
+    padding-top: 28px;
+    background:
+      linear-gradient(var(--paper-veil) 129px, var(--paper-light) 162px, var(--paper-ground) 270px),
+      var(--research-bg-image) center -45px / max(100%, 635px) auto no-repeat var(--paper-ground);
+  }
+  body main #research-papers .section-heading { margin-bottom: 106px; }
+}

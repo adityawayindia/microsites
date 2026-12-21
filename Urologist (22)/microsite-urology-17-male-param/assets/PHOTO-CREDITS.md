@@ -11,3 +11,7 @@ The following [Pexels photographs](https://www.pexels.com/license/) illustrate c
 - photo-1.webp · [Interior of an operating room](https://www.pexels.com/photo/interior-of-an-operating-room-17092745/)
 - photo-2.webp · [An ultrasound console and monitor](https://www.pexels.com/photo/photo-of-ultrasound-scanner-7089304/)
 - photo-3.webp · [Surgical instruments laid out on a sterile field](https://www.pexels.com/photo/sterile-surgical-equipment-7108122/)
+
+## Research & Articles
+
+research-backdrop.webp — Research section photograph. https://www.pexels.com/photo/close-up-of-surgical-instruments-lying-on-a-table-in-an-operating-room-16450622/

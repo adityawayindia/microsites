@@ -1343,7 +1343,38 @@ body .contact-item a:not(.cta-btn){text-decoration:underline;color:#064878;overf
 .contact-item .cta-btn{margin-top:16px}
 body main .gallery-section {background:var(--bg-2)}
 body main .gallery-item{border-radius:var(--radius)}
-body main .research-section,body main .heart-videos{background:var(--bg);border-bottom:1px solid var(--border-light)}
+/* Keep the reading area clear while the photograph opens out on the right. */
+body main .research-section {
+  --paper-surface: color-mix(in srgb, var(--bg-2) 65%, white);
+  --paper-wash: color-mix(in srgb, var(--paper-surface) 92%, transparent);
+  --paper-edge: color-mix(in srgb, var(--paper-surface) 12%, transparent);
+  background: linear-gradient(98deg, var(--paper-surface) 7%, var(--paper-wash) 38%, var(--paper-edge) 78%),
+              var(--research-bg-image) right 49% / cover no-repeat var(--paper-surface);
+  border-bottom: 1px solid var(--border-light);
+}
+body main #research-papers .section-heading :is(h2, .section-kicker) {
+  color: var(--media-ink);
+}
+body main .heart-videos {
+  background: radial-gradient(circle at 87% 120%, transparent 30%, rgb(255 255 255 / 50%) 30.1%, transparent 36%),
+              radial-gradient(circle at 87% 120%, transparent 39%, rgb(255 255 255 / 60%) 39.1%, transparent 49%),
+              linear-gradient(115deg, var(--bg) 18%, var(--bg-2) 85%, var(--bg-3));
+  border-bottom: 1px solid var(--border-light);
+}
+@media (max-width: 1100px) {
+  body main .research-section {
+    background: linear-gradient(100deg, var(--paper-surface) 8%, var(--paper-wash) 50%, var(--paper-edge) 92%) top / 100% 340px no-repeat,
+                linear-gradient(transparent 135px, var(--paper-surface) 335px),
+                var(--research-bg-image) right top / 100% auto no-repeat var(--paper-surface);
+  }
+}
+@media (max-width: 640px) {
+  body main .research-section {
+    background: linear-gradient(var(--paper-wash) 106px, var(--paper-edge) 155px, var(--paper-surface) 255px),
+                var(--research-bg-image) 70% -60px / max(100%, 610px) auto no-repeat var(--paper-surface);
+  }
+  body main #research-papers .section-heading { margin-bottom: 80px; }
+}
 body main .research-section .section-heading,body main .heart-videos .video-heading{margin:0 0 24px;text-align:left}
 body main .research-card h3{font-size:calc(22px * var(--type-scale))}
 body main .faq-question{font-size:var(--type-faq-question)}

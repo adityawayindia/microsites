@@ -11,3 +11,7 @@ The following [Pexels photographs](https://www.pexels.com/license/) illustrate c
 - photo-1.webp · [Interior of an operating room](https://www.pexels.com/photo/interior-of-an-operating-room-17092745/)
 - photo-2.webp · [Clinical notes being reviewed](https://www.pexels.com/photo/doctor-handing-a-document-8413294/)
 - photo-3.webp · [Surgical instruments on sterile blue drape](https://www.pexels.com/photo/surgical-instruments-on-sterile-blue-drape-28727572/)
+
+## Research & Articles
+
+research-backdrop.webp — Research section photograph. https://unsplash.com/photos/a-stethoscope-sitting-on-top-of-a-pile-of-books-00heEp9LFP0

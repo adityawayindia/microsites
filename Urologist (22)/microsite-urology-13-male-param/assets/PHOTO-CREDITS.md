@@ -11,3 +11,7 @@ The following [Pexels photographs](https://www.pexels.com/license/) illustrate c
 - photo-1.webp · [CT scanner and examination bed](https://www.pexels.com/photo/computed-tomography-in-hospital-13176357/)
 - photo-2.webp · [Collection tubes in a laboratory](https://www.pexels.com/photo/two-test-tubes-954585/)
 - photo-3.webp · [An ultrasound console and monitor](https://www.pexels.com/photo/photo-of-ultrasound-scanner-7089304/)
+
+## Research & Articles
+
+research-backdrop.webp — Laboratory tubes by [Testalize.me](https://unsplash.com/photos/white-and-orange-plastic-tube-KWb_41kG0GE).

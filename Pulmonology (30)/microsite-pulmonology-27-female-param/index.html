@@ -56,7 +56,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="{{path}}/styles/banner-module.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/css/intlTelInput.css" />
-  <link rel="stylesheet" href="{{path}}/styles/style.css?v=a025f24e40" />
+  <link rel="stylesheet" href="{{path}}/styles/style.css?v=b9f8f58686" />
   <link rel="stylesheet" href="{{path}}/styles/chatbot.css" id="chatbot-css" />
 
   <script type="application/ld+json">
@@ -112,7 +112,7 @@
       <nav class="nav-links" id="mainNav" aria-label="Main Navigation">
         <a href="#services" data-ga-event="nav_link_click" data-ga-label="Services">Services</a>
         <a href="#contact-us" data-ga-event="nav_link_click" data-ga-label="Contact">Contact</a>
-        {{#hasresearchpaper}}<a href="#research-papers" data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}" data-ga-event="nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}<span class="nav-research-unavailable" role="link" aria-disabled="true">Research</span>
+        {{#hasresearchpaper}}<a href="#research-papers" data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}" data-ga-event="nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}
         <a href="/{{slug}}/myth-busters" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a>
         <!-- <a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a> -->
         <a href="https://web.digidr.app/" class="doc-login" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
@@ -557,7 +557,7 @@
   </section>
 
 {{#hasresearchpaper}}
-<section class="research-section" id="research-papers" aria-labelledby="research-title" hidden>
+<section class="research-section" id="research-papers" aria-labelledby="research-title" style="--research-bg-image: url('https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/research-backdrop.webp')" hidden>
   <div class="container">
     <div class="section-heading">
       <span class="section-kicker">Publications</span>

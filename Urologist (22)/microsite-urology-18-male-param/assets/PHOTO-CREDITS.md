@@ -11,3 +11,7 @@ The following [Pexels photographs](https://www.pexels.com/license/) illustrate c
 - photo-1.webp · [Ultrasound machine](https://www.pexels.com/photo/ultrasound-machine-7108402/)
 - photo-2.webp · [An ultrasound console and monitor](https://www.pexels.com/photo/photo-of-ultrasound-scanner-7089304/)
 - photo-3.webp · [Reception and seating in a clinic](https://www.pexels.com/photo/waiting-room-in-a-hospital-8459996/)
+
+## Research & Articles
+
+research-backdrop.webp — Research section photograph. https://unsplash.com/photos/a-stethoscope-sitting-on-top-of-a-pile-of-books-00heEp9LFP0

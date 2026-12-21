@@ -11,3 +11,7 @@ The following [Pexels photographs](https://www.pexels.com/license/) illustrate c
 - photo-1.webp · [Reception and seating in a clinic](https://www.pexels.com/photo/waiting-room-in-a-hospital-8459996/)
 - photo-2.webp · [An ultrasound console and monitor](https://www.pexels.com/photo/photo-of-ultrasound-scanner-7089304/)
 - photo-3.webp · [Notes taken during a consultation](https://www.pexels.com/photo/person-holding-pen-writing-on-paper-4989141/)
+
+## Research & Articles
+
+research-backdrop.webp — Project-generated still life of reference books and a notebook. Source: microsite-aditya-ruia/assets/research-books.webp

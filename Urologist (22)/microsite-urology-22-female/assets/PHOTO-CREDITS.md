@@ -11,3 +11,7 @@ The following [Pexels photographs](https://www.pexels.com/license/) illustrate c
 - photo-1.webp · [Sunlight in a waiting area](https://www.pexels.com/photo/modern-waiting-room-with-natural-light-34002026/)
 - photo-2.webp · [An ultrasound console in an examination room](https://www.pexels.com/photo/technology-computer-health-hospital-7089029/)
 - photo-3.webp · [Close up of notebook and pen on wooden desk](https://www.pexels.com/photo/close-up-of-notebook-and-pen-on-wooden-desk-29614952/)
+
+## Research & Articles
+
+research-backdrop.webp — Research section photograph. https://www.pexels.com/photo/doctor-handing-a-document-8413294/
