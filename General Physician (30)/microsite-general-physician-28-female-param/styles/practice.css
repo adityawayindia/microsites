@@ -72,7 +72,8 @@ body :is(.cta-btn[hidden],.hero-book[hidden],.contact-cta-btn[hidden]){display:n
 #home .visit-link:hover {background:var(--brand-light)}
 #home .social-links {grid-area:social;gap:5px;margin:0}
 #home .social {background:#fffc;border:1px solid #fff9;color:var(--ink);box-shadow:var(--shadow-card)}
-#home .social:not(.is-disabled):hover {background:var(--brand);color:white}
+#home a.social[href] {background:white;color:var(--ink)}
+#home a.social[href]:is(:hover,:focus-visible) {background:var(--brand-light)}
 #home .hero-stats-grid {grid-area:stats;display:grid;grid-template-columns:1fr .84fr 1.23fr;gap:10px;max-width:none;margin:0}
 #home .hero-stat-box {background:var(--glass);padding:18px;border-radius:var(--radius);color:var(--ink);border:1px solid #fff9;backdrop-filter:blur(18px);box-shadow:var(--frost);align-content:center;position:relative;min-width:0}
 #home .hero-stat-box>i {color:var(--brand)}
@@ -186,8 +187,9 @@ body .legal-contact-card {background:var(--bg-2);border:0;border-radius:16px}
 
 
 
-body .footer-social :is(a,span) {color:white;background:#ffffff12;border-color:#ffffff45}
-body .footer-social a:hover {background:var(--brand)}
+body .footer-social span.is-disabled {color:white;background:#ffffff12;border-color:#ffffff45}
+body .footer-social a[href] {background:white;color:var(--ink);border-color:white}
+body .footer-social a[href]:is(:hover,:focus-visible) {background:var(--brand-light);border-color:var(--brand-light)}
 body .footer-bottom-row .footer-disclaimer {color:white}
 body .site-footer .footer-nav a {color:white}
 body .site-footer .brand-role {color:var(--brand-light)}
@@ -208,7 +210,7 @@ body .site-footer .brand-name {color:white}
   #home .hero-image {animation:focus-in 1.15s ease-out}
   .social,.cta-btn,.service-card,.visit-link {transition:translate .26s,box-shadow .26s,background-color .25s}
   @media(hover:hover){
-    :is(.cta-btn,.social,.visit-link,.service-card):hover {translate:0 -3px}
+    :is(.cta-btn,:where(a).social,.visit-link,.service-card):hover {translate:0 -3px}
   }
   @supports(animation-timeline:view()){
     .practice-photograph,.philosophy-img-frame img,.step-circle {animation:emerge linear both;animation-timeline:view();animation-range:entry 0% entry 90%}

@@ -154,25 +154,41 @@ html:has(#profile-qr[open]) {overflow:hidden}
 .qr-frame canvas {display:block;background:white;border-radius:10%;width:100%;height:auto}
 .qr-identity {display:flex;align-items:center;justify-content:center;gap:12px;text-align:left;line-height:1.4}
 .qr-identity img {flex:none;border:2px solid white;border-radius:50%;object-fit:cover;object-position:50% 25%;box-shadow:0 3px 10px var(--qr-shadow)}
-.qr-identity div,.qr-identity :is(strong,span),.qr-download span {min-width:0;overflow-wrap:anywhere}
-.qr-download svg {flex:none}
+.qr-identity div,.qr-identity :is(strong,span),.qr-actions span {min-width:0;overflow-wrap:anywhere}
+.qr-actions svg {flex:none}
 .qr-identity strong {display:block;font:800 var(--type-item-title,1.25rem)/1.3 var(--font-heading,system-ui);letter-spacing:-.035em}
 .qr-identity span {color:var(--qr-muted);font-size:var(--type-body,1rem)}
-#profile-qr .qr-download {
-  width:100%;border:0;padding:0 12px;font:inherit;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;margin-top:24px;
-  font-weight:650;color:white;background:var(--qr-action);border-radius:999px;text-decoration:none;
+.qr-actions {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
+  container-type:inline-size;max-width:none;margin:24px clamp(-18px,-3vw,-6px) 0;
+}
+#profile-qr .qr-actions button {
+  display:flex;align-items:center;justify-content:center;gap:7px;min-height:50px;min-width:0;
+  padding:8px;border-radius:999px;border:1px solid transparent;cursor:pointer;
+  font:inherit;font-weight:650;line-height:1.3;text-wrap:balance;
+}
+#profile-qr .qr-share {
+  color:white;background:var(--qr-action);
   box-shadow:inset 0 1px 2px #fff5,0 10px 22px -10px color-mix(in srgb,var(--qr-action) 60%,transparent);
 }
-#profile-qr .qr-download:hover {background:var(--qr-hover)}
-#profile-qr .qr-download:disabled {cursor:progress;opacity:.72}
+#profile-qr .qr-share:hover {background:var(--qr-hover)}
+#profile-qr .qr-actions .qr-download {
+  color:var(--qr-action);background:white;border-color:currentColor;
+}
+#profile-qr .qr-actions .qr-download:hover {background:var(--qr-top);color:var(--qr-hover)}
+#profile-qr .qr-actions button:disabled {cursor:progress;opacity:.72}
+@container (max-width:270px) {
+  #profile-qr .qr-actions button {flex-direction:column;gap:3px;padding:7px 3px;border-radius:18px}
+}
+#profile-qr .qr-feedback,
 #profile-qr .qr-error {margin:12px 0 0;color:var(--qr-ink);font-size:var(--type-control,.875rem)}
 #profile-qr :focus-visible {outline:3px solid var(--qr-brand);outline-offset:3px}
 @media (max-height:680px), (max-width:360px) {
   .qr-card {padding-block:16px}
   .qr-stage {margin:16px auto}
   .qr-pulse {height:22px;margin:4px auto 16px}
-  #profile-qr .qr-download {margin-top:14px;min-height:44px}
+  .qr-actions {margin-top:14px}
+  #profile-qr .qr-actions button {min-height:44px}
 }
 @media (max-height:530px), (max-width:319px) {
   #profile-qr {--edge-y:max(8px,env(safe-area-inset-top),env(safe-area-inset-bottom));border-radius:24px}
@@ -185,7 +201,7 @@ html:has(#profile-qr[open]) {overflow:hidden}
   .qr-identity img {width:44px;height:44px}
   .qr-identity strong {font-size:calc(20px * var(--type-scale,.855))}
   .qr-identity span {font-size:var(--type-control,.875rem)}
-  #profile-qr .qr-download {margin-top:10px}
+  .qr-actions {margin:10px 0 0}
 }
 /* Keep the QR and the action visible at the same time on short, wide screens. */
 @media (max-height:530px) and (min-width:460px) {
@@ -196,7 +212,7 @@ html:has(#profile-qr[open]) {overflow:hidden}
   }
   .qr-pulse {display:none}
   #qr-title {font-size:min(4.2vw,var(--type-consent-title,1.4rem));margin:0 38px 0 0;text-wrap:balance}
-  #qr-prompt,#profile-qr .qr-download {margin:0}
+  #qr-prompt,.qr-actions {margin:0}
   .qr-stage {grid-area:1/1/5/2;margin:auto;width:min(100%,clamp(164px,60dvh,240px))}
   .qr-stage::before,.qr-stage::after {display:none}
   .qr-error {grid-column:1/-1}
@@ -230,9 +246,9 @@ html:has(#profile-qr[open]) {overflow:hidden}
   #profile-qr[open] .qr-pulse path {stroke-dasharray:1;animation:qr-trace .7s .46s ease both}
   #profile-qr[open] .qr-frame {animation:qr-reveal .55s .4s cubic-bezier(.16,1,.3,1) both}
   #profile-qr[open] .qr-stage::before,#profile-qr[open] .qr-stage::after {animation:qr-orbit 1.45s ease-out both}
-  #profile-qr[open] :is(.qr-identity,.qr-download) {animation:qr-rise .42s .54s ease-out both}
-  #profile-qr[open] .qr-download {animation-delay:.61s}
-  .qr-download,.qr-download svg,.qr-close {transition:transform .25s,background-color .25s}
+  #profile-qr[open] :is(.qr-identity,.qr-actions) {animation:qr-rise .42s .54s ease-out both}
+  #profile-qr[open] .qr-actions {animation-delay:.61s}
+  .qr-actions button,.qr-actions svg,.qr-close {transition:transform .25s,background-color .25s}
   .qr-close:hover {transform:rotate(90deg)}
   .qr-download:hover svg {transform:translateY(1px)}
 }
