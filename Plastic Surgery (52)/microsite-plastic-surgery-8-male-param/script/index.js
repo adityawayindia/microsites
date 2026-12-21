@@ -1339,15 +1339,6 @@ initPhonePlugin();
 })();
 
 window.__trackBookingSuccess = type => window.trackEvent?.("booking_submitted", { appointment_type: type });
-(function countVisit() {
-    const id = document.body.dataset.micrositeid;
-    const badge = document.getElementById("visitorCount");
-    if (!badge || !id) return;
-    fetch("https://digidrapi.digidr.app/api/Microsite/" + encodeURIComponent(id) + "/visit", {method: "POST"})
-      .then(response => response.ok ? response.json() : null)
-      .then(data => { if (Number.isFinite(data?.visitorCount)) badge.textContent = data.visitorCount.toLocaleString(); })
-      .catch(() => { badge.textContent = "—"; });
-})();
 (function () {
   function checkTruncation(wrap) {
     var btn = wrap.querySelector(".read-more-btn");

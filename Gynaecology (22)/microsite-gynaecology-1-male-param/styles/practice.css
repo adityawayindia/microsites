@@ -131,7 +131,6 @@ body[data-practice] #contact-us .section-heading{grid-area:intro;align-self:cent
 #contact-us .contact-item a:not(.cta-btn){color:#104b87;text-decoration:underline;overflow-wrap:anywhere}
 body[data-practice] :is(#research-papers,#heart-videos)>.container{display:block}
 body[data-practice] :is(#research-papers,#heart-videos) :is(.section-heading,.video-heading){display:block;width:100%;text-align:left;margin:0 0 26px}
-body[data-practice] #research-papers{background:var(--paper)}
 #gallery .gallery-grid{gap:16px}
 #gallery .gallery-item{border-radius:var(--curve);overflow:hidden}
 body[data-practice] #faq{background:var(--paper)}
@@ -324,4 +323,56 @@ body[data-practice]:has(.folio) .chatbot-fab-wrap:not(.is-open) .chatbot-fab img
 .booking-modal :is(input, textarea)::placeholder {
   color: #586576;
   opacity: 1;
+}
+
+/* Leave the publications on solid paper and keep the photograph visible beside them. */
+body[data-practice] #research-papers {
+  --reading-surface: var(--brand-dark);
+  --reading-ink: #fff;
+  background-color: var(--reading-surface);
+  background-image:
+    linear-gradient(86deg, var(--reading-surface) 28%, color-mix(in srgb, var(--reading-surface) 94%, transparent) 42%, color-mix(in srgb, var(--reading-surface) 52%, transparent) 60%, transparent 88%),
+    var(--research-bg-image, none);
+  background-size: cover, auto max(100%, 55vw);
+  background-position: center, right 62%;
+  background-repeat: no-repeat;
+}
+body[data-practice] #research-papers .section-heading :is(.section-kicker, h2) {
+  color: var(--reading-ink);
+  opacity: 1;
+}
+body[data-practice] #heart-videos {
+  background:
+    radial-gradient(circle at 92% 115%, transparent 22%, color-mix(in srgb, var(--brand) 7%, transparent) 22.1%, transparent 29%),
+    radial-gradient(circle at 92% 115%, transparent 29%, color-mix(in srgb, var(--brand) 6%, transparent) 29.1%, transparent 41%),
+    radial-gradient(ellipse at 95% 0%, var(--brand-light), transparent 64%),
+    linear-gradient(125deg, var(--surface) 8%, var(--paper) 94%);
+}
+body[data-practice] #heart-videos .video-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+body[data-practice] #heart-videos .video-heading h2 { margin: 0; }
+body[data-practice] #heart-videos .video-channel-link { background-color: var(--surface); }
+@media (max-width: 900px) {
+  body[data-practice] #research-papers {
+    background-image:
+      linear-gradient(90deg, var(--reading-surface), color-mix(in srgb, var(--reading-surface) 92%, transparent) 59%, transparent 95%),
+      var(--research-bg-image, none);
+    background-size: cover, cover;
+    background-position: center, 60% 62%;
+  }
+}
+@media (max-width: 580px) {
+  body[data-practice] #research-papers {
+    padding-top: clamp(104px, 28vw, 136px);
+    background-image:
+      linear-gradient(180deg, transparent 8px, color-mix(in srgb, var(--reading-surface) 86%, transparent) 102px, var(--reading-surface) 250px),
+      var(--research-bg-image, none);
+    background-size: 100% 100%, auto max(282px, 78vw);
+    background-position: center top, right top;
+  }
 }

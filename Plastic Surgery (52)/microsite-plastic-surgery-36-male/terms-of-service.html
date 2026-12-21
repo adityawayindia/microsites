@@ -52,15 +52,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
-  <link rel="stylesheet" href="./styles/style.css" />
-  <link rel="stylesheet" href="./styles/chatbot.css" id="chatbot-css" />
+  <link rel="stylesheet" href="./styles/style.css?v=390f129a" />
+  <link rel="stylesheet" href="./styles/chatbot.css?v=8668a5c5" id="chatbot-css" />
   <link rel="stylesheet" href="./styles/legal.css" />
 <link rel="stylesheet" href="./styles/navigation.css">
   <link rel="stylesheet" href="./styles/publications-videos.css">
   <link rel="stylesheet" href="./styles/practice-finish.css">
   <link rel="stylesheet" href="./styles/type-scale.css">
+  <link rel="stylesheet" href="./styles/atelier.css?v=0ef82f44">
 </head>
-<body data-micrositeid="" data-slug="microsite-plastic-surgery-36-male">
+<body data-atelier="36" data-micrositeid="" data-slug="microsite-plastic-surgery-36-male">
   <main class="legal-page">
     <section class="blog-detail-section legal-section">
       <div class="container">
@@ -234,11 +235,27 @@
     </div>
   </footer>
 
-  <div id="chatbot-mount" data-icon="assets/assistant.svg"></div>
   <script src="./script/analytics.js"></script>
-  <script src="./script/index.js?v=plastic-refresh-1"></script>
-  <script src="./script/chatbot.js?v=plastic-refresh-1" defer></script>
+  <script src="./script/index.js?v=0fd312c4"></script>
+  <script src="./script/chatbot.js?v=e6232c5d" defer></script>
   
   <script defer src="./script/publications-videos.js"></script>
+  <script defer src="./script/atelier.js?v=c4da272b"></script>
+<script>
+    (function () {
+        const micrositeId = document.body.dataset.micrositeid;
+        const el = document.getElementById("visitorCount");
+        if (!micrositeId || !el) return;
+
+        fetch(`https://digidrapi.digidr.app/api/Microsite/${micrositeId}/visit`, {
+            method: "POST"
+        })
+            .then(res => res.ok ? res.json() : Promise.reject(res.status))
+            .then(data => {
+                el.textContent = data.visitorCount.toLocaleString();
+            })
+            .catch(err => console.error("Visitor count error:", err));
+    })();
+</script>
 </body>
 </html>
