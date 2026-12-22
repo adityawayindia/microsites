@@ -92,6 +92,22 @@
   <link rel="stylesheet" href="{{path}}/styles/type-scale.css">
   
 <link rel="stylesheet" href="{{path}}/styles/profile-myths.css"><link rel="stylesheet" href="{{path}}/styles/practice.css?v=dm28-1">
+<style>
+    @media (max-width: 1100px) {
+      #home .hero-visual .glass-art { width: 32%; inset: auto auto -3% 0; }
+      #home .visit-actions { position: relative; z-index: 6; }
+      #home .profile-facts {
+        background: #14271ef2;
+        border-radius: 14px;
+        padding: 14px;
+      }
+      #home .social { background: #ffffffed; color: #14271e; }
+    }
+    @media (max-width: 640px) {
+      #home .hero-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #home .hero-stats-grid .hero-stat-box:last-child { grid-column: 1 / -1; }
+    }
+  </style>
 </head>
 <body data-micrositeid="{{micrositeId}}" data-slug="{{slug}}">
 
@@ -186,7 +202,8 @@
 {{/has_banner}}
     <!-- END OF MODULAR BANNER MODULE -->
 
-    <div class="hero-stage">
+    <div class="hero-stage" style="position:relative;isolation:isolate;">
+      <img class="specialty-backdrop" src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/hero-specialty.webp" width="1152" height="768" alt="" aria-hidden="true" decoding="async" fetchpriority="low" style="position:absolute;inset:0;z-index:-1;display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 50%;pointer-events:none;opacity:0.27;mask-image:linear-gradient(110deg,#000,rgba(0,0,0,.62) 48%,rgba(0,0,0,.9))">
     <div class="container hero-layout">
       <div class="hero-content">
         <div class="profile-heading"><p class="expert-badge">
@@ -260,7 +277,7 @@
         </div></div>
       </div>
 
-      
+
     </div>
 
   </div>

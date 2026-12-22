@@ -80,7 +80,7 @@
 </header>
 <main id="main-content">
 <section class="hero-section" id="home">
-    
+
   <!-- Optional promotional banner: inactive until a campaign is configured. -->
 {{#has_banner}}
 <div
@@ -107,8 +107,9 @@
   </div>
 </div>
 {{/has_banner}}
-  <div class="practice-hero-body">
-    <div class="practice-scene" aria-hidden="true"><img src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/practice-scene.webp" alt="" fetchpriority="high"></div>
+  <div class="practice-hero-body" style="position:relative;isolation:isolate;">
+      <img class="specialty-backdrop" src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/hero-specialty.jpg" width="1200" height="900" alt="" aria-hidden="true" decoding="async" fetchpriority="low" style="position:absolute;inset:0;z-index:-1;display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 50%;pointer-events:none;opacity:0.24;mask-image:linear-gradient(110deg,#000,rgba(0,0,0,.62) 48%,rgba(0,0,0,.9))">
+
     <div class="hero-pattern" aria-hidden="true"><svg viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M1050 80q80-100 160 0m-140 0q60-75 120 0m-100 0q40-50 80 0"/><path d="M120 590c50-100 170-20 210-110s140-20 180-100" stroke-dasharray="5 14"/><path d="m710 95 10 24 25 2-19 17 5 25-21-13-22 13 6-25-19-17 25-2z"/><path d="M1300 500v80m-40-40h80"/><circle cx="90" cy="170" r="35"/><circle cx="1390" cy="310" r="16"/></g></svg></div>
   <div class="container hero-layout">
     <div class="hero-content"><span class="section-kicker"><i class="fa-solid fa-seedling" aria-hidden="true"></i> Little steps. Healthy beginnings.</span><h1>Dr. {{full_name}}</h1><span class="hero-role">{{speciality}}</span><p class="hero-credentials"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> <span data-profile-awards="{{awards}}" data-profile-education="{{education}}">{{awards}}, {{education}}</span></p><p class="hero-reg"><i class="fa-solid fa-id-card" aria-hidden="true"></i> Medical Regd. No.: <span data-profile-mci>{{#hasmic}}{{mci}}{{/hasmic}}</span></p><!-- {{#hasFellowship}} --><p class="hero-credentials" data-hero-fellowship><i class="fa-solid fa-award" aria-hidden="true"></i> Fellowship: {{fellowship}}</p><!-- {{/hasFellowship}} --><p class="languages"><i class="fa-solid fa-language" aria-hidden="true"></i> {{languages}}</p>

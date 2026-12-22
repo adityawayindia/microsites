@@ -85,6 +85,13 @@
   <link rel="stylesheet" href="{{path}}/styles/type-scale.css">
 
 <link rel="stylesheet" href="{{path}}/styles/practice.css?v=glass-1">
+<style>
+    #home .hero-stage .hero-content {
+      background: radial-gradient(ellipse at 90% 82%, #88ecfce6, transparent 44%),
+        radial-gradient(ellipse at 96% 5%, #b6b2ffbf, transparent 55%),
+        linear-gradient(115deg, #eeeaff9e, #dddfff8c 60%, #a6c5ff8c);
+    }
+  </style>
 </head>
 <body data-micrositeid="{{micrositeId}}" data-slug="{{slug}}">
 
@@ -179,7 +186,8 @@
 {{/has_banner}}
     <!-- END OF MODULAR BANNER MODULE -->
 
-    <div class="hero-stage" data-portrait-layout="glass-profile">
+    <div class="hero-stage" data-portrait-layout="glass-profile" style="position:relative;isolation:isolate;">
+      <img class="specialty-backdrop" src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/workstation.webp" width="700" height="875" alt="" aria-hidden="true" decoding="async" fetchpriority="low" style="position:absolute;inset:0;z-index:-1;display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 50%;pointer-events:none;opacity:0.32;mask-image:linear-gradient(250deg,#000,rgba(0,0,0,.62) 48%,rgba(0,0,0,.9))">
       <div class="container hero-layout">
         <div class="hero-content">
           <div class="profile-heading"><p class="expert-badge">
