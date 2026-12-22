@@ -65,7 +65,9 @@
 </div>
 </header>
 <main id="main-content">
-<section class="hero-section" id="home">{{#has_banner}}<div
+<section class="hero-section" id="home">
+{{#has_banner}}
+<div
   class="digidr-banner-module single-image-banner-section"
   id="digidrBannerModule"
   data-banner-active="true"
@@ -75,18 +77,20 @@
   data-banner-src="{{banner_src}}"
   data-banner-src-mobile="{{banner_src_mobile}}"
   data-banner-alt="{{banner_alt}}"
+  data-banner-href="#"
 >
   <div class="container digidr-banner-container single-image-banner-container">
-    <div>
+    <a href="#" class="digidr-banner-link" id="digidrBannerLink" aria-label="Clinic Promo Banner">
       <div class="digidr-banner-wrap single-image-banner-wrap">
         <picture>
           <source media="(max-width: 768px)" srcset="{{banner_src_mobile}}" />
           <img src="{{banner_src}}" alt="{{banner_alt}}" class="digidr-banner-img single-image-banner-img" id="digidrBannerImg" loading="eager" />
         </picture>
       </div>
-    </div>
+    </a>
   </div>
-</div>{{/has_banner}}
+</div>
+{{/has_banner}}
 <div class="cardiac-cover">
  <svg class="heart-line" viewBox="0 0 1440 180" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M0 96H490 Q505 57 519 96 H555L569 112 589 17 614 157 637 96 H673 Q699 39 720 96 H1134 Q1148 78 1160 96H1200L1213 116 1236 10 1260 170 1277 96 H1319 Q1335 62 1350 96H1440"/></svg>
  <div class="container cover-grid">
@@ -491,7 +495,7 @@
 <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/js/intlTelInput.min.js"></script>
 <script src="{{path}}/script/analytics.js"></script>
 <script src="{{path}}/script/publications-videos.js"></script>
-  <script src="{{path}}/script/index.js?v=c5584da954"></script>
+  <script src="{{path}}/script/index.js?v=00f7060505"></script>
 <script src="{{path}}/script/banner-module.js"></script>
 <script src="{{path}}/script/chatbot.js"></script>
 <script>

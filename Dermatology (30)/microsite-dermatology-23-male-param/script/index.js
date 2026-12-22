@@ -1474,8 +1474,8 @@ window.__trackBookingSuccess = type => window.trackEvent?.("booking_submitted", 
 // once and left alone: paging only changes the container's scrollLeft, which
 // the browser handles natively without touching any card.
 (function () {
-    // Slug comes from <body data-slug="{{slug}}"> — only HTML pages are templated.
-    // An unreplaced "{{slug}}" counts as unset, so the section is hidden.
+    // Read the slug from the rendered body dataset.
+    // Hide this section if the slug is unresolved.
     const RAW_SLUG = (document.body.dataset.slug || "").trim();
     const DOCTOR_SLUG = RAW_SLUG.includes("{{") ? "" : RAW_SLUG;
     const API_BASE = "https://digidrapi.digidr.app";

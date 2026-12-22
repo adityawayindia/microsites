@@ -160,41 +160,36 @@
             - Call DigiDrBanner.setBanner({ src: '...', active: true })
             - Or DigiDrBanner.loadFromEndpoint('/api/v1/banner');
          ========================================================================== -->
-    {{#has_banner}}
-    <div
-      class="digidr-banner-module single-image-banner-section"
-      id="digidrBannerModule"
-      data-banner-active="true"
-      data-banner-start="{{banner_start}}"
-      data-banner-end="{{banner_end}}"
-      aria-label="Main Clinic Banner"
-      data-banner-src="{{banner_src}}"
-      data-banner-src-mobile="{{banner_src_mobile}}"
-      data-banner-alt="{{banner_alt}}"
-    >
-      <div class="container digidr-banner-container single-image-banner-container">
-        <div>
-          <div class="digidr-banner-wrap single-image-banner-wrap">
-            <picture>
-              <source media="(max-width: 768px)" srcset="{{banner_src_mobile}}" />
-              <img
-                src="{{banner_src}}"
-                alt="{{banner_alt}}"
-                class="digidr-banner-img single-image-banner-img"
-                id="digidrBannerImg"
-                loading="eager"
-              />
-            </picture>
-          </div>
-        </div>
+{{#has_banner}}
+<div
+  class="digidr-banner-module single-image-banner-section"
+  id="digidrBannerModule"
+  data-banner-active="true"
+  data-banner-start="{{banner_start}}"
+  data-banner-end="{{banner_end}}"
+  aria-label="Main Clinic Banner"
+  data-banner-src="{{banner_src}}"
+  data-banner-src-mobile="{{banner_src_mobile}}"
+  data-banner-alt="{{banner_alt}}"
+  data-banner-href="#"
+>
+  <div class="container digidr-banner-container single-image-banner-container">
+    <a href="#" class="digidr-banner-link" id="digidrBannerLink" aria-label="Clinic Promo Banner">
+      <div class="digidr-banner-wrap single-image-banner-wrap">
+        <picture>
+          <source media="(max-width: 768px)" srcset="{{banner_src_mobile}}" />
+          <img src="{{banner_src}}" alt="{{banner_alt}}" class="digidr-banner-img single-image-banner-img" id="digidrBannerImg" loading="eager" />
+        </picture>
       </div>
-    </div>
-    {{/has_banner}}
+    </a>
+  </div>
+</div>
+{{/has_banner}}
     <!-- END OF MODULAR BANNER MODULE -->
 <div class="practice-stage"><div class="container profile-layout">
 <div class="identity"><span class="hero-role"><i class="fa-solid fa-hand-dots" aria-hidden="true"></i> {{speciality}}</span><h1>Dr. {{full_name}}</h1></div>
 <figure class="portrait"><img class="profile-photo" src="{{profile}}" alt="Dr. {{full_name}}, {{speciality}}" width="800" height="1000" decoding="async" fetchpriority="high"><img class="cast" width="580" height="580" alt="" aria-hidden="true" src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/glass-object.webp"></figure>
-<div class="profile-details"><p class="hero-credentials"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> <span data-profile-awards="{{awards}}" data-profile-education="{{education}}">{{awards}}, {{education}}</span></p> <p class="hero-reg-id"><i class="fa-solid fa-id-card" aria-hidden="true"></i> Medical Regd. No.: <span data-profile-mci>{{#hasmic}}{{mci}}{{/hasmic}}</span></p> {{#hasFellowship}} <p class="hero-credentials" data-hero-fellowship><i class="fa-solid fa-award" aria-hidden="true"></i> Fellowship: {{fellowship}}</p> {{/hasFellowship}} <p class="languages"><i class="fa-solid fa-language" aria-hidden="true"></i> {{languages}}</p></div>
+<div class="profile-details"><p class="hero-credentials"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> <span data-profile-awards="{{awards}}" data-profile-education="{{education}}">{{awards}}, {{education}}</span></p> <p class="hero-reg-id"><i class="fa-solid fa-id-card" aria-hidden="true"></i> Medical Regd. No.: <span data-profile-mci>{{#hasmic}}{{mci}}{{/hasmic}}</span></p> <!-- {{#hasFellowship}} --> <p class="hero-credentials" data-hero-fellowship><i class="fa-solid fa-award" aria-hidden="true"></i> Fellowship: {{fellowship}}</p> <!-- {{/hasFellowship}} --> <p class="languages"><i class="fa-solid fa-language" aria-hidden="true"></i> {{languages}}</p></div>
 <div class="hero-actions"><button type="button" class="cta-btn hero-book" data-ga-event="book_appointment_click" data-ga-label="Hero">Book Appointment <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></div>
 <div class="hero-stats">
  <div class="hero-stat-box"><strong data-counter data-practising-since>{{practising_since}}</strong><span>Practising Since</span></div>

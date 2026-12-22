@@ -159,36 +159,31 @@
             - Call DigiDrBanner.setBanner({ src: '...', active: true })
             - Or DigiDrBanner.loadFromEndpoint('/api/v1/banner');
          ========================================================================== -->
-    {{#has_banner}}
-    <div
-      class="digidr-banner-module single-image-banner-section"
-      id="digidrBannerModule"
-      data-banner-active="true"
-      data-banner-start="{{banner_start}}"
-      data-banner-end="{{banner_end}}"
-      aria-label="Main Clinic Banner"
-      data-banner-src="{{banner_src}}"
-      data-banner-src-mobile="{{banner_src_mobile}}"
-      data-banner-alt="{{banner_alt}}"
-    >
-      <div class="container digidr-banner-container single-image-banner-container">
-        <div>
-          <div class="digidr-banner-wrap single-image-banner-wrap">
-            <picture>
-              <source media="(max-width: 768px)" srcset="{{banner_src_mobile}}" />
-              <img
-                src="{{banner_src}}"
-                alt="{{banner_alt}}"
-                class="digidr-banner-img single-image-banner-img"
-                id="digidrBannerImg"
-                loading="eager"
-              />
-            </picture>
-          </div>
-        </div>
+{{#has_banner}}
+<div
+  class="digidr-banner-module single-image-banner-section"
+  id="digidrBannerModule"
+  data-banner-active="true"
+  data-banner-start="{{banner_start}}"
+  data-banner-end="{{banner_end}}"
+  aria-label="Main Clinic Banner"
+  data-banner-src="{{banner_src}}"
+  data-banner-src-mobile="{{banner_src_mobile}}"
+  data-banner-alt="{{banner_alt}}"
+  data-banner-href="#"
+>
+  <div class="container digidr-banner-container single-image-banner-container">
+    <a href="#" class="digidr-banner-link" id="digidrBannerLink" aria-label="Clinic Promo Banner">
+      <div class="digidr-banner-wrap single-image-banner-wrap">
+        <picture>
+          <source media="(max-width: 768px)" srcset="{{banner_src_mobile}}" />
+          <img src="{{banner_src}}" alt="{{banner_alt}}" class="digidr-banner-img single-image-banner-img" id="digidrBannerImg" loading="eager" />
+        </picture>
       </div>
-    </div>
-    {{/has_banner}}
+    </a>
+  </div>
+</div>
+{{/has_banner}}
     <!-- END OF MODULAR BANNER MODULE -->
 
     <div class="hero-stage">
@@ -916,7 +911,7 @@
   <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/js/intlTelInput.min.js"></script>
   <div id="chatbot-mount" data-icon="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/assistant.svg"></div>
   <script src="{{path}}/script/analytics.js"></script>
-  <script src="{{path}}/script/index.js?v=practice-1"></script>
+  <script src="{{path}}/script/index.js?v=c4d5e0a02b"></script>
   <script src="{{path}}/script/practice.js?v=1"></script>
   <script src="{{path}}/script/chatbot.js?v=practice-1" defer></script>
   

@@ -156,35 +156,30 @@
             - Or DigiDrBanner.loadFromEndpoint('/api/v1/banner');
          ========================================================================== -->
 {{#has_banner}}
-    <div
-      class="digidr-banner-module single-image-banner-section"
-      id="digidrBannerModule"
-      data-banner-active="true"
-      data-banner-start="{{banner_start}}"
-      data-banner-end="{{banner_end}}"
-      aria-label="Main Clinic Banner"
-      data-banner-src="{{banner_src}}"
-      data-banner-src-mobile="{{banner_src_mobile}}"
-      data-banner-alt="{{banner_alt}}"
-    >
-      <div class="container digidr-banner-container single-image-banner-container">
-        <div>
-          <div class="digidr-banner-wrap single-image-banner-wrap">
-            <picture>
-              <source media="(max-width: 768px)" srcset="{{banner_src_mobile}}" />
-              <img
-                src="{{banner_src}}"
-                alt="{{banner_alt}}"
-                class="digidr-banner-img single-image-banner-img"
-                id="digidrBannerImg"
-                loading="eager"
-              />
-            </picture>
-          </div>
-        </div>
+<div
+  class="digidr-banner-module single-image-banner-section"
+  id="digidrBannerModule"
+  data-banner-active="true"
+  data-banner-start="{{banner_start}}"
+  data-banner-end="{{banner_end}}"
+  aria-label="Main Clinic Banner"
+  data-banner-src="{{banner_src}}"
+  data-banner-src-mobile="{{banner_src_mobile}}"
+  data-banner-alt="{{banner_alt}}"
+  data-banner-href="#"
+>
+  <div class="container digidr-banner-container single-image-banner-container">
+    <a href="#" class="digidr-banner-link" id="digidrBannerLink" aria-label="Clinic Promo Banner">
+      <div class="digidr-banner-wrap single-image-banner-wrap">
+        <picture>
+          <source media="(max-width: 768px)" srcset="{{banner_src_mobile}}" />
+          <img src="{{banner_src}}" alt="{{banner_alt}}" class="digidr-banner-img single-image-banner-img" id="digidrBannerImg" loading="eager" />
+        </picture>
       </div>
-    </div>
-    {{/has_banner}}
+    </a>
+  </div>
+</div>
+{{/has_banner}}
     <!-- END OF MODULAR BANNER MODULE -->
 
     <div class="practice-hero-body">
@@ -891,9 +886,10 @@
         </div>
 
         <div class="booking-field booking-consent-field">
-          <input type="checkbox" id="consentCheckbox" name="consentCheckbox" required />
+          <input type="checkbox" id="consentCheckbox" aria-describedby="bookingConsentError" name="consentCheckbox" required />
           <label for="consentCheckbox">I agree to the Privacy Policy and consent to Dr. {{full_name}} and DigiDr using my details to provide my consultation. I can withdraw consent or request data deletion at info@digidr.app.</label>
         </div>
+        <p class="booking-error" id="bookingConsentError" data-error-for="consentCheckbox" role="alert"></p>
 
         <button type="submit" id="submitBtn" class="booking-submit-btn" disabled>Book Appointment</button>
 

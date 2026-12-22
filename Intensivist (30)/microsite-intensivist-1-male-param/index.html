@@ -102,36 +102,30 @@
 
   <main>
     <section id="home" class="hero-section">
-      
-      {{#has_banner}}
+{{#has_banner}}
 <div
-      class="digidr-banner-module single-image-banner-section"
-      id="digidrBannerModule"
-      data-banner-active="true"
-      data-banner-start="{{banner_start}}"
-      data-banner-end="{{banner_end}}"
-      aria-label="Main Clinic Banner"
-      data-banner-src="{{banner_src}}"
-      data-banner-src-mobile="{{banner_src_mobile}}"
-      data-banner-alt="{{banner_alt}}"
-    >
-      <div class="container digidr-banner-container single-image-banner-container">
-        <div>
-          <div class="digidr-banner-wrap single-image-banner-wrap">
-            <picture>
-              <source media="(max-width: 768px)" srcset="{{banner_src_mobile}}" />
-              <img
-                src="{{banner_src}}"
-                alt="{{banner_alt}}"
-                class="digidr-banner-img single-image-banner-img"
-                id="digidrBannerImg"
-                loading="eager"
-              />
-            </picture>
-          </div>
-        </div>
+  class="digidr-banner-module single-image-banner-section"
+  id="digidrBannerModule"
+  data-banner-active="true"
+  data-banner-start="{{banner_start}}"
+  data-banner-end="{{banner_end}}"
+  aria-label="Main Clinic Banner"
+  data-banner-src="{{banner_src}}"
+  data-banner-src-mobile="{{banner_src_mobile}}"
+  data-banner-alt="{{banner_alt}}"
+  data-banner-href="#"
+>
+  <div class="container digidr-banner-container single-image-banner-container">
+    <a href="#" class="digidr-banner-link" id="digidrBannerLink" aria-label="Clinic Promo Banner">
+      <div class="digidr-banner-wrap single-image-banner-wrap">
+        <picture>
+          <source media="(max-width: 768px)" srcset="{{banner_src_mobile}}" />
+          <img src="{{banner_src}}" alt="{{banner_alt}}" class="digidr-banner-img single-image-banner-img" id="digidrBannerImg" loading="eager" />
+        </picture>
       </div>
-    </div>
+    </a>
+  </div>
+</div>
 {{/has_banner}}
       
 
@@ -149,7 +143,7 @@
 
           <h1 class="hero-title">Dr. {{full_name}}</h1>
           <p class="hero-subtitle"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> <span data-profile-awards="{{awards}}" data-profile-education="{{education}}">{{awards}}, {{education}}</span></p>
-{{#hasFellowship}}<p class="hero-subtitle" data-hero-fellowship><i class="fa-solid fa-award" aria-hidden="true"></i> Fellowship: {{fellowship}}</p>{{/hasFellowship}}
+<!-- {{#hasFellowship}} --><p class="hero-subtitle" data-hero-fellowship><i class="fa-solid fa-award" aria-hidden="true"></i> Fellowship: {{fellowship}}</p><!-- {{/hasFellowship}} -->
           
           <p class="mic"><i class="fa-solid fa-id-card" aria-hidden="true"></i> Medical Regd. No.: <span data-profile-mci>{{#hasmic}}{{mci}}{{/hasmic}}</span></p>
 
