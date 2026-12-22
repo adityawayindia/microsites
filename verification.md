@@ -17,7 +17,11 @@ Audit the microsite at `<PATH>` against the content and behaviour in [AGENTS.md]
 
 **Required visual evidence.** Open every delivered page in a browser, including the source and rendered `-param` version when available. Scroll through every section at 320, 375, 768, 1024, 1440 and 1900 CSS pixels. Inspect the screenshots at readable scale. Record the browser, page, viewport, fixture, screenshot path and an observation for each width. Capture full-page views and detailed views of the portrait, navigation and open overlays. Include a short landscape phone viewport, the on-screen keyboard for forms/chat, and widths immediately around layout transitions. Fix visual failures and inspect the affected views again. An uninspected view is **UNVERIFIED (needs browser)**.
 
-**Section ownership.** Compare each rendered field with its source section and the template contract. Exercise long names and qualifications, a missing fellowship, missing social/contact data and populated, empty and uneven lists. Check the doctor facts, statistics and actions in Hero, biography in About, services in Services, contact details in Contact, images in Gallery, publications, videos and FAQs in their respective sections, and footer and booking values in theirs. Check the expected fallbacks and conditional visibility. Record a field that moved, disappeared, duplicated unexpectedly or rendered as a raw placeholder as a failure.
+**Completeness and section ownership.** Compare both versions against [AGENTS.md §21](AGENTS.md#21-section-inventory) and the practice’s approved design. Record each section as present, omitted by its data rule, missing or unverified. Check doctor facts, statistics and actions in Hero, biography in About, services, contact details, gallery images, publications, videos, FAQs, footer and booking values in their own sections. Fail displaced, duplicated or unresolved fields.
+
+- **Standalone.** Open the delivered non-param site without backend profile data. Require every designed section to be populated and usable, including Research & Articles, videos, Gallery, FAQ and the practice’s custom sections. A hidden shell or empty heading fails. Check that examples are clearly identified, that press coverage is correctly attributed and that preview material makes no false claims about the doctor. Run empty-state tests in a temporary copy and confirm the delivered preview remains populated.
+- **Rendered template.** Use the same populated content where possible to compare layout and interactions. Then test missing, blank, mixed, long and uneven records, and a second doctor. Check individual visibility rules, associated navigation and required fallbacks. Fail preview content leaking into the template, leftover spacing or links to absent sections. Exercise booking, campaigns and the Facebook feed using their documented states.
+- **Evidence.** Record the fixture, section and navigation results for each build. Capture the full standalone preview and populated and empty template states, including the open mobile menu and footer.
 
 **The site must be fully mobile-responsive.** Every page (index, myth-busters, privacy-policy, terms-of-service)
 and every element (header and menu, hero, all sections, booking modal, consent panel, chatbot,
@@ -62,13 +66,13 @@ with the full name does not satisfy this requirement.
 
 1. The header shows a circular frame with the doctor's professional portrait
    (`border-radius: 50%`, `object-fit: cover`, a real image that exists in assets/).
-2. On the source and rendered template, check the complete header in desktop view and with the mobile menu open. Read the controls in order, including the separate primary action.
+2. Check the full header on Home and Myth Busters in desktop view and with the mobile menu open, including the separate primary action. The table gives the populated order. Without research data, Mythbuster immediately follows Contact and the remaining items move up.
 
    | Position | Visible label | Expected behaviour |
    |---|---|---|
    | 1 | Services | Lands on the current doctor’s `#services` section. |
    | 2 | Contact | Lands on `#contact-us`. |
-   | 3 | Research | Lands on `#research-papers` when publications exist. With empty data, exactly one disabled Research label remains in third position. |
+   | 3 | Research | Exactly one working `#research-papers` link when a titled card is displayed. Omit the item entirely when no titled card is displayed. |
    | 4 | Mythbuster | Opens this doctor’s Myth Busters page. Check `myth-busters.html` on the static site, `/{{slug}}/myth-busters` after slug substitution on the rendered site, and `aria-current="page"` on the destination. The page and link are required for new builds and Myth Busters additions; run section V. |
    | 5 | Dr Login | Opens `https://web.digidr.app/`. Verify the visible label and a computed font weight of at least 700, heavier than its neighbours, in the desktop header and open mobile menu. |
    | 6 | Book Appointment | Primary action opens the existing booking dialog when enabled. Check this full label at 320px and 375px too. Exercise the existing booking-availability rule. |
@@ -266,7 +270,7 @@ no dead nav link, no leftover carousel markup or script errors.
 
 ### Research and articles
 
-Use the [source example](AGENTS.md#a7a-research-and-articles) and the [parameter contract and test payload](parameterization.md#5d-research-and-articles). Check the rendered DOM as well as the visible page. In the standalone demo, review populated cards. In the template, test the doctor’s data and the empty state.
+Use the [source example](AGENTS.md#a7a-research-and-articles) and the [parameter contract and test payload](parameterization.md#5d-research-and-articles). Check the rendered DOM, keyboard order and visible page. The default standalone site must show populated cards between Contact and Videos. Verify the empty case separately by temporarily clearing the standalone publication source. Check the following cases on the rendered template as well.
 
 <details>
 <summary>Expected HTML of one populated publication card</summary>
@@ -296,11 +300,12 @@ Use the [source example](AGENTS.md#a7a-research-and-articles) and the [parameter
 
 | Check | Expected result |
 |---|---|
-| No research | Test with `hasresearchpaper` omitted or false, then true with a missing list, an empty list or only blank titles. Verify that the section and active shortcuts are absent. On the home and Myth Busters pages, check the desktop header and expanded mobile menu. Check every footer, including legal pages. Each navigation area must show exactly one disabled **Research** label with `aria-disabled="true"` and no `href`. Confirm that clicking, tapping or using the keyboard cannot activate it. |
+| No research | On the standalone test copy, try an empty list and a list with only whitespace titles. On the template, omit `hasresearchpaper`, set it false with a populated list, then set it true with a missing list, an empty list, null records, or only blank or unresolved titles. Expect zero sections, Research links, disabled labels, empty list items, gaps, focus stops or Research click events. |
+| All navigation surfaces | Repeat populated and empty cases on Home and Myth Busters in the desktop header and expanded mobile menu. Check every footer, including Privacy Policy and Terms of Service. Expect exactly one Research link per applicable navigation area when populated and zero otherwise. Check the legal Back-to-Home header remains unchanged. |
 | Data fidelity | Render a full record, a title-only record and a blank-title record. Exactly two cards appear in backend order. Compare their titles and supplied fields against the payload, including punctuation and an ampersand. No raw template markers, empty badges, metadata labels or empty bottom dividers appear. |
 | Publication links | Valid absolute HTTP(S) URLs produce one **View** link with the book icon, a descriptive accessible name, visible keyboard focus, a new tab and `rel="noopener noreferrer"`. Empty, relative, unresolved and non-HTTP(S) URLs produce no link. Clicking a valid link emits one `research_publication_click` with its publication title. |
 | Layout and theme | Test one, two, three and five publications, including a long title and journal. Above 1100px expect two equal-height cards per row. A single publication aligns left. With three or more publications, centre an unpaired final card. From 1100px down expect one per row. Inspect the opaque surface, 46px dark book marker, year pill, journal, two-line title and divided footer with the View action aligned right. At 640px and below the marker disappears, the padding is 20px and the footer stacks left. Use the browser check below. Check contrast and focus with optional imagery disabled. |
-| Navigation | Click **Research** on the home page and from a secondary page. Both land on the visible heading after Contact, clear of the sticky header. Repeat with another doctor's slug to catch cross-profile links. |
+| Navigation | Activate **Research** on Home and from each secondary page. Verify the same doctor’s heading after Contact clears the sticky header and mobile action strip. Check menu closure, keyboard focus, and exactly one `nav_link_click` or `footer_nav_link_click` with label `Research` per activation. Repeat with another doctor’s slug. |
 
 ### YouTube videos
 
@@ -397,9 +402,9 @@ Use a source fixture and a rendered template with three titled publications and 
 ```
 
 ## I. GALLERY
-Check that the default standalone gallery and parameterized preview contain exactly
-three images unless a different count was requested. Preserve support for configured
-gallery counts and run the additional grid stress checks below.
+Check that the standalone gallery and a populated template test fixture contain exactly
+three images unless a different count was requested. With no valid template images, verify
+the gallery, lightbox and gallery shortcuts are absent. Run the additional grid stress checks below.
 
 13. The Gallery displays real images with meaningful alt text and accessible lightbox triggers. Check for unwanted captions or overlays. Test 4, 5, 6 and 7 images on desktop, tablet and phone. Inspect the crops and reading order, open the first and last images, navigate with the arrow keys and close with Escape. Below-the-fold images use lazy loading. In a rendered template verify the images belong to the current doctor.
 
@@ -477,9 +482,11 @@ gallery counts and run the additional grid stress checks below.
 
 ## L. FOOTER
 26. Check the site's footer contains the required identity, social actions, navigation, legal links, live visitor count, copyright and disclaimer.
-27. The footer is the same on all three pages (index, privacy-policy, terms-of-service): identical
-    markup, content, links and styling, differing only in link targets (in-page anchors resolve to
-    `index.html#...` on the legal pages). Diff the footer block across the three files.
+27. Compare Home, Myth Busters, Privacy Policy and Terms of Service for the same profile.
+    Verify consistent footer content, styling and available links across all four pages.
+    Check static secondary links against `index.html#...` and rendered links against the
+    current slug. Repeat with and without Research, Gallery and FAQ data. Their footer
+    links must follow the matching home sections independently.
 28. Inspect all footer groups at desktop, tablet and phone widths. Links stay reachable and distinct, long labels wrap, and the footer reflows without clipping or unintentional gaps.
 28a. At each audit width check that `.footer-disclaimer` and its nested text and links compute to **11.97px** with line-height `1.5` on the home and legal pages. Footer navigation and copyright compute to **15.39px**. Verify the wording and at least 4.5:1 contrast.
 29. There are no image credits for free or copyright-free images.
@@ -678,7 +685,7 @@ IIFE (AGENTS.md Appendix A.18 (C)).
 
 | Element | `data-ga-event` | Expected count / label |
 |---|---|---|
-| Header nav links (Services, Contact, Research, Mythbuster, Dr Login) | `nav_link_click` | one per link, label = link name |
+| Header nav links (Services, Contact, Research when available, Mythbuster, Dr Login) | `nav_link_click` | one per rendered link, label = link name. Zero Research events when absent. |
 | Header "Book Appointment" CTA | `book_appointment_click` | label "Navbar"; every other Book CTA on the page also carries it with its own label |
 | Hero social icons | `hero_social_link_click` | one per social icon (8) |
 | About Read More button | `read_more_click` | 1 |
@@ -819,7 +826,7 @@ catalogue and bundle when the practice is not Gastroenterology.
 
 | Item | Acceptance check |
 |---|---|
-| MB1 — Page and navigation | `myth-busters.html` exists and loads without missing assets or console errors. **Mythbuster** appears after Research and before Dr Login in desktop and mobile navigation. Home header, invitation and footer open the same practice's page; its header link has `aria-current="page"`. Back to profile and home-section links return to the correct home page/anchor. |
+| MB1 — Page and navigation | `myth-busters.html` exists and loads without missing assets or console errors. **Mythbuster** appears before Dr Login in desktop and mobile navigation, immediately after Research when present or Contact otherwise. Home header, invitation and footer open the same practice’s page. Its header link has `aria-current="page"`. Back to profile and home-section links return to the correct home page or anchor. |
 | MB2 — Source and template | The source uses `myth-busters.html`; the rendered template resolves `/{{slug}}/myth-busters` and `{{path}}` assets correctly. No reference doctor, raw placeholder or hardcoded unrelated slug remains. Widget `storage-key` is unique to this practice, using `{{slug}}` in the template. |
 | MB3 — Home card and trigger | Exactly one `.myths-peek` exists on `index.html`, outside its sections and initially `hidden`. It appears after the hero passes under the sticky header, hides when returning to the hero and recalculates when the header resizes. It is absent on the Myth Busters and legal pages. |
 | MB4 — Rooted bottom edge | At rest, during and after hover/focus, the visible card reaches the viewport bottom with no strip of page showing beneath it. Preserve negative `bottom` plus compensating padding, square bottom corners, safe-area spacing and mobile rules. Run the measurement helper below after the arrival animation settles; also inspect a screenshot. |

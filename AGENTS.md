@@ -10,6 +10,8 @@
 
 **Keep parameterized elements in the sections that own them.** The source and its rendered `-param` counterpart share the same design and section ownership. Preserve the fields, loops, flags, documented fallbacks, counts and data order in [parameterization.md](parameterization.md). Keep working anchor IDs, keyboard behaviour, booking and consent, legal wording, analytics and selectors used by scripts. Within each section, group and position the elements to suit the site. The large doctor portrait appears once in its designated Hero or About section. Header and footer avatars are separate.
 
+**Standalone and parameterized sites.** Every new non-param site is a complete working preview. Populate every designed section in the [section inventory](#21-section-inventory), including Research & Articles, videos, Gallery and FAQ. Keep the full preview available even when the doctor’s backend record is empty. In `-param`, render optional content and its navigation from the current doctor’s data. Required sections and their documented fallbacks remain in place.
+
 Use the publication and YouTube card components in [A.7a](#a7a-research-and-articles) and [A.7b](#a7b-youtube-videos) for both static examples and rendered doctor records. Keep their card structure and responsive behaviour as you adapt the surrounding sections to each practice.
 
 Start with §20 (folders), §21 (section inventory) and §28 (build checklist). Use [verification.md](verification.md) to review the rendered pages visually on desktop, tablet and phone.
@@ -263,13 +265,13 @@ Choose content widths and gutters that support the composition at each viewport.
 
 ## 3. Header / Navigation
 
-The main header shows **Services → Contact → Research → Mythbuster → Dr Login → Book Appointment** in that order on the home page and any secondary page with the full navigation. Book Appointment is the primary action and opens the existing booking dialog. Keep the same labels in the mobile menu and header CTA. Legal pages retain their Back-to-Home header.
+With publications, the full header order is **Services → Contact → Research → Mythbuster → Dr Login → Book Appointment**. Without publications, **Mythbuster** follows **Contact** directly. Apply the same order on Home, Myth Busters and every other page with full navigation, including the mobile menu. Book Appointment is the primary action and follows the existing booking rules. Legal pages retain their Back-to-Home header.
 
 | Label | Destination or action |
 |---|---|
 | Services | `#services` |
 | Contact | `#contact-us` |
-| Research | Link to `#research-papers` only when the section displays at least one titled publication. Otherwise keep Research visible and disabled here, in the mobile menu and in the footer (§12). |
+| Research | Include one link to the current doctor’s `#research-papers` section only when it displays at least one nonblank publication title. Otherwise omit the entire item in the full header, mobile menu and every footer (§12). |
 | Mythbuster | Create the current practice’s Myth Busters page and link it here (§46). Use `myth-busters.html` in static sites and `/{{slug}}/myth-busters` in templates. Mark the link `aria-current="page"` on the destination. |
 | Dr Login | `https://web.digidr.app/`. Give this link a heavier weight than the neighbouring links in both desktop and mobile navigation. |
 | Book Appointment | Primary `#openBookingBtn` booking trigger. Follow the existing appointment-availability rules. |
@@ -278,7 +280,7 @@ Keep the **Blog** anchor commented out between Mythbuster and Dr Login in every 
 
 Keep About, Gallery and FAQ out of the desktop header and mobile menu. Their sections retain their anchor IDs. Footer shortcuts for Gallery and FAQ follow the rendered availability of each section.
 
-On a secondary page, qualify the three section URLs with the home page of the same doctor. Footer shortcuts have their own inventory. See [A.2 for the header markup](#a2-header).
+On a secondary page, qualify each available section URL with the home page of the same doctor. Footer shortcuts have their own inventory. See [A.2 for the header markup](#a2-header).
 
 The measurements below illustrate one header. Fit the doctor's complete name, navigation and actions to the site's own composition.
 | Element | Value |
@@ -582,7 +584,7 @@ design mock and only shows up once real text is typed into a live input.
 
 Design one footer for the microsite and reuse it across its home and legal pages (§36). Keep the brand identity and small portrait, tagline, social links, quick and legal links, visitor count, copyright and bottom disclaimer together here. Choose the grouping, alignment and responsive treatment for the site. Preserve the footer disclaimer wording and its 11.97px type with AA contrast on every page. Footer navigation and copyright use the §0.1 body size.
 
-Keep **Research** in Quick Links on every page, including Myth Busters and legal pages. Match the availability of the same doctor’s home page Research section. When unavailable, show exactly one disabled label in its usual position, with the same typography and spacing as the other links. Use `<a class="footer-research-unavailable" role="link" aria-disabled="true" title="No publications available">Research</a>` without an `href` or click handler. See [parameterization.md §5d](parameterization.md#5d-research-and-articles) for the template.
+Include **Research** once in Quick Links on every page, including Myth Busters and both legal pages, only while the same doctor’s home page displays a titled publication. Otherwise omit the link, label and wrapper completely. Leave no gap, disabled substitute, focus stop or click event. Use the same availability decision as the header and mobile menu. See [A.7a](#a7a-research-and-articles) and [parameterization.md §5d](parameterization.md#5d-research-and-articles).
 
 ---
 
@@ -996,7 +998,11 @@ apply:
 
 ## 21. Section Inventory
 
-Use the following inventory to keep content in its named section. The numbering illustrates a reading sequence. Choose the composition and flow for the site while preserving navigation, conditional sections and any documented dependencies between features.
+Use the following inventory to keep content in its named section. The numbering illustrates a reading sequence. Choose the composition and flow for the site while preserving navigation and documented dependencies.
+
+- **Standalone preview.** Build and populate every section in the chosen design, including the practice’s custom sections. Prefer supplied material. Where content is missing, use clearly identified, relevant examples for review. Never invent a doctor’s publications, qualifications, patient stories or endorsements. Label third-party coverage as such. Use three gallery images by default unless a different count was requested. Keep real interactions working, including article links, video controls, the gallery lightbox and FAQ accordion.
+- **Parameterized site.** Keep the same layout and interactions when populated. Gate optional sections and their shortcuts by each section’s data contract. Remove empty headings, wrappers and navigation gaps. Never copy preview records into patient-facing fallbacks. Preserve required sections and documented fallback values.
+- **Live integrations.** Keep the designed integration points in both versions. Campaigns, the live Facebook feed and booking availability still follow their own activation rules. Use fixtures during review without fabricating live posts or appointment slots.
 
 | # | Section | Purpose | Spec |
 |---|---|---|---|
@@ -1007,8 +1013,8 @@ Use the following inventory to keep content in its named section. The numbering 
 | 5 | Social Media widget | Optional Facebook-posts carousel, hidden when there are no qualifying posts | §30, §30.1, A.4 |
 | 6–7 | Static specialty sections | Care Philosophy followed by Consultation Journey by default. Keep both, replace either, or replace both with one or more specialty-specific sections. | §39 (choice and design), §7/A.5 and §8/A.6 (defaults) |
 | 8 | Contact | Dedicated address/phone/email card (mandatory section) | §18.1, §35, A.7 |
-| 8a | Research & Articles | Optional publication cards after Contact. Keep header and footer Research labels visible and disable them when the section is absent. | [A.7a](#a7a-research-and-articles) |
-| 8b | YouTube videos | Optional videos with inline playback and expansion from three to six | [A.7b](#a7b-youtube-videos) |
+| 8a | Research & Articles | After Contact. Populate the standalone preview. In the template, require a titled publication. All Research links follow section availability. | [A.7a](#a7a-research-and-articles) |
+| 8b | YouTube videos | Playable standalone examples. In the template, show only valid supplied videos, with expansion from three to six. | [A.7b](#a7b-youtube-videos) |
 | 9 | Practice Gallery | Practice images and accessible lightbox | §10, §23, A.8 |
 | 10 | FAQ | Accessible accordion in `#faq`. Source demos use specialty FAQs. Parameterized sites show the doctor's complete pairs when supplied. | §39, A.9 |
 | 11 | Booking Modal | Popup form: date/time, file upload, phone input, consent | §11, §25, §37, A.10 |
@@ -2252,7 +2258,7 @@ a `data-ga-label` where several elements share an event):
 
 | Element | `data-ga-event` |
 |---|---|
-| Header nav links (Services, Contact, Research, Mythbuster, Dr Login) | `nav_link_click` |
+| Header nav links (Services, Contact, Research when available, Mythbuster, Dr Login) | `nav_link_click` |
 | Header "Book Appointment" CTA, and every other Book CTA | `book_appointment_click` |
 | Hero social icons | `hero_social_link_click` |
 | About Read More button | `read_more_click` |
@@ -2652,7 +2658,8 @@ For every new microsite, and whenever adding Myth Busters to an existing microsi
 deliver all three parts in the source and its `-param` counterpart:
 
 1. Create `myth-busters.html` and add **Mythbuster** to the desktop and mobile header
-   navigation, after Research and before Dr Login (§3). Use the same practice header,
+   navigation before Dr Login, immediately after Research when present or Contact otherwise (§3).
+   Use the same practice header,
    quick-action rail, booking and consent dialogs, chatbot and footer on this page.
    Home-section links on the secondary page must return to the matching home anchors.
 2. Add the floating **Myth Busters invitation card to `index.html`, rooted to the
@@ -2856,6 +2863,7 @@ JSON-LD and no banner/intl-tel-input files, plus `./styles/legal.css` after `sty
     <nav class="nav-links" id="mainNav" aria-label="Main Navigation">
       <a href="#services" data-ga-event="nav_link_click" data-ga-label="Services">Services</a>
       <a href="#contact-us" data-ga-event="nav_link_click" data-ga-label="Contact">Contact</a>
+      <!-- Populated example. Omit this anchor when there are no titled publications. -->
       <a href="#research-papers" data-ga-event="nav_link_click" data-ga-label="Research">Research</a>
       <a href="myth-busters.html" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a>
       <!-- <a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a> -->
@@ -2881,7 +2889,7 @@ Use this rule for Dr Login in both menu states.
 .nav-links a.doc-login { font-weight: 700; }
 ```
 
-The static example includes publications. If there are none, replace its Research anchor with `<span class="nav-research-unavailable" role="link" aria-disabled="true">Research</span>`. Style it with the link’s typography and spacing. For dynamic records, use the [conditional shortcut in §5d](parameterization.md#5d-research-and-articles).
+The static example assumes a populated Research section. Derive the header, mobile and footer links from the same publication list as the cards. If the list has no usable title, omit each link and any surrounding list item. For templates, use the [conditional links in §5d](parameterization.md#5d-research-and-articles).
 
 Insert the A.2a group between the closing navbar `</div>` and `</header>`. Sizes and breakpoints: §3, §3.1–§3.3, §32. The mobile menu adds `.open` to `#mainNav` (A.13).
 Every element with class `cta-btn` opens the booking modal.
@@ -4293,7 +4301,11 @@ keeps both rows visible. A missing phone displays `Phone number: NA` and a missi
 
 ### A.7a Research and articles
 
-Place this optional section after Contact on the home page. Use **Research** as the header and footer link label. Include sample cards in the standalone site so this section is visible during review. The example below shows one complete publication. Repeat the list item for additional records. Use the doctor’s own publication records in their supplied order. Omit an unavailable metadata field with its label. A titled publication can appear without a link. Align a single publication to the left. For odd counts of three or more, centre the final publication. With zero nonblank publication titles, omit the section and keep Research visible and disabled in the full header, mobile menu and footer (§3 and §12). Enable these links together only when the section is available.
+Place **Research & Articles** after Contact and before Videos. Populate the standalone preview with titled records. Prefer the doctor’s own publications in their supplied order. If none were supplied, use clearly labelled sample cards or verified articles about the doctor, with the publication credited. Distinguish coverage from authorship. Keep all preview-only records out of `-param`.
+
+Use the same filtered list for the cards and every **Research** shortcut. A nonblank title is sufficient even without a URL, year, journal or co-author. Discard blank or unresolved titles. Omit unavailable metadata and its label. Align a single publication to the left. For odd counts of three or more, centre the final publication.
+
+In either version, when zero valid titles remain, omit the section and every Research item from the desktop header, mobile menu and all footers (§3 and §12). This empty state is a test case for the standalone preview. Restore populated examples before delivery. The example below shows one complete publication.
 
 ```html
 <section class="research-section" id="research-papers" aria-labelledby="research-title">
@@ -5615,7 +5627,7 @@ confirmation popup is built by that code's `showPopup()` with inline styles, so 
 
 ### A.11 Footer (§12, §36, §44)
 
-Adapt this example to the site's footer design, then reuse that footer across its pages. On source legal pages the Quick Links point to `index.html#about` etc. and the brand link to `index.html`.
+Adapt this populated example to the site’s footer design, then reuse that footer across all pages. On secondary source pages, use `index.html#about` and equivalent home anchors, and link the brand to `index.html`. Include Research, Gallery and FAQ only when their sections are present on the same profile.
 
 ```html
 <footer class="site-footer">
@@ -5653,6 +5665,7 @@ Adapt this example to the site's footer design, then reuse that footer across it
           <a href="#about" data-ga-event="footer_nav_link_click" data-ga-label="About">About</a>
           <a href="#services" data-ga-event="footer_nav_link_click" data-ga-label="Services">Services</a>
           <a href="#contact-us" data-ga-event="footer_nav_link_click" data-ga-label="Contact">Contact</a>
+          <!-- Render only with a titled publication on this doctor's home page. -->
           <a href="#research-papers" data-ga-event="footer_nav_link_click" data-ga-label="Research">Research</a>
           <a href="#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery">Gallery</a>
         </nav>

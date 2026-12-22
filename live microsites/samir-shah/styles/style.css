@@ -5491,3 +5491,18 @@ select {
 .footer-nav [data-paper-titles]:not([hidden]) + .footer-research-unavailable { display: none !important; }
 #mainNav .nav-research-unavailable,
 .footer-nav .footer-research-unavailable { cursor: not-allowed; text-decoration: none; }
+
+/* Keep the QR palette local to the card and its launcher. */
+#profile-qr,
+.profile-side-rail [data-profile-qr] {
+  --brand: var(--color-pink-dark);
+  --brand-dark: var(--color-pink-dark);
+  --brand-light: var(--button-light);
+  --brand-2: var(--color-blue);
+  --brand-2-light: var(--color-blue-light);
+  --accent-light: var(--color-pink-light);
+  --muted: color-mix(in srgb, var(--muted) 45%, var(--text));
+  --button: var(--color-pink-dark);
+  --button-hover: color-mix(in srgb, var(--color-pink-dark) 80%, var(--text));
+  --rail-dark: var(--brand-dark);
+}

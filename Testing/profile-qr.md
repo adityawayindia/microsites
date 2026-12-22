@@ -1,19 +1,18 @@
 # Know Your Doctor QR card
 
-Use the same three files in each standalone microsite and its `-param` counterpart.
-Copy them from `Testing/testing-norma-2`, keeping the folder names below.
+The standalone example is in `Testing/testing-norma-2`. The hosted example is
+in `Testing/testing-norma-2-param`. Each uses a supplied QR image.
 
 Load the stylesheet after the site's theme in the page head.
 
 ```html
-<link rel="stylesheet" href="./styles/profile-qr.css?v=invite-1">
+<link rel="stylesheet" href="./styles/profile-qr.css?v=kyd-motion-8">
 ```
 
-Load both scripts in order at the end of the body, after the profile rail.
+Load the card script at the end of the body, after the profile rail.
 
 ```html
-<script src="./script/uqr.min.js"></script>
-<script src="./script/profile-qr.js?v=invite-1"></script>
+<script src="./script/profile-qr.js?v=kyd-motion-9"></script>
 ```
 
 For parameterized pages use `{{path}}/` in place of `./`. The module adds the
@@ -25,10 +24,41 @@ The portrait invitation appears once per page load, then reappears on hover
 or keyboard focus. It respects reduced motion. Clicking the invitation or the
 rail icon opens the same card.
 
+## Social image sizes
+
+Select **Share** or **Download** to view the five illustrated formats inside
+the card. Choose a format to complete that action. Back or Escape returns to
+the QR without exporting. Only the chosen PNG is generated. It excludes the
+dialog controls. Both actions use the same slide and fade unless the visitor
+prefers reduced motion.
+
+| Size | Pixels | Suggested use |
+| --- | --- | --- |
+| Square | 1080 x 1080 | Chats and feeds |
+| Portrait | 1080 x 1350 | Portrait feed posts |
+| Story / Status | 1080 x 1920 | Stories and WhatsApp Status |
+| Pin | 1080 x 1620 | Pinterest |
+| Wide | 1200 x 628 | Landscape posts |
+
+Story leaves extra room above and below the content for app controls.
+Wide puts the QR beside the doctor's details. Check the destination app's
+crop before posting. If file sharing is unavailable, use Download and
+attach the PNG.
+
+## Opening index.html directly
+
+For `file://` previews, the browser can block canvas export of local images.
+The standalone card loads `script/profile-qr-local.js` for Share and Download.
+After replacing `assets/qr code.webp` or `assets/doctor-portrait.jpg`, run
+`node Testing/build-qr-preview.cjs` from the repository root to refresh both
+embedded copies. HTTP and HTTPS pages use the original images directly.
+
 ## Doctor details
 
-- Supply the public slug in `<body data-slug="{{slug}}">`. The QR opens
-  `https://digidr.app/{{slug}}`. A missing or unresolved slug blocks generation.
+- Set `data-qrcode="./assets/qr%20code.webp"` on the standalone rail and
+  `data-qrcode="{{qrcode}}"` on the hosted rail. The parameter supplies the
+  doctor's QR image URL. A missing value hides the QR button. Cross-origin
+  QR images require CORS for export. The slug is used in the PNG filename.
 - Keep the header's `.avatar img`, `.brand-name` and `.brand-role` elements.
   For a cross-origin portrait, the image host must allow the microsite origin
   to read it through CORS. A blocked image prevents an incomplete PNG export.
@@ -42,7 +72,7 @@ The module uses the site's `--brand`, `--brand-dark`, `--brand-light`,
 `--brand-2`, `--brand-2-light`, `--accent`, `--accent-light`, button,
 background, text and font variables. Optional `--hero-glow-start` and
 `--hero-glow-end` values reuse the hero's highlights. The module resolves the
-palette on each opening and darkens bright QR ink for readability on white.
+palette on each opening and preserves the supplied QR image on white.
 
 Check the flip, keyboard dismissal and download on a narrow phone and in
 landscape. Scan the exported card and verify the URL against the rendered slug.

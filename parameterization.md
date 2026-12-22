@@ -28,6 +28,10 @@ sites) is kept separately in [parameterization-log.md](parameterization-log.md).
 
 ## 0. Conventions
 
+**Keep the standalone site complete.** The non-param site is a working preview of every designed section, including Research & Articles, videos, Gallery, FAQ and practice-specific content. Use supplied material or clearly identified, relevant examples. Preserve its populated state throughout conversion. An empty backend record must never strip sections from the source.
+
+**Render the template from the current doctor’s data.** Match the standalone design and interactions when populated. Remove preview-only records from template HTML, scripts and fallback branches. Apply the documented flags and valid-record rules independently to each optional section and every shortcut to it. Keep required sections, approved static specialty content and documented fallbacks. Campaigns, the Facebook feed and live booking continue to use their own activation rules.
+
 **Naming convention:** once a template is fully parameterized, its folder gets the suffix
 `-param` after its gender (e.g. `<Specialty>/microsite-<specialty>-1-male` →
 `<Specialty>/microsite-<specialty>-1-male-param`). Use the same gender as the source;
@@ -3011,12 +3015,14 @@ For a smoke test, render `{"slug":"qa-heart","code":"44","phone":"2079460123","h
 
 ## 5d. Research and articles
 
-Keep the public section ID `research-papers` and repeat the entire article for each publication. Use the same CSS as the source site. The complete rules are included below for templates missing this section. The backend supplies the following fields for the current doctor.
+Keep the public section ID `research-papers` after Contact and before Videos. Repeat the article for each titled record in supplied order. Use the same card design as the source. The standalone preview must include populated cards. The template must use only the current doctor’s publication records.
+
+**One visibility decision across the site.** Show the template section and its links only when `hasresearchpaper` is true and at least one publication has a nonblank, resolved title. A title alone qualifies. Ignore missing optional fields when deciding availability. If the flag is false or missing, or no title qualifies, omit the entire section and every Research navigation item. In the standalone version, derive visibility from its own titled records without requiring a backend flag.
 
 | Parameter | Binding |
 |---|---|
-| `hasresearchpaper` | Boolean. True when at least one record has a nonblank title. Gate the section and active Research links with this flag. Keep the disabled header and footer labels outside this flag. |
-| `researchpaper` | Ordered list of publication objects. Use an empty list when there are none. Filter out null records before rendering. |
+| `hasresearchpaper` | Boolean computed from valid titles. Gate the whole section and each Research shortcut with this flag. Confirm a usable title after rendering. |
+| `researchpaper` | Ordered list of publication objects. Use an empty list when there are none. Filter null records and missing, blank or unresolved titles before rendering. Supply the same records and flag to all pages for this profile. |
 | `title` | Required plain-text title. Use the complete title for the heading, link name and event label. CSS limits the visible heading to two lines. |
 | `journal`, `year`, `coauthor` | Optional plain text. Keep the supplied co-author names together. Omit each missing field along with its icon or label. |
 | `link` | Optional absolute HTTP or HTTPS URL to the publication. A missing or invalid URL removes the View action. |
@@ -3160,47 +3166,42 @@ For a template-owned research backdrop, set the custom property on the section i
          style="--research-bg-image: url('https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/research-backdrop.webp')">
 ```
 
-Place the first pair after Contact in the full header and mobile menu. Use the second pair in every footer, including Myth Busters and legal pages. Secondary pages with full navigation use the same profile-qualified destination as the footer. Keep the legal Back-to-Home header unchanged.
+Use the first example in the home header and mobile menu, after Contact and before Mythbuster. Use the second destination in every footer and any secondary full header, including Myth Busters. Keep `nav_link_click` in headers and `footer_nav_link_click` in footers. Legal pages retain their Back-to-Home header.
 
-Keep each disabled label immediately after its corresponding `{{/hasresearchpaper}}`, outside the flag and without an `href` or click handler. Enable both shortcuts only when the doctor’s home page Research section has a titled publication. Use the current doctor’s titles in `data-paper-titles` on each active link so secondary pages can also detect empty or blank records.
+Wrap each complete navigation item in `{{#hasresearchpaper}}`. The examples use direct anchors. If a list item surrounds an anchor, gate and remove the entire list item with it. Keep links hidden until validated. Use `data-paper-titles` so secondary pages can check the current doctor’s records without a local Research section. When unavailable, leave no disabled label, placeholder, focus target, tracking event or gap. Mythbuster then immediately follows Contact.
 
 ```html
 {{#hasresearchpaper}}
 <a href="#research-papers" data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}"
    data-ga-event="nav_link_click" data-ga-label="Research" hidden>Research</a>
 {{/hasresearchpaper}}
-<span class="nav-research-unavailable" role="link" aria-disabled="true">Research</span>
 
 {{#hasresearchpaper}}
 <a href="/{{slug}}/#research-papers" data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}"
    data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>
 {{/hasresearchpaper}}
-<a class="footer-research-unavailable" role="link" aria-disabled="true" title="No publications available">Research</a>
 ```
 
-Match each disabled label to the typography and spacing of its neighbouring links. Keep exactly one Research label visible in each navigation area as the initializer reveals or removes the active link.
+Remove legacy disabled Research markup and styles during conversion. Keep the hidden state effective even in menus styled with flex or grid.
 
 ```css
 #mainNav [data-paper-titles][hidden],
-.footer-nav [data-paper-titles][hidden],
-#mainNav [data-paper-titles]:not([hidden]) + .nav-research-unavailable,
-.footer-nav [data-paper-titles]:not([hidden]) + .footer-research-unavailable { display: none !important; }
-#mainNav .nav-research-unavailable,
-.footer-nav .footer-research-unavailable { cursor: not-allowed; text-decoration: none; }
-.nav-research-unavailable { color: var(--muted); }
+.footer-nav [data-paper-titles][hidden] { display: none !important; }
 ```
 
-Put this initializer in `script/index.js` and load it after the markup on each page that contains a Research shortcut. It reveals the section only after finding a titled card. If the flag and list disagree, it removes empty output from the DOM. Keep the source demo’s sample records out of the template.
+Run the following initializer once after the markup on every page with Research navigation. Use `script/index.js` or the site’s existing publication module. The home page uses the surviving cards. Other pages use the same profile’s titles. Remove any standalone publication array or sample renderer from the template.
 
 ```js
 (function initResearchPapers() {
   const section = document.getElementById('research-papers');
   const shortcuts = document.querySelectorAll('[data-paper-titles]');
-  const hasText = value => value.replace(/\{\{[^{}]*\}\}/g, '').trim().length > 0;
+  const hasText = (value = '') => value.replace(/\{\{[^{}]*\}\}/g, '').trim().length > 0;
+  const onHome = Boolean(document.getElementById('contact-us'));
+  const removeShortcut = link => (link.closest('li') || link).remove();
 
   if (section) {
     for (const item of section.querySelectorAll('.research-item')) {
-      if (!hasText(item.querySelector('h3').textContent)) {
+      if (!hasText(item.querySelector('h3')?.textContent)) {
         item.remove();
         continue;
       }
@@ -3221,16 +3222,15 @@ Put this initializer in `script/index.js` and load it after the markup on each p
         if (!row.childElementCount) row.remove();
       }
     }
-    if (!section.querySelector('.research-item')) {
-      section.remove();
-      shortcuts.forEach(link => link.remove());
-      return;
-    }
-    section.hidden = false;
+    if (section.querySelector('.research-item')) section.hidden = false;
+    else section.remove();
   }
   for (const link of shortcuts) {
-    if (hasText(link.dataset.paperTitles)) link.hidden = false;
-    else link.remove();
+    const available = onHome
+      ? Boolean(section?.isConnected && !section.hidden)
+      : hasText(link.dataset.paperTitles);
+    if (available) link.hidden = false;
+    else removeShortcut(link);
   }
 })();
 ```
@@ -3247,7 +3247,7 @@ Use this test payload for a complete publication and one with optional fields om
 }
 ```
 
-With the populated payload, verify that each Research link opens the doctor’s home page section. Repeat with missing parameters, a false flag, and a true flag with an empty list or only blank titles. In each empty case, verify that the section is absent and exactly one disabled Research label remains in each full header, mobile menu and footer. Check that neither mouse nor keyboard can activate it. Include Myth Busters and legal footers. See [verification.md](verification.md#research-and-articles).
+With the populated payload, verify exactly one working Research link per full header, expanded mobile menu and footer. Check Home, Myth Busters, Privacy Policy and Terms of Service. Verify title-only and mixed lists, including blank titles. Test a missing flag, a false flag with valid records, and a true flag with a missing list, an empty list or no usable titles. Each empty case must leave zero Research sections and zero Research navigation items on all pages. Repeat with another profile to check slug isolation. See [verification.md](verification.md#research-and-articles).
 
 ---
 
@@ -3831,6 +3831,9 @@ For each `<Specialty>/microsite-*/` folder:
 
 **All pages**
 
+- [ ] Confirm the delivered standalone preview still includes every designed section with working content. Compare it with a fully populated template. Test the template with empty and mixed records, confirming that no preview data leaks and required sections retain their fallbacks.
+- [ ] Research (§5d) appears only with a true flag and a titled publication. Verify exactly one link per applicable navigation area when populated and zero otherwise, including mobile menus and every secondary footer. Remove disabled fallbacks and check the section, link targets and event labels together.
+
 - [ ] Render each page with a sample `googleanalyticsid`. Verify exactly one `gtag.js` loader
       and one `gtag('config', …)` call, both using that measurement ID.
 - [ ] Render with distinct `ogimage` and `profile` URLs. Where social image tags exist, verify
@@ -3917,9 +3920,7 @@ For each `<Specialty>/microsite-*/` folder:
 
 **Booking:** complete the booking rollout checklist in §4b, then verify the booking system after parameterization (§4c). A template is not Done until that verification passes.
 
-**Do not touch:** `script/*.js`, except for the counter IIFE (§4), `chatbot.js`
-(§4a), and the booking-modal splice (§4b) — analytics, banner, and
-`auto-open-modal.js` stay deferred (§5).
+**JavaScript scope.** Apply the shared integrations listed at the start of this playbook, including conditional Research navigation (§5d), FAQ (§5e), videos (§5f) and Gallery (§5h). Keep analytics, banner and `auto-open-modal.js` deferred (§5).
 
 ---
 

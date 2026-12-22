@@ -6655,3 +6655,15 @@ small:not(.booking-modal *) {
 .footer-nav [data-paper-titles]:not([hidden]) + .footer-research-unavailable { display: none !important; }
 #mainNav .nav-research-unavailable,
 .footer-nav .footer-research-unavailable { cursor: not-allowed; text-decoration: none; }
+
+/* Keep the QR palette local to the card and its launcher. */
+#profile-qr,
+.profile-side-rail [data-profile-qr] {
+  --brand: var(--button);
+  --brand-dark: var(--deep);
+  --brand-light: color-mix(in srgb, var(--button) 9%, white);
+  --brand-2: var(--accent);
+  --brand-2-light: var(--button-light);
+  --accent-light: var(--button-light);
+  --rail-dark: var(--brand-dark);
+}
