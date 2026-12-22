@@ -34,7 +34,7 @@
 <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%232d5a27'/%3E%3Cpath d='M32 46s-16-9.5-16-21a9 9 0 0 1 16-5.6A9 9 0 0 1 48 25c0 11.5-16 21-16 21z' fill='%23fff'/%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+
 <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" referrerpolicy="no-referrer" rel="stylesheet"/>
 <link href="{{path}}/styles/style.css?v=def7c7f8f0" rel="stylesheet"/>
 <link href="{{path}}/styles/chatbot.css?v=48c3b480c6" id="chatbot-css" rel="stylesheet"/>
@@ -45,6 +45,8 @@
     }
   </style>
 <link rel="stylesheet" href="{{path}}/styles/publications-videos.css?v=bc7e838602">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Fraunces:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="{{path}}/styles/ayurvedic-edition.css?v=0d53496b3f">
 </head>
 <body data-clarity-mask="true" data-micrositeid="{{micrositeId}}" data-slug="{{slug}}"><a class="skip-link" href="#main-content">Skip to main content</a>
 <main class="legal-page" id="main-content" tabindex="-1">
@@ -209,7 +211,7 @@
           <a href="/{{slug}}/#about" data-ga-event="footer_nav_link_click" data-ga-label="About">About</a>
           <a href="/{{slug}}/#services" data-ga-event="footer_nav_link_click" data-ga-label="Services">Services</a>
           <a href="/{{slug}}/#contact-us" data-ga-event="footer_nav_link_click" data-ga-label="Contact">Contact</a>
-        {{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}<a class="footer-research-unavailable" role="link" aria-disabled="true" title="No publications available">Research</a>
+        {{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-publication-shortcut data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}<a class="footer-research-unavailable" role="link" aria-disabled="true" title="No publications available">Research</a>
           <a href="/{{slug}}/#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery" data-profile-images="{{#images}}{{image}}&#10;{{/images}}">Gallery</a>
         <a href="/{{slug}}/#faq" data-ga-event="footer_nav_link_click" data-ga-label="FAQ" data-profile-faqs="{{#hasdoctorfaq}}{{#doctorfaq}}{{faqquestion}}|{{faqanswer}}&#10;{{/doctorfaq}}{{/hasdoctorfaq}}">FAQ</a>
 </nav>
@@ -224,7 +226,7 @@
 <p>© 2026 Dr. {{full_name}}. All rights reserved.</p>
 </div>
 </footer>
-<script src="{{path}}/script/analytics.js"></script><script src="{{path}}/script/index.js?v=3154b11662"></script>
+<script src="{{path}}/script/analytics.js"></script><script src="{{path}}/script/index.js?v=4940984ac1"></script>
   <script src="{{path}}/script/profile-details.js?v=ba468280f5" defer></script><script defer="" src="{{path}}/script/chatbot.js?v=092d7cd27a"></script><script>
   (function () {
     const micrositeId = document.body.dataset.micrositeid;

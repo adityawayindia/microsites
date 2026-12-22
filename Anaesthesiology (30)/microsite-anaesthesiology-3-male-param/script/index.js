@@ -46,6 +46,11 @@ function showProfileModes(online, offline) {
     since.textContent = year ? year[0] : 'NA';
     if (!year) since.removeAttribute('data-counter');
   }
+  const languages = document.querySelector('[data-languages-count]');
+  if (languages && !/^[1-9]\d*$/.test(profileValue(languages.textContent))) {
+    languages.textContent = 'NA';
+    languages.removeAttribute('data-counter');
+  }
   const modes = document.querySelector('[data-profile-mode-count]');
   if (modes) {
     const count = profileValue(modes.textContent);
@@ -1485,8 +1490,7 @@ window.__trackBookingSuccess = function (type) {
 // once and left alone: paging only changes the container's scrollLeft, which
 // the browser handles natively without touching any card.
 (function () {
-    // Slug comes from <body data-slug="{{slug}}"> — only HTML pages are templated.
-    // An unreplaced "{{slug}}" counts as unset, so the section is hidden.
+    // Read the rendered body slug and hide the feed when it is missing.
     const RAW_SLUG = (document.body.dataset.slug || "").trim();
     const DOCTOR_SLUG = RAW_SLUG.includes("{{") ? "" : RAW_SLUG;
     const API_BASE = "https://digidrapi.digidr.app";

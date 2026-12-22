@@ -21,7 +21,7 @@
 <link rel="icon" type="image/svg+xml" href="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Text&amp;family=Rethink+Sans&amp;display=swap">
+
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 <link rel="stylesheet" href="{{path}}/styles/phone.css">
 <link rel="stylesheet" href="{{path}}/styles/banner-module.css">
@@ -36,6 +36,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Physician","name":"Dr. {{full_name}}","image":"{{profile}}","url":"https://digidr.app/{{slug}}/","medicalSpecialty":"{{speciality}}","telephone":"+{{code}}{{phone}}","address":{"@type":"PostalAddress","streetAddress":"{{address}}","addressLocality":"{{city}}","addressRegion":"{{state}}","postalCode":"{{pincode}}","addressCountry":"IN"}}</script>
 <link rel="stylesheet" href="{{path}}/styles/motion.css">
 <link rel="stylesheet" href="{{path}}/styles/cardiothoracic.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="{{path}}/styles/cardiothoracic-edition.css?v=47737b1a2c">
 </head>
 <body class="practice saffron" data-micrositeid="{{micrositeId}}" data-slug="{{slug}}">
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -53,7 +55,7 @@
 <nav class="nav-links" id="mainNav" aria-label="Main navigation">
 <a href="#services" data-ga-event="nav_link_click" data-ga-label="Services">Services</a>
 <a href="#contact-us" data-ga-event="nav_link_click" data-ga-label="Contact">Contact</a>
-{{#hasresearchpaper}}<a href="#research-papers" data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}" data-ga-event="nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}
+{{#hasresearchpaper}}<a href="#research-papers" data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}" data-ga-event="nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}<span class="nav-research-unavailable" role="link" aria-disabled="true">Research</span>
 <!-- Myth Busters shortcut is disabled. -->
 <!-- <a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a> -->
 <a class="doc-login" href="https://web.digidr.app/" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
@@ -114,7 +116,7 @@
 </div>
 </header>
 <main id="main-content" class="gastro-composition">
-<section class="hero-section" id="home"><img class="hero-photograph" src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/hero.webp" alt="" fetchpriority="high" decoding="async" width="1600" height="1000"><div class="hero-picture" aria-hidden="true"></div>
+<section class="hero-section" id="home">
 {{#has_banner}}
 <div
   class="digidr-banner-module single-image-banner-section"
@@ -128,37 +130,27 @@
   data-banner-alt="{{banner_alt}}"
 >
   <div class="container digidr-banner-container single-image-banner-container">
-    <div>
+    <a class="digidr-banner-link" id="digidrBannerLink">
       <div class="digidr-banner-wrap single-image-banner-wrap">
         <picture>
           <source media="(max-width: 768px)" srcset="{{banner_src_mobile}}" />
           <img src="{{banner_src}}" alt="{{banner_alt}}" class="digidr-banner-img single-image-banner-img" id="digidrBannerImg" loading="eager" />
         </picture>
       </div>
-    </div>
+    </a>
   </div>
 </div>
 {{/has_banner}}
-<div class="container profile-composition"><div class="identity-masthead"><span class="hero-role">
+
+<div class="suite-layout">
+<div class="suite-name"><span class="hero-role">
 <i class="fa-solid fa-stethoscope" aria-hidden="true">
-</i> {{speciality}}</span><h1>Dr. {{full_name}}</h1></div><div class="profile-detail"><div class="profile-lines">
-<p class="hero-credentials"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> <span data-profile-awards="{{awards}}" data-profile-education="{{education}}">{{awards}}, {{education}}</span></p><p class="hero-reg">
-<i class="fa-solid fa-id-card" aria-hidden="true">
-</i> Medical Regd. No.: <span data-profile-mci>{{#hasmic}}{{mci}}{{/hasmic}}</span></p><!-- {{#hasFellowship}} -->
-<p class="hero-credentials" data-hero-fellowship>
-<i class="fa-solid fa-award" aria-hidden="true">
-</i> Fellowship: {{fellowship}}</p>
-<!-- {{/hasFellowship}} -->
-<p class="languages">
-<i class="fa-solid fa-language" aria-hidden="true">
-</i> {{languages}}</p>
-</div><div class="hero-actions">
-<button type="button" class="cta-btn" data-ga-event="book_appointment_click" data-ga-label="Hero">Book Appointment</button><a class="visit-link" href="#visit-notes">Plan your visit</a>
-</div></div><div class="portrait-composition"><figure class="doctor-plate">
-<img src="{{profile}}" alt="Dr. {{full_name}}" width="800" height="960" fetchpriority="high">
-</figure>
-</div><div class="profile-resources"><div class="hero-stats">
-<div class="hero-stat-box">
+</i> {{speciality}}</span><h1>Dr. {{full_name}}</h1></div>
+<figure class="suite-image wide-study"><img src="{{profile}}" alt="Dr. {{full_name}}" width="800" height="960" fetchpriority="high"><img class="study-detail" src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/hero.webp" alt=""></figure>
+<div class="suite-data"><p class="hero-credentials"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span> <span data-profile-awards="{{awards}}" data-profile-education="{{education}}">{{awards}}, {{education}}</span></span></p><p class="hero-reg"><i class="fa-solid fa-id-card" aria-hidden="true"></i><span> Medical Regd. No.: <span data-profile-mci>{{#hasmic}}{{mci}}{{/hasmic}}</span></span></p><!-- {{#hasFellowship}} -->
+<p class="hero-credentials" data-hero-fellowship><i class="fa-solid fa-award" aria-hidden="true"></i><span> Fellowship: {{fellowship}}</span></p>
+<!-- {{/hasFellowship}} --><p class="languages"><i class="fa-solid fa-language" aria-hidden="true"></i><span> {{languages}}</span></p></div>
+<div class="suite-facts"><div class="suite-fact-row"><div class="hero-stat-box">
 <i class="fa-solid fa-calendar-check" aria-hidden="true">
 </i>
 <strong data-counter data-practising-since>{{practising_since}}</strong>
@@ -167,10 +159,10 @@
 <div class="hero-stat-box">
 <i class="fa-solid fa-language" aria-hidden="true">
 </i>
-<strong data-counter>{{languages_count}}</strong>
+<strong data-counter data-languages-count>{{languages_count}}</strong>
 <span>Languages</span>
 </div>
-<article class="hero-stat-box consultation-stat">
+<div class="hero-stat-box consultation-stat">
   <strong class="stat-card-num" data-consultation-count data-profile-mode-count>{{consultation_modes_count}}</strong>
   <ul class="consultation-modes" data-consultation-modes aria-label="Available consultation modes" hidden>
     <li data-consultation-mode="online">
@@ -186,9 +178,8 @@
   </ul>
   <strong class="stat-card-num consultation-modes-empty" data-consultation-empty hidden>Not Enabled</strong>
   <span class="consultation-stat-label">Consultation Modes</span>
-</article>
-</div>
-<div class="social-links" aria-label="Social media links">{{#hasFacebook}}<a href="{{facebook}}" class="social" aria-label="Facebook Profile" data-tooltip="Facebook Profile" target="_blank" rel="noopener noreferrer" data-ga-event="hero_social_link_click" data-ga-label="Facebook Profile">
+</div></div></div>
+<div class="suite-links"><button type="button" class="cta-btn" data-ga-event="book_appointment_click" data-ga-label="Hero">Book Appointment</button><a class="visit-link" href="#visit-notes">Plan your visit</a><div class="social-links" aria-label="Social media links">{{#hasFacebook}}<a href="{{facebook}}" class="social" aria-label="Facebook Profile" data-tooltip="Facebook Profile" target="_blank" rel="noopener noreferrer" data-ga-event="hero_social_link_click" data-ga-label="Facebook Profile">
 <i class="fa-brands fa-facebook" aria-hidden="true">
 </i>
 </a>{{/hasFacebook}}{{#noFacebook}}<span class="social is-disabled" aria-label="Facebook Profile not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link">
@@ -243,12 +234,15 @@
 </a>{{/hasYoutube}}{{#noYoutube}}<span class="social is-disabled" aria-label="YouTube not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link">
 <i class="fa-brands fa-youtube" aria-hidden="true">
 </i>
-</span>{{/noYoutube}}</div></div></div></section>
+</span>{{/noYoutube}}</div></div>
+<div class="suite-art" aria-hidden="true"><img src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/prism.webp" alt="" width="500" height="500" decoding="async"></div>
+</div>
+</section>
 <section class="about-section" id="about">
 <div class="container about-layout">
-<figure class="practice-plate">
+<div class="about-aside"><figure class="about-photo">
 <img src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/care.webp" alt="A hand supports a patient's fingers beside a monitoring sensor" width="1056" height="800" loading="lazy">
-</figure>
+</figure></div>
 <div class="about-content">
 <div class="about-intro">
 <span class="section-kicker">About the doctor</span>
@@ -277,6 +271,7 @@
 </div>
 <p>{{#has_service_section_subtitle}}{{service_section_subtitle}}{{/has_service_section_subtitle}}{{#no_service_section_subtitle}}Choose a consultation topic to see what you can discuss with the surgeon.{{/no_service_section_subtitle}}</p>
 </div>
+<figure class="clinical-view" aria-hidden="true" style="margin:0"><img loading="lazy" src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/practice.webp" alt="" decoding="async"></figure>
 <div class="services-grid">{{#services}}<article class="service-card">
 <span class="service-icon">
 <i class="fa-solid fa-heart-pulse" aria-hidden="true">
@@ -355,6 +350,98 @@
 </div>
 </div>
 </section>
+<section class="process-section" id="process">
+    <div class="process-bg" aria-hidden="true"></div>
+    <div class="container">
+      <div class="process-header">
+        <span class="process-kicker">
+          <i class="fa-solid fa-route" aria-hidden="true"></i> Consultation Journey
+        </span>
+        <h2 class="process-title">
+          {{#has_process_section_about_title}}{{process_section_about_title}}{{/has_process_section_about_title}}
+                {{#no_process_section_about_title}}From first visit to follow-up{{/no_process_section_about_title}}
+        </h2>
+        <p class="process-subtitle">
+          {{#has_process_section_about_subtitle}}{{process_section_about_subtitle}}{{/has_process_section_about_subtitle}}
+                {{#no_process_section_about_subtitle}}What to bring, what to discuss and what to take away.{{/no_process_section_about_subtitle}}
+        </p>
+      </div>
+
+      <div class="process-grid">
+        <div class="process-step">
+          <span class="step-number" aria-hidden="true">01</span>
+          <div class="step-circle">
+            <svg class="step-circle-ring" viewBox="0 0 136 136" aria-hidden="true">
+              <circle cx="68" cy="68" r="62" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 7" stroke-linecap="round" />
+            </svg>
+            <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
+          </div>
+          <h3>
+            {{#has_process_section_step_body_text_1}}{{process_section_step_body_text_1}}{{/has_process_section_step_body_text_1}}
+                {{#no_process_section_step_body_text_1}}Prepare for the visit{{/no_process_section_step_body_text_1}}
+          </h3>
+          <p>
+            {{#has_process_section_step_body_subtext_1}}{{process_section_step_body_subtext_1}}{{/has_process_section_step_body_subtext_1}}
+                {{#no_process_section_step_body_subtext_1}}Gather your referral, previous reports and a list of medicines.{{/no_process_section_step_body_subtext_1}}
+          </p>
+        </div>
+
+        <div class="process-step">
+          <span class="step-number" aria-hidden="true">02</span>
+          <div class="step-circle">
+            <svg class="step-circle-ring" viewBox="0 0 136 136" aria-hidden="true">
+              <circle cx="68" cy="68" r="62" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 7" stroke-linecap="round" />
+            </svg>
+            <i class="fa-solid fa-ruler-combined" aria-hidden="true"></i>
+          </div>
+          <h3>
+            {{#has_process_section_step_body_text_2}}{{process_section_step_body_text_2}}{{/has_process_section_step_body_text_2}}
+                {{#no_process_section_step_body_text_2}}Share your priorities{{/no_process_section_step_body_text_2}}
+          </h3>
+          <p>
+            {{#has_process_section_step_body_subtext_2}}{{process_section_step_body_subtext_2}}{{/has_process_section_step_body_subtext_2}}
+                {{#no_process_section_step_body_subtext_2}}Explain what you would most like to discuss at this visit.{{/no_process_section_step_body_subtext_2}}
+          </p>
+        </div>
+
+        <div class="process-step">
+          <span class="step-number" aria-hidden="true">03</span>
+          <div class="step-circle">
+            <svg class="step-circle-ring" viewBox="0 0 136 136" aria-hidden="true">
+              <circle cx="68" cy="68" r="62" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 7" stroke-linecap="round" />
+            </svg>
+            <i class="fa-solid fa-user-doctor" aria-hidden="true"></i>
+          </div>
+          <h3>
+            {{#has_process_section_step_body_text_3}}{{process_section_step_body_text_3}}{{/has_process_section_step_body_text_3}}
+                {{#no_process_section_step_body_text_3}}Review the options{{/no_process_section_step_body_text_3}}
+          </h3>
+          <p>
+            {{#has_process_section_step_body_subtext_3}}{{process_section_step_body_subtext_3}}{{/has_process_section_step_body_subtext_3}}
+                {{#no_process_section_step_body_subtext_3}}Ask about the plan, the alternatives and the next decision.{{/no_process_section_step_body_subtext_3}}
+          </p>
+        </div>
+
+        <div class="process-step">
+          <span class="step-number" aria-hidden="true">04</span>
+          <div class="step-circle">
+            <svg class="step-circle-ring" viewBox="0 0 136 136" aria-hidden="true">
+              <circle cx="68" cy="68" r="62" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 7" stroke-linecap="round" />
+            </svg>
+            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+          </div>
+          <h3>
+            {{#has_process_section_step_body_text_4}}{{process_section_step_body_text_4}}{{/has_process_section_step_body_text_4}}
+                {{#no_process_section_step_body_text_4}}Arrange follow-up{{/no_process_section_step_body_text_4}}
+          </h3>
+          <p>
+            {{#has_process_section_step_body_subtext_4}}{{process_section_step_body_subtext_4}}{{/has_process_section_step_body_subtext_4}}
+                {{#no_process_section_step_body_subtext_4}}Confirm the next steps and how to reach the practice.{{/no_process_section_step_body_subtext_4}}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
 <section class="contact-section" id="contact-us">
 <div class="container">
 <div class="section-heading">
@@ -449,7 +536,7 @@
             <iframe src="{{youtubeembedurl}}"
                     title="{{youtubetitle}}"
                     loading="lazy"
-                   
+
                     referrerpolicy="strict-origin-when-cross-origin"
                     allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share"
                     allowfullscreen>
@@ -794,8 +881,8 @@
           <a href="/{{slug}}/#services" data-ga-event="footer_nav_link_click" data-ga-label="Services">Services</a>
           <a href="/{{slug}}/#contact-us" data-ga-event="footer_nav_link_click" data-ga-label="Contact">Contact</a>
           {{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}<a class="footer-research-unavailable" role="link" aria-disabled="true" title="No publications available">Research</a>
-          <a href="/{{slug}}/#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery" hidden data-gallery-images="{{#images}}{{image}}&#10;{{/images}}" data-profile-images="{{#images}}{{image}}&#10;{{/images}}">Gallery</a>
-        {{#hasdoctorfaq}}<a data-doctor-faq-link data-faq-pairs="{{#doctorfaq}}{{faqquestion}}|{{faqanswer}}&#10;{{/doctorfaq}}" href="/{{slug}}/#faq" data-ga-event="footer_nav_link_click" data-ga-label="FAQ" data-profile-faqs="{{#hasdoctorfaq}}{{#doctorfaq}}{{faqquestion}}|{{faqanswer}}&#10;{{/doctorfaq}}{{/hasdoctorfaq}}">FAQ</a>{{/hasdoctorfaq}}
+          <a href="/{{slug}}/#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery" hidden data-gallery-images="" data-profile-images="" hidden>Gallery</a>
+        {{#hasdoctorfaq}}<a data-doctor-faq-link data-faq-pairs="" href="/{{slug}}/#faq" data-ga-event="footer_nav_link_click" data-ga-label="FAQ" data-profile-faqs="" hidden>FAQ</a>{{/hasdoctorfaq}}
           <!-- Myth Busters shortcut is disabled. -->
         </nav>
       </div>
@@ -831,7 +918,7 @@
 <script src="{{path}}/script/analytics.js">
 </script>
 <!-- Myth Busters invitation script is disabled. -->
-<script src="{{path}}/script/index.js?v=d83a1916">
+<script src="{{path}}/script/index.js?v=1398e2925d">
 </script>
 <script src="{{path}}/script/banner-module.js">
 </script>

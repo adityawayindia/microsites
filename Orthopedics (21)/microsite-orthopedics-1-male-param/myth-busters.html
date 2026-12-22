@@ -52,8 +52,7 @@
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%233730a3'/%3E%3Cpath d='M32 46s-16-9.5-16-21a9 9 0 0 1 16-5.6A9 9 0 0 1 48 25c0 11.5-16 21-16 21z' fill='%23fff'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap"
-          rel="stylesheet" />
+
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
           integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
@@ -85,6 +84,8 @@
     </script>
 <link rel="stylesheet" href="{{path}}/styles/profile-myths.css">
   <link rel="stylesheet" href="{{path}}/styles/publications-videos.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="{{path}}/styles/orthopedics-edition.css?v=8d9f0c1a5f">
 </head>
 <body data-micrositeid="{{micrositeId}}" data-slug="{{slug}}">
   <header class="site-header">
@@ -115,12 +116,12 @@
       </button>
 
       <nav class="nav-links" id="mainNav" aria-label="Main Navigation">
-          
+
           <a href="/{{slug}}/#services" data-ga-event="nav_link_click" data-ga-label="Services">Services</a>
           <a href="/{{slug}}/#contact-us" data-ga-event="nav_link_click" data-ga-label="Contact">Contact</a>
-        {{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}
-          
-          
+        {{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-publication-shortcut data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}" data-ga-event="nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}<span class="nav-research-unavailable" role="link" aria-disabled="true">Research</span>
+
+
       <a aria-current="page" href="/{{slug}}/myth-busters" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a>
       <!-- <a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a> -->
         <a class="doc-login" href="https://web.digidr.app/" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
@@ -128,7 +129,7 @@
 
       <a href="#" class="cta-btn" data-ga-event="book_appointment_click" data-ga-label="Navbar">
         <span class="cta-text-desktop">Book Appointment</span>
-        <span class="cta-text-mobile">Appointment</span>
+        <span class="cta-text-mobile">Book Appointment</span>
       </a>
     </div>
 <div class="profile-side-rail" data-side-rail data-with-whatsapp data-share-scope role="group" aria-label="Profile quick actions">
@@ -153,20 +154,20 @@
 <digidr-orthopedics-myths storage-key="{{slug}}" data-clarity-mask="true"></digidr-orthopedics-myths>
 <noscript>Enable JavaScript to explore the illustrated myths and their evidence.</noscript></div></main>
 
-  
 
-  
 
-  
-  
 
-  
 
-  
 
-  
 
-  
+
+
+
+
+
+
+
+
 
   <div class="gallery-lightbox" id="galleryLightbox" aria-hidden="true">
     <div class="gallery-lightbox-backdrop" id="galleryLightboxBackdrop"></div>
@@ -179,7 +180,7 @@
   </div>
 
   <!-- ====== FAQ SECTION ====== -->
-  
+
 
   <div class="booking-modal" id="bookingModal" aria-hidden="true" role="dialog" aria-modal="true">
     <div class="booking-modal-backdrop" id="bookingModalBackdrop"></div>
@@ -272,7 +273,7 @@
               <p class="booking-error" data-error-for="report"></p>
           </div>
 
-          
+
           <div class="booking-field booking-consent-field">
               <input type="checkbox" id="consentCheckbox" name="consentCheckbox" required />
               <label for="consentCheckbox">I agree to the Privacy Policy and consent to Dr. {{full_name}} and DigiDr using my details to provide my consultation. I can withdraw consent or request data deletion at info@digidr.app.</label>
@@ -338,7 +339,7 @@
         <a href="/{{slug}}/#about" data-ga-event="footer_nav_link_click" data-ga-label="About">About</a>
         <a href="/{{slug}}/#services" data-ga-event="footer_nav_link_click" data-ga-label="Services">Services</a>
         <a href="/{{slug}}/#contact-us" data-ga-event="footer_nav_link_click" data-ga-label="Contact">Contact</a>
-        {{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}<a class="footer-research-unavailable" role="link" aria-disabled="true" title="No publications available">Research</a>
+        {{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-publication-shortcut data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}<a class="footer-research-unavailable" role="link" aria-disabled="true" title="No publications available">Research</a>
         <a href="/{{slug}}/#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery" data-profile-images="{{#images}}{{image}}&#10;{{/images}}">Gallery</a>
         <a href="/{{slug}}/#faq" data-ga-event="footer_nav_link_click" data-ga-label="FAQ" data-profile-faqs="{{#hasdoctorfaq}}{{#doctorfaq}}{{faqquestion}}|{{faqanswer}}&#10;{{/doctorfaq}}{{/hasdoctorfaq}}">FAQ</a>
 <a href="/{{slug}}/myth-busters" data-ga-event="footer_nav_link_click" data-ga-label="Myth Busters">Myth Busters</a>
@@ -392,7 +393,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/js/intlTelInput.min.js"></script>
   <script src="{{path}}/script/analytics.js"></script>
-  <script src="{{path}}/script/index.js"></script>
+  <script src="{{path}}/script/index.js?v=76233a40ae"></script>
   <script src="{{path}}/script/banner-module.js"></script>
   <script src="{{path}}/script/chatbot.js" defer></script>
 

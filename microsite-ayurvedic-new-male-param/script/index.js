@@ -46,6 +46,11 @@ function showProfileModes(online, offline) {
     since.textContent = year ? year[0] : 'NA';
     if (!year) since.removeAttribute('data-counter');
   }
+  const languages = document.querySelector('[data-languages-count]');
+  if (languages && !/^[1-9]\d*$/.test(profileValue(languages.textContent))) {
+    languages.textContent = 'NA';
+    languages.removeAttribute('data-counter');
+  }
   const modes = document.querySelector('[data-profile-mode-count]');
   if (modes) {
     const count = profileValue(modes.textContent);
@@ -269,7 +274,12 @@ const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)")
   let viewDate = new Date(today.getFullYear(),today.getMonth(),1);
   const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
   const parseLocal = value => { const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(value);if(!m)return null;const d=new Date(+m[1],+m[2]-1,+m[3]);return iso(d)===value?d:null; };
-  const allowedDate = d => d && d>=today && availableDays.has(d.toLocaleDateString("en-US",{weekday:"long"}).toLowerCase());
+  const allowedDate = d => {
+    if (!d || d < today || !configReady() || availableDays === undefined) return false;
+    const dayName = d.toLocaleDateString("en-US", { weekday: "long" }).toLowerCase();
+    const isUnconfiguredDay = availableDays && availableDays.size > 0 && !availableDays.has(dayName);
+    return !isUnconfiguredDay;
+  };
   dateField.min = iso(today);
 
   async function requestJSON(path, options={}) {
@@ -339,7 +349,7 @@ const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)")
 
   function resetDateAndSlots() {++slotsVersion;dateField.value="";dateDisplay.value="";timeField.replaceChildren(new Option("Select Time Slot",""));timeField.disabled=true;}
   async function loadAvailableDays(type = appointmentType) {
-    const version=++requestVersion;availableDays=new Set();renderCalendar();
+    const version=++requestVersion;availableDays=undefined;renderCalendar();
     if(!configReady())return;
     status.textContent="Checking clinic availability…";
     try {
@@ -347,8 +357,13 @@ const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)")
       if(version!==requestVersion)return;
       if(!Array.isArray(data))throw new Error("Invalid availability");
       availableDays=new Set(data.filter(d=>typeof d==="string").map(d=>d.toLowerCase()));
-      status.textContent=availableDays.size?"Choose an available date to view appointment times.":"No dates are available. Please contact the clinic.";
-    } catch {if(version===requestVersion)status.textContent="Availability could not be loaded. Please try again or contact the clinic.";}
+      status.textContent=availableDays.size?"Choose an available date to view appointment times.":"Choose a date to check appointment times.";
+    } catch (error) {
+      if (version !== requestVersion) return;
+      console.warn("Failed to load available days:", error.message);
+      availableDays = null;
+      status.textContent = "Choose a date to check appointment times.";
+    }
     if(version===requestVersion)renderCalendar();
   }
   function setType(type) {

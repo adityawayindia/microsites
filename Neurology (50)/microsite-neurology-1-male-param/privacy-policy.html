@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Privacy Policy | Dr. {{full_name}}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Privacy Policy | Dr. {{full_name}} · {{speciality}}</title>
 <meta name="description" content="Read how the practice of Dr. {{full_name}} collects, uses and protects patient and website information.">
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://digidr.app/{{slug}}/privacy-policy">
@@ -37,6 +37,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 
 
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="{{path}}/styles/neurology.css?v=7b69fe378b">
 </head>
 <body data-micrositeid="{{micrositeId}}" data-slug="{{slug}}">
   <main class="legal-page" id="main-content">
@@ -97,7 +99,7 @@
           <a href="/{{slug}}/#about" data-ga-event="footer_nav_link_click" data-ga-label="About">About</a>
           <a href="/{{slug}}/#services" data-ga-event="footer_nav_link_click" data-ga-label="Services">Services</a>
           <a href="/{{slug}}/#contact-us" data-ga-event="footer_nav_link_click" data-ga-label="Contact">Contact</a>
-        {{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}<a class="footer-research-unavailable" role="link" aria-disabled="true" title="No publications available">Research</a>
+        {{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-publication-shortcut data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}<a class="footer-research-unavailable" role="link" aria-disabled="true" title="No publications available">Research</a>
           <a href="/{{slug}}/#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery" data-profile-images="{{#images}}{{image}}&#10;{{/images}}" hidden>Gallery</a>
         <a href="/{{slug}}/#faq" data-ga-event="footer_nav_link_click" data-ga-label="FAQ" data-profile-faqs="{{#hasdoctorfaq}}{{#doctorfaq}}{{faqquestion}}|{{faqanswer}}&#10;{{/doctorfaq}}{{/hasdoctorfaq}}" hidden>FAQ</a>
 </nav>
@@ -123,12 +125,12 @@
       <p class="footer-copy">Dr. {{full_name}}. All rights reserved</p>
     </div>
       <p class="footer-disclaimer">Information, not advice. Content on this site is for general public awareness. It is not medical advice, does not create a doctor–patient relationship and does not replace a consultation.<br>In an emergency, call 112 or go to the nearest hospital.</p>
-  
+
 <div class="footer-visitor-badge" role="status" aria-label="Visitors"><i class="fa-solid fa-users footer-visitor-badge-icon" aria-hidden="true"></i> <span class="footer-visitor-badge-label">No. of Visitors</span> <strong class="footer-visitor-badge-count" id="visitorCount">0</strong></div>
 </footer>
 
   <script src="{{path}}/script/analytics.js?v=b81cbefeec"></script>
-  <script src="{{path}}/script/index.js?v=7c5397f73a"></script>
+  <script src="{{path}}/script/index.js?v=524a9e3b19"></script>
 <template id="publication-shortcut-records">{{#hasresearchpaper}}{{#researchpaper}}<span>{{title}}</span>{{/researchpaper}}{{/hasresearchpaper}}</template>
   <script src="{{path}}/script/publications-videos.js?v=4b12441986"></script>
 <script defer src="{{path}}/script/chatbot.js?v=e6232c5d05"></script>

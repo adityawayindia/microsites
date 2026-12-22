@@ -69,7 +69,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
     integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
     crossorigin="anonymous" referrerpolicy="no-referrer" />
@@ -79,6 +79,8 @@
   <link rel="stylesheet" href="./styles/chatbot.css?v=1261648628" id="chatbot-css" />
 <link rel="stylesheet" href="./styles/profile-myths.css">
   <link rel="stylesheet" href="styles/publications-videos.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="styles/oncology.css?v=eb1512413e">
 </head>
 
 <body data-micrositeid="microsite-oncology-2-male" data-slug="microsite-oncology-2-male">
@@ -95,12 +97,12 @@
       </a>
 
       <nav class="nav-links" id="mainNav" aria-label="Main Navigation">
-        
+
         <a href="#services">Services</a>
         <a href="#contact-us">Contact</a>
         <a href="#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="nav_link_click" data-ga-label="Research" hidden>Research</a>
-        
-        
+
+
       <a href="myth-busters.html" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a>
       <!-- <a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a> -->
         <a class="doc-login" href="https://web.digidr.app/" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
@@ -137,7 +139,8 @@
 </div>
 </header>
 
-  <section class="hero-section">
+  <main id="main-content">
+<section class="hero-section" id="home">
     <!-- ==========================================================================
          DIGIDR MODULAR BANNER MODULE (Hero Banner)
          ==========================================================================
@@ -154,7 +157,7 @@
       aria-label="Main Clinic Banner" data-banner-src="assets/oncology-independence-banner.svg"
       data-banner-src-mobile="" data-banner-alt="Oncology Independence Day care banner">
       <div class="container digidr-banner-container single-image-banner-container">
-        <div>
+        <a class="digidr-banner-link" id="digidrBannerLink">
           <div class="digidr-banner-wrap single-image-banner-wrap">
             <picture>
               <source media="(max-width: 768px)" srcset="assets/oncology-independence-banner.svg" />
@@ -162,37 +165,38 @@
                 class="digidr-banner-img single-image-banner-img" id="digidrBannerImg" loading="eager" />
             </picture>
           </div>
-        </div>
+        </a>
       </div>
     </div>
     <!-- END OF MODULAR BANNER MODULE -->
-    <div class="hero-atmosphere" aria-hidden="true"></div>
-    <div class="container hero-centered">
-      <div class="hero-top">
-        <div class="hero-text-col">
-          <div class="expert-badge">
-            <i class="fa-solid fa-ribbon"></i>
-            Expert Cancer Specialist
-          </div>
 
-          <h1 class="hero-title">Dr. Arjun Mehta</h1>
-          <p class="hero-subtitle"><i class="fa-solid fa-user-graduate"></i> <strong>Qualification:</strong> MD, DM
-            (Medical Oncology) · AIIMS, New Delhi</p>
-          <p class="hero-subtitle"><i class="fa-solid fa-award"></i> <strong>Fellowship:</strong> ESMO (European Society for Medical Oncology) Fellowship, Europe</p>
-          <p class="mic"><i class="fa-solid fa-id-card"></i> <strong>Medical Regd No:</strong> MCI-2014-78421</p>
+<div class="care-layout">
+<div class="care-name"><span class="hero-role"><i class="fa-solid fa-ribbon" aria-hidden="true"></i> Oncologist</span><h1 class="hero-title">Dr. Arjun Mehta</h1></div>
+<figure class="care-image wide-study"><img src="assets/dr-arjun-mehta.jpg" alt="Dr. Arjun Mehta - Medical Oncologist & Cancer Specialist"
+              fetchpriority="high" /><img class="study-detail" src="assets/services-bg.jpg" alt=""></figure>
+<div class="care-data"><p class="hero-subtitle"><i class="fa-solid fa-user-graduate"></i><span> <strong>Qualification:</strong> MD, DM
+            (Medical Oncology) · AIIMS, New Delhi</span></p>
+          <p class="hero-subtitle"><i class="fa-solid fa-award"></i><span> <strong>Fellowship:</strong> ESMO (European Society for Medical Oncology) Fellowship, Europe</span></p>
+          <p class="mic"><i class="fa-solid fa-id-card"></i><span> <strong>Medical Regd No:</strong> MCI-2014-78421</span></p>
 
           <div class="hero-cancer-pills" aria-label="Core Oncology Treatments">
             <span class="cancer-pill"><i class="fa-solid fa-dna"></i> Targeted Therapy</span>
             <span class="cancer-pill"><i class="fa-solid fa-shield-virus"></i> Immunotherapy</span>
             <span class="cancer-pill"><i class="fa-solid fa-flask-vial"></i> Chemotherapy</span>
             <span class="cancer-pill"><i class="fa-solid fa-ribbon"></i> Cancer Screening</span>
-          </div>
-
-          <p class="languages">
+          </div><p class="languages">
             <i class="fa-solid fa-language"></i> <strong>Language:</strong> English, Hindi, Marathi
-          </p>
-
-          <div class="social-links" aria-label="Social media links">
+          </p></div>
+<div class="care-facts"><div class="care-fact-row"><div class="hero-stat-box">
+          <strong data-practising-since>NA</strong>
+          <span>Practising since</span>
+        </div>
+<div class="hero-stat-box">
+          <strong data-counter data-languages-count>3</strong>
+          <span>Languages</span>
+        </div>
+<div class="hero-stat-box consultation-stat"><strong data-consultation-count data-profile-mode-count>2</strong><ul class="consultation-modes" data-consultation-modes aria-label="Available consultation modes" hidden><li data-consultation-mode="online"><i class="fa-solid fa-video" aria-hidden="true"></i><strong>Online</strong></li><li data-consultation-mode="offline"><i class="fa-solid fa-house-medical" aria-hidden="true"></i><strong>Offline</strong></li></ul><span data-consultation-empty hidden>Not Enabled</span><span>Consultation modes</span></div></div></div>
+<div class="care-links"><button type="button" class="cta-btn" data-ga-event="book_appointment_click" data-ga-label="Hero">Book Appointment <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button><div class="social-links" aria-label="Social media links">
             <a href="#" class="social social-facebook" aria-label="Facebook Page"><i
                 class="fa-brands fa-facebook-f"></i></a>
             <a href="#" class="social social-facebook-alt" aria-label="Facebook Profile"><i
@@ -205,38 +209,10 @@
             <a href="#" class="social social-website" aria-label="Website"><i class="fa-solid fa-globe"></i></a>
             <a href="https://wa.me/912245678900" class="social social-whatsapp" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
             <a href="#" class="social social-youtube" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-          </div>
-        </div>
-
-        <div class="hero-medallion-wrap">
-          <div class="hero-medallion-ring" aria-hidden="true"></div>
-          <div class="hero-medallion-frame">
-            <img src="assets/dr-arjun-mehta.jpg" alt="Dr. Arjun Mehta - Medical Oncologist & Cancer Specialist"
-              class="hero-image" />
-          </div>
-          <div class="hero-ribbon-mark" aria-hidden="true"><i class="fa-solid fa-ribbon"></i></div>
-        </div>
-      </div>
-
-      <div class="hero-stats hero-stats-strip">
-        <article class="stat-card">
-          <h3 data-practising-since>NA</h3>
-          <p>Practising since</p>
-        </article>
-        <article class="stat-card">
-          <h3>3</h3>
-          <p>Languages</p>
-        </article>
-        <article class="stat-card consultation-stat">
-          <ul class="consultation-modes" data-consultation-modes aria-label="Available consultation modes">
-    <li data-consultation-mode="online"><i class="fa-solid fa-video" aria-hidden="true"></i>Online</li>
-    <li data-consultation-mode="offline"><i class="fa-solid fa-house-medical" aria-hidden="true"></i>Offline</li>
-  </ul>
-          <p>Consultation modes</p>
-        </article>
-      </div>
-    </div>
-  </section>
+          </div></div>
+<div class="care-art" aria-hidden="true"><img src="assets/ribbon.webp" alt="" width="500" height="500" decoding="async"></div>
+</div>
+</section>
 
   <section class="about-section" id="about">
     <div class="container">
@@ -289,7 +265,8 @@
         </p>
       </div>
 
-      <div class="services-grid">
+      <figure class="clinical-view" aria-hidden="true" style="margin:0"><img loading="lazy" src="assets/practice.webp" alt="" decoding="async"></figure>
+<div class="services-grid">
         <article class="service-card">
           <div class="service-icon">
             <i class="fa-solid fa-ribbon"></i>
@@ -562,12 +539,12 @@
           <div class="research-marker" aria-hidden="true"><i class="fa-solid fa-book-open"></i></div>
           <div class="research-content">
             <div class="research-meta">
-              
+
               <p class="research-journal"><strong>Publisher:</strong> <span data-paper-value>National Cancer Institute</span></p>
             </div>
             <h3>Radiation Therapy to Treat Cancer</h3>
             <div class="research-card-bottom">
-              
+
               <a class="research-link" href="https:&#x2F;&#x2F;www.cancer.gov&#x2F;about-cancer&#x2F;treatment&#x2F;types&#x2F;radiation-therapy" target="_blank" rel="noopener noreferrer"
                  aria-label="View Radiation Therapy to Treat Cancer (opens in a new tab)"
                  data-ga-event="research_publication_click" data-ga-label="Radiation Therapy to Treat Cancer">View <i class="fa-solid fa-book-open" aria-hidden="true"></i></a>
@@ -583,7 +560,7 @@
   <div class="container">
     <div class="video-heading">
       <h2 id="heart-videos-title">Videos</h2>
-      
+
     </div>
     <ul class="video-list" id="heart-video-list" role="list">
       <li class="video-widget" data-video-id="V2VGHUjN17w">
@@ -627,28 +604,28 @@
 
       <div class="gallery-grid">
         <figure class="gallery-item">
-          <img tabindex="0" role="button" aria-label="Enlarge practice photograph (1)" src="https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=600&q=80"
-            alt="Gallery image" />
+          <img tabindex="0" role="button" aria-label="Enlarge image 1" src="assets/practice-1.webp"
+            alt="A hallway of a hospital" />
         </figure>
         <figure class="gallery-item">
-          <img tabindex="0" role="button" aria-label="Enlarge practice photograph (2)" src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=600&q=80"
-            alt="Gallery image" />
+          <img tabindex="0" role="button" aria-label="Enlarge image 2" src="assets/practice-2.webp"
+            alt="Reception and seating in a clinic" />
         </figure>
         <figure class="gallery-item">
-          <img tabindex="0" role="button" aria-label="Enlarge practice photograph (3)" src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=600&q=80"
-            alt="Gallery image" />
+          <img tabindex="0" role="button" aria-label="Enlarge image 3" src="assets/practice-3.webp"
+            alt="Sunlight in a waiting area" />
         </figure>
         <figure class="gallery-item">
-          <img tabindex="0" role="button" aria-label="Enlarge practice photograph (4)" src="https://images.unsplash.com/photo-1581056771107-24ca5f033842?auto=format&fit=crop&w=600&q=80"
-            alt="Gallery image" />
+          <img tabindex="0" role="button" aria-label="Enlarge image 4" src="assets/practice-4.webp"
+            alt="Scanner in a medical imaging room" />
         </figure>
         <figure class="gallery-item">
-          <img tabindex="0" role="button" aria-label="Enlarge practice photograph (5)" src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=600&q=80"
-            alt="Gallery image" />
+          <img tabindex="0" role="button" aria-label="Enlarge image 5" src="assets/practice-5.webp"
+            alt="CT scanner and examination bed" />
         </figure>
         <figure class="gallery-item">
-          <img tabindex="0" role="button" aria-label="Enlarge practice photograph (6)" src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=600&q=80"
-            alt="Gallery image" />
+          <img tabindex="0" role="button" aria-label="Enlarge image 6" src="assets/practice-6.webp"
+            alt="Notes taken during a consultation" />
         </figure>
       </div>
     </div>
@@ -750,7 +727,8 @@
     </div>
   </section>
 
-  <div class="booking-modal" id="bookingModal" aria-label="Book an appointment" aria-hidden="true" role="dialog" aria-modal="true">
+  </main>
+<div class="booking-modal" id="bookingModal" aria-label="Book an appointment" aria-hidden="true" role="dialog" aria-modal="true">
     <div class="booking-modal-backdrop" id="bookingModalBackdrop"></div>
     <div class="booking-modal-dialog" role="document">
       <div class="booking-modal-header">
@@ -965,7 +943,7 @@
   <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/js/intlTelInput.min.js"></script>
   <script src="script/analytics.js"></script>
   <script src="script/publications-videos.js"></script>
-  <script src="script/index.js?v=3a7b466bde"></script>
+  <script src="script/index.js?v=79cbad5a87"></script>
   <script src="./script/keyboard.js?v=7425d10be4" defer></script>
   <script src="./script/chatbot.js?v=092d7cd27a" defer></script>
 <script src="./script/profile-share.js?v=dd3fe5d17b"></script>

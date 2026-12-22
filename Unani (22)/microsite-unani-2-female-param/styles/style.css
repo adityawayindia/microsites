@@ -1270,13 +1270,12 @@ html { scroll-behavior:smooth; scroll-padding-top:100px; } html,body { margin:0;
 
 
 /* Practice identity and responsive section typography */
-@font-face{font-family:'Local DM Sans';src:url('fonts/dm-sans-latin-wght-normal.woff2') format('woff2');font-weight:100 1000;font-display:swap}
 :root{
  --bg:#fffaf7;--bg-2:#efe5f5;--bg-3:#fffaf7;--surface:#fff;--surface-2:#fffaf7;
  --text:#322439;--muted:#533c71;--brand:#533c71;--brand-light:#efe5f5;--brand-dark:#312443;
  --brand-2:#533c71;--brand-2-dark:#312443;--brand-2-light:#efe5f5;--border:#dbcadc;--border-light:#dbcadc;
  --accent:#5535a0;--accent-dark:#312443;--accent-light:#efe5f5;--button:var(--accent);--button-hover:var(--brand-dark);
- --font-body:'DM Sans','Local DM Sans',Arial,sans-serif;--font-heading:'Manrope','Local DM Sans',sans-serif;
+ --font-body:'DM Sans','DM Sans',Arial,sans-serif;--font-heading:'Manrope','DM Sans',sans-serif;
 }
 body{margin:0;color:var(--text);font-family:var(--font-body);background:var(--bg)}
 [hidden]{display:none!important}
@@ -1347,7 +1346,7 @@ figure{margin:0} .doctor-plate img,.practice-plate img,.examination-photo img,.h
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 /* Iris. A circular portrait and interlocking fields of petal, iris and ink. */
-:root{--font-heading:'Manrope','Local DM Sans',Arial,sans-serif;--accent-rgb:85,53,160}
+:root{--font-heading:'Manrope','DM Sans',Arial,sans-serif;--accent-rgb:85,53,160}
 .iris .unani-hero{display:grid;grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);grid-template-areas:"portrait copy" "social stats";gap:12px;padding-block:22px}
 .iris .hero-section{background:#fffaf7}
 .iris .doctor-plate{grid-area:portrait;display:grid;place-items:center;position:relative;padding:clamp(16px,2.2vw,36px);border-radius:10px;background:radial-gradient(ellipse at 4% 100%,#efb5a1,transparent 44%),#f6d5c9;isolation:isolate}

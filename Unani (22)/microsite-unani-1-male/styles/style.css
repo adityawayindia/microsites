@@ -1270,13 +1270,12 @@ html { scroll-behavior:smooth; scroll-padding-top:100px; } html,body { margin:0;
 
 
 /* Practice identity and responsive section typography */
-@font-face{font-family:'Local DM Sans';src:url('fonts/dm-sans-latin-wght-normal.woff2') format('woff2');font-weight:100 1000;font-display:swap}
 :root{
  --bg:#faf9f1;--bg-2:#e3ecdc;--bg-3:#faf9f1;--surface:#fff;--surface-2:#faf9f1;
  --text:#173529;--muted:#1b5846;--brand:#1b5846;--brand-light:#e3ecdc;--brand-dark:#123b32;
  --brand-2:#1b5846;--brand-2-dark:#123b32;--brand-2-light:#e3ecdc;--border:#cbd5c5;--border-light:#cbd5c5;
  --accent:#98522a;--accent-dark:#123b32;--accent-light:#e3ecdc;--button:var(--accent);--button-hover:var(--brand-dark);
- --font-body:'DM Sans','Local DM Sans',Arial,sans-serif;--font-heading:'Cormorant Garamond','Local DM Sans',sans-serif;
+ --font-body:'DM Sans','DM Sans',Arial,sans-serif;--font-heading:'Cormorant Garamond','DM Sans',sans-serif;
 }
 body{margin:0;color:var(--text);font-family:var(--font-body);background:var(--bg)}
 [hidden]{display:none!important}
@@ -1347,8 +1346,7 @@ figure{margin:0} .doctor-plate img,.practice-plate img,.examination-photo img,.h
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 /* Herbarium. Ink, lime wash and specimen-like cut edges. */
-@font-face{font-family:'Local Cormorant';src:url('fonts/cormorant-garamond-latin-wght-normal.woff2') format('woff2');font-display:swap;font-weight:300 700}
-:root{--font-heading:'Cormorant Garamond','Local Cormorant',Georgia,serif;--accent-rgb:152,82,42}
+:root{--font-heading:'Cormorant Garamond','Manrope',Georgia,serif;--accent-rgb:152,82,42}
 .botanical .hero-canvas{position:relative;isolation:isolate;overflow:hidden;background:#102f27}
 .hero-scenery{position:absolute;inset:0;z-index:-2;object-position:center 60%}
 .hero-canvas::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(9,37,30,.97),rgba(9,37,30,.86) 38%,rgba(9,37,30,.28) 74%,rgba(9,37,30,.12))}

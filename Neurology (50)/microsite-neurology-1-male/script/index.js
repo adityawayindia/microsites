@@ -46,6 +46,11 @@ function showProfileModes(online, offline) {
     since.textContent = year ? year[0] : 'NA';
     if (!year) since.removeAttribute('data-counter');
   }
+  const languages = document.querySelector('[data-languages-count]');
+  if (languages && !/^[1-9]\d*$/.test(profileValue(languages.textContent))) {
+    languages.textContent = 'NA';
+    languages.removeAttribute('data-counter');
+  }
   const modes = document.querySelector('[data-profile-mode-count]');
   if (modes) {
     const count = profileValue(modes.textContent);

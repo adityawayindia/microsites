@@ -67,10 +67,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%231e3a8a'/%3E%3Cpath d='M32 46s-16-9.5-16-21a9 9 0 0 1 16-5.6A9 9 0 0 1 48 25c0 11.5-16 21-16 21z' fill='%23fff'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
+
   <link
     rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
@@ -83,6 +80,8 @@
 <link rel="stylesheet" href="./styles/profile-myths.css">
   <link rel="stylesheet" href="styles/publications-videos.css">
 <link rel="stylesheet" href="styles/chatbot.css?v=79dc7ca71b" id="chatbot-css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="styles/neurology.css?v=7b69fe378b">
 </head>
 <body data-micrositeid="microsite-neurology-1-male" data-slug="microsite-neurology-1-male">
   <header class="site-header">
@@ -113,12 +112,12 @@
       </button>
 
       <nav class="nav-links" id="mainNav" aria-label="Main Navigation">
-        
+
         <a href="#services">Services</a>
         <a href="#contact-us">Contact</a>
         <a href="#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="nav_link_click" data-ga-label="Research" hidden>Research</a>
-        
-        
+
+
       <a href="myth-busters.html" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a>
       <!-- <a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a> -->
         <a class="doc-login" href="https://web.digidr.app/" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
@@ -146,7 +145,8 @@
 </div>
 </header>
 
-  <section class="hero-section">
+  <main id="main-content">
+<section class="hero-section" id="home">
     <!-- ==========================================================================
          DIGIDR MODULAR BANNER MODULE (Hero Banner)
          ==========================================================================
@@ -158,8 +158,8 @@
             - Call DigiDrBanner.setBanner({ src: '...', active: true })
             - Or DigiDrBanner.loadFromEndpoint('/api/v1/banner');
          ========================================================================== -->
-    <div 
-      class="digidr-banner-module single-image-banner-section" 
+    <div
+      class="digidr-banner-module single-image-banner-section"
       id="digidrBannerModule"
       data-banner-active="true"
       data-banner-start="2026-08-11T00:00:00+05:30"
@@ -170,7 +170,7 @@
       data-banner-alt="Neurology Independence Day care banner"
     >
       <div class="container digidr-banner-container single-image-banner-container">
-        <div>
+        <a class="digidr-banner-link" id="digidrBannerLink">
           <div class="digidr-banner-wrap single-image-banner-wrap">
             <picture>
               <source media="(max-width: 768px)" srcset="assets/neurology-independence-banner.svg" />
@@ -183,45 +183,33 @@
               />
             </picture>
           </div>
-        </div>
+        </a>
       </div>
     </div>
     <!-- END OF MODULAR BANNER MODULE -->
-    <div class="container hero-layout">
-      <div class="hero-content">
-        <div class="expert-badge">
-          <i class="fa-solid fa-brain"></i>
-          Expert Neurologist
-        </div>
 
-        <h1 class="hero-title">Dr. Arjun Mehta</h1>
-        <p class="hero-subtitle">MD (Medicine), DM (Neurology)</p>
+<div class="neuro-layout">
+<div class="neuro-name"><span class="hero-role"><i class="fa-solid fa-brain" aria-hidden="true"></i> Neurologist</span><h1 class="hero-title">Dr. Arjun Mehta</h1></div>
+<figure class="neuro-image"><img
+          src="assets/dr-arjun-mehta.jpg"
+          alt="Dr. Arjun Mehta portrait"
+          fetchpriority="high"
+        /></figure>
+<div class="neuro-data"><p class="hero-subtitle">MD (Medicine), DM (Neurology)</p>
         <p class="hero-reg">Medical Regd. No.: NA</p>
-        <p class="hero-subtitle"><i class="fa-solid fa-award" aria-hidden="true"></i> Fellowship: Stroke &amp; Neurocritical Care</p>
-
-        <div class="hero-stats">
-          <article class="stat-card">
-            <h3 data-practising-since>NA</h3>
-            <p>Practising since</p>
-          </article>
-          <article class="stat-card">
-            <h3>3</h3>
-            <p>Languages</p>
-          </article>
-          <article class="stat-card consultation-stat">
-            <ul class="consultation-modes" data-consultation-modes aria-label="Available consultation modes">
-    <li data-consultation-mode="online"><i class="fa-solid fa-video" aria-hidden="true"></i>Online</li>
-    <li data-consultation-mode="offline"><i class="fa-solid fa-house-medical" aria-hidden="true"></i>Offline</li>
-  </ul>
-            <p>Consultation modes</p>
-          </article>
-        </div>
-
-        <p class="languages">
+        <p class="hero-subtitle"><i class="fa-solid fa-award" aria-hidden="true"></i><span> Fellowship: Stroke &amp; Neurocritical Care</span></p><p class="languages">
           <strong>Language Proficiency:</strong> English, Hindi, Odia
-        </p>
-
-        <div class="social-links" aria-label="Social media links">
+        </p></div>
+<div class="neuro-facts"><div class="neuro-fact-row"><div class="hero-stat-box">
+            <strong data-practising-since>NA</strong>
+            <span>Practising since</span>
+          </div>
+<div class="hero-stat-box">
+            <strong data-counter data-languages-count>3</strong>
+            <span>Languages</span>
+          </div>
+<div class="hero-stat-box consultation-stat"><strong data-consultation-count data-profile-mode-count>2</strong><ul class="consultation-modes" data-consultation-modes aria-label="Available consultation modes" hidden><li data-consultation-mode="online"><i class="fa-solid fa-video" aria-hidden="true"></i><strong>Online</strong></li><li data-consultation-mode="offline"><i class="fa-solid fa-house-medical" aria-hidden="true"></i><strong>Offline</strong></li></ul><span data-consultation-empty hidden>Not Enabled</span><span>Consultation modes</span></div></div></div>
+<div class="neuro-links"><button type="button" class="cta-btn" data-ga-event="book_appointment_click" data-ga-label="Hero">Book Appointment <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button><div class="social-links" aria-label="Social media links">
           <a href="#" class="social social-facebook" aria-label="Facebook Page"><i class="fa-brands fa-facebook-f"></i></a>
           <a href="#" class="social social-facebook-alt" aria-label="Facebook Profile"><i class="fa-brands fa-facebook"></i></a>
           <a href="#" class="social social-instagram" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
@@ -230,31 +218,21 @@
           <a href="#" class="social social-website" aria-label="Website"><i class="fa-solid fa-globe"></i></a>
           <a href="https://wa.me/919068935571" class="social social-whatsapp" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
           <a href="#" class="social social-youtube" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-        </div>
-
-        <a href="#contact-us" class="contact-btn">Contact Now</a>
-      </div>
-
-      <div class="hero-image-wrap">
-        <img
-          src="assets/dr-arjun-mehta.jpg"
-          alt="Dr. Arjun Mehta portrait"
-          class="hero-image"
-        />
-      </div>
-    </div>
-  </section>
+        </div></div>
+<div class="neuro-art" aria-hidden="true"><img src="assets/synapse.webp" alt="" width="500" height="500" decoding="async"></div>
+</div>
+</section>
 
   <section class="about-section" id="about">
-    <div class="container">
-      <div class="about-layout">
+    <div class="container about-layout">
+      <div class="about-layout"><div class="about-aside"><div class="about-photo"><img src="assets/consultation.webp" alt="Notes during a consultation" loading="lazy"></div></div>
         <div class="about-content">
-          <span class="about-badge">
+          <span class="section-kicker">
             <i class="fa-solid fa-brain"></i>
             About My Practice
           </span>
           <h2 class="about-title">Trusted Neurology Expertise In Orlando</h2>
-          <p class="about-subtitle">
+          <p class="about-lede">
             Combining extensive clinical experience with compassionate, patient‑first care.
           </p>
 
@@ -296,7 +274,8 @@
         </p>
       </div>
 
-      <div class="services-grid">
+      <figure class="clinical-view" aria-hidden="true" style="margin:0"><img loading="lazy" src="assets/practice.webp" alt="" decoding="async"></figure>
+<div class="services-grid">
         <article class="service-card">
           <div class="service-icon">
             <i class="fa-solid fa-brain"></i>
@@ -375,7 +354,7 @@
   </div>
 </section>
 
-  
+
   <section class="philosophy-section" id="philosophy">
     <div class="container philosophy-layout">
       <!-- Left: Visual Column -->
@@ -577,7 +556,7 @@
   <div class="container">
     <div class="video-heading">
       <h2 id="heart-videos-title">Videos</h2>
-      
+
     </div>
     <ul class="video-list" id="heart-video-list" role="list">
       <li class="video-widget" data-video-id="4vYsvuBElZs">
@@ -649,22 +628,22 @@
 
       <div class="gallery-grid">
         <figure class="gallery-item">
-          <img tabindex="0" role="button" aria-label="Enlarge Modern clinic exterior (1)" src="https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=600&q=80" alt="Modern clinic exterior" />
+          <img tabindex="0" role="button" aria-label="Enlarge image 1" src="assets/practice-1.webp" alt="A hallway of a hospital" />
         </figure>
         <figure class="gallery-item">
-          <img tabindex="0" role="button" aria-label="Enlarge Clinic reception and waiting area (2)" src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80" alt="Clinic reception and waiting area" />
+          <img tabindex="0" role="button" aria-label="Enlarge image 2" src="assets/practice-2.webp" alt="Reception and seating in a clinic" />
         </figure>
         <figure class="gallery-item">
-          <img tabindex="0" role="button" aria-label="Enlarge Clinic consultation room (3)" src="https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=600&q=80" alt="Clinic consultation room" />
+          <img tabindex="0" role="button" aria-label="Enlarge image 3" src="assets/practice-3.webp" alt="Sunlight in a waiting area" />
         </figure>
         <figure class="gallery-item">
-          <img tabindex="0" role="button" aria-label="Enlarge Clinic corridor and seating (4)" src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=600&q=80" alt="Clinic corridor and seating" />
+          <img tabindex="0" role="button" aria-label="Enlarge image 4" src="assets/practice-4.webp" alt="Scanner in a medical imaging room" />
         </figure>
         <figure class="gallery-item">
-          <img tabindex="0" role="button" aria-label="Enlarge Diagnostic equipment area (5)" src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=600&q=80" alt="Diagnostic equipment area" />
+          <img tabindex="0" role="button" aria-label="Enlarge image 5" src="assets/practice-5.webp" alt="CT scanner and examination bed" />
         </figure>
         <figure class="gallery-item">
-          <img tabindex="0" role="button" aria-label="Enlarge Treatment room (6)" src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80" alt="Treatment room" />
+          <img tabindex="0" role="button" aria-label="Enlarge image 6" src="assets/practice-6.webp" alt="Notes taken during a consultation" />
         </figure>
       </div>
     </div>
@@ -767,7 +746,8 @@
   </section>
 
   <!-- Booking Form Modal -->
-  <div class="booking-modal" id="bookingModal" aria-label="Book an appointment" aria-hidden="true" role="dialog" aria-modal="true">
+  </main>
+<div class="booking-modal" id="bookingModal" aria-label="Book an appointment" aria-hidden="true" role="dialog" aria-modal="true">
     <div class="booking-modal-backdrop" id="bookingModalBackdrop"></div>
     <div class="booking-modal-dialog" role="document">
       <div class="booking-modal-header">
@@ -907,7 +887,7 @@
           <p class="booking-error" data-error-for="report"></p>
         </div>
 
-        
+
           <div class="booking-field booking-consent-field">
               <input type="checkbox" id="consentCheckbox" name="consentCheckbox" required />
               <label for="consentCheckbox">I agree to the Privacy Policy and consent to Dr. Arjun Mehta and DigiDr using my details to provide my consultation. I can withdraw consent or request data deletion at info@digidr.app.</label>
@@ -1021,7 +1001,7 @@
   <script src="./script/banner-module.js"></script>
   <script src="./script/analytics.js"></script>
   <script src="script/publications-videos.js"></script>
-  <script src="./script/index.js?v=55143b06ea"></script>
+  <script src="./script/index.js?v=40dbfc35ed"></script>
   <script src="./script/keyboard.js?v=7425d10be4" defer></script>
 <script src="./script/profile-share.js?v=dd3fe5d17b"></script>
 <aside class="myths-peek" aria-label="Neurology Myth Busters" hidden>
