@@ -1,5 +1,165 @@
 # Dr. Arunoday Mondal | Design and verification
 
+## Watercolor and lighter stethoscope · 23 December 2026
+
+An AI-generated watercolor of a village checkup now fills Community care. The composition keeps the foreground doctor and patient together beneath the story on phones and beside it on desktop. The hero uses the same credited photograph with smaller dimensions, smoky grey tubing and a softer shadow.
+
+Reviewed desktop, tablet and phone screenshots in local Chromium. Both builds passed [68 hero checks](../artifacts/mondal-hero-review/smoke-results.json) and [20 community checks](../artifacts/mondal-hero-review/watercolor-results.json), including image loading, section links and horizontal fit.
+
+[Hero](../artifacts/mondal-hero-review/smoke-source-hero1514.jpg) · [Community on desktop](../artifacts/mondal-hero-review/watercolor-source-community1440.jpg) · [Tablet](../artifacts/mondal-hero-review/watercolor-source-community768.jpg) · [Phone](../artifacts/mondal-hero-review/watercolor-param-community375.jpg)
+
+## Community care and hero · 23 December 2026
+
+The Community care background is an AI-generated illustration of a free village clinic. It does not document the actual clinic or its patients. The text panel sits to the left of the examination on wide screens and above it on phones. The portrait decoration uses [Doctors stethoscope 2](https://commons.wikimedia.org/wiki/File:Doctors_stethoscope_2.jpg) by Stethoscopes, viewed 23 December 2026. The background was removed using image generation and the cutout was resized, encoded as WebP and rotated in CSS. The adapted image retains [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) with a credit in the home page footer.
+
+Both local builds passed 68 hero checks across 34 widths and 20 community image checks across 10 widths. Reviewed the phone, tablet and desktop crops, including the 320px and 2560px extremes. Confirmed that Clinic address reaches Contact, Get directions and the hero booking button are absent, and the header and Contact buttons each open booking with simulated availability. No appointments were submitted. Local Chromium loaded the CDN fonts. Production was not tested.
+
+[Hero](../artifacts/mondal-hero-review/care-source-hero1514.jpg) · [Community on desktop](../artifacts/mondal-hero-review/care-source-community1440.jpg) · [Community on mobile](../artifacts/mondal-hero-review/care-param-community375.jpg) · [Contact](../artifacts/mondal-hero-review/care-source-contact.jpg) · [Results](../artifacts/mondal-hero-review/care-results.json)
+
+## Mobile header · 23 December 2026
+
+Home and Myth Busters show “Appointment” through 740px and “Book Appointment” above it. Both builds passed [48 local header checks](../artifacts/mondal-hero-review/header-results.json) across 12 widths. The mobile Home header opened the booking dialog in both builds. [Phone](../artifacts/mondal-hero-review/header-source-index375.png) · [Tablet](../artifacts/mondal-hero-review/header-source-index768.png) · [Desktop](../artifacts/mondal-hero-review/header-param-index1440.png)
+
+## Stethoscope photograph and champagne glass · 23 December 2026
+
+Both builds now use [Sprinno’s photograph of a stethoscope](https://commons.wikimedia.org/wiki/File:Stethoscope.png) from Wikimedia Commons, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), retrieved 23 December 2026. The original transparent 350 × 420 PNG is unchanged. A CSS shadow and slight tilt place the instrument over the lower left corner of the portrait. The pale gold waves keep the stronger gold on the award and booking actions. Dark button labels have 7.88 to 1 contrast against the deepest gold gradient stop composited over black.
+
+Reviewed the desktop, tablet and phone layouts locally in Chromium. All 52 hero checks passed across the two builds at 26 widths from 320 to 2560 pixels. Checked loaded CDN fonts and icons, the award keyboard link, reduced motion, the contact section and opening the booking dialog. The template used local assets and simulated availability. No booking was submitted or production site changed.
+
+[Desktop](../artifacts/mondal-hero-review/photo-source-hero1514.jpg) · [Tablet](../artifacts/mondal-hero-review/photo-source-hero768.jpg) · [Phone](../artifacts/mondal-hero-review/photo-param-hero375.jpg) · [Results](../artifacts/mondal-hero-review/photo-results.json)
+
+## Gold and ivory · 23 December 2026
+
+Champagne waves now frame the portrait, with new gold glass versions of the floating stethoscope and lotus. Espresso text on ivory keeps the medical details easy to read. Bronze booking buttons give white text at least 5.18 to 1 contrast across their gradient stops. Underlined text links keep a muted blue-grey for recognition. WhatsApp and status indicators retain their familiar colours.
+
+Local Chromium passed 48 hero layout checks across both builds at 24 widths between 320 and 2560 pixels. Checked the award keyboard link, reduced motion, the booking dialog, main sections, Myth Busters and legal pages. Storage was mapped to local assets and appointment availability was simulated. No appointment was submitted. Production was not tested.
+
+[Desktop](../artifacts/mondal-hero-review/ivory-source-hero1440.jpg) · [Tablet](../artifacts/mondal-hero-review/ivory-param-hero768.jpg) · [Mobile](../artifacts/mondal-hero-review/ivory-source-hero375.jpg) · [Sections and dialogs](../artifacts/mondal-hero-review/ivory-sheet.jpg) · [Results](../artifacts/mondal-hero-review/ivory-results.json)
+
+## Earlier blue glass hero · 23 December 2026
+
+The new wave background keeps the reading area pale and places the sapphire tones behind the portrait. On phones the colour fades before the credentials. A generated transparent glass stethoscope floats at the lower-left frame corner. It has empty alt text, ignores pointer events and stays still when reduced motion is selected.
+
+Both local builds passed 48 layout checks at 24 widths from 320 to 2560 CSS pixels. The stethoscope loaded without clipping or overlap with the measured actions, facts or statistics. The first tablet layout touched the clinic link, so the final tablet layout positions the instrument closer to the frame. Checked reduced motion, the normal animation, keyboard activation of the award link and opening the booking form. No appointment was sent. The template used local copies of storage assets. Production was not tested.
+
+[Desktop](../artifacts/mondal-hero-review/scope-source-hero1440.jpg) · [Tablet](../artifacts/mondal-hero-review/scope-source-hero768.jpg) · [Phone](../artifacts/mondal-hero-review/scope-param-hero375.jpg) · [Results](../artifacts/mondal-hero-review/scope-results.json)
+
+## Golden glass award badge · 23 December 2026
+
+The award link above the name uses a champagne glass surface, a gold lotus and a thin metallic rim. The highlight shifts on hover or keyboard focus and respects reduced motion. Browsers without mask compositing keep the solid gold border. Both versions passed 30 local Chromium layout checks across 15 widths. The badge retained its 46-pixel height and the award link worked from the keyboard.
+
+[Desktop](../artifacts/mondal-hero-review/champagne-source-hero1440.jpg) · [Tablet](../artifacts/mondal-hero-review/champagne-param-hero768.jpg) · [Phone](../artifacts/mondal-hero-review/champagne-param-hero375.jpg) · [Results](../artifacts/mondal-hero-review/champagne-results.json)
+
+## Restored award and English profile · 23 December 2026
+
+The lotus and Padma Shri Awardee 2020 link are back above the doctor's name. Removed the floating portrait badge, translation switch and translation script. Kept the doctor's spoken languages, gold accents and revised Contact section.
+
+Both local versions passed at 15 widths from 320 to 1920 pixels. Verified the award link by keyboard, the booking dialog and the absence of the award on an unrelated template record. No appointment was submitted.
+
+[Desktop](../artifacts/mondal-hero-review/restored-source-hero1440.jpg) · [Tablet](../artifacts/mondal-hero-review/restored-source-hero768.jpg) · [Phone](../artifacts/mondal-hero-review/restored-param-hero375.jpg) · [Results](../artifacts/mondal-hero-review/restored-results.json)
+
+## Earlier portrait award and Contact · 23 December 2026
+
+Removed the clinic hours and advance booking note from Contact in English and Bengali. The hero link reads “Clinic address”. The earlier contact check verified the scroll target, contact links and booking dialog locally in both builds.
+
+The Padma Shri 2020 link now sits below the portrait's left corner. Its gold lotus, frame trim, section icons and warm award panel distinguish the honour while blue remains the booking colour. The badge text has a minimum contrast of 8.65 to 1 against the brightest navy stop. Reduced motion disables the float.
+
+All 34 local Chromium checks across both builds passed, covering 15 widths from 320 to 1920 pixels and Bengali at 375 and 1440. The badge remained below the image and at least 20 pixels clear of the profile facts. Clicking the badge and pressing Enter both reached the award. An alternate template record did not display the honour.
+
+[Desktop](../artifacts/mondal-hero-review/gold-source-hero1440.jpg) · [Tablet](../artifacts/mondal-hero-review/gold-source-hero768.jpg) · [Phone](../artifacts/mondal-hero-review/gold-source-hero375.jpg) · [Bengali](../artifacts/mondal-hero-review/gold-param-herobn375.jpg) · [Contact](../artifacts/mondal-hero-review/gold-param-contact375.jpg) · [Results](../artifacts/mondal-hero-review/gold-results.json)
+
+## Earlier framed hero · 23 December 2026
+
+For general medicine patients comparing doctors and arranging a visit, lead with a single navy name, a clear specialty, registration and booking. Keep the three facts off the doctor and make the booking button the main cobalt element. The earlier instrument, cross and overlapping plaque competed with the face.
+
+The final version follows the portrait container approach of the Aditya Ruia and General Physician 23 sites. An asymmetric glass frame contains both Dr Mondal’s existing AI-adapted portrait and an illustrative consultation room. The room is not a verified photograph of his practice. The glass edge separates the portrait from the pale blue background. At tablet widths the summary moves below both columns. Phones centre the framed headshot between the specialty and credentials.
+
+The [One Medical](https://www.onemedical.com/) primary care page reviewed on 23 December 2026 separates finding care from supporting details. Apply that priority to the two visit actions. The desktop and phone studies below informed image placement.
+
+[Desktop](../artifacts/mondal-hero-review/framed-source-hero1440.jpg) · [Tablet](../artifacts/mondal-hero-review/framed-source-hero768.jpg) · [Phone](../artifacts/mondal-hero-review/framed-source-hero375.jpg) · [Rendered template](../artifacts/mondal-hero-review/framed-param-hero1440.jpg) · [Bengali](../artifacts/mondal-hero-review/framed-param-bn375.jpg) · [Booking](../artifacts/mondal-hero-review/framed-param-booking.jpg) · [Results](../artifacts/mondal-hero-review/framed-results.json)
+
+Local Chromium rendered both versions at 320, 375, 390, 430, 741, 768, 860, 1024, 1100, 1180, 1240, 1280, 1366, 1440 and 1920 CSS pixels. The 41 recorded states include language switching, missing profile values, a long test name, a fellowship and different booking modes. No horizontal page overflow, clipped measured hero text or hero action smaller than 44 pixels was detected. The desktop rail cleared the frame by at least 12 pixels at tested widths. The name measured 61.56 pixels at 1440 and 37.62 at 375. Profile facts measured 15.39 pixels. Google font and Font Awesome faces loaded from their CDNs. Both hero buttons opened the booking modal. Availability was simulated and storage URLs mapped to local assets. No appointment was submitted. Production remains unverified.
+
+## Earlier clinical redesign · 23 December 2026
+
+Patients booking a general medicine visit in Kolkata should see whom they will meet, how to book and where to go. A sky-lit exam room, a blue glass medical cross and a stethoscope frame the physician. The open portrait and compact frosted statistics panel replace the framed headshot and full-width summary. A navy name and cobalt actions stay legible on white. Brass and the glass lotus belong to the national honour. On small screens the profile becomes a centred portrait with a compact summary and a separate cluster of credentials and actions.
+
+Compared with the previous Mondal site and General Physician 23, use a photographic biography with a distinct reading column, a two-column illustrated service index with its own image per entry, and a continuous clinic panel grouping time and location beside direct contact links. Keep the official deck and article and video cards.
+
+Viewed 23 December 2026. [Awwwards Health](https://www.awwwards.com/websites/health-fitness/) showed how pale object studies can frame a clear focal point. [Apple Health](https://www.apple.com/health/) moves its health symbols around the focal point on a phone. [Stripe Press](https://stripe.press/) informed the italic name and separation of titles and metadata. [Sujan Sundarban](https://sujan-sundarban.org/) pairs contact options with a photograph and stacks them on phones. The [Behance appointment study](https://www.behance.net/gallery/248395389/Doctor-Appointment-Booking-Website-Glass-Morphism-UI) suggested using translucent surfaces around booking. Its description was available, the rendered board was blank. The Awwwards collection, Apple, Stripe and Sujan were viewed at 1440 and 390 pixels.
+
+
+### Local visual review
+
+[Desktop](../artifacts/mondal-lagoon/source-hero1440.jpg) · [Tablet](../artifacts/mondal-lagoon/source-hero768.jpg) · [Phone](../artifacts/mondal-lagoon/source-hero375.jpg) · [Rendered template](../artifacts/mondal-lagoon/param-index1440.jpg)
+
+The original site’s AI-adapted portrait is unchanged. The blue glass medical scene and award lotus are newly generated illustrations. The two new clinical photographs are by [Tara Winstead](https://www.pexels.com/photo/black-stethoscope-near-the-blank-paper-7722680/) and [Mikhail Nilov](https://www.pexels.com/photo/blue-and-silver-stethoscope-on-white-surface-8670188/). Existing equipment and room images illustrate the services. They do not document Bangur Health Clinic. The river image illustrates the community story.
+
+Chromium tested both local builds with a simulated visitor counter and availability responses. The template used Mustache, profile-example.json and test-only gallery, publication, QR and account values. Storage paths mapped to local copies. The visual matrix loaded public CDN resources and YouTube posters. Separate offline tests exercised fallback rendering. No patient information or appointment was submitted.
+
+### Composition comparison
+
+The comparison is General Physician 23 male assigned, rendered locally with fallback fonts. The earlier Mondal version also had a detached statistics bar, a copy-only biography and one changing service photograph.
+
+| Section and width | Reference | New | Structural change |
+|---|---|---|---|
+| home · 1440 | [GP 23](../artifacts/mondal-lagoon/gp-home1440.jpg) | [Mondal](../artifacts/mondal-lagoon/source-hero1440.jpg) | The reference puts a framed portrait above a separate statistics row. Here a cutout and frosted summary share an exam-room scene while credentials sit with booking. |
+| about · 1440 | [GP 23](../artifacts/mondal-lagoon/gp-about1440.jpg) | [Mondal](../artifacts/mondal-lagoon/source-about1440.jpg) | A glass lede overlaps the desk photograph beside the biography. The reference places the lede with the prose. |
+| services · 1440 | [GP 23](../artifacts/mondal-lagoon/gp-services1440.jpg) | [Mondal](../artifacts/mondal-lagoon/source-services1440.jpg) | Photographs sit beside each service instead of a three-column text grid. Keyboard focus brings one examination detail forward. |
+| home · 375 | [GP 23](../artifacts/mondal-lagoon/gp-home375.jpg) | [Mondal](../artifacts/mondal-lagoon/source-hero375.jpg) | The doctor’s name leads into an open portrait and separate booking cluster. The reference leads with a framed photograph. |
+| about · 375 | [GP 23](../artifacts/mondal-lagoon/gp-about375.jpg) | [Mondal](../artifacts/mondal-lagoon/source-about375.jpg) | A photo and its lead sentence share the same space. The rest of the biography follows below. |
+| services · 375 | [GP 23](../artifacts/mondal-lagoon/gp-services375.jpg) | [Mondal](../artifacts/mondal-lagoon/source-services375.jpg) | Each service begins with its own wide photo and inset stethoscope. The reference uses compact text panels. |
+
+### Screenshot index
+
+Each pair opens the full page for the static preview and the populated template. Full-page overviews were compared at all six widths. The hero, contact area, biography, cards and overlays received additional close review. The legal pages were reviewed for layout, without a new line-by-line wording audit.
+
+| CSS px | Home | Myth Busters | Privacy | Terms | Observation |
+|---|---|---|---|---|---|
+| 320 | [source](../artifacts/mondal-lagoon/source-index320.jpg) · [param](../artifacts/mondal-lagoon/param-index320.jpg) | [source](../artifacts/mondal-lagoon/source-myth-busters320.jpg) · [param](../artifacts/mondal-lagoon/param-myth-busters320.jpg) | [source](../artifacts/mondal-lagoon/source-privacy-policy320.jpg) · [param](../artifacts/mondal-lagoon/param-privacy-policy320.jpg) | [source](../artifacts/mondal-lagoon/source-terms-of-service320.jpg) · [param](../artifacts/mondal-lagoon/param-terms-of-service320.jpg) | Name wraps on two lines, the booking action clears chat and contact links wrap. |
+| 375 | [source](../artifacts/mondal-lagoon/source-index375.jpg) · [param](../artifacts/mondal-lagoon/param-index375.jpg) | [source](../artifacts/mondal-lagoon/source-myth-busters375.jpg) · [param](../artifacts/mondal-lagoon/param-myth-busters375.jpg) | [source](../artifacts/mondal-lagoon/source-privacy-policy375.jpg) · [param](../artifacts/mondal-lagoon/param-privacy-policy375.jpg) | [source](../artifacts/mondal-lagoon/source-terms-of-service375.jpg) · [param](../artifacts/mondal-lagoon/param-terms-of-service375.jpg) | Centred portrait and short award link precede the profile. The single-column forms scroll independently. |
+| 768 | [source](../artifacts/mondal-lagoon/source-index768.jpg) · [param](../artifacts/mondal-lagoon/param-index768.jpg) | [source](../artifacts/mondal-lagoon/source-myth-busters768.jpg) · [param](../artifacts/mondal-lagoon/param-myth-busters768.jpg) | [source](../artifacts/mondal-lagoon/source-privacy-policy768.jpg) · [param](../artifacts/mondal-lagoon/param-privacy-policy768.jpg) | [source](../artifacts/mondal-lagoon/source-terms-of-service768.jpg) · [param](../artifacts/mondal-lagoon/param-terms-of-service768.jpg) | A compact menu frees space. The summary covers the portrait’s lower edge and two photos fit per service row. |
+| 1024 | [source](../artifacts/mondal-lagoon/source-index1024.jpg) · [param](../artifacts/mondal-lagoon/param-index1024.jpg) | [source](../artifacts/mondal-lagoon/source-myth-busters1024.jpg) · [param](../artifacts/mondal-lagoon/param-myth-busters1024.jpg) | [source](../artifacts/mondal-lagoon/source-privacy-policy1024.jpg) · [param](../artifacts/mondal-lagoon/param-privacy-policy1024.jpg) | [source](../artifacts/mondal-lagoon/source-terms-of-service1024.jpg) · [param](../artifacts/mondal-lagoon/param-terms-of-service1024.jpg) | The full menu fits. Services use stacked photographs and the clinic details sit alongside booking. |
+| 1440 | [source](../artifacts/mondal-lagoon/source-index1440.jpg) · [param](../artifacts/mondal-lagoon/param-index1440.jpg) | [source](../artifacts/mondal-lagoon/source-myth-busters1440.jpg) · [param](../artifacts/mondal-lagoon/param-myth-busters1440.jpg) | [source](../artifacts/mondal-lagoon/source-privacy-policy1440.jpg) · [param](../artifacts/mondal-lagoon/param-privacy-policy1440.jpg) | [source](../artifacts/mondal-lagoon/source-terms-of-service1440.jpg) · [param](../artifacts/mondal-lagoon/param-terms-of-service1440.jpg) | The clinical backdrop frames the portrait. The ceremony action and chat are separate. |
+| 1900 | [source](../artifacts/mondal-lagoon/source-index1900.jpg) · [param](../artifacts/mondal-lagoon/param-index1900.jpg) | [source](../artifacts/mondal-lagoon/source-myth-busters1900.jpg) · [param](../artifacts/mondal-lagoon/param-myth-busters1900.jpg) | [source](../artifacts/mondal-lagoon/source-privacy-policy1900.jpg) · [param](../artifacts/mondal-lagoon/param-privacy-policy1900.jpg) | [source](../artifacts/mondal-lagoon/source-terms-of-service1900.jpg) · [param](../artifacts/mondal-lagoon/param-terms-of-service1900.jpg) | The bounded reading area keeps the biography and legal lines short. The footer remains in two groups. |
+
+Other states include [navigation](../artifacts/mondal-lagoon/param-menu375.jpg), [Bengali](../artifacts/mondal-lagoon/source-bn375.jpg), [booking](../artifacts/mondal-lagoon/source-booking375.jpg), [consent](../artifacts/mondal-lagoon/param-consent320.jpg), [QR](../artifacts/mondal-lagoon/param-qr375.jpg), [chat](../artifacts/mondal-lagoon/param-chat375.jpg), [lightbox](../artifacts/mondal-lagoon/source-gallery375.jpg), [short landscape](../artifacts/mondal-lagoon/source-landscapeBooking740.jpg), [empty options](../artifacts/mondal-lagoon/param-test-empty375.jpg), [long profile](../artifacts/mondal-lagoon/param-test-long320.jpg).
+
+### Computed type sizes · item 47
+
+The following browser measurements match the specified CSS pixel sizes in both versions. Body and profile facts are 15.39, booking inputs 13.68 and disclaimer 11.97 throughout. The [matrix](../artifacts/mondal-lagoon/matrix.json) includes loaded font faces, sizes, section visibility and image checks. The [additional browser checks](../artifacts/mondal-lagoon/final.json) include transition widths and the surname size.
+
+| Width | Doctor | Specialty | Statistic | Section | Service | FAQ | Header action |
+|---|---|---|---|---|---|---|---|
+| 320, 375 | 37.62 | 25.65 | 25.65 | 26.505 | 19.665 | 17.955 | 11.115 |
+| 768 | 47.0592 | 25.65 | 30.78 | 32.49 | 20.52 | 19.665 | 12.825 |
+| 1024 | 53.6256 | 25.65 | 30.78 | 32.49 | 20.52 | 19.665 | 12.825 |
+| 1440 | 61.56 | 30.78 | 30.78 | 32.49 | 20.52 | 19.665 | 15.39 |
+| 1900 | 61.56 | 34.2 | 30.78 | 32.49 | 20.52 | 19.665 | 15.39 |
+
+### Results
+
+[Interaction suite](../artifacts/mondal-lagoon/states.json) · [Desktop accessibility and transitions](../artifacts/mondal-lagoon/final.json) · [PNG decoding, consent and long-name checks](../artifacts/mondal-lagoon/extra.json). All 158 recorded assertions passed after retesting. No horizontal document overflow, missing visible image or unresolved Mustache field appeared in the 48 page/width combinations. The overflow diagnostic also picks up the QR invitation and floating chat badge because they extend beyond their button boxes.
+
+| Item | Status | Evidence | Fix applied |
+|---|---|---|---|
+| D1, D2 | PASS | References and six matched comparisons above | Rebuilt the hero, biography and service layout |
+| D3, D4, D5 | PASS for reviewed views | styles/practice.css:109,153,284,333,566 and the screenshot index | Kept the face clear of the automatic QR prompt at narrow widths, separated the ceremony link from chat, adjusted tablet crop and raised clinic reminder contrast |
+| D6 | PASS | styles/practice.css:364–375 and shared secondary-page captures | Shared blue palette, reading surfaces, legal shell and footer. Preserved the supplied Myth Busters composition |
+| Header and profile | PASS locally | index.html:100,176 and template:183. Both header modes, Bengali switch and long records tested | Aligned name sizes and fitted controls without name truncation |
+| Biography, services, specialty and contact | PASS locally | index.html:247–440 and template:261–439 | Added an overlapping lede, individual service photos, clinic schedule and contact grouping. Tested four through seven services and gallery entries |
+| Optional content | PASS for tested records | index.html:441–632 and template:441–569 | Populated research, videos, gallery and FAQ. Empty options removed their sections and research links. Facebook and campaign inactive |
+| Booking, consent, QR, gallery and chat | PASS for tested states | index.html:633–776, script/index.js:879 and linked results | Retested consent against the scrolling dialog at four widths. Increased disabled button contrast. Captured generated PNG blobs before saving and decoded all five formats in each build to the doctor’s public profile |
+| Typography, focus and movement | PASS for sampled roles | styles/type-scale.css:1–100, styles/practice.css:457 onward | Confirmed actual Google and Font Awesome faces. Tested keyboard FAQ and gallery, pointer parallax and reduced motion. Selected axe rules reported no violations on the two home pages |
+| Source and template | PASS for design changes | Both practice stylesheets match. Only this practice and its review artifacts changed | Preserved profile, service, gallery and publication fields, consent, analytics hooks and legal text |
+
+### Unverified outside these checks
+
+The public URL returned an empty response during review. This is a local redesign. The new WebP assets must accompany the template at its configured storage paths. Live storage and CORS, deployed font delivery, real appointment submission, live chat replies, analytics delivery, external sharing, system download UI, video playback, Facebook, campaign activation, physical device keyboards and a full assistive-technology audit remain unverified. The standalone preview still has unassigned account and analytics IDs and the existing effective-date placeholders. No deployment was performed.
+
+
+## Historical checks before the redesign
+
 ## General medicine update · 23 December 2026
 
 The current desktop and mobile layouts replace the river and cutout treatments in the earlier notes. The local Dr. Ruia cardiology reference pairs an anatomical model with a moving rhythm trace. Dr. Mondal’s design uses a custom stethoscope with sound rings beside the original portrait. The profile, registration and booking controls remain readable with motion disabled. The examination room and service photographs are illustrative assets from the General Physician collection. They do not document Dr. Mondal’s clinic.

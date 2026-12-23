@@ -28,7 +28,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dr. {{full_name}} | {{speciality}} — Primary care in Kolkata</title>
-  <meta name="description" content="Dr. {{full_name}}, {{speciality}}. See clinic timings, contact details and appointment options." />
+  <meta name="description" content="Dr. {{full_name}}, {{speciality}}. Find the clinic address, contact details and appointment options." />
   <link rel="icon" href="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/favicon.svg" type="image/svg+xml" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://digidr.app/{{slug}}/" />
@@ -113,7 +113,7 @@
       </nav>
 
       <div class="nav-actions">
-        <a href="#" class="cta-btn" id="openBookingBtn" aria-label="Book Appointment" data-ga-event="book_appointment_click" data-ga-label="Navbar"><span class="booking-label">Book Appointment</span>
+        <a href="#" class="cta-btn" id="openBookingBtn" aria-label="Book Appointment" data-ga-event="book_appointment_click" data-ga-label="Navbar"><span class="booking-label"><span class="booking-verb">Book </span>Appointment</span>
         </a>
 
         <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mainNav">
@@ -181,26 +181,25 @@
     <!-- END OF MODULAR BANNER MODULE -->
 
     <div class="hero-stage">
-
       <div class="container hero-content">
         <div class="identity">
-          <div class="identity-line">
-            <a class="expert-badge" data-mondal href="#padma-shri">
-              <svg class="lotus" aria-hidden="true" viewBox="0 0 60 42"><path d="M30 38Q10 20 30 2Q50 20 30 38ZM30 38Q6 38 8 10Q19 12 22 18M30 38Q54 38 52 10Q41 12 38 18M30 38Q8 43 2 23L10 24M30 38Q52 43 58 23L50 24"/></svg>
-              <span>Padma Shri Awardee</span><b>2020</b>
-            </a>
-            <button type="button" class="language" aria-label="বাংলায় পড়ুন" lang="bn"><i aria-hidden="true" class="fa-solid fa-language"></i><span>বাংলা</span></button>
-          </div>
+          <a class="expert-badge" data-mondal href="#padma-shri">
+            <svg class="lotus" aria-hidden="true" viewBox="0 0 60 42"><path d="M30 38Q10 20 30 2Q50 20 30 38ZM30 38Q6 38 8 10Q19 12 22 18M30 38Q54 38 52 10Q41 12 38 18M30 38Q8 43 2 23L10 24M30 38Q52 43 58 23L50 24"/></svg>
+            <span>Padma Shri Awardee</span><b>2020</b>
+          </a>
           <h1 class="hero-title">Dr. {{full_name}}</h1>
           <h2 class="specialty"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3H2v5a6 6 0 0 0 12 0V3h-3M8 14v1a6 6 0 0 0 12 0v-3m2-2a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM5 2v2m6-2v2"/></svg>{{speciality}}</h2>
         </div>
         <figure class="portrait">
-          <div class="hero-setting" aria-hidden="true"><img class="hero-backdrop" src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/primary-care.jpg" alt="" width="1672" height="941" fetchpriority="high"></div>
-          <div class="person">
-            <span class="consulting-room" aria-hidden="true"><img src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/exam-room.webp" alt=""></span>
-            <img src="{{profile}}" alt="Dr. {{full_name}}, {{speciality}}" class="hero-image" width="1122" height="1402" fetchpriority="high" loading="eager">
-            <span class="instrument" aria-hidden="true"><img src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/stethoscope.svg" width="262" height="474" alt=""></span>
+          <div class="portrait-glass">
+            <div class="portrait-frame">
+              <div class="hero-setting" aria-hidden="true"><img class="hero-backdrop" src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/follow-up.webp" width="1152" height="768" alt=""></div>
+              <div class="person">
+                <img src="{{profile}}" alt="Dr. {{full_name}}, {{speciality}}" class="hero-image" width="1122" height="1402" fetchpriority="high" loading="eager">
+              </div>
+            </div>
           </div>
+          <img class="portrait-stethoscope" src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/stethoscope-steel.webp" alt="" width="490" height="565" decoding="async">
         </figure>
         <div class="profile-body">
           <div class="profile-facts">
@@ -214,8 +213,7 @@
             <p class="languages"><i class="fa-solid fa-language" aria-hidden="true"></i><span><span class="lang-label">Languages</span> · <span data-profile-languages>{{languages}}</span></span></p>
           </div>
           <div class="hero-tools">
-            <button type="button" class="cta-btn hero-book" data-ga-event="book_appointment_click" data-ga-label="Hero"><i class="fa-regular fa-calendar-days" aria-hidden="true"></i><span>Book Appointment</span></button>
-            <a class="locations" href="#contact-us" data-ga-event="nav_link_click" data-ga-label="Clinic"><svg class="glyph" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Zm-5 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg><span>Clinic timings</span></a>
+            <a class="locations" href="#contact-us" data-ga-event="nav_link_click" data-ga-label="Clinic"><svg class="glyph" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Zm-5 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg><span>Clinic address</span></a>
           </div>
           <div class="social-links" aria-label="Social media links">
           {{#hasFacebook}}<a href="{{facebook}}" class="social" aria-label="Facebook Profile" data-tooltip="Facebook Profile" data-ga-event="hero_social_link_click" data-ga-label="Facebook Profile" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook"></i></a>{{/hasFacebook}}
@@ -243,9 +241,7 @@
           {{#noYoutube}}<span class="social is-disabled" aria-label="YouTube not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0"><i class="fa-brands fa-youtube"></i></span>{{/noYoutube}}
         </div>
         </div>
-      </div>
-    </div>
-    <div class="tide"><div class="container hero-stats-grid">
+        <div class="tide"><div class="hero-stats-grid">
       <article class="hero-stat-box"><span class="pearl" aria-hidden="true"><svg class="glyph" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg></span><strong data-practising-since class="stat-card-num" data-counter>{{practising_since}}</strong><span>Practising Since</span></article>
       <article class="hero-stat-box"><span class="pearl" aria-hidden="true"><svg class="glyph" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0ZM12 2.5c-5 4-5 15 0 19 5-4 5-15 0-19ZM3 9h18M3 15h18"/></svg></span><strong class="stat-card-num" data-counter data-languages-count data-profile-language-count>{{languages_count}}</strong><span>Languages</span></article>
       <article class="hero-stat-box consultation-stat"><span class="pearl" aria-hidden="true"><i class="fa-solid fa-laptop-medical"></i></span>
@@ -257,10 +253,13 @@
         <strong class="stat-card-num consultation-modes-empty" data-consultation-empty hidden>Not Enabled</strong>
         <span class="consultation-stat-label">Consultation Modes</span>
       </article>
-    </div></div>
+        </div></div>
+      </div>
+    </div>
   </section>
 
   <section class="honour" data-mondal id="padma-shri" aria-labelledby="award-heading">
+    <img class="award-glass" src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/gold-lotus.webp" alt="" width="1100" height="477" loading="lazy">
     <div class="container citation">
       <div class="medallion"><img class="seal" src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/lotus.svg" width="144" height="144" alt=""></div>
       <div class="honour-copy">
@@ -275,6 +274,7 @@
 
   <section class="about-section" id="about">
     <div class="container about-layout">
+      <figure class="about-photo"><img src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/consultation-notes.webp" width="1280" height="853" loading="lazy" alt=""></figure>
       <div class="about-content">
 
         <div class="about-heading"><span class="about-kicker"><svg class="glyph" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C8 3 6 3 2 4v14c4-1 6-1 10 2 4-3 6-3 10-2V4c-4-1-6-1-10 2Zm0 0v14"/></svg>The physician</span>
@@ -311,7 +311,7 @@
           {{#has_service_section_subtitle}}{{service_section_subtitle}}{{/has_service_section_subtitle}}
           {{#no_service_section_subtitle}}Bring recent reports and a list of your medicines to your visit.{{/no_service_section_subtitle}}
         </p>
-        <div class="service-scene" aria-hidden="true">
+        <div class="service-scene" hidden aria-hidden="true">
           <img data-scene="consult" class="showing" src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/consult.webp" loading="lazy" alt="">
           <img data-scene="check" src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/prevention.webp" loading="lazy" alt="">
           <img data-scene="habits" src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/wellbeing.webp" loading="lazy" alt="">
@@ -364,7 +364,7 @@
         <span class="section-kicker"><svg class="glyph" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21 3.5 12.4a5.8 5.8 0 0 1 8.5-8 5.8 5.8 0 0 1 8.5 8ZM4 12h4l2-4 3 7 2-4 1 1h4"/></svg>Care philosophy</span>
         <h2 id="care-title">{{#has_philosophy_section_title}}{{philosophy_section_title}}{{/has_philosophy_section_title}}{{#no_philosophy_section_title}}Care that fits daily life{{/no_philosophy_section_title}}</h2>
         <p>{{#has_philosophy_section_subtitle}}{{philosophy_section_subtitle}}{{/has_philosophy_section_subtitle}}{{#no_philosophy_section_subtitle}}A visit starts with how you feel and what has changed in your routine.{{/no_philosophy_section_subtitle}}</p>
-        <div class="care-photo"><img src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/consultation.webp" loading="lazy" width="1200" height="900" alt=""></div>
+        <div class="care-photo"><img src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/examination.webp" loading="lazy" width="1280" height="853" alt=""></div>
       </header>
       <ul class="care-pillars">
         <li><span class="pearl" aria-hidden="true"><svg class="glyph" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 10a6.5 6.5 0 0 1 13 0c0 4-4.2 4.7-4.5 8a4 4 0 0 1-8-.4M9 10a3 3 0 0 1 6-.6c.7 2.7-2.5 3.9-3 5.5M3 4.5 1.8 8m18-4 2 3"/></svg></span><h3>{{#has_philosophy_section_pillar_text_1}}{{philosophy_section_pillar_text_1}}{{/has_philosophy_section_pillar_text_1}}{{#no_philosophy_section_pillar_text_1}}Time to listen{{/no_philosophy_section_pillar_text_1}}</h3><p>{{#has_philosophy_section_pillar_subtext_1}}{{philosophy_section_pillar_subtext_1}}{{/has_philosophy_section_pillar_subtext_1}}{{#no_philosophy_section_pillar_subtext_1}}Describe what brought you in, even if you are unsure which details matter.{{/no_philosophy_section_pillar_subtext_1}}</p></li>
@@ -375,7 +375,7 @@
   </section>
 
   <section class="sujan" data-mondal id="sujan">
-    <img src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/checkup.jpg" width="1672" height="941" loading="lazy" alt="">
+    <img src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/clinic-watercolor.webp" width="1774" height="887" loading="lazy" decoding="async" alt="">
     <div class="container"><div class="story">
       <span class="section-kicker"><svg class="glyph" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20C6 15 6 9 12 3c6 6 6 12 0 17ZM8 9 3 7c-.8 7 2 12 9 13 7-1 9.8-6 9-13l-5 2"/></svg>Community care</span>
       <h2>Sujan Sundarban</h2>
@@ -404,6 +404,7 @@
   <section class="contact-section" id="contact-us">
     <div class="container">
       <div class="contact-card">
+        <img class="visit-photo" src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/exam-room.webp" loading="lazy" alt="">
         <div class="contact-header"><span class="section-kicker"><svg class="glyph" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Zm-5 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg>Plan a visit</span>
           <h2>Clinic &amp; contact</h2>
           <p>
@@ -415,9 +416,8 @@
         <div class="contact-grid">
           <div class="contact-item">
             <div class="contact-item-icon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></div>
-            <h3 data-mondal class="when">9 am – 10 am</h3><span data-mondal class="days">By prior appointment only</span>
+            <h3>Clinic address</h3>
             <p data-profile-clinic="{{clinicname}}" data-street="{{address}}" data-district="{{district}}" data-city="{{city}}" data-state="{{state}}" data-pincode="{{pincode}}"><strong>{{clinicname}}</strong><br><span data-address-street>{{address}}</span><br><span data-address-locality>{{district}}, {{state}} – {{pincode}}</span></p>
-          <a class="directions" data-mondal href="https://www.google.com/maps/search/?api=1&amp;query={{clinicname}}+{{address}}+{{city}}+{{pincode}}" target="_blank" rel="noopener noreferrer">Get directions ↗</a>
           </div>
           <div class="contact-item" data-contact-info>
             <div class="contact-item-icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></div>
@@ -788,6 +788,7 @@
 
     <div class="footer-bottom-row">
       <p>&copy; 2026 Dr. {{full_name}}. All rights reserved.</p>
+      <p class="photo-credit"><a href="https://commons.wikimedia.org/wiki/File:Doctors_stethoscope_2.jpg" target="_blank" rel="noopener noreferrer">Doctors stethoscope 2</a> by Stethoscopes · Background removed and image rotated · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a></p>
       <p class="footer-disclaimer">Information, not advice. Content on this site is for general public awareness. It is not medical advice, does not create a doctor–patient relationship and does not replace a consultation.<br>In an emergency, call 112 or go to the nearest hospital.</p>
     </div>
   </footer>

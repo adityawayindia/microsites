@@ -1,0 +1,1 @@
+const sharp=require('sharp');const pic=sharp(__dirname+'/Stethoscope.png'); pic.metadata().then(x=>console.log(x.width,x.height,x.hasAlpha));pic.ensureAlpha().raw().toBuffer().then(x=>console.log(x.slice(0,8),x.slice(-8)))
