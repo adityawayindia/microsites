@@ -1921,6 +1921,8 @@ if(incomingSectionHash && performance.getEntriesByType('navigation')[0]?.type !=
 })();
 
 (function initResearchPapers() {
+  // Older cached headers may still include a disabled Research label.
+  document.querySelectorAll('#mainNav .nav-research-unavailable').forEach(item => item.remove());
   const section = document.getElementById('research-papers');
   const shortcuts = document.querySelectorAll('[data-paper-titles]');
   const hasText = value => value.replace(/\{\{[^{}]*\}\}/g, '').trim().length > 0;

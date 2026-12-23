@@ -308,6 +308,224 @@ function safeText(value) {
     node.textContent = String(value);
     return node.innerHTML;
 }
+// Keep the shared booking implementation intact. The integration below is scoped
+// to this form. It never replaces window.fetch or changes another form's requests.
+(function configureAppointments(prepareImage) {
+    const form = document.getElementById("bookingForm");
+    if (!form) return;
+    const doctorId = profileValue(form.dataset.userid);
+    const modal = document.getElementById("bookingModal");
+    const online = document.getElementById("onlineConsultTab");
+    const tip = document.getElementById("onlineConsultTip");
+    const time = form.preferredTime;
+    const report = form.report;
+    const preview = document.getElementById("filePreview");
+    const calendar = document.getElementById("preferredDateCalendar");
+    const grid = calendar.querySelector("[data-cal-grid]");
+    const month = calendar.querySelector("[data-cal-title]");
+    const maxDate = new Date();
+    maxDate.setHours(0,0,0,0);
+    maxDate.setDate(maxDate.getDate()+30);
+    let lastTrigger, slotRequest, daysRequest, uploadProblem = "";
+
+    if (!doctorId) {
+        if (online) online.style.display = "none";
+    }
+
+    let currentImage;
+    async function compressImage(file) {
+        const image = await prepareImage(file);
+        if (report.files[0] === file) currentImage = image;
+        return image;
+    }
+
+    // Scope the request lifecycle to the current date and consultation mode.
+    function resetSlots() {
+        slotRequest?.abort();
+        time.replaceChildren(new Option("Select Time Slot", ""));
+    }
+    form.preferredDate.addEventListener("change", resetSlots);
+    form.addEventListener("slotreset", resetSlots);
+    form.addEventListener("reset", () => {
+        resetSlots();
+        uploadProblem = "";
+        preview.replaceChildren();
+        report.value = "";
+        report.dispatchEvent(new Event("change"));
+    });
+    async function bookingRequest(url, options) {
+        if (!doctorId) {
+            if (url.endsWith("/patient_appointment")) return Response.json({message:"Booking is unavailable in this preview."}, {status:503});
+            return Response.json([]);
+        }
+        if (url.includes("/getavailabledays?")) {
+            daysRequest?.abort();
+            daysRequest = new AbortController();
+            const reply = await window.fetch(url, {signal:daysRequest.signal});
+            if (!reply.ok) throw new Error("Weekday availability unavailable");
+            return reply;
+        }
+        if (url.endsWith("/getslots")) {
+            slotRequest = new AbortController();
+            const reply = await window.fetch(url, {...options, signal:slotRequest.signal});
+            if (!reply.ok) throw new Error("Unable to load slots");
+            const slots = await reply.json();
+            const escape = value => safeText(value).replaceAll('"', "&quot;");
+            return Response.json((slots || []).map(slot => ({id:escape(slot.id),label:escape(slot.label)})));
+        }
+        if (url.endsWith("/patient_appointment")) {
+            const selected = report.files[0];
+            const upload = selected?.type === "application/pdf" ? selected : currentImage;
+            options.body.delete("Upload");
+            if (selected && upload) options.body.append("Upload",upload);
+            if (selected && !upload) return Response.json({message:"Please reselect the report."},{status:422});
+        }
+        const response = await window.fetch(url, options);
+        if (!url.endsWith("/patient_appointment")) return response;
+        const result = await response.json().catch(() => null);
+        const type = result?.data?.type ?? result?.type;
+        if (!response.ok || result?.success === false || !["offline","online"].includes(type)) {
+            return Response.json({message:safeText(result?.message || "The appointment could not be confirmed. Please try again.")}, {status:422});
+        }
+        return Response.json(result);
+    }
+
+    // A partially available final month must not allow dates outside the booking window.
+    new MutationObserver(() => {
+        const first = new Date(month.textContent.replace(/(\d{4})$/, "1, $1"));
+        for (const day of grid.querySelectorAll("button")) {
+            const date = new Date(first.getFullYear(),first.getMonth(),Number(day.textContent));
+            if (date > maxDate) {
+                day.disabled = true;
+                day.classList.add("is-disabled");
+            }
+        }
+    }).observe(grid,{childList:true});
+
+    for (const control of document.querySelectorAll(".cta-btn")) {
+        control.addEventListener("click", () => {lastTrigger = control;});
+    }
+    new MutationObserver(() => {
+        if (modal.classList.contains("is-open")) document.getElementById("bookingModalClose")?.focus();
+        else if (!document.getElementById("customPopup")) lastTrigger?.focus();
+    }).observe(modal,{attributes:true,attributeFilter:["aria-hidden"]});
+    if (tip && online) {
+        online.addEventListener("focus", () => {tip.hidden = false;});
+        online.addEventListener("blur", () => {tip.hidden = true;});
+    }
+
+    // Apply the practice's existing accessible result dialog theme before paint.
+    new MutationObserver(records => {
+        for (const record of records) for (const node of record.addedNodes) {
+            if (node.id !== "customPopup") continue;
+            const overlay = node.firstElementChild;
+            const panel = overlay.firstElementChild;
+            const heading = panel.querySelector("h2");
+            const icon = panel.querySelector("i");
+            node.className = "result-overlay";
+            node.setAttribute("role","alertdialog");
+            node.setAttribute("aria-modal","true");
+            node.setAttribute("aria-labelledby","resultTitle");
+            panel.className = "result-dialog";
+            heading.id = "resultTitle";
+            if (icon.classList.contains("fa-circle-xmark")) heading.textContent = "Booking update";
+            icon.setAttribute("aria-hidden","true");
+            icon.parentElement.replaceWith(icon);
+            panel.removeAttribute("style");
+            panel.querySelectorAll("[style]").forEach(el=>el.removeAttribute("style"));
+            node.replaceChildren(panel);
+            const ok = document.getElementById("popupOkBtn");
+            ok.addEventListener("click",()=>lastTrigger?.focus());
+            ok.focus();
+        }
+    }).observe(document.body,{childList:true});
+
+    const errorFor = name => form.querySelector('.booking-error[data-error-for="'+name+'"]');
+    for (const error of form.querySelectorAll(".booking-error")) {
+        const key = error.dataset.errorFor;
+        const field = key === "preferredDate" ? document.getElementById("preferredDateText") : form.elements.namedItem(key);
+        if (!field) continue;
+        error.id = error.id || "booking-error-"+key;
+        field.setAttribute("aria-describedby",error.id);
+        new MutationObserver(() => {
+            const invalid = !!error.textContent;
+            field.classList.toggle("is-invalid",invalid);
+            field.setAttribute("aria-invalid",String(invalid));
+        }).observe(error,{childList:true});
+    }
+    form.fullName.addEventListener("input", () => {
+        form.fullName.value = form.fullName.value.replace(/[^\p{L}\p{M} '’\-]/gu,"");
+    });
+    function checkCorrection(event) {
+        const field = event.target;
+        if (!field.name || field === report) return;
+        const message = errorFor(field.name);
+        if (!message?.textContent) return;
+        const value = field.value.trim();
+        if (!value || !field.validity.valid || (field === form.reason && value.length < 10)) return;
+        if (field === form.phone && iti && phoneUtilsReady && !iti.isValidNumber()) return;
+        message.textContent = "";
+    }
+    form.addEventListener("input",checkCorrection);
+    form.addEventListener("change",checkCorrection);
+
+    // Validate before handing the file to the shared preview, which uses HTML.
+    report.addEventListener("change", () => {
+        let file = report.files[0];
+        currentImage = undefined;
+        uploadProblem = "";
+        if (file && (!["application/pdf","image/png","image/jpeg"].includes(file.type) || file.size > 5*1024*1024)) {
+            uploadProblem = "Choose a JPEG, PNG or PDF of 5 MB or less.";
+            report.value = "";
+            file = null;
+        }
+        if (file && /[<>&]/.test(file.name)) {
+            const files = new DataTransfer();
+            files.items.add(new File([file],file.name.replace(/[<>&]/g,"_"),{type:file.type}));
+            report.files = files.files;
+        }
+        preview.style.display = file ? "block" : "none";
+        errorFor("report").textContent = uploadProblem;
+    },true);
+    new MutationObserver(() => {
+        const badge = preview.querySelector(".preview-pdf i");
+        if (badge) badge.replaceWith("PDF");
+        if (!report.files.length && preview.childElementCount) preview.replaceChildren();
+    }).observe(preview,{childList:true});
+    form.addEventListener("submit",event=>{
+        const name = form.fullName.value.trim();
+        let field;
+        if (name && (!/\p{L}/u.test(name) || /[<>]/.test(name))) {
+            errorFor("fullName").textContent = "Please enter your full name.";
+            field = form.fullName;
+        }
+        if (uploadProblem || (report.files.length && (!preview.querySelector(".preview-name") || (report.files[0].type !== "application/pdf" && !currentImage)))) {
+            errorFor("report").textContent = uploadProblem || "Please wait for the report preview to finish.";
+            field ||= report;
+        }
+        if (field) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            field.focus();
+            return;
+        }
+        requestAnimationFrame(()=>form.querySelector('[aria-invalid="true"]:not([type="hidden"])')?.focus());
+    },true);
+
+    // The reference confirmation interpolates clinic strings as HTML. Encode
+    // them only during initialization, leaving the original attributes intact.
+    const original = {...form.dataset};
+    form.dataset.userid = doctorId;
+    form.dataset.district = profileValue(original.district) || profileValue(original.city);
+    for (const key of ["clinicname","address","district","state","pincode"]) {
+        form.dataset[key] = safeText(form.dataset[key] || "");
+    }
+    const fetch = bookingRequest;
+    // Shared booking blocks from parameterization.md §4c.
+// Booking date picker (moved out of the testimonials carousel IIFE — it has
+// nothing to do with testimonials, and previously crashed on load because it
+// referenced a `form` variable that didn't exist in that scope)
+
 let iti = null;
 let phoneUtilsReady = false;
 
@@ -321,8 +539,6 @@ function initPhonePlugin() {
         countryOrder: ["in"],
         separateDialCode: true,
         loadUtils: () => import("https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/js/utils.js"),
-        uiTranslations: { selectedCountryAriaLabel: "${dialCode} ${countryName}. Change phone country." },
-        
     });
 
     iti.promise.then(() => { phoneUtilsReady = true; }).catch(() => { });
@@ -359,22 +575,8 @@ initPhonePlugin();
     let viewDate = new Date(today.getFullYear(), today.getMonth(), 1);
     let selectedDate = null;
 
-    const doctorId = profileValue(form.dataset.userid);
+    const doctorId = form.dataset.userid;
     let availableDays = null;
-
-    // The shared weekday loader runs once per tab change. Cancel the previous
-    // request so an older response cannot replace the new tab's weekdays.
-    let weekdaysRequest;
-    function fetch(url) {
-        weekdaysRequest?.abort();
-        weekdaysRequest = new AbortController();
-        availableDays = null;
-        render();
-        return window.fetch(url, { signal: weekdaysRequest.signal }).then(response => {
-            if (!response.ok) throw new Error("Weekday availability unavailable");
-            return response;
-        });
-    }
 
     async function loadAvailableDays(type) {
         try {
@@ -389,10 +591,8 @@ initPhonePlugin();
     }
 
     // booking-modal IIFE calls this whenever the clinic/online tab changes
-    if (doctorId) {
-        window.__onAppointmentTypeChange = loadAvailableDays;
-        loadAvailableDays("offline");
-    }
+    window.__onAppointmentTypeChange = loadAvailableDays;
+    loadAvailableDays("offline");
 
     function pad(n) { return String(n).padStart(2, "0"); }
     function formatISO(d) { return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
@@ -428,7 +628,7 @@ initPhonePlugin();
 
             const isOutsideWindow = cellDate > maxBookableDate;
 
-            if (cellDate < today || isOutsideWindow || isUnconfiguredDay) {
+            if (cellDate < today || isUnconfiguredDay) {
                 btn.disabled = true;
                 btn.classList.add("is-disabled");
             }
@@ -513,7 +713,6 @@ initPhonePlugin();
     form.addEventListener("slotreset", clearSelectedDate);
 })();
 
-
 // Booking Modal & Form Validation
 (function () {
     const modal = document.getElementById("bookingModal");
@@ -528,7 +727,7 @@ initPhonePlugin();
     if (!modal || !dialog || !form) return;
 
     const consentCheckbox = document.getElementById("consentCheckbox");
-    const submitBtnEl = document.getElementById("submitBtn") || form?.querySelector(".booking-submit-btn");
+    const submitBtnEl = document.getElementById("submitBtn") || form.querySelector(".booking-submit-btn");
 
     if (consentCheckbox && submitBtnEl) {
         submitBtnEl.disabled = !consentCheckbox.checked;
@@ -560,17 +759,18 @@ initPhonePlugin();
         }
     }
 
-    const doctorId = profileValue(form.dataset.userid);
-    const clinicName = safeText(form.dataset.clinicname);
-    const clinicAddress = safeText(form.dataset.address);
-    const clinicDistrict = safeText(profileValue(form.dataset.district) || profileValue(form.dataset.city));
-    const clinicState = safeText(form.dataset.state);
-    const clinicPincode = safeText(form.dataset.pincode);
+    const doctorId = form.dataset.userid;
+    const clinicName = form.dataset.clinicname;
+    const clinicAddress = form.dataset.address;
+    // Bug fix: the HTML only sets data-district (there is no data-city
+    // attribute), so this used to always read as `undefined` and rendered
+    // literally as "undefined" in the offline booking confirmation message.
+    const clinicDistrict = form.dataset.district;
+    const clinicState = form.dataset.state;
+    const clinicPincode = form.dataset.pincode;
     const clinicTab = document.getElementById("clinicVisitTab");
     const onlineTab = document.getElementById("onlineConsultTab");
     const openTriggers = document.querySelectorAll(".cta-btn");
-    // The standalone preview uses the standard clinic visit form.
-    if (!doctorId && onlineTab) onlineTab.style.display = "none";
 
     let isOnlineAvailable = true;
     let isOfflineAvailable = true;
@@ -644,16 +844,13 @@ initPhonePlugin();
         document.body.style.overflow = disable ? "hidden" : "";
     }
 
-    let bookingTrigger;
     function openModal() {
         modal.classList.add("is-open");
         modal.setAttribute("aria-hidden", "false");
         setBodyScroll(true);
-        closeBtn?.focus();
     }
 
     function closeModal() {
-        if (!document.getElementById("customPopup")) bookingTrigger?.focus();
         modal.classList.remove("is-open");
         modal.setAttribute("aria-hidden", "true");
         setBodyScroll(false);
@@ -662,7 +859,6 @@ initPhonePlugin();
     openTriggers.forEach((btn) => {
         btn.addEventListener("click", (e) => {
             e.preventDefault();
-            bookingTrigger = btn;
             openModal();
         });
     });
@@ -801,33 +997,6 @@ initPhonePlugin();
     if (tabsBar && "ResizeObserver" in window) new ResizeObserver(moveTabIndicator).observe(tabsBar);
     window.addEventListener("resize", moveTabIndicator);
 
-    const rowRevealId = 'booking-row-reveal';
-    const reducedModeMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    function cancelModeTransition() {
-        for (const animation of form.getAnimations({ subtree: true })) {
-            if (animation.id === rowRevealId) animation.cancel();
-        }
-    }
-    reducedModeMotion.addEventListener('change', () => {
-        if (reducedModeMotion.matches) cancelModeTransition();
-    });
-    function animateModeChange() {
-        if (!modal.classList.contains('is-open') || reducedModeMotion.matches || !form.animate) return;
-        const groups = form.querySelectorAll(':scope > .booking-form-row, :scope > .booking-field, :scope > .booking-submit-btn');
-        let delay = 0;
-        for (const group of groups) {
-            if (!group.getClientRects().length) continue;
-            const previous = group.getAnimations().find(animation => animation.id === rowRevealId);
-            const opacity = previous ? getComputedStyle(group).opacity : .25;
-            previous?.cancel();
-            const reveal = group.animate([{ opacity }, { opacity: 1 }], {
-                duration: 210, delay, easing: 'ease-out', fill: 'backwards'
-            });
-            reveal.id = rowRevealId;
-            delay += 24;
-        }
-    }
-
     function setActiveTab(active) {
         if (!clinicTab || !onlineTab) return;
         const alreadyActive = (active === "clinic" ? clinicTab : onlineTab).classList.contains("is-active");
@@ -851,7 +1020,9 @@ initPhonePlugin();
             if (timeSelect) timeSelect.innerHTML = '<option value="">Select Time Slot</option>';
             showError("preferredDate", "");
             showError("preferredTime", "");
-            animateModeChange();
+            form.classList.remove("is-switching");
+            void form.offsetWidth; // restart the animation
+            form.classList.add("is-switching");
         }
     }
 
@@ -874,8 +1045,6 @@ initPhonePlugin();
       infoTip.hidden = !show;
       infoIcon.classList.toggle("is-open", show);
     }
-    onlineTab?.addEventListener("focus", () => toggleInfoTip(true));
-    onlineTab?.addEventListener("blur", () => toggleInfoTip(false));
     infoIcon?.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") toggleInfoTip(true); });
     infoIcon?.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") toggleInfoTip(false); });
     infoIcon?.addEventListener("click", () => toggleInfoTip(infoTip.hidden));
@@ -904,40 +1073,15 @@ initPhonePlugin();
     }
 
     function showError(name, message) {
-        markFieldState(name, Boolean(message));
         const errorEl = form.querySelector(`.booking-error[data-error-for="${name}"]`);
         if (errorEl) {
             errorEl.textContent = message || "";
         }
     }
 
-    // Clear a field's previous feedback as soon as the correction is valid.
-    const correctedField = {
-        fullName: value => /\p{L}/u.test(value),
-        email: validateEmail,
-        phone: value => Boolean(value) && (!iti || !phoneUtilsReady || iti.isValidNumber()),
-        preferredDate: validateDateNotPast,
-        preferredTime: value => Boolean(value),
-        reason: value => value.length >= 10,
-        consentCheckbox: () => form.consentCheckbox.checked
-    };
-
-    function clearCorrectedError(event) {
-        const field = event.target;
-        if (!Object.hasOwn(correctedField, field.name)) return;
-        const feedback = form.querySelector(`.booking-error[data-error-for="${field.name}"]`);
-        if (feedback?.textContent && correctedField[field.name](field.value.trim())) {
-            showError(field.name, "");
-        }
-    }
-
-    form.addEventListener("input", clearCorrectedError);
-    form.addEventListener("change", clearCorrectedError);
-
     function clearErrors() {
         form.querySelectorAll(".booking-error").forEach((el) => {
             el.textContent = "";
-            markFieldState(el.dataset.errorFor, false);
         });
     }
 
@@ -955,16 +1099,13 @@ initPhonePlugin();
         if (!value) return false;
         const today = new Date();
         today.setHours(0, 0, 0, 0);
-        const chosen = new Date(value + "T00:00:00");
+        const chosen = new Date(value);
         return chosen >= today;
     }
 
     const preferredDateInput = document.getElementById("preferredDate");
     const preferredTimeSelect = document.getElementById("preferredTime");
     const reportInput = document.getElementById("report");
-    form.fullName.addEventListener("input", () => {
-        form.fullName.value = form.fullName.value.replace(/[^\p{L}\p{M} '’\-]/gu, "");
-    });
     const filePreviewDiv = document.getElementById("filePreview");
     const bookingLoader = document.getElementById("bookingLoader");
     const submitBtn = document.getElementById("submitBtn");
@@ -977,26 +1118,17 @@ initPhonePlugin();
         preferredDateInput.setAttribute("min", `${yyyy}-${mm}-${dd}`);
     }
 
-    let reportProblem = "";
     // FILE PREVIEW
     reportInput?.addEventListener("change", (e) => {
         const file = e.target.files[0];
         filePreviewDiv.innerHTML = "";
         compressedFile = null;
 
-        reportProblem = "";
-        showError("report", "");
-        filePreviewDiv.style.display = file ? "block" : "none";
         if (!file) return;
 
-        const isImage = ["image/jpeg", "image/png"].includes(file.type);
+        const isImage = file.type.startsWith("image/");
         const isPdf = file.type === "application/pdf";
 
-        if ((!isImage && !isPdf) || file.size > 5 * 1024 * 1024) {
-            reportProblem = "Choose a JPEG, PNG or PDF of 5 MB or less.";
-            showError("report", reportProblem);
-            return;
-        }
         window.trackEvent?.("report_uploaded", {
             file_type: isPdf ? "pdf" : isImage ? "image" : "other"
         });
@@ -1016,9 +1148,7 @@ initPhonePlugin();
                     // Compress the image
                     console.time("compression");
 
-                    const prepared = await compressImage(file);
-                    if (reportInput.files[0] !== file) return;
-                    compressedFile = prepared;
+                    compressedFile = await compressImage(file);
 
                     console.timeEnd("compression");
 
@@ -1036,12 +1166,11 @@ initPhonePlugin();
                     // Create preview from compressed blob
                     const previewReader = new FileReader();
                     previewReader.onload = (event) => {
-                        if (reportInput.files[0] !== file) return;
                         filePreviewDiv.innerHTML = `
                         <div class="preview-container">
                             <img src="${event.target.result}" alt="Preview" class="preview-image" />
                             <div class="preview-info">
-                                <p class="preview-name">${safeText(fileName)}</p>
+                                <p class="preview-name">${fileName}</p>
                                 <p class="preview-size">${compressedSizeKB} KB</p>
                             </div>
                         </div>
@@ -1050,9 +1179,7 @@ initPhonePlugin();
                     previewReader.readAsDataURL(compressedFile);
 
                 } catch (err) {
-                    if (reportInput.files[0] !== file) return;
-                    reportProblem = "The image could not be prepared. Choose another image or a PDF.";
-                    showError("report", reportProblem);
+                    console.error("Compression error:", err);
                     filePreviewDiv.innerHTML = `
                     <div class="preview-container">
                         <div style="text-align: center; padding: 20px; color: #f44336;">
@@ -1070,9 +1197,11 @@ initPhonePlugin();
 
             filePreviewDiv.innerHTML = `
                 <div class="preview-container">
-                    <div class="preview-pdf" aria-hidden="true">PDF</div>
+                    <div class="preview-pdf">
+                        <i class="fa-solid fa-file-pdf"></i>
+                    </div>
                     <div class="preview-info">
-                        <p class="preview-name">${safeText(file.name)}</p>
+                        <p class="preview-name">${file.name}</p>
                         <p class="preview-size">${fileSize} KB</p>
                     </div>
                 </div>
@@ -1081,49 +1210,6 @@ initPhonePlugin();
     });
 
     // LOAD SLOTS API
-    // Keep the shared booking handlers intact. Only this modal's requests
-    // pass through this adapter. Don't install a page-wide fetch override.
-    let slotRequest;
-    function clearSlots() {
-        slotRequest?.abort();
-        preferredTimeSelect.replaceChildren(new Option("Select Time Slot", ""));
-    }
-    preferredDateInput.addEventListener("change", clearSlots);
-    form.addEventListener("slotreset", clearSlots);
-    form.addEventListener("reset", clearSlots);
-
-    async function fetch(url, options) {
-        // Use the normal empty-slot state without sending preview data to the booking API.
-        if (!doctorId) {
-            if (url.endsWith("/getslots")) return Response.json([]);
-            return Response.json({ message: "Booking is unavailable in this preview." }, { status: 503 });
-        }
-        if (url.endsWith("/getslots")) {
-            slotRequest = new AbortController();
-            const response = await window.fetch(url, {...options, signal: slotRequest.signal});
-            if (!response.ok) throw new Error("Unable to load slots");
-            const slots = await response.json();
-            // The shared handler builds option markup, including a quoted label.
-            const escape = value => safeText(value).replaceAll('"', "&quot;");
-            return Response.json((slots || []).map(slot => ({
-                id: escape(slot.id), label: escape(slot.label)
-            })));
-        }
-        const response = await window.fetch(url, options);
-        if (!url.endsWith("/patient_appointment")) return response;
-
-        const result = await response.json().catch(() => null);
-        const type = result?.data?.type ?? result?.type;
-        if (!response.ok || result?.success === false || !["offline", "online"].includes(type)) {
-            // An error body can still contain a type. Never show a success
-            // confirmation or clear the patient's form for such responses.
-            return Response.json({
-                message: result?.message || "The appointment could not be confirmed. Please try again."
-            }, { status: 422 });
-        }
-        return Response.json(result);
-    }
-
     preferredDateInput?.addEventListener("change", async () => {
 
         const selectedDate = preferredDateInput.value;
@@ -1167,33 +1253,6 @@ initPhonePlugin();
             console.error(err);
 
         }
-    });
-
-    form.addEventListener("reset", () => {
-        reportProblem = "";
-        compressedFile = null;
-        preferredTimeSelect.replaceChildren(new Option("Select Time Slot", ""));
-        filePreviewDiv.replaceChildren();
-    });
-    // Reject an incomplete attachment before the shared submit handler runs.
-    form.addEventListener("submit", event => {
-        let field;
-        const name = form.fullName.value.trim();
-        if (name && (!/\p{L}/u.test(name) || /[<>]/.test(name))) {
-            showError("fullName", "Please enter your full name.");
-            field = form.fullName;
-        }
-        if (reportProblem || (reportInput.files[0] && !compressedFile)) {
-            showError("report", reportProblem || "Please wait for the report preview to finish.");
-            field ||= reportInput;
-        }
-        if (field) {
-            event.preventDefault();
-            event.stopImmediatePropagation();
-            field.focus();
-            return;
-        }
-        queueMicrotask(() => form.querySelector('[aria-invalid="true"]:not([type="hidden"])')?.focus());
     });
 
     let isSubmitting = false;
@@ -1368,7 +1427,6 @@ initPhonePlugin();
     });
 
     function showPopup(message, success = true) {
-        if (!success) message = safeText(message);
 
         // Remove existing popup if any
         document.getElementById("customPopup")?.remove();
@@ -1377,21 +1435,81 @@ initPhonePlugin();
 
         popup.id = "customPopup";
 
-        popup.className = "result-overlay";
-        popup.setAttribute("role", "alertdialog");
-        popup.setAttribute("aria-modal", "true");
-        popup.setAttribute("aria-labelledby", "resultTitle");
-        popup.innerHTML = '<div class="result-dialog"><i aria-hidden="true" class="fa-solid ' + (success ? 'fa-circle-check' : 'fa-circle-xmark') + '"></i><h2 id="resultTitle">' + (success ? 'Success' : 'Booking update') + '</h2><p>' + message + '</p><button type="button" id="popupOkBtn">OK</button></div>';
+        popup.innerHTML = `
+    <div style="
+        position:fixed;
+        top:0;
+        left:0;
+        width:100%;
+        height:100%;
+        background:rgba(0,0,0,.5);
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        z-index:999999;
+    ">
+        <div style="
+            background:#fff;
+            width:800px;
+            max-width:90%;
+            border-radius:12px;
+            padding:30px;
+            text-align:center;
+            box-shadow:0 10px 30px rgba(0,0,0,.3);
+            animation:popupScale .25s ease;
+            font-family:Arial,sans-serif;
+        ">
+
+            <div style="
+                font-size:65px;
+                margin-bottom:15px;
+                color:${success ? "#28a745" : "#dc3545"};
+            ">
+                <i class="fa-solid ${success ? "fa-circle-check" : "fa-circle-xmark"}"></i>
+            </div>
+
+            <h2 style="
+                margin:0 0 15px;
+                color:#333;
+            ">
+                ${success ? "Success" : "Error"}
+            </h2>
+
+            <p style="
+                margin:0 0 25px;
+                color:#666;
+                line-height:1.5;
+            ">
+                ${message}
+            </p>
+
+            <button id="popupOkBtn"
+                style="
+                    background:${success ? "#28a745" : "#dc3545"};
+                    color:#fff;
+                    border:none;
+                    padding:10px 35px;
+                    border-radius:6px;
+                    cursor:pointer;
+                    font-size:15px;
+                ">
+                OK
+            </button>
+
+        </div>
+    </div>
+    `;
+
         document.body.appendChild(popup);
-        document.getElementById("popupOkBtn").focus();
 
         document.getElementById("popupOkBtn").onclick = () => {
             popup.remove();
-            bookingTrigger?.focus();
         };
     }
 
 })();
+    Object.assign(form.dataset, original);
+})(compressImage);
 
 window.__trackBookingSuccess = type => window.trackEvent?.("booking_submitted", { appointment_type: type });
 (function () {
@@ -1551,6 +1669,7 @@ window.__trackBookingSuccess = type => window.trackEvent?.("booking_submitted", 
                 if (!feed || feed.platform !== "facebook" || !Array.isArray(feed.posts)) return;
                 feed.posts.forEach((post) => {
                     if (!post || !post.permalink) return;
+                    if (!/#digidr(?!\w)/i.test(post.message || "")) return;
                     if (isVideoPermalink(post.permalink)) return;
                     if (!isRecent(post.createdAt)) return;
                     entries.push({
@@ -1944,7 +2063,7 @@ window.__trackBookingSuccess = type => window.trackEvent?.("booking_submitted", 
             <path d="M3 6h18M9 6V3h6v3M5 6l1 13a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-13M10 10v7m4-7v7"/>
         </svg><span>Remove report</span>`;
         attachment.append(preview, form.querySelector('[data-error-for="report"]'), clear);
-        report.addEventListener("change", () => { attachment.hidden = !report.files.length; });
+        report.addEventListener("change", () => { attachment.hidden = !report.files.length && !form.querySelector('[data-error-for="report"]')?.textContent; });
         form.addEventListener("reset", () => { attachment.hidden = true; });
         clear.addEventListener("click", () => {
             report.value = "";
@@ -2054,8 +2173,14 @@ if (spokenLanguages && !spokenLanguages.textContent.trim()) spokenLanguages.text
       const key = Array.from(icon.classList).map(c => c.slice(3)).find(k => drawings[k] || symbols[k]);
       if (!key) continue;
       icon.classList.add('substitute');
+      if (icon.closest('[aria-label]')) icon.setAttribute('aria-hidden', 'true');
       if (drawings[key]) icon.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" width="1.15em" height="1.15em" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="'+drawings[key]+'"/></svg>');
-      else icon.prepend(symbols[key]);
+      else {
+        const glyph = document.createElement('span');
+        glyph.setAttribute('aria-hidden', 'true');
+        glyph.textContent = symbols[key];
+        icon.prepend(glyph);
+      }
     }
   });
 })();
@@ -2093,3 +2218,12 @@ document.addEventListener('error', event => {
   if (phone && (!/^[1-9]\d{0,2}$/.test(phone.dataset.callingCode) || !/^\d{5,14}$/.test(phone.dataset.local))) phone.replaceWith('NA');
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.textContent.trim())) email.replaceWith('NA');
 })();
+
+// Reference the visible launcher text even when the shared chat script updates its aria-label.
+document.addEventListener("DOMContentLoaded", () => {
+  const button = document.getElementById("chatbotFab");
+  const label = button?.querySelector(".chatbot-fab-text");
+  if (!label) return;
+  label.id = "chatbot-launcher-label";
+  button.setAttribute("aria-labelledby", label.id);
+});

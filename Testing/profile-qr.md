@@ -3,13 +3,18 @@
 The standalone example is in `Testing/testing-norma-2`. The hosted example is
 in `Testing/testing-norma-2-param`. Each uses a supplied QR image.
 
+For new sites follow [the shared implementation](../AGENTS.md#a2b-adaptive-qr-card),
+[the hosted field contract](../parameterization.md#5c-profile-quick-action-rail)
+and [the QR checks](../verification.md#adaptive-qr-card). Use the same rail on
+Home and Myth Busters. Leave the legal pages unchanged.
+
 Load the stylesheet after the site's theme in the page head.
 
 ```html
 <link rel="stylesheet" href="./styles/profile-qr.css?v=kyd-motion-8">
 ```
 
-Load the card script at the end of the body, after the profile rail.
+Load the card script once at the end of the body after `script/profile-share.js`.
 
 ```html
 <script src="./script/profile-qr.js?v=kyd-motion-9"></script>
@@ -17,8 +22,10 @@ Load the card script at the end of the body, after the profile rail.
 
 For parameterized pages use `{{path}}/` in place of `./`. The module adds the
 QR button after `[data-side-rail] [data-profile-share]` and creates one dialog.
-It works independently of `profile-share.js`. The existing rail should include
-`[data-profile-share-status]` for feedback.
+The desktop rail and mobile strip use **Share / QR / Call / WhatsApp**.
+When the QR URL is missing, keep **Share / Call / WhatsApp**. Keep
+`[data-profile-share-status]` for profile-link copy feedback. The card
+has its own PNG share and download actions.
 
 The portrait invitation appears once per page load, then reappears on hover
 or keyboard focus. It respects reduced motion. Clicking the invitation or the
@@ -57,7 +64,7 @@ embedded copies. HTTP and HTTPS pages use the original images directly.
 
 - Set `data-qrcode="./assets/qr%20code.webp"` on the standalone rail and
   `data-qrcode="{{qrcode}}"` on the hosted rail. The parameter supplies the
-  doctor's QR image URL. A missing value hides the QR button. Cross-origin
+  doctor's full PNG image URL. A missing value hides the QR button. Cross-origin
   QR images require CORS for export. The slug is used in the PNG filename.
 - Keep the header's `.avatar img`, `.brand-name` and `.brand-role` elements.
   For a cross-origin portrait, the image host must allow the microsite origin

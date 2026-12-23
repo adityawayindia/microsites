@@ -60,7 +60,7 @@ with a reused composition or unfinished visual details does not pass this standa
 Text](#01-global-body-text-rule) · [0.2 Typography Size Reference](#02-typography-size-reference-all-font-sizes-in-one-place)
 · [1. Global Tokens](#1-global-tokens) · [1.1 Colour & Contrast](#11-colour-proportion--contrast-rule-hard-bound-mandatory)
 · [2. Container](#2-container--page-grid) ·
-[3. Header](#3-header--navigation) · [3.3 Quick-action rail](#33-profile-quick-action-rail) · [4. Hero](#4-hero-section) · [5. About](#5-about-section)
+[3. Header](#3-header--navigation) · [3.3 Quick-action rail](#33-profile-quick-action-rail) · [A.2b Adaptive QR card](#a2b-adaptive-qr-card) · [4. Hero](#4-hero-section) · [5. About](#5-about-section)
 · [6. Services](#6-services-section) · [7. Philosophy](#7-care-philosophy-split-screen)
 · [8. Journey](#8-consultation-journey-4-step-timeline) · [9. Testimonials (removed)](#9-testimonials-removed)
 · [10. Gallery](#10-practice-gallery) · [11. Booking Modal](#11-booking-modal) ·
@@ -377,19 +377,21 @@ a wider CTA label than the example above.
 
 ### 3.3 Profile quick-action rail
 
-Build one **Share / Call / WhatsApp** group in the sticky header immediately after the navbar on the home page and on the Myth Busters page when present. Apply this to the source and the `-param` microsite. The same three controls become the mobile strip and remain available when the hamburger menu is closed. Keep the hero social icons separate and retain the legal pages' Back-to-Home layout.
+Build one **Share / QR / Call / WhatsApp** group immediately after the navbar inside the sticky header. Use it on Home and Myth Busters in both source and `-param` sites. The same nodes form the mobile strip when the hamburger is closed. Keep hero social icons separate and preserve the legal pages’ Back-to-Home layout.
+
+**Share** sends the public profile link. **QR** opens KYD-QR Studio to share or download a branded PNG. [A.2b](#a2b-adaptive-qr-card) inserts QR after Share only when the rail supplies a QR image URL. Without it, keep **Share / Call / WhatsApp** with no empty slot. Contact availability never controls QR. A missing phone or WhatsApp number keeps that contact visible and disabled.
 
 The table shows one way to present the shared controls. Keep the section ownership, action order, contact states, live feedback and overlay behaviour when adapting the appearance.
 
 | Detail | Desktop rail example | Mobile header example |
 |---|---|---|
 | Placement | Fixed, flush right, vertically centered with `top:50%` and `translateY(-50%)`. One column, zero gap, 48 × 48px targets. Round the two outer left corners to 15px and add a soft shadow. | At ≤640px, or on a coarse pointer in landscape at ≤480px high, place a full-width row beneath the navbar in normal header flow. Minimum target 44 × 44px. |
-| Spacing and icons | Use Font Awesome share-nodes, phone and WhatsApp. Center each glyph in a 22px box. Nominal glyphs are 20px for Share/Call and 23px for WhatsApp, before applying the §0.1 type scale. | Show **Share**, **Call**, **WhatsApp** beside visually equal 18px glyphs in 20px boxes. Use a 5px icon/label gap and `justify-content:space-evenly` with zero horizontal padding so outer and inner spaces match. |
-| Colour | Share uses the brand fill and contrasting ink. Call uses a light brand tint and dark handset (cardiology uses rose `#efc9d1` with burgundy ink). WhatsApp uses `#25d366` and dark green ink. Disabled controls keep their respective colours. | Use a slightly translucent dark brand background (92% opacity, 10px backdrop blur) with light labels/icons. Keep the space between targets clear. |
-| Labels and layers | On hover or keyboard focus, show **Share Profile**, **Call Doctor**, or **WhatsApp** to the left. An unavailable contact shows **Not Enabled**. Keep the rail below open overlays. | Keep **Share**, **Call**, and **WhatsApp** visible. Show disabled tooltips beneath their control on focus or hover. Preserve room for a second row if manual copying is needed. |
+| Spacing and icons | Use Font Awesome share-nodes, phone and WhatsApp plus the inline QR SVG from A.2b. Center each glyph in a 22px box. Nominal glyphs are 20px for Share/Call and 23px for WhatsApp, before applying the §0.1 type scale. | Show **Share**, **QR** when available, **Call** and **WhatsApp**. Keep the QR symbol legible alongside the 18px contact glyphs. Stack icons above labels on narrow strips if needed. Use a 5px icon/label gap and `justify-content:space-evenly` with zero horizontal padding so outer and inner spaces match. |
+| Colour | Share uses the brand fill and contrasting ink. QR uses the practice’s dark and action colours with a light scanner symbol. Call uses a light brand tint and dark handset (cardiology uses rose `#efc9d1` with burgundy ink). WhatsApp uses `#25d366` and dark green ink. Disabled controls keep their respective colours. | Use a slightly translucent dark brand background (92% opacity, 10px backdrop blur) with light labels/icons. Keep the space between targets clear. |
+| Labels and layers | On hover or keyboard focus, show **Share Profile**, the **View QR code** portrait invitation, **Call Doctor** or **WhatsApp** to the left. An unavailable contact shows **Not Enabled**. Keep the rail below open overlays. | Keep each rendered action name visible, including **QR** when present. Show disabled tooltips beneath their control on focus or hover. Preserve room for a second row if manual copying is needed. |
 | Copy confirmation | After the profile URL is copied to the clipboard, show **Profile link copied.** above the rail. Crossfade the Share glyph to a copy-and-check icon over 160ms. Restore the Share glyph and clear the message after two seconds. | Place the same live message below the strip. Keep the button size and **Share** label stable. With reduced motion enabled the glyphs switch instantly at both breakpoints. |
 
-Use [Appendix A.2a](#a2a-quick-action-rail) for the markup, CSS and JavaScript. Share opens the browser/system share sheet from a user click, with clipboard and manual-copy fallbacks. Call opens the dialer. WhatsApp opens the same direct practice chat as the WhatsApp social icon. Missing contacts stay visible, keyboard discoverable and inert. Use the existing analytics listener (§40). See [verification.md, rail checks](verification.md#header-quick-action-rail) and [parameterization.md, rail fields](parameterization.md#5c-profile-quick-action-rail).
+Use [A.2a](#a2a-quick-action-rail) for the base rail and [A.2b](#a2b-adaptive-qr-card) for the adaptive card, launcher and PNG renderer. Rail Share opens the browser/system share sheet from a user click, with clipboard and manual-copy fallbacks. Call opens the dialer. WhatsApp opens the same direct practice chat as the WhatsApp social icon. Missing contacts stay visible, keyboard discoverable and inert. Use the existing analytics listener (§40). See [verification.md, rail checks](verification.md#header-quick-action-rail) and [parameterization.md, rail fields](parameterization.md#5c-profile-quick-action-rail).
 
 ## 4. Hero Section
 
@@ -894,6 +896,7 @@ Each specialty lives in its own folder, one subfolder per microsite variant:
   llms.txt              ← LLM-discovery draft, see §29
   styles/
     style.css        ← main site CSS, no inline layout styles
+    profile-qr.css    ← adaptive QR card and launcher (A.2b)
     gastro-myths.css  ← reference Myth Busters integration styles (§46, Appendix A.20)
     chatbot.css       ← chatbot widget styles (§13, Appendix A.16), separate file
     banner-module.css ← promotional banner styles (§14, Appendix A.17), separate file
@@ -903,6 +906,8 @@ Each specialty lives in its own folder, one subfolder per microsite variant:
     myths-invitation.js ← home-page bottom-attached invitation (§46, Appendix A.20)
     digidr-<specialty>-myths.js ← approved specialty deck, loaded on myth-busters.html
     profile-share.js  ← quick-action rail on home and Myth Busters pages (§3.3, Appendix A.2a)
+    profile-qr.js      ← QR dialog, format picker and PNG export (A.2b)
+    profile-qr-local.js ← generated for direct file previews in the source only
     chatbot.js
     banner-module.js
     analytics.js      ← GA4 + Clarity event tracking (§40), loaded before index.js
@@ -940,9 +945,9 @@ references and tools that parse folder names; check for destination collisions a
 verify that every existing file survives the rename. No automatic commit or push.
 
 - CSS lives exclusively in `styles/style.css` (plus the separately-loaded
-  `chatbot.css`/`banner-module.css`/`legal.css` module files) — never inline
-  `style="..."` for layout rules.
-- JS lives in `script/index.js` and the `chatbot.js`, `banner-module.js`, `analytics.js` and `profile-share.js` modules.
+  `chatbot.css`/`banner-module.css`/`legal.css`/`profile-qr.css` module files) — never inline
+  `style="..."` for page layout. A.2b computes only the miniature aspect-ratio dimensions from its export sizes.
+- JS lives in `script/index.js` and the `chatbot.js`, `banner-module.js`, `analytics.js`, `profile-share.js` and `profile-qr.js` modules. A.2b covers the source-only preview helper.
   The only inline `<script>` blocks allowed are the Clarity and GA4 snippets in `<head>` (§27, §40).
 - Internal links between pages use relative paths (`privacy-policy.html`, `index.html#about`),
   never absolute URLs.
@@ -1006,7 +1011,7 @@ Use the following inventory to keep content in its named section. The numbering 
 
 | # | Section | Purpose | Spec |
 |---|---|---|---|
-| 1 | Header / Nav | Sticky header, doctor identity, nav links, booking CTA and profile quick-action rail | §3, §3.3, §32, A.2–A.2a |
+| 1 | Header / Nav | Sticky header, doctor identity, nav links, booking CTA and profile quick-action rail with adaptive QR | §3, §3.3, §32, A.2–A.2b |
 | 2 | Hero | Doctor identity, credentials, statistics, languages, social links and appointment action. Large portrait when Hero owns it. | §4, §33, A.3 |
 | 3 | About | Doctor biography, Read More toggle if long and large portrait when About owns it. | §5, §24 |
 | 4 | Services | Core clinical services with their titles, descriptions and specialty icons | §6, §23 |
@@ -1526,7 +1531,7 @@ implementation. Verify those differences in the rendered desktop and phone views
    Clarity snippet + `microsite`/`specialty` tags on every page (§27).
 2. Set the §1 type tokens and the §0.2 responsive font sizes. Choose colours for the palette tokens and verify AA 4.5:1 contrast.
 3. Add the mandatory global CSS block (§22) right after the `:root` block.
-4. Design the container and header (§2–§3). Check navigation with the CTA hidden (§3.1), measure the menu breakpoint (§3.2) and include the responsive quick actions (§3.3, A.2a).
+4. Design the container and header (§2–§3). Check navigation with the CTA hidden (§3.1), measure the menu breakpoint (§3.2) and include the responsive quick actions (§3.3, A.2a–A.2b). Test both QR states, the practice palette and the exported files against [the QR checks](verification.md#adaptive-qr-card).
 5. Build the chosen layout with the sections and data described in §21. Use the shared page JavaScript (Appendix A.13) in `script/index.js` and preserve the hooks it reads.
 6. Exercise Services and Gallery with 4, 5, 6 and 7 entries. Check sparse and full layouts at each viewport.
 7. Add the Read More toggle to the About bio if it's long enough (§24).
@@ -2253,7 +2258,7 @@ Clarity follows §27. GA4 is added on top of it.
   60 characters of the text).
 - Load GA4 and Clarity exactly once per page.
 
-**Declarative events**: add these `data-ga-event` attributes in `index.html` (give every element
+**Declarative events**: add these `data-ga-event` attributes in `index.html` and on the corresponding shared controls in Myth Busters, including controls created at runtime (give every element
 a `data-ga-label` where several elements share an event):
 
 | Element | `data-ga-event` |
@@ -2264,6 +2269,9 @@ a `data-ga-label` where several elements share an event):
 | About Read More button | `read_more_click` |
 | Contact phone link | `phone_number_click` |
 | Rail Share | `profile_share_click` |
+| Rail QR launcher | `profile_qr_click` |
+| QR card Share | `profile_qr_share` |
+| QR card Download | `profile_qr_download` |
 | Rail Call, when enabled | `phone_number_click` with `data-ga-label="Call practice"` |
 | Rail WhatsApp, when enabled | `whatsapp_contact_click` |
 | Home-page Myth Busters invitation link | `myth_busters_card_click` with label `Floating invitation` or `In-page invitation` |
@@ -2800,6 +2808,7 @@ How to use it:
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/css/intlTelInput.css" />
   <link rel="stylesheet" href="./styles/style.css" />
   <link rel="stylesheet" href="./styles/chatbot.css" id="chatbot-css" />
+  <link rel="stylesheet" href="./styles/profile-qr.css?v=kyd-motion-8" />
 
   <script type="application/ld+json">
   {
@@ -2833,6 +2842,7 @@ How to use it:
   <script src="./script/analytics.js"></script>
   <script src="./script/index.js"></script>
   <script src="./script/profile-share.js?v=e3e60bb6"></script>
+  <script src="./script/profile-qr.js?v=kyd-motion-9"></script>
   <script src="./script/chatbot.js" defer></script>
   <!-- Visitor counter: the §44 inline script, verbatim, goes here, last -->
 </body>
@@ -2879,7 +2889,7 @@ JSON-LD and no banner/intl-tel-input files, plus `./styles/legal.css` after `sty
       </button>
     </div>
   </div>
-  <!-- Insert the profile quick-action group from A.2a here. -->
+  <!-- Insert the profile quick-action group from A.2a here. A.2b inserts QR after Share. -->
 </header>
 ```
 
@@ -2898,8 +2908,11 @@ Every element with class `cta-btn` opens the booking modal.
 
 Insert this group once per header as described in §3.3. On a source site, set `data-profile-url` to the public home profile URL on both pages. Call reads the existing `[data-contact-phone]` link. On a source page without Contact, give the rail anchor the same valid `tel:` href as the home page when available. Use the Font Awesome solid and brands icons loaded by A.1.
 
+Set `data-qrcode` on the group. The example uses the supplied standalone preview image. For a hosted site use `data-qrcode="{{qrcode}}"` as shown in [§5c](parameterization.md#5c-profile-quick-action-rail). Load [A.2b](#a2b-adaptive-qr-card) once. It creates the button and dialog, so leave the insertion point empty.
+
 ```html
 <div class="profile-side-rail" data-side-rail data-with-whatsapp data-share-scope
+     data-qrcode="./assets/qr%20code.webp"
      role="group" aria-label="Profile quick actions">
   <button type="button" class="share-action" data-profile-share data-profile-url=""
           aria-label="Share profile" data-ga-event="profile_share_click">
@@ -2913,6 +2926,7 @@ Insert this group once per header as described in §3.3. On a source site, set `
     </i>
     <span class="share-label"><span>Share Profile</span><span class="compact-label">Share</span></span>
   </button>
+  <!-- profile-qr.js inserts [data-profile-qr] here when a QR image is available. -->
   <a class="share-action call-action" data-profile-call aria-label="Call practice"
      data-ga-event="phone_number_click" data-ga-label="Call practice">
     <i class="fa-solid fa-phone" aria-hidden="true"></i>
@@ -2930,7 +2944,7 @@ Insert this group once per header as described in §3.3. On a source site, set `
 </div>
 ```
 
-For a source profile with WhatsApp enabled, replace the third control above with this anchor. Copy the exact direct-chat destination from that doctor's WhatsApp social icon. Call resolves separately from the profile's `[data-contact-phone]` link. The complete backend-bound group is in [parameterization.md §5c](parameterization.md#5c-profile-quick-action-rail).
+For a source profile with WhatsApp enabled, replace the disabled WhatsApp span above with this anchor. Copy the exact direct-chat destination from that doctor's WhatsApp social icon. Call resolves separately from the profile's `[data-contact-phone]` link. The complete backend-bound group is in [parameterization.md §5c](parameterization.md#5c-profile-quick-action-rail).
 
 ```html
 <a class="share-action whatsapp-share" data-profile-whatsapp
@@ -3078,7 +3092,7 @@ Add these rules to `styles/style.css`. Set `--rail-call-fill` and `--rail-call-i
 }
 ```
 
-Save the following as `script/profile-share.js` and load it once at the end of each page containing the rail. Use the same versioned script URL on both pages. The identifier in A.1 is an example from the cardiology release. Update it whenever the script changes. See [parameterization.md §5c](parameterization.md#5c-profile-quick-action-rail). Invoke Web Share directly from the user’s click when supported. The browser supplies the only share menu. Cancelling it ends the action. Clipboard success confirms the copy visually and through the live region. A blocked clipboard exposes the selected profile URL for manual copying. The A.14 listener handles analytics.
+Save the following as `script/profile-share.js` and load it once at the end of each page containing the rail. Use the same versioned script URL on both pages. The identifier in A.1 is an example from the cardiology release. Update it whenever the script changes. See [parameterization.md §5c](parameterization.md#5c-profile-quick-action-rail). Invoke Web Share directly from the user’s click when supported. Rail Share goes directly to the native sheet. Only the QR card opens the image format picker. Cancelling it ends the action. Clipboard success confirms the copy visually and through the live region. A blocked clipboard exposes the selected profile URL for manual copying. The A.14 listener handles analytics.
 
 ```js
 (() => {
@@ -3188,6 +3202,982 @@ Save the following as `script/profile-share.js` and load it once at the end of e
   });
 })();
 ```
+
+### A.2b Adaptive QR card
+
+Use the same module on both rail pages. The reference files are [the shared CSS](Testing/testing-norma-2-param/styles/profile-qr.css), [the hosted script](Testing/testing-norma-2-param/script/profile-qr.js) and [the standalone script](Testing/testing-norma-2/script/profile-qr.js). Keep these examples aligned when the module changes.
+
+#### Integration
+
+1. Use the A.2a rail. Keep `[data-profile-share]`, `[data-profile-share-status]`, `header .avatar img`, `.brand-name` and `.brand-role`. The card reads the current doctor's portrait, name and specialty from the header. The small portrait in the invitation and card does not change the one-large-portrait rule.
+2. Load `styles/profile-qr.css` after the theme and `script/profile-qr.js` after `script/profile-share.js` as in A.1. Use [the hosted bindings](parameterization.md#5c-profile-quick-action-rail) on both `-param` pages. Do not put template placeholders in JS or CSS. Keep the page's existing analytics listener. It must handle clicks on dynamically inserted controls, including SVG children.
+3. In a standalone preview use the site's own QR asset. The reference uses `assets/qr code.webp`. For hosted profiles, `{{qrcode}}` supplies the complete URL of a PNG for this doctor. The QR image is separate from the profile link, portrait and social preview. Never substitute a sample code for a missing hosted value.
+4. Reuse the built-in English labels. For localized sites merge the `home.show_qr`, `home.close_qr`, `home.share` and `home.qr_*` entries from [the example catalog](Testing/testing-norma-2-param/locales/en.json) into each supported locale and its JS equivalent. Apply translations after the controls exist.
+
+#### Card and sharing behaviour
+
+The portrait invitation appears briefly once per page load and returns on hover or keyboard focus. The launcher and invitation open one native modal. Use the QR symbol on the reverse of the card and the small pulse mark above the title on the front. Keep the background clear of the old emblem. Display these three lines in order.
+
+- **KYD-QR Studio**
+- **Know Your Doctor - QR Code**
+- Your Professional Identity for every touchpoint
+
+Show the supplied QR on white with an unobstructed quiet zone, then the portrait, full name and specialty. Keep **Share** primary and **Download** outlined, side by side with equal dimensions. Only these actions reveal the five illustrated choices inside the same dialog. Both use the same slide, fade and height transition. Back or Escape reverses it without exporting. Honour reduced motion.
+
+| Format | Aspect ratio | PNG pixels | Composition |
+|---|---|---|---|
+| Square | 1:1 | 1080 × 1080 | Centered for chats and feeds |
+| Portrait | 4:5 | 1080 × 1350 | Vertical feed post |
+| Story / Status | 9:16 | 1080 × 1920 | Space above and below for app controls |
+| Pin | 2:3 | 1080 × 1620 | Tall post with a larger QR |
+| Wide | 1.91:1 | 1200 × 628 | Text and doctor on the left, QR on the right |
+
+Load the QR image on opening. Prepare the image sources when a user enters the picker and draw only the chosen format. The browser creates the complete PNG from the practice palette, text, portrait and original code. Share passes that file to the native sheet, where the user can choose an app such as WhatsApp. If native file sharing is unavailable, try copying the PNG, then offer Download if copying is unavailable. Rail WhatsApp still opens the practice chat. Preserve the loading, error, cancellation, retry and focus paths. See [verification.md](verification.md#adaptive-qr-card).
+
+#### Practice colours
+
+Use the existing §1 variables. The CSS defines `--qr-*` colours on the dialog and `--scan-*` on the launcher. The renderer samples the resolved dialog colours each time it opens. Preserve the source QR pixels and white panel. The panel, controls, preview and exported file must remain readable on each practice's actual palette.
+
+For a legacy theme, map existing practice colours **only** on `#profile-qr` and `.profile-side-rail [data-profile-qr]` in `styles/style.css`. Avoid global aliases that would recolour the FAQ, research cards or contact buttons. The following example is for a sky, teal and amber theme. Use the actual tokens of the site being built. Choose a darker local button shade when white on the existing CTA fails 4.5:1.
+
+```css
+#profile-qr,
+.profile-side-rail [data-profile-qr] {
+  --brand: var(--sky);
+  --brand-dark: var(--sky-dark);
+  --brand-light: var(--sky-light);
+  --brand-2: var(--teal);
+  --brand-2-light: var(--teal-light);
+  --accent-light: var(--amber-light);
+  --button: var(--amber-dark);
+  --button-hover: color-mix(in srgb, var(--amber-dark) 82%, black);
+  --rail-dark: var(--brand-dark);
+}
+```
+
+<details>
+<summary>Shared stylesheet for styles/profile-qr.css</summary>
+
+```css
+/* The DOM, QR encoder and PNG renderer share these site-derived colours. */
+/* A single clickable target includes the portrait invitation and the rail icon. */
+.profile-side-rail .qr-action {
+  --scan-light:var(--hero-glow-end,var(--brand-2-light,var(--brand-light,white)));
+  --scan-dark:var(--rail-dark,var(--brand-dark));
+  --scan-accent:var(--button,var(--accent,var(--brand)));
+  background:linear-gradient(140deg,var(--scan-dark) 15%,var(--scan-accent) 150%);
+  color:white;isolation:isolate;
+}
+.qr-beacon {
+  position:relative;display:grid;place-items:center;flex:none;width:22px;height:22px;
+  color:white;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--scan-light) 38%,transparent));
+}
+.qr-beacon::before {
+  content:"";position:absolute;inset:-6px;border-radius:10px;
+  border:1px solid color-mix(in srgb,var(--scan-light) 55%,transparent);
+  background:color-mix(in srgb,var(--scan-light) 10%,transparent);z-index:-1;
+}
+.qr-beacon::after {
+  content:"";position:absolute;top:0;left:-3px;right:-3px;height:2px;opacity:0;
+  border-radius:2px;background:var(--scan-light);box-shadow:0 0 5px var(--scan-light),0 0 10px var(--scan-light);
+}
+.profile-side-rail .qr-action .qr-invite {
+  display:flex;align-items:center;gap:10px;position:absolute;right:100%;top:50%;
+  width:max-content;max-width:min(260px,calc(100vw - 68px));padding:9px 18px 9px 10px;
+  color:var(--text,var(--scan-dark));text-align:left;line-height:1.3;
+  visibility:hidden;opacity:0;transform:translate(12px,-50%);pointer-events:none;
+}
+.qr-invite::before,.qr-invite::after {
+  content:"";position:absolute;z-index:-1;background:var(--surface,white);
+}
+.qr-invite::before {
+  inset:0 9px 0 0;border-radius:18px;border:1px solid white;
+  background:linear-gradient(112deg,var(--brand-light),var(--surface,white) 75%);
+  box-shadow:0 8px 24px -6px color-mix(in srgb,var(--scan-dark) 32%,transparent);
+}
+.qr-invite::after {
+  width:10px;height:10px;right:5px;top:calc(50% - 5px);transform:rotate(45deg);
+}
+.qr-invite img:not([hidden]) {
+  display:block;flex:none;width:38px;height:38px;object-fit:cover;object-position:50% 25%;
+  border-radius:50%;border:2px solid white;box-shadow:0 2px 6px #0002;
+}
+.qr-invite strong {display:block;font:800 var(--type-body,15px)/1.3 var(--font-heading,system-ui);letter-spacing:-.03em}
+.qr-invite-link {display:flex;align-items:center;gap:5px;color:var(--scan-accent);font:650 var(--type-control,14px)/1.4 var(--font-body,system-ui)}
+.profile-side-rail .qr-action:is(.qr-intro,:hover,:focus-visible):not(.qr-dismissed) .qr-invite {
+  visibility:visible;opacity:1;transform:translate(0,-50%);pointer-events:auto;
+}
+@media (max-width:640px), (pointer:coarse) and (orientation:landscape) and (max-height:480px) {
+  .site-header .profile-side-rail .qr-action {
+    padding-inline:6px;gap:6px;color:var(--scan-light);
+    background:linear-gradient(0deg,color-mix(in srgb,var(--scan-light) 17%,transparent),transparent);
+    box-shadow:inset 0 -2px var(--scan-light);
+  }
+  .qr-beacon::before {display:none}
+  .profile-side-rail .qr-action .qr-invite {
+    left:-52px;right:auto;top:100%;padding:18px 12px 9px 10px;
+    max-width:min(238px,calc(100vw - 60px));transform:translateY(-8px);
+  }
+  .profile-side-rail .qr-action:is(.qr-intro,:hover,:focus-visible):not(.qr-dismissed) .qr-invite {transform:none}
+  .qr-invite::before {inset:9px 0 0;background:linear-gradient(145deg,var(--surface,white) 40%,var(--brand-light))}
+  .qr-invite::after {top:5px;left:69px;right:auto}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .qr-action .qr-invite {
+    transition:opacity .25s ease,transform .35s cubic-bezier(.2,.8,.25,1),visibility 0s .35s;
+  }
+  .qr-action:is(.qr-intro,:hover,:focus-visible):not(.qr-dismissed) .qr-invite {transition-delay:0s}
+  .qr-action:is(.qr-intro,:hover,:focus-visible):not(.qr-dismissed) .qr-beacon::after {
+    animation:qr-scan 1.65s ease-in-out 2;
+  }
+  .qr-action:is(.qr-intro,:hover,:focus-visible):not(.qr-dismissed) .qr-beacon {
+    animation:qr-lift 1.65s ease-in-out 2;
+  }
+  .qr-action:is(.qr-intro,:hover,:focus-visible):not(.qr-dismissed) .qr-invite-link svg {
+    animation:qr-nudge 1.3s .22s ease-in-out 3;
+  }
+}
+@keyframes qr-scan {
+  0%,85%,100% {opacity:0;transform:translateY(-2px)}
+  15%,65% {opacity:1}
+  42% {transform:translateY(22px)}
+}
+@keyframes qr-lift {0%,75%,100% {transform:scale(1)} 35% {transform:scale(1.12)}}
+@keyframes qr-nudge {0%,70%,100% {transform:translateX(0)} 36% {transform:translateX(4px)}}
+html:has(#profile-qr[open]) {overflow:hidden}
+#profile-qr,#profile-qr * {box-sizing:border-box}
+#profile-qr {
+  --qr-ink:var(--text,var(--ink,CanvasText));
+  --qr-muted:var(--muted,var(--qr-ink));
+  --qr-dark:var(--brand-dark,var(--qr-ink));
+  --qr-brand:var(--brand,var(--qr-dark));
+  --qr-action:var(--button,var(--accent,var(--qr-brand)));
+  --qr-hover:var(--button-hover,var(--accent-dark,var(--qr-dark)));
+  --qr-top:var(--accent-light,var(--bg,white));
+  --qr-middle:var(--brand-light,var(--bg-2,white));
+  --qr-bottom:var(--bg,var(--surface,white));
+  --qr-left:var(--hero-glow-start,color-mix(in srgb,var(--qr-brand) 28%,var(--qr-middle)));
+  --qr-right:var(--hero-glow-end,color-mix(in srgb,var(--brand-2,var(--qr-action)) 30%,var(--brand-2-light,white)));
+  --qr-shadow:color-mix(in srgb,var(--qr-dark) 22%,transparent);
+  --edge-x:max(14px,env(safe-area-inset-left),env(safe-area-inset-right));
+  --edge-y:max(14px,env(safe-area-inset-top),env(safe-area-inset-bottom));
+  position:fixed;inset:0;margin:auto;width:420px;
+  max-width:calc(100% - 2 * var(--edge-x));max-height:calc(100vh - 2 * var(--edge-y));
+  max-height:calc(100dvh - 2 * var(--edge-y));padding:0;border:0;
+  border-radius:32px;color:var(--qr-ink);background:transparent;overflow:visible;
+  font:500 var(--type-body,1rem)/1.45 var(--font-body,system-ui);
+}
+#profile-qr::backdrop {background:rgb(0 0 0 / 54%);background:color-mix(in srgb,var(--qr-dark) 54%,transparent);backdrop-filter:blur(10px)}
+.qr-back,.qr-card {
+  border-radius:inherit;backface-visibility:hidden;
+  box-shadow:0 40px 100px -24px color-mix(in srgb,var(--qr-dark) 50%,transparent),0 8px 24px var(--qr-shadow);
+}
+.qr-back {
+  display:none;position:absolute;inset:0;place-items:center;pointer-events:none;
+  transform:rotateY(180deg);color:white;border:1px solid #ffffff9c;
+  background:radial-gradient(ellipse at 100% 100%,var(--qr-right),transparent 55%),
+    linear-gradient(135deg,var(--qr-dark),var(--qr-action) 52%,var(--qr-left));
+}
+.qr-card {
+  position:relative;isolation:isolate;overflow:hidden auto;overscroll-behavior:contain;max-height:inherit;text-align:center;
+  border:1px solid #fffe;
+  background:radial-gradient(ellipse at 105% 46%,var(--qr-right) 0%,transparent 48%),
+    radial-gradient(ellipse at 0% 34%,var(--qr-left) 0%,transparent 49%),
+    linear-gradient(170deg,var(--qr-top),var(--qr-middle) 55%,var(--qr-bottom) 87%);
+}
+.qr-card::before {
+  content:"";position:absolute;inset:0;z-index:-1;opacity:.46;
+  background:linear-gradient(#fff9 1px,transparent 1px),linear-gradient(90deg,#fff9 1px,transparent 1px);
+  background-size:36px 36px;background-position:center;mask-image:linear-gradient(transparent,#000 44%,transparent 85%);
+}
+.qr-close {right:10px}
+.qr-close,.qr-return {
+  position:absolute;top:10px;z-index:1;width:44px;height:44px;display:grid;place-items:center;
+  cursor:pointer;border-radius:50%;border:1px solid white;background:#ffffff82;color:var(--qr-ink);
+}
+.qr-close:hover,.qr-return:hover {background:white}
+.qr-pulse {display:block;margin:0 auto 10px;color:var(--qr-action)}
+#qr-title {margin:0;font:800 calc(clamp(30px,8vw,39px) * var(--type-scale,.855))/1.16 var(--font-heading,system-ui);letter-spacing:-.055em}
+#qr-subtitle {margin:4px 0 0;font:700 var(--type-item-title,1.2rem)/1.3 var(--font-heading,system-ui);letter-spacing:-.025em;text-wrap:balance;color:var(--qr-brand)}
+#qr-prompt {margin:4px auto 0;line-height:1.45;color:var(--qr-muted);text-wrap:balance}
+.qr-stage {
+  position:relative;display:grid;place-items:center;margin:22px auto 24px;
+  width:min(250px,100%);width:min(250px,100%,max(188px,35dvh));aspect-ratio:1;
+}
+.qr-frame {
+  width:100%;padding:6px;border-radius:12%;background:#ffffff60;border:1px solid #fffe;
+  box-shadow:inset 0 0 12px #fff9,0 22px 44px -16px var(--qr-shadow),0 4px 10px var(--qr-shadow);
+}
+.qr-frame > :not([hidden]) {
+  display:grid;place-items:center;background:white;border-radius:10%;width:100%;
+  aspect-ratio:1;object-fit:contain;padding:5%;color:var(--qr-ink);overflow-wrap:anywhere;
+}
+.qr-frame > [hidden] {display:none}
+.qr-identity {display:flex;align-items:center;justify-content:center;gap:12px;text-align:left;line-height:1.4}
+.qr-identity img {flex:none;border:2px solid white;border-radius:50%;object-fit:cover;object-position:50% 25%;box-shadow:0 3px 10px var(--qr-shadow)}
+.qr-identity div,.qr-identity :is(strong,span),.qr-actions span {min-width:0;overflow-wrap:anywhere}
+.qr-actions svg {flex:none}
+.qr-identity strong {display:block;font:800 var(--type-item-title,1.25rem)/1.3 var(--font-heading,system-ui);letter-spacing:-.035em}
+.qr-identity span {color:var(--qr-muted);font-size:var(--type-body,1rem)}
+@media (prefers-reduced-motion:reduce) {
+  #profile-qr .qr-card * {transition:none!important}
+}
+.qr-main {padding:28px clamp(14px,6vw,36px) 30px}
+.qr-formats {padding:20px clamp(12px,5vw,24px) 24px}
+.qr-card > [inert] {
+  position:absolute;inset:0;overflow:hidden;pointer-events:none;visibility:hidden;opacity:0;
+}
+.qr-return {left:10px}
+#qr-action-title {
+  margin:0 36px;font:800 calc(24px * var(--type-scale,.855))/1.3 var(--font-heading,system-ui);
+  letter-spacing:-.025em;text-wrap:balance;
+}
+#qr-format-prompt {margin:4px 0 18px;color:var(--qr-muted);font:inherit}
+.qr-options {display:grid;gap:10px}
+#profile-qr [data-qr-format] {
+  display:grid;grid-template-columns:48px minmax(0,1fr) auto 16px;gap:12px;align-items:center;
+  min-height:76px;padding:10px 14px;border-radius:18px;cursor:pointer;text-align:left;
+  border:1px solid white;background:#ffffffe8;color:var(--qr-ink);font:inherit;
+  box-shadow:0 4px 12px color-mix(in srgb,var(--qr-dark) 7%,transparent);
+}
+#profile-qr [data-qr-format]:is(:hover,:focus-visible) {border-color:var(--qr-action);background:white}
+#profile-qr [data-qr-format]:focus-visible {outline-width:2px;outline-offset:1px}
+#profile-qr [data-qr-format]:disabled {cursor:progress;opacity:.7}
+.qr-example,.qr-example > span {display:grid;place-items:center;color:var(--qr-action)}
+.qr-example > span {
+  border-radius:5px;border:1.5px solid currentColor;
+  background:linear-gradient(140deg,var(--qr-top),var(--qr-left) 55%,var(--qr-right));
+}
+.qr-size {display:grid;gap:2px;overflow-wrap:anywhere}
+.qr-size strong {font-weight:750}
+.qr-size > span {color:var(--qr-muted);font-size:var(--type-control,.875rem)}
+.qr-ratio {font-weight:700;color:var(--qr-brand);font-variant-numeric:tabular-nums}
+.qr-options button > svg {color:var(--qr-brand)}
+@media (max-width:375px), (max-height:600px) {
+  .qr-formats {padding:18px 12px 14px}
+  #qr-action-title {margin-inline:40px;font-size:var(--type-item-title,1.2rem)}
+  #qr-format-prompt {margin:4px 0 12px}
+  .qr-options {gap:7px}
+  #profile-qr [data-qr-format] {gap:6px;padding:8px;min-height:66px;border-radius:15px}
+}
+@media (max-height:530px) and (min-width:460px) {
+  .qr-formats {padding:10px 12px}
+  .qr-options {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #qr-format-prompt {margin:0 0 8px}
+  #profile-qr [data-qr-format] {min-height:58px;padding:5px 8px;font-size:var(--type-control,.875rem)}
+}
+@media (max-height:530px) and (min-width:460px) and (max-width:560px) {
+  #profile-qr [data-qr-format] {grid-template-columns:42px minmax(0,1fr) auto;gap:4px;padding-inline:5px}
+  .qr-options button > svg {display:none}
+  .qr-size > span {font-size:calc(14px * var(--type-scale,.855))}
+}
+.qr-actions {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
+  container-type:inline-size;max-width:none;margin:22px clamp(-18px,-3vw,-6px) 0;
+}
+#profile-qr .qr-actions button {
+  display:flex;align-items:center;justify-content:center;gap:7px;min-height:50px;min-width:0;
+  padding:8px;border-radius:999px;border:1px solid transparent;cursor:pointer;
+  font:inherit;font-weight:650;line-height:1.3;text-wrap:balance;
+}
+#profile-qr .qr-share {
+  color:white;background:var(--qr-action);
+  box-shadow:inset 0 1px 2px #fff5,0 10px 22px -10px color-mix(in srgb,var(--qr-action) 60%,transparent);
+}
+#profile-qr .qr-share:hover {background:var(--qr-hover)}
+#profile-qr .qr-actions .qr-download {
+  color:var(--qr-action);background:white;border-color:currentColor;
+}
+#profile-qr .qr-actions .qr-download:hover {background:var(--qr-top);color:var(--qr-hover)}
+#profile-qr .qr-actions button:disabled {cursor:progress;opacity:.72}
+@container (max-width:270px) {
+  #profile-qr .qr-actions button {flex-direction:column;gap:3px;padding:7px 3px;border-radius:18px}
+}
+#profile-qr .qr-feedback,
+#profile-qr .qr-error {margin:0 16px 16px;color:var(--qr-ink);font-size:var(--type-control,.875rem)}
+#profile-qr :focus-visible {outline:3px solid var(--qr-brand);outline-offset:3px}
+@media (max-height:680px), (max-width:360px) {
+  .qr-main {padding-block:16px}
+  .qr-stage {margin:10px auto}
+  .qr-pulse {height:22px;margin:4px auto 10px}
+  #qr-subtitle {font-size:var(--type-body,1rem)}
+  .qr-actions {margin-top:8px}
+  #profile-qr .qr-actions button {min-height:44px}
+}
+@media (max-height:600px) and (max-width:459px) {
+  .qr-main {padding-block:12px}
+  .qr-stage {width:min(100%,clamp(162px,30dvh,180px));margin:8px auto}
+}
+@media (max-height:530px), (max-width:319px) {
+  #profile-qr {--edge-y:max(8px,env(safe-area-inset-top),env(safe-area-inset-bottom));border-radius:24px}
+  .qr-main {padding:12px 14px}
+  .qr-close {top:6px;right:6px}
+  .qr-pulse {margin:4px auto 14px}
+  #qr-prompt {margin-top:4px;font-size:var(--type-control,.875rem)}
+  .qr-stage {margin:10px auto;width:min(100%,clamp(176px,37dvh,210px))}
+  .qr-identity {gap:8px}
+  .qr-identity img {width:44px;height:44px}
+  .qr-identity strong {font-size:calc(20px * var(--type-scale,.855))}
+  .qr-identity span {font-size:var(--type-control,.875rem)}
+  .qr-actions {margin:10px 0 0}
+}
+/* Keep the QR and the action visible at the same time on short, wide screens. */
+@media (max-height:530px) and (min-width:460px) {
+  #profile-qr {width:640px}
+  .qr-main {
+    display:grid;grid-template-columns:42% minmax(0,1fr);gap:10px clamp(10px,3vw,22px);
+    align-items:center;padding:clamp(14px,5dvh,24px) clamp(12px,3vw,22px);
+  }
+  .qr-pulse {display:none}
+  .qr-heading {margin-right:40px}
+  .qr-main {row-gap:6px}
+  #qr-title {font-size:min(4.2vw,var(--type-consent-title,1.4rem));text-wrap:balance}
+  #qr-subtitle {font-size:var(--type-body,1rem);margin-top:2px}
+  #qr-prompt,.qr-actions {margin:0}
+  .qr-stage {grid-area:1/1/5/2;margin:auto;width:min(100%,clamp(164px,60dvh,240px))}
+}
+@media (max-height:340px) and (min-width:460px) {
+  .qr-main {padding-block:10px;row-gap:4px}
+}
+@media (max-height:530px) and (min-width:600px) {
+  .qr-heading {margin-inline:38px}
+}
+@media (max-width:360px) {
+  .site-header .profile-side-rail:has(.qr-action) .share-action {gap:3px;font-size:var(--type-control,.875rem)}
+}
+@media (max-width:319px) {
+  body .site-header:has(.qr-action) .navbar .avatar {display:none}
+  .site-header .profile-side-rail:has(.qr-action) .share-action {flex-direction:column;gap:2px;min-height:52px}
+  .profile-side-rail:has(.qr-action) .share-action .compact-label {font-size:calc(14px * var(--type-scale,.855))}
+}
+@media (prefers-reduced-motion:no-preference) {
+  #profile-qr {
+    opacity:0;transform:translateY(16px) scale(.95);
+    transition:opacity .2s,transform .24s,display .24s allow-discrete,overlay .24s allow-discrete;
+  }
+  #profile-qr[open] {
+    opacity:1;transform:none;transform-style:preserve-3d;transition:none;
+    animation:qr-flip .95s both;
+  }
+  #profile-qr[open] .qr-back {display:grid;animation:qr-fade-in .19s ease-out both}
+  #profile-qr::backdrop {opacity:0;transition:opacity .24s,display .24s allow-discrete,overlay .24s allow-discrete}
+  #profile-qr[open]::backdrop {opacity:1}
+  @starting-style {
+    #profile-qr[open]::backdrop {opacity:0}
+  }
+  #profile-qr[open] .qr-pulse path {stroke-dasharray:1;animation:qr-trace .7s .46s ease both}
+  #profile-qr[open] .qr-frame {animation:qr-reveal .55s .4s cubic-bezier(.16,1,.3,1) both}
+  #profile-qr[open] :is(.qr-identity,.qr-actions) {animation:qr-rise .42s .54s ease-out both}
+  #profile-qr[open] .qr-actions {animation-delay:.61s}
+  #profile-qr[open] .qr-card.qr-returned * {animation:none}
+  .qr-sliding > :is(.qr-main,.qr-formats) {
+    transition:transform .32s cubic-bezier(.22,.75,.24,1),opacity .22s ease-out .10s,visibility 0s;
+  }
+  .qr-main[inert] {transform:translateX(-28px)}
+  .qr-sliding > [inert] {
+    transition:transform .2s ease-in,opacity .14s ease-out,visibility 0s .15s;
+  }
+  .qr-formats[inert] {transform:translateX(28px)}
+  .qr-actions button,.qr-actions svg,.qr-close {transition:transform .25s,background-color .25s}
+  .qr-close:hover {transform:rotate(90deg)}
+  .qr-download:hover svg {transform:translateY(1px)}
+}
+@keyframes qr-flip {
+  0% {transform:perspective(1300px) translateY(24px) rotateY(-180deg) scale(.68);animation-timing-function:ease-in}
+  24% {transform:perspective(1300px) translateY(12px) rotateY(-154deg) scale(.79);animation-timing-function:cubic-bezier(.4,.25,.2,1)}
+  82% {transform:perspective(1300px) translateY(0) rotateY(3deg) scale(1);animation-timing-function:ease-in-out}
+  100% {transform:perspective(1300px) translateY(0) rotateY(0deg) scale(1)}
+}
+@keyframes qr-fade-in {from {opacity:0} to {opacity:1}}
+@keyframes qr-trace {from {stroke-dashoffset:1} to {stroke-dashoffset:0}}
+@keyframes qr-reveal {from {opacity:0;transform:perspective(700px) rotateX(14deg) scale(.82)} to {opacity:1;transform:none}}
+@keyframes qr-rise {from {opacity:0;transform:translateY(12px)} to {opacity:1;transform:none}}
+```
+
+</details>
+
+<details>
+<summary>Hosted module for script/profile-qr.js including the launcher, dialog, transitions and PNG renderer</summary>
+
+```js
+// The rail supplies the hosted QR image URL for this doctor.
+(() => {
+  const rail = document.querySelector('[data-side-rail]');
+  const share = rail?.querySelector('[data-profile-share]');
+  const qrSource = rail?.dataset.qrcode?.trim();
+  if (!share || document.getElementById('profile-qr') || !qrSource ||
+      /^(null|undefined)$/i.test(qrSource) || qrSource.includes('{{')) return;
+  let qrUrl;
+  try {
+    qrUrl = new URL(qrSource, document.baseURI);
+    if (!['https:', 'http:'].includes(qrUrl.protocol)) return;
+  } catch {
+    return;
+  }
+
+  // Lay out each PNG at its final pixel size, independently of the popup.
+  const formats = {
+    square:   { label: 'Square', ratio: '1:1', width: 1080, height: 1080, frame: 554, gap: 32, inset: 44 },
+    portrait: { label: 'Portrait', ratio: '4:5', width: 1080, height: 1350, frame: 640, gap: 48, inset: 84 },
+    story:    { label: 'Story / Status', ratio: '9:16', width: 1080, height: 1920, frame: 680, gap: 60, inset: 330 },
+    pin:      { label: 'Pin', ratio: '2:3', width: 1080, height: 1620, frame: 720, gap: 72, inset: 110 },
+    wide:     { label: 'Wide', ratio: '1.91:1', width: 1200, height: 628, frame: 500, gap: 48, inset: 54 }
+  };
+
+  const formatButtons = Object.entries(formats).map(([key, { label, ratio, width, height }]) => {
+    const scale = 42 / Math.max(width, height);
+    return `<button type="button" data-qr-format="${key}">
+      <span class="qr-example" aria-hidden="true">
+        <span style="width:${width * scale}px;height:${height * scale}px">
+          <svg width="16" height="16" viewBox="0 0 32 32"><use href="#qr-symbol"/></svg>
+        </span>
+      </span>
+      <span class="qr-size"><strong data-l10n="home.qr_${key}">${label}</strong>
+        <span>${width} &times; ${height} px</span>
+      </span>
+      <span class="qr-ratio">${ratio}</span>
+      <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg>
+    </button>`;
+  }).join('');
+
+  // All interpolated doctor data goes through textContent or image.src below.
+  share.insertAdjacentHTML('afterend', `
+ <button type="button" class="share-action qr-action" data-profile-qr aria-haspopup="dialog" aria-controls="profile-qr" aria-label="Show doctor QR code" data-l10n-aria-label="home.show_qr" data-ga-event="profile_qr_click">
+   <span class="qr-beacon" aria-hidden="true">
+   <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25">
+     <rect x="2.5" y="2.5" width="7" height="7" rx="1.5"/><rect x="14.5" y="2.5" width="7" height="7" rx="1.5"/><rect x="2.5" y="14.5" width="7" height="7" rx="1.5"/>
+     <path d="M13.5 14.5h4v4h-4v4m8-9v4m-4 4h5"/>
+   </svg>
+   </span>
+   <span class="compact-label" aria-hidden="true">QR</span>
+   <span class="qr-invite" aria-hidden="true">
+     <img width="38" height="38" alt="" hidden>
+     <span>
+       <strong data-l10n="home.qr_title">Know Your Doctor</strong>
+       <span class="qr-invite-link"><span data-l10n="home.qr_label">View QR code</span>
+         <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h13m-5-5 5 5-5 5"/></svg>
+       </span>
+     </span>
+   </span>
+ </button>`);
+  document.body.insertAdjacentHTML('beforeend', `
+<dialog id="profile-qr" aria-labelledby="qr-title" aria-describedby="qr-subtitle qr-prompt">
+  <div class="qr-back" aria-hidden="true">
+    <svg width="108" height="108" viewBox="0 0 32 32" fill="currentColor">
+      <g id="qr-symbol" fill="currentColor">
+        <g fill="none" stroke="currentColor" stroke-width="2.5">
+          <rect x="3" y="3" width="10" height="10" rx="2"/>
+          <rect x="19" y="3" width="10" height="10" rx="2"/>
+          <rect x="3" y="19" width="10" height="10" rx="2"/>
+        </g>
+        <path d="M6 6h4v4H6zM22 6h4v4h-4zM6 22h4v4H6zM18 18h4v4h-4zM26 18h4v8h-4zM22 22h4v8h-8v-4h4zM27 27h3v3h-3z"/>
+      </g>
+    </svg>
+  </div>
+  <div class="qr-card">
+    <button type="button" class="qr-close" aria-label="Close QR code" data-l10n-aria-label="home.close_qr" autofocus>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="qr-main">
+      <svg class="qr-pulse" width="96" height="28" viewBox="0 0 96 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path pathLength="1" d="M2 15h29l5-6 6 11 6-18 6 24 6-15 4 4h30"/>
+      </svg>
+      <div class="qr-heading">
+        <h2 id="qr-title" data-l10n="home.qr_studio">KYD-QR Studio</h2>
+        <p id="qr-subtitle" data-l10n="home.qr_subtitle">Know Your Doctor - QR Code</p>
+      </div>
+      <p id="qr-prompt" data-l10n="home.qr_prompt">Your Professional Identity for every touchpoint</p>
+      <div class="qr-stage">
+        <div class="qr-frame">
+          <img alt="Doctor profile QR code" data-l10n-alt="home.qr_alt" hidden>
+          <span role="status" data-l10n="home.qr_loading">Loading QR code…</span>
+          <span role="alert" data-l10n="home.qr_unavailable" hidden>QR code unavailable. Close this window and use Share Profile instead.</span>
+        </div>
+      </div>
+      <div class="qr-identity">
+        <img width="50" height="50" alt="">
+        <div><strong></strong><span></span></div>
+      </div>
+      <div class="qr-actions">
+        <button type="button" class="qr-share" data-ga-event="profile_qr_share" aria-label="Share QR code" data-l10n-aria-label="home.qr_share">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg>
+          <span data-l10n="home.share">Share</span>
+        </button>
+        <button type="button" class="qr-download" data-ga-event="profile_qr_download" aria-label="Download QR code" data-l10n-aria-label="home.qr_download">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+          <span data-l10n="home.qr_download_short">Download</span>
+        </button>
+      </div>
+    </div>
+    <div class="qr-formats" inert>
+      <button type="button" class="qr-return" aria-label="Back to QR code" data-l10n-aria-label="home.qr_back">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+      </button>
+      <h2 id="qr-action-title"></h2>
+      <p id="qr-format-prompt" data-l10n="home.qr_format">Choose a format</p>
+      <div class="qr-options">${formatButtons}</div>
+    </div>
+    <p class="qr-feedback" role="status" hidden data-l10n="home.qr_copied">QR image copied. Paste it into your message.</p>
+    <p class="qr-feedback" role="alert" hidden data-l10n="home.qr_share_error">Sharing is unavailable. Download the QR code and attach it to your message.</p>
+    <p class="qr-error" role="alert" hidden data-l10n="home.qr_error">Couldn’t save the complete card. Check that the photo is available and try again.</p>
+  </div>
+</dialog>`);
+
+  const status = rail.querySelector('[data-profile-share-status]');
+  const qrButton = rail.querySelector('[data-profile-qr]');
+  const dialog = document.getElementById('profile-qr');
+
+  // One short invitation. Stop it as soon as the visitor starts interacting.
+  function inviteVisitor() {
+    const photo = qrButton.querySelector('img');
+    const portrait = document.querySelector('header .avatar img, .hero-image');
+    if (portrait) {
+      photo.addEventListener('load', () => { photo.hidden = false; });
+      photo.src = portrait.currentSrc || portrait.src;
+    }
+    const intro = setTimeout(() => {
+      if (!document.hidden && !window.scrollY && !document.querySelector('dialog[open]')) {
+        qrButton.classList.add('qr-intro');
+      }
+    }, 900);
+    const end = setTimeout(stop, 5100);
+    function stop(event) {
+      if (event?.type === 'pointerdown' && qrButton.contains(event.target)) return;
+      clearTimeout(intro);
+      clearTimeout(end);
+      qrButton.classList.remove('qr-intro');
+      window.removeEventListener('scroll', stop);
+      document.removeEventListener('pointerdown', stop, true);
+      document.removeEventListener('keydown', stop);
+    }
+    window.addEventListener('scroll', stop, { passive: true });
+    document.addEventListener('pointerdown', stop, true);
+    document.addEventListener('keydown', stop);
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && qrButton.matches(':hover,:focus-visible')) {
+        qrButton.classList.add('qr-dismissed');
+      }
+    });
+    qrButton.addEventListener('focus', () => qrButton.classList.remove('qr-dismissed'));
+    qrButton.addEventListener('pointerenter', () => qrButton.classList.remove('qr-dismissed'));
+    qrButton.addEventListener('blur', () => qrButton.classList.remove('qr-dismissed'));
+  }
+  inviteVisitor();
+
+  // Resolve CSS expressions (including color-mix and HSL) once per opening.
+  function readPalette() {
+    const probe = document.createElement('span');
+    probe.hidden = true;
+    dialog.append(probe);
+    const sample = document.createElement('canvas');
+    sample.width = sample.height = 1;
+    const ctx = sample.getContext('2d', { willReadFrequently: true });
+    const colors = {};
+    try {
+      for (const key of ['ink', 'muted', 'brand', 'action', 'dark', 'top', 'middle', 'bottom', 'left', 'right']) {
+        probe.style.color = 'var(--qr-' + key + ')';
+        ctx.fillStyle = getComputedStyle(probe).color;
+        ctx.clearRect(0, 0, 1, 1);
+        ctx.fillRect(0, 0, 1, 1);
+        const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
+        colors[key] = 'rgb(' + [r, g, b].join(',') + ')';
+      }
+    } finally {
+      probe.remove();
+    }
+    return colors;
+  }
+
+  function drawProfileCard(dialog, photo, code, colors, format) {
+    const { width, height, frame, gap, inset } = formats[format];
+    const wide = format === 'wide';
+    const compact = wide || format === 'square';
+    const card = document.createElement('canvas');
+    card.width = width;
+    card.height = height;
+    const ctx = card.getContext('2d');
+    ctx.imageSmoothingQuality = 'high';
+    const text = selector => dialog.querySelector(selector).textContent.trim();
+    const styles = getComputedStyle(dialog);
+    const heading = styles.getPropertyValue('--font-heading') || 'system-ui';
+    const body = styles.getPropertyValue('--font-body') || 'system-ui';
+    const { ink, muted } = colors;
+
+    // Wrap the doctor's details before reserving space for the QR.
+    function block(selector, font, lineHeight, maxWidth, color) {
+      ctx.font = font;
+      const lines = [];
+      for (const word of text(selector).split(/\s+/).filter(Boolean)) {
+        const last = lines.length - 1;
+        const next = lines[last] + ' ' + word;
+        if (last >= 0 && ctx.measureText(next).width <= maxWidth) lines[last] = next;
+        else lines.push(word);
+      }
+      return {
+        height: lines.length * lineHeight,
+        width: Math.min(maxWidth, Math.max(0, ...lines.map(line => ctx.measureText(line).width))),
+        draw(x, y, align = 'left') {
+          ctx.font = font;
+          ctx.fillStyle = color;
+          ctx.textAlign = align;
+          ctx.textBaseline = 'middle';
+          lines.forEach((line, i) => ctx.fillText(line, x, y + (i + .5) * lineHeight, maxWidth));
+        }
+      };
+    }
+
+    const colWidth = wide ? 548 : 940;
+    const center = wide ? 328 : width / 2;
+    const portrait = wide ? 108 : compact ? 132 : 158;
+    const offset = portrait + 28;
+    const title = block('#qr-title', '800 ' + (wide ? 62 : compact ? 72 : 82) + 'px ' + heading, wide ? 78 : compact ? 86 : 100, colWidth, ink);
+    const subtitle = block('#qr-subtitle', '700 ' + (wide ? 36 : compact ? 42 : 46) + 'px ' + heading, wide ? 48 : 58, colWidth, colors.brand);
+    const prompt = block('#qr-prompt', '500 ' + (wide ? 33 : 37) + 'px ' + body, wide ? 43 : 50, wide ? 460 : colWidth, muted);
+    const name = block('.qr-identity strong', '800 ' + (wide ? 40 : 53) + 'px ' + heading, wide ? 50 : 64, colWidth - offset, ink);
+    const role = block('.qr-identity span', '500 ' + (wide ? 31 : 40) + 'px ' + body, wide ? 40 : 52, colWidth - offset, muted);
+    const pulseScale = wide ? 1.6 : compact ? 1.7 : 2.25;
+    const titleTop = 28 * pulseScale + (compact ? 10 : 20);
+    const subtitleTop = titleTop + title.height + 5;
+    const promptTop = subtitleTop + subtitle.height + 6;
+    const headerHeight = promptTop + prompt.height;
+    const textHeight = name.height + 6 + role.height;
+    const identityHeight = Math.max(portrait, textHeight);
+    // Scale text groups together for long names. Never shrink or crop the QR.
+    const available = height - 2 * inset - (wide ? gap : frame + 2 * gap);
+    const fit = Math.min(1, available / (headerHeight + identityHeight));
+    const contentHeight = (headerHeight + identityHeight) * fit + (wide ? gap : frame + 2 * gap);
+    const top = Math.round((height - contentHeight) / 2);
+    const qrTop = wide ? (height - frame) / 2 : Math.round(top + headerHeight * fit + gap);
+    const qrLeft = wide ? width - inset - frame : (width - frame) / 2;
+    const identityTop = wide ? top + headerHeight * fit + gap : qrTop + frame + gap;
+
+    // Opaque edges avoid dark corners when apps recompress images.
+    const base = ctx.createLinearGradient(0, 0, 120, height);
+    base.addColorStop(0, colors.top);
+    base.addColorStop(.55, colors.middle);
+    base.addColorStop(.87, colors.bottom);
+    ctx.fillStyle = base;
+    ctx.fillRect(0, 0, width, height);
+    const radius = wide ? 435 : 670;
+    for (const [x, y, color] of [[0, qrTop + frame * .25, colors.left], [width, qrTop + frame * .5, colors.right]]) {
+      const glow = ctx.createRadialGradient(x, y, 0, x, y, radius);
+      glow.addColorStop(0, color);
+      glow.addColorStop(1, color.replace('rgb(', 'rgba(').replace(')', ',0)'));
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, width, height);
+    }
+    const grid = ctx.createLinearGradient(0, 0, 0, height);
+    grid.addColorStop(0, '#ffffff00');
+    grid.addColorStop(.5, '#ffffff50');
+    grid.addColorStop(.88, '#ffffff00');
+    ctx.strokeStyle = grid;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (let x = 45; x < width; x += 90) { ctx.moveTo(x, 0); ctx.lineTo(x, height); }
+    for (let y = 45; y < height; y += 90) { ctx.moveTo(0, y); ctx.lineTo(width, y); }
+    ctx.stroke();
+
+    ctx.save();
+    ctx.translate(center, top);
+    ctx.scale(fit, fit);
+    ctx.save();
+    ctx.scale(pulseScale, pulseScale);
+    ctx.translate(-48, 0);
+    ctx.strokeStyle = colors.action;
+    ctx.lineWidth = 2.2;
+    ctx.lineJoin = ctx.lineCap = 'round';
+    ctx.stroke(new Path2D(dialog.querySelector('.qr-pulse path').getAttribute('d')));
+    ctx.restore();
+    title.draw(0, titleTop, 'center');
+    subtitle.draw(0, subtitleTop, 'center');
+    prompt.draw(0, promptTop, 'center');
+    ctx.restore();
+
+    function panel(padding, radius, fill) {
+      ctx.beginPath();
+      const size = frame - padding * 2;
+      if (ctx.roundRect) ctx.roundRect(qrLeft + padding, qrTop + padding, size, size, radius);
+      else ctx.rect(qrLeft + padding, qrTop + padding, size, size);
+      ctx.fillStyle = fill;
+      ctx.fill();
+    }
+    ctx.save();
+    ctx.shadowColor = colors.dark.replace('rgb(', 'rgba(').replace(')', ',.22)');
+    ctx.shadowBlur = 44;
+    ctx.shadowOffsetY = 20;
+    panel(0, 64, '#ffffff99');
+    ctx.restore();
+    ctx.strokeStyle = '#fff';
+    ctx.stroke();
+    panel(14, 50, '#fff');
+    // Preserve the source quiet zone and add a white margin on all sides.
+    const ratio = (frame - 80) / Math.max(code.naturalWidth, code.naturalHeight);
+    const w = Math.round(code.naturalWidth * ratio);
+    const h = Math.round(code.naturalHeight * ratio);
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(code, qrLeft + Math.round((frame - w) / 2), qrTop + Math.round((frame - h) / 2), w, h);
+    ctx.imageSmoothingEnabled = true;
+
+    ctx.save();
+    ctx.translate(center, identityTop);
+    ctx.scale(fit, fit);
+    const left = -(offset + Math.max(name.width, role.width)) / 2;
+    const mid = identityHeight / 2;
+    const side = Math.min(photo.naturalWidth, photo.naturalHeight);
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(left + portrait / 2, mid, portrait / 2, 0, Math.PI * 2);
+    ctx.clip();
+    ctx.drawImage(photo, (photo.naturalWidth - side) / 2, (photo.naturalHeight - side) / 4,
+      side, side, left, mid - portrait / 2, portrait, portrait);
+    ctx.restore();
+    ctx.lineWidth = 5;
+    ctx.stroke();
+    name.draw(left + offset, mid - textHeight / 2);
+    role.draw(left + offset, mid - textHeight / 2 + name.height + 6);
+    ctx.restore();
+    return card;
+  }
+
+  const card = dialog.querySelector('.qr-card');
+  const main = card.querySelector('.qr-main');
+  const picker = card.querySelector('.qr-formats');
+  const back = picker.querySelector('.qr-return');
+  const choices = picker.querySelectorAll('[data-qr-format]');
+  let action;
+  const shareQR = dialog.querySelector('.qr-share');
+  const download = dialog.querySelector('.qr-download');
+  const copied = dialog.querySelector('[data-l10n="home.qr_copied"]');
+  const shareError = dialog.querySelector('[data-l10n="home.qr_share_error"]');
+  const error = dialog.querySelector('.qr-error');
+  const identity = dialog.querySelector('.qr-identity');
+  const avatar = identity.querySelector('img');
+  const code = dialog.querySelector('.qr-frame img');
+  const loading = dialog.querySelector('.qr-frame [role="status"]');
+  const unavailable = dialog.querySelector('.qr-frame [role="alert"]');
+  let palette;
+  let cardFile;
+  let cardImages;
+  avatar.addEventListener('error', () => { avatar.hidden = true; });
+  qrButton.addEventListener('click', () => {
+    qrButton.classList.remove('qr-intro');
+    if (status) status.textContent = '';
+    palette = readPalette();
+    error.hidden = copied.hidden = shareError.hidden = true;
+    const portrait = document.querySelector('header .avatar img, .hero-image');
+    avatar.hidden = !portrait;
+    if (portrait) avatar.src = portrait.currentSrc || portrait.src;
+    identity.querySelector('strong').textContent = document.querySelector('header .brand-name, h1')?.textContent.trim() || document.title;
+    identity.querySelector('span').textContent = document.querySelector('header .brand-role')?.textContent.trim() || '';
+    code.hidden = unavailable.hidden = true;
+    loading.hidden = false;
+    shareQR.disabled = download.disabled = true;
+    card.classList.remove('qr-returned', 'qr-sliding');
+    dialog.showModal();
+    code.crossOrigin = 'anonymous';
+    code.src = qrUrl.href;
+  });
+  code.addEventListener('load', () => {
+    if (!dialog.open) return;
+    loading.hidden = true;
+    code.hidden = false;
+    if (!code.crossOrigin) {
+      error.hidden = false;
+      return;
+    }
+    shareQR.disabled = download.disabled = false;
+  });
+  code.addEventListener('error', () => {
+    if (!dialog.open) return;
+    // A host may allow scanning the image but deny canvas access.
+    if (code.crossOrigin && qrUrl.origin !== location.origin) {
+      code.removeAttribute('crossorigin');
+      code.src = qrUrl.href;
+      return;
+    }
+    loading.hidden = true;
+    unavailable.hidden = false;
+  });
+
+  let cardResize;
+  function switchScreen(choosing) {
+    const animate = dialog.open && matchMedia('(prefers-reduced-motion: no-preference)').matches;
+    // Measure the current height first so a quick Back reverses mid-slide.
+    const from = animate && card.offsetHeight;
+    cardResize?.cancel();
+    card.classList.toggle('qr-sliding', animate);
+    main.toggleAttribute('inert', choosing);
+    picker.toggleAttribute('inert', !choosing);
+    card.scrollTop = 0;
+    if (animate && card.animate) {
+      const to = card.offsetHeight;
+      // Let the outgoing controls fade before the card shrinks past them.
+      const delay = from > to ? 110 : 0;
+      cardResize = card.animate([
+        { height: from + 'px', overflowY: 'hidden' },
+        { height: to + 'px', overflowY: 'hidden' }
+      ], { delay, duration: 340 - delay, fill: 'backwards', easing: 'cubic-bezier(.22,.75,.24,1)' });
+    }
+  }
+
+  function showFormats(event) {
+    action = event.currentTarget;
+    error.hidden = copied.hidden = shareError.hidden = true;
+    picker.querySelector('#qr-action-title').textContent = action.getAttribute('aria-label');
+    dialog.setAttribute('aria-labelledby', 'qr-action-title');
+    dialog.setAttribute('aria-describedby', 'qr-format-prompt');
+    switchScreen(true);
+    choices[0].focus({ preventScroll: true });
+    // Decode now, then encode only the format the user chooses.
+    getCardImages();
+  }
+
+  function showQR() {
+    cardFile = null;
+    choices.forEach(button => { button.disabled = false; });
+    card.classList.add('qr-returned');
+    switchScreen(false);
+    dialog.setAttribute('aria-labelledby', 'qr-title');
+    dialog.setAttribute('aria-describedby', 'qr-subtitle qr-prompt');
+    error.hidden = copied.hidden = shareError.hidden = true;
+    if (dialog.open) action.focus({ preventScroll: true });
+    action = null;
+  }
+
+  async function loadCardImages() {
+    let photo = avatar;
+    if (new URL(avatar.src).origin !== location.origin) {
+      photo = new Image();
+      photo.crossOrigin = 'anonymous';
+      photo.src = avatar.src;
+    }
+    await Promise.all([photo.decode(), document.fonts.ready]);
+    return [photo, code];
+  }
+
+  function getCardImages() {
+    return cardImages ??= loadCardImages().catch(() => null);
+  }
+
+  async function prepareCard(format) {
+    const images = getCardImages();
+    try {
+      const sources = await images;
+      if (images !== cardImages || picker.hasAttribute('inert')) return null;
+      if (!sources) throw new Error('QR images unavailable');
+      const [photo, qr] = sources;
+      const card = drawProfileCard(dialog, photo, qr, palette, format);
+      const png = await new Promise(resolve => card.toBlob(resolve, 'image/png'));
+      if (!png) throw new Error('PNG encoding failed');
+      const slug = document.body.dataset.slug?.trim();
+      const suffix = /^[a-z0-9_-]+$/i.test(slug || '') ? '-' + slug : '';
+      return new File([png], 'know-your-doctor' + suffix + '-' + format + '.png', { type: 'image/png' });
+    } catch {
+      return null;
+    }
+  }
+
+  async function exportCard(event) {
+    if (!action || cardFile) return;
+    const sharing = action === shareQR;
+    const choice = event.currentTarget;
+    error.hidden = copied.hidden = shareError.hidden = true;
+    choices.forEach(button => { button.disabled = true; });
+    const pending = cardFile = prepareCard(choice.dataset.qrFormat);
+    try {
+      const file = await pending;
+      if (!dialog.open || pending !== cardFile) return;
+      if (!file) {
+        cardImages = null;
+        error.hidden = false;
+        return;
+      }
+      if (sharing) {
+        const data = { files: [file] };
+        if (navigator.share && navigator.canShare?.(data)) {
+          await navigator.share(data);
+        } else if (navigator.clipboard?.write && window.ClipboardItem) {
+          await navigator.clipboard.write([new ClipboardItem({ 'image/png': file })]);
+          if (pending === cardFile) {
+            showQR();
+            copied.hidden = false;
+          }
+          return;
+        } else {
+          shareError.hidden = false;
+          return;
+        }
+      } else {
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(file);
+        link.download = file.name;
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+      }
+      if (pending === cardFile) showQR();
+    } catch (err) {
+      if (pending === cardFile && err.name !== 'AbortError') {
+        (sharing ? shareError : error).hidden = false;
+      }
+    } finally {
+      if (pending === cardFile) {
+        cardFile = null;
+        choices.forEach(button => { button.disabled = false; });
+        choice.focus({ preventScroll: true });
+      }
+    }
+  }
+  shareQR.addEventListener('click', showFormats);
+  download.addEventListener('click', showFormats);
+  choices.forEach(button => button.addEventListener('click', exportCard));
+  back.addEventListener('click', showQR);
+  dialog.addEventListener('cancel', event => {
+    if (picker.hasAttribute('inert')) return;
+    event.preventDefault();
+    showQR();
+  });
+  dialog.querySelector('.qr-close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('close', () => {
+    cardResize?.cancel();
+    if (!picker.hasAttribute('inert')) showQR();
+    cardImages = null;
+    qrButton.focus({ preventScroll: true });
+    qrButton.classList.add('qr-dismissed');
+  });
+})();
+```
+
+</details>
+
+#### Standalone previews
+
+Use [the standalone version of profile-qr.js](Testing/testing-norma-2/script/profile-qr.js) in the source folder. It also handles `file://`. When either image is a local file, the browser can block canvas export. The standalone script loads `script/profile-qr-local.js` on demand to read the same image bytes. Use the site's actual asset names and MIME types, including `png` for a PNG. Do not copy the example doctor's encoded images or the local helper into a hosted build.
+
+<details>
+<summary>Build the two-image helper for direct file previews</summary>
+
+The example below is [Testing/build-qr-preview.cjs](Testing/build-qr-preview.cjs). Run `node Testing/build-qr-preview.cjs` at the project root for the reference site. For another source site, adapt the site directory and both filenames in a separate build script. Regenerate after either image changes. The two encoded basenames must match the URLs used by the header avatar and the rail.
+
+```js
+// Rebuild the standalone file:// preview after changing either image.
+const fs = require('node:fs');
+const path = require('node:path');
+
+const site = path.join(__dirname, 'testing-norma-2');
+const images = {};
+for (const [name, type] of [['doctor-portrait.jpg', 'jpeg'], ['qr code.webp', 'webp']]) {
+  const bytes = fs.readFileSync(path.join(site, 'assets', name));
+  images[encodeURIComponent(name)] = 'data:image/' + type + ';base64,' + bytes.toString('base64');
+}
+fs.writeFileSync(path.join(site, 'script', 'profile-qr-local.js'),
+  '// Generated by Testing/build-qr-preview.cjs for direct file previews only.\n' +
+  'window.qrPreviewImages = ' + JSON.stringify(images, null, 2) + ';\n');
+```
+
+</details>
 
 ### A.3 Hero content
 
@@ -9048,7 +10038,7 @@ section 46. Do not replace the site's existing home layout with the reference ho
 styles on both pages. Add the header link in section 3's order on both desktop and
 mobile; add `aria-current="page"` only on the Myth Busters destination. Use the
 footer link in the existing footer group. Keep the rest of each practice's shell,
-quick-action rail and shared scripts, including analytics before other page scripts.
+quick-action rail with the same doctor QR image and A.2b assets, and shared scripts, including analytics before other page scripts.
 
 ```html
 <!-- Both page heads, after the site's styles -->
@@ -9126,6 +10116,8 @@ For the `-param` version, keep the same markup and use these substitutions:
 | `href="index.html#services"` (and other home anchors) | `href="/{{slug}}#services"` with the existing anchor ID |
 | `storage-key="[practice-slug]"` | `storage-key="{{slug}}"` |
 | `./styles/gastro-myths.css` | `{{path}}/styles/gastro-myths.css` |
+| `data-qrcode="./assets/qr%20code.webp"` | `data-qrcode="{{qrcode}}"` on the shared header rail |
+| `./styles/profile-qr.css` and `./script/profile-qr.js` | `{{path}}/styles/profile-qr.css` and `{{path}}/script/profile-qr.js` with the same release versions as Home |
 | `./script/myths-invitation.js` | `{{path}}/script/myths-invitation.js` |
 | `./script/digidr-gastroenterology-myths.js` | `{{path}}/script/digidr-gastroenterology-myths.js` |
 

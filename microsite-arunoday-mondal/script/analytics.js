@@ -1,3 +1,11 @@
+// Registration is resolved before visitor tracking and booking initialize.
+if (window.practiceRegistration) {
+  const { micrositeId, userid } = window.practiceRegistration;
+  if (micrositeId) document.body.dataset.micrositeid = micrositeId;
+  const form = document.getElementById("bookingForm");
+  if (form && userid) form.dataset.userid = userid;
+}
+
 // GA4 analytics — all event tracking for this microsite lives in this file.
 //
 // 1) Declarative tracking: add data-ga-event="event_name" to any element and

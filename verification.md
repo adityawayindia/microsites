@@ -34,7 +34,7 @@ Sections A–N organise this audit by component. Visit the sections in the readi
 ## RULES FOR THE AUDIT
 
 - Verify by reading the actual files (index.html, myth-busters.html, privacy-policy.html,
-  terms-of-service.html, styles/style.css, script/index.js and the Myth Busters assets
+  terms-of-service.html, styles/style.css, styles/profile-qr.css, script/index.js, script/profile-share.js, script/profile-qr.js and the Myth Busters assets
   listed in section V). Use `rg` and diffs. Do not rely on memory of what you wrote.
 - For every item, record PASS or FAIL with file:line evidence.
 - For anything that needs runtime behaviour (modal flow, tooltip, chatbot layout, URL hash),
@@ -81,34 +81,44 @@ with the full name does not satisfy this requirement.
 
 ### Header quick-action rail
 
-Run HQR1–HQR6 on the source and rendered parameterized home pages. Repeat on their Myth Busters pages when present. Run HQR7 on the published rail pages after a release. Use [AGENTS.md §3.3](AGENTS.md#33-profile-quick-action-rail) for design and [parameterization.md §5c](parameterization.md#5c-profile-quick-action-rail) for inputs. Record viewport, browser, availability and observed result.
+Run HQR1–HQR6 on the source and rendered parameterized home pages. Repeat on their Myth Busters pages when present. Run the [adaptive QR card checks](#adaptive-qr-card) on the same pages. Repeat HQR7 and QR8 after publishing. Use [AGENTS.md §3.3](AGENTS.md#33-profile-quick-action-rail) for design and [parameterization.md §5c](parameterization.md#5c-profile-quick-action-rail) for inputs. Record viewport, browser, availability and observed result.
 
-- **HQR1 — Placement and layout.** On desktop, phone and short touch-landscape screens, verify the same Share, Call and WhatsApp controls remain discoverable when the menu is closed. Check readable mobile labels, adequate spacing, minimum 44px targets, unobscured controls and no sideways scroll. Inspect placement while scrolling and with an overlay open.
-- **HQR2 — Navigation and accessibility.** Tab through Share, Call and WhatsApp in order. Each control has a name, visible focus, and a legible tooltip on desktop hover and focus. On mobile, check that the three action names stay visible and disabled actions expose “Not Enabled” on focus. Verify the usual button colours in enabled and disabled states. At 200% zoom, open the hamburger, booking/consent dialogs, gallery lightbox and chatbot in turn. Check that the rail neither obscures their controls nor receives clicks through a modal backdrop. Check reduced-motion mode.
-- **HQR3 — Native Share.** In a browser offering native sharing (for example, Safari on HTTPS), activate Share by pointer and keyboard. Verify one system sheet with the doctor’s title and public profile URL. Repeat rapidly while the sheet is open, cancel, then try again. Cancellation must leave the page usable without copying or opening another sheet. Check the console for unhandled rejections. A file preview, unresolved placeholder, credential-bearing URL or tracking query must never reach the sheet. Record an actual browser/OS sheet check separately from mocked API results.
-- **HQR4 — Share fallbacks.** Test a browser without Web Share, such as desktop Firefox with the API unavailable. Also exercise `canShare` returning false and a native failure other than cancellation.
+- **HQR1 — Placement and layout.** On desktop, phone and short touch-landscape screens, verify the same Share, QR (when supplied), Call and WhatsApp controls remain discoverable when the menu is closed. Check readable mobile labels, adequate spacing, minimum 44px targets, unobscured controls and no sideways scroll. Inspect placement while scrolling and with an overlay open.
+- **HQR2 — Navigation and accessibility.** Tab through Share, QR, Call and WhatsApp in order. Skip QR when absent. Each control has a name, visible focus, and a legible tooltip on desktop hover and focus. On mobile, check that all rendered action names stay visible and disabled actions expose “Not Enabled” on focus. Verify the usual button colours in enabled and disabled states. At 200% zoom, open the hamburger, booking/consent dialogs, gallery lightbox and chatbot in turn. Check that the rail neither obscures their controls nor receives clicks through a modal backdrop. Check reduced-motion mode.
+- **HQR3 — Native profile-link Share.** In a browser offering native sharing (for example, Safari on HTTPS), activate Share by pointer and keyboard. Verify one system sheet with the doctor’s title and public profile URL. Repeat rapidly while the sheet is open, cancel, then try again. Cancellation must leave the page usable without copying or opening another sheet. Check the console for unhandled rejections. A file preview, unresolved placeholder, credential-bearing URL or tracking query must never reach the sheet. Record an actual browser/OS sheet check separately from mocked API results.
+- **HQR4 — Profile-link Share fallbacks.** Test a browser without Web Share, such as desktop Firefox with the API unavailable. Also exercise `canShare` returning false and a native failure other than cancellation.
   - On clipboard success, check the copied URL and the visible **Profile link copied.** live message above the desktop rail or below the mobile strip. The Share glyph crossfades to the copy-and-check icon over 160ms. After two seconds, the message clears and the original glyph returns. A second successful copy restarts the interval. The button size and compact **Share** label stay stable.
   - With reduced motion, both glyph changes are immediate. Native success, cancellation and failed clipboard writes leave the Share glyph in place.
   - Block clipboard access. The read-only field should open with the profile URL selected. Escape returns focus to Share. Leaving the field dismisses it. When no valid public profile URL is available, check for the visible unavailable message and zero native or clipboard calls.
-- **HQR5 — Contact destinations and missing data.** Render the distinct-number fixture in §5c. Inspect the actual `href` values and verify the enabled controls hand off to the dialer and the practice's direct WhatsApp chat (a link inspection or intercepted navigation is sufficient). Test Call-only, WhatsApp-only and neither. Also test an empty country code with a populated phone, an invalid phone, a false WhatsApp flag with a saved number, and a true flag with malformed WhatsApp digits. Expect exactly three controls in every case. Each unavailable action has no `href`, displays “Not Enabled” on hover/focus, and does nothing on click or Enter. The other actions still work.
-- **HQR6 — Analytics.** Use the S4 listener checks. Each Share activation sends one `profile_share_click`. Enabled Call and WhatsApp activations send one `phone_number_click` and one `whatsapp_contact_click`, respectively. The rail Call event label is `Call practice`; inspect its payload for accidental phone digits. Include clicks on the Share glyph during copy confirmation. Disabled contacts and the automatic icon reset send zero events. Test both layouts.
-- **HQR7 — Published script and Call parity.** With the browser cache enabled, revisit the published home and Myth Busters pages. In Network, inspect the exact `profile-share.js?v=…` request used by each page. Check that both load the release version and its response reads `data-call-code` and `data-call-phone`. Inspect the live DOM after initialization. For a valid pair, the home and Myth Busters Call destinations must both equal the home Contact link, digit for digit. Check desktop hover and keyboard focus for **Call Doctor** and the mobile strip for **Call**. If Contact works but the rail shows **Not Enabled**, compare the rendered fields and the loaded script version before changing the doctor's data.
+- **HQR5 — Contact destinations and missing data.** Render the distinct-number fixture in §5c. Inspect the actual `href` values and verify the enabled controls hand off to the dialer and the practice's direct WhatsApp chat (a link inspection or intercepted navigation is sufficient). Test Call-only, WhatsApp-only and neither. Also test an empty country code with a populated phone, an invalid phone, a false WhatsApp flag with a saved number, and a true flag with malformed WhatsApp digits. Expect four controls with a configured QR and three without one. Vary contacts independently of QR. Each unavailable action has no `href`, displays “Not Enabled” on hover/focus, and does nothing on click or Enter. The other actions still work.
+- **HQR6 — Analytics.** Use the S4 listener checks. Each rail Share activation sends one `profile_share_click`. Enabled Call and WhatsApp activations send one `phone_number_click` and one `whatsapp_contact_click`, respectively. The rail Call event label is `Call practice`; inspect its payload for accidental phone digits. Include clicks on the Share glyph during copy confirmation. Disabled contacts and the automatic icon reset send zero events. Test both layouts. Check the separate QR events in QR7.
+- **HQR7 — Published script and Call parity.** With the browser cache enabled, revisit the published home and Myth Busters pages. In Network, inspect the exact `profile-share.js?v=…` request used by each page. Also inspect the versioned `profile-qr.css` and `profile-qr.js` requests (QR8). Check that both pages load the release version of `profile-share.js` and its response reads `data-call-code` and `data-call-phone`. Inspect the live DOM after initialization. For a valid pair, the home and Myth Busters Call destinations must both equal the home Contact link, digit for digit. Check desktop hover and keyboard focus for **Call Doctor** and the mobile strip for **Call**. If Contact works but the rail shows **Not Enabled**, compare the rendered fields and the loaded script version before changing the doctor's data.
 
-For HQR1, HQR3 and HQR5, use two doctor profiles in the same browser tab. Render the [§5c fixture](parameterization.md#5c-profile-quick-action-rail) first, then a second profile with a different slug, calling number and WhatsApp number. Record these values before and after resizing from desktop to mobile:
+For HQR1, HQR3 and HQR5, use two doctor profiles in the same browser tab. Render the [§5c fixture](parameterization.md#5c-profile-quick-action-rail) first, then a second profile with a different slug, QR image URL, calling number and WhatsApp number. Record these values before and after resizing from desktop to mobile:
 
 | Check | Expected result on each profile |
 |---|---|
-| Header controls | One `[data-side-rail]` group with three `.share-action` elements. Resizing keeps the same three DOM nodes and their order. |
+| Header controls | One `[data-side-rail]` with **Share / QR / Call / WhatsApp** when configured, **Share / Call / WhatsApp** otherwise. Resizing preserves node identities and order. |
 | Share payload | The URL in the system sheet or clipboard belongs to the current doctor, including when the page was opened with a query string or fragment. |
+| QR payload | The image, avatar, name, specialty and the destination decoded from the exported PNG all belong to the current doctor. A missing QR leaves no button, dialog, slot or request. |
 | Call destination | Both rail pages receive Contact’s `{{code}}` and `{{phone}}` and produce its exact `tel:` link. Removing either field disables the rail even if the other field contains enough digits to resemble a complete number. |
 | WhatsApp destination | The rail and the current doctor’s WhatsApp social icon have the exact same direct-chat URL. Clearing only WhatsApp disables both WhatsApp controls and preserves Call. |
 
-Run this console check on each rendered parameterized rail page with both valid and missing-number fixtures. It inspects the link without placing a call or printing the number.
+Run this console check on each rendered parameterized rail page with both valid and missing-number fixtures. Set `expectQR` to match the supplied fixture. Run after initialization. This check does not place calls or print the number.
 
 ```js
 (() => {
   const call = document.querySelector('[data-profile-call]');
   const { callCode, callPhone } = call.dataset;
+  const rail = document.querySelector('[data-side-rail]');
+  // Set this from the fixture before running the check.
+  const expectQR = true;
+  const actions = [...rail.querySelectorAll(':scope > .share-action')];
+  const order = ['[data-profile-share]', ...(expectQR ? ['[data-profile-qr]'] : []),
+    '[data-profile-call]', '.whatsapp-share'];
+  console.assert(document.querySelectorAll('[data-side-rail]').length === 1 &&
+    actions.length === order.length && actions.every((el, i) => el.matches(order[i])), 'Rail order');
+  console.assert(document.querySelectorAll('#profile-qr').length === Number(expectQR), 'QR dialog count');
   const valid = /^[1-9]\d{0,2}$/.test(callCode) && /^\d+$/.test(callPhone)
     && /^\d{6,15}$/.test(callCode + callPhone);
   const expected = valid ? 'tel:+' + callCode + callPhone : null;
@@ -124,6 +134,35 @@ Run this console check on each rendered parameterized rail page with both valid 
   }
 })();
 ```
+
+### Adaptive QR card
+
+Use [AGENTS.md A.2b](AGENTS.md#a2b-adaptive-qr-card) and [parameterization.md §5c](parameterization.md#5c-profile-quick-action-rail). Check source and rendered `-param` versions of Home and Myth Busters. Use the practice's real palette and two distinct test doctors. Record the browser, viewport, fixture, observed result and evidence for each check. Separate simulated API tests from native device results. Mark untested device, scan or published checks **UNVERIFIED**.
+
+**QR1 — Binding and isolation.** Open the standalone page directly and over HTTP. Use its local demo asset. On hosted pages supply a PNG URL, including a query string. Compare the DOM value with the supplied URL and verify the response decodes. The thumbnail invitation may reuse the portrait. No QR image request or export should occur before QR opens. Check the second doctor after navigating in the same tab. Verify QR is absent with no value, whitespace, `null`, `undefined`, an unresolved tag or an unsupported scheme. No fallback to a demo or previous doctor. Rail Share, Call and WhatsApp retain their own destinations. Legal pages retain only their existing Back-to-Home header.
+
+**QR2 — Layout and interaction.** Compare screenshots before and after at 1440, 768 and 375px. Include 320 × 568, short touch landscape and 200% zoom. Verify the fixed right rail, mobile strip, invitation and focus labels stay clear of the menu, booking and chatbot. Measure targets at least 44 × 44px. Check long names, specialties and translated labels. No clipping, horizontal scrolling or overlap. On short screens keep every action reachable by scrolling within the card. Confirm the first invitation stops on interaction, can reappear on hover or focus and opens the same dialog as the icon.
+
+**QR3 — Card and motion.** Verify the QR symbol on the reverse, pulse above the title, subtle grid and no leftover decorative emblem. Check the exact three lines from A.2b, the white QR panel with clear margins, portrait, name and specialty. Measure equal button widths and heights with filled Share first and outlined Download second. Initially no size dropdown or format list is visible. Both buttons open the same five illustrated choices inside the current card, with the correct action heading and the same smooth slide, fade and height adjustment. Back and Escape return to the previous screen and its invoking button. Try reversing mid-transition. Respect reduced motion, keep inactive controls out of the tab order, and verify Close, backdrop dismissal and Escape from the main view restore launcher focus. Reopen with no stale state, duplicate dialog or duplicate export.
+
+**QR4 — Colour and contrast.** Inspect computed `--qr-*` colours, launcher, invitation, subtitle, action fills, outlines and format illustrations. Compare the card and exported PNG against each practice's own primary, secondary and action colours. Check tinted regions of the gradients behind text. Measure at least 4.5:1 for normal text, including muted labels, white button text, outline text, hover and feedback states. Keep visible focus indicators. Exercise a dark theme, a light or amber CTA and a legacy palette without global `--brand` values. Use QR-scoped overrides when needed. Compare non-QR navigation, booking, FAQ, research, footer and legal screens for unintended colour or layout changes.
+
+**QR5 — Export matrix.** Exercise both Share and Download for every row. Compare the illustrated ratio, label and actual PNG dimensions. Only the chosen format should be encoded. Confirm the file contains the complete branded card, with no buttons, picker, close icon, backdrop or browser UI. Preserve the supplied code, white quiet zone and square modules. Scan each PNG at its intended display size with an independent reader, then compare the decoded profile URL with the expected doctor. Verify both pages lead to the doctor's home profile.
+
+| Choice | Ratio | Expected pixels | Inspect |
+|---|---|---|---|
+| Square | 1:1 | 1080 × 1080 | Complete doctor identity in the chat preview |
+| Portrait | 4:5 | 1080 × 1350 | Readable title and bottom identity |
+| Story / Status | 9:16 | 1080 × 1920 | Top and bottom clear of app overlays |
+| Pin | 2:3 | 1080 × 1620 | Centered code with white margins |
+| Wide | 1.91:1 | 1200 × 628 | Text on left and QR on right without collision |
+
+**QR6 — File handling and failures.** On HTTPS check a supported native share sheet receives one `image/png` file, then cancel without sending. On unsupported browsers verify PNG clipboard fallback and the message directing the user to Download when copying is unavailable. Confirm that Download produces one PNG with the chosen format in its name. Check repeated taps, Back or Close during preparation, denied clipboard permission, missing portrait, corrupt or unavailable QR, and cross-origin hosts with and without CORS for each image. Require visible loading or failure feedback, no blank or partial exports and recovery after retry or reopen. Verify an image that only permits display remains scannable when available. Direct file previews must use current matching photo and QR bytes.
+
+**QR7 — Analytics.** Use S4. Verify one `profile_qr_click` per launcher activation, one `profile_qr_share` or `profile_qr_download` per respective action, and no duplicate action events when picking a format, cancelling, returning or resizing. These events record intent. Verify the export separately. No image URLs, phone numbers or encoded bytes in event labels. QR interactions must not fire `profile_share_click` or the WhatsApp contact event.
+
+**QR8 — Release parity.** With caching enabled, check both published pages load matching release versions of the stylesheet and scripts in the documented order. Verify the hosted QR and avatar CORS responses and export from the deployed origin. Check that `profile-qr-local.js` and the demo QR are never requested by the hosted module. Recheck the disabled-contact fixture and another doctor after a warm reload.
+
 
 ## B. HERO
 3. In Hero, identify Qualification, Medical Regd. No., optional Fellowship and Languages in the documented reading order. Check icons, field labels, long values and the correct behaviour when data is absent.
@@ -529,9 +568,9 @@ the gallery, lightbox and gallery shortcuts are absent. Run the additional grid 
 ## O. PROJECT STRUCTURE & COMPLETENESS
 36. The folder contains index.html, myth-busters.html, privacy-policy.html, terms-of-service.html,
     robots.txt, sitemap.xml, llms.txt, styles/style.css, script/index.js and assets/, plus the
-    shared component files in AGENTS.md §20. Include styles/gastro-myths.css,
+    shared component files in AGENTS.md §20. Include styles/profile-qr.css, script/profile-share.js, script/profile-qr.js, styles/gastro-myths.css,
     script/myths-invitation.js and the appropriate specialty's deck bundle for Myth Busters.
-    Keep component CSS/JS in their documented files. No inline layout styles and no inline
+    Keep component CSS/JS in their documented files. Keep the source-only QR preview helper out of hosted builds. No inline page layout styles and no inline
     scripts, apart from the existing documented analytics and shared integration snippets.
 37. Check the page against the §21 inventory and the site's chosen reading order. Each required section is present and each data field renders in its owning section. Check optional modules against their flags, all anchor destinations and keyboard reading order.
 38. robots.txt, sitemap.xml and llms.txt follow AGENTS.md §29 and Appendix A.15. URLs and doctor
@@ -681,7 +720,7 @@ IIFE (AGENTS.md Appendix A.18 (C)).
 - No page loads GA4 or Clarity twice, and there are no console errors if an ad-blocker blocks
   either script (the guards must prevent crashes).
 
-**S2. Declarative events (must exist in index.html with these exact names)**
+**S2. Declarative events on the rendered page, including dynamically inserted QR controls**
 
 | Element | `data-ga-event` | Expected count / label |
 |---|---|---|
@@ -691,6 +730,9 @@ IIFE (AGENTS.md Appendix A.18 (C)).
 | About Read More button | `read_more_click` | 1 |
 | Contact section phone link | `phone_number_click` | one in Contact when linked (count the rail separately) |
 | Rail Share | `profile_share_click` | one Share control |
+| Rail QR | `profile_qr_click` | one launcher when a QR URL is configured, zero otherwise |
+| Card Share | `profile_qr_share` | one in the QR dialog when present |
+| Card Download | `profile_qr_download` | one in the QR dialog when present |
 | Rail Call | `phone_number_click` | one when enabled, with the fixed label `Call practice`; zero when disabled |
 | Rail WhatsApp | `whatsapp_contact_click` | one when enabled, zero when disabled |
 | Home-page Myth Busters invitation | `myth_busters_card_click` | one per CTA activation, labeled `Floating invitation` or `In-page invitation`. Dismissing the card gives zero CTA clicks. |
@@ -723,7 +765,7 @@ IIFE (AGENTS.md Appendix A.18 (C)).
 | Submit an invalid question, then save a valid one | Only the successful save emits `myth_busters_submission`. Its custom payload includes the delivery mode and excludes question text and submission IDs. |
 
 **S4. How to verify**
-1. Static: grep every `data-ga-event` and `trackEvent`/`trackConsentEvent` call. Diff the list
+1. Static: check the markup and `script/profile-qr.js` for every `data-ga-event` and `trackEvent`/`trackConsentEvent` call. Diff the list
    against the S2 and S3 tables. Report events that are missing, renamed, duplicated or misspelled. Every nav,
    social, footer and CTA element needs a `data-ga-event`, including any added or removed by this
    microsite's design. Two events have no element of their own and are easy to lose, so check

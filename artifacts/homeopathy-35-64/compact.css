@@ -1,0 +1,11 @@
+/* Preserve the scan animation on crowded screens. */
+.profile-side-rail .qr-action.qr-pulse-only.qr-intro:not(:hover,:focus-visible) .qr-invite {visibility:hidden;opacity:0;pointer-events:none}
+/* Keep the full pointer area while placing one line beside the available gap. */
+.qr-invite[data-offset]::before,.qr-invite[data-offset]::after {display:none}
+.qr-invite[data-offset] :is(img,strong) {opacity:0}
+.qr-invite[data-offset] .qr-invite-link {
+  position:absolute;inset:0 6px auto auto;max-width:100%;padding:5px 12px;
+  text-align:start;background:var(--surface,white);border:1px solid var(--brand-light);
+  border-radius:18px;box-shadow:0 4px 16px #10102326;
+}
+.qr-invite[data-offset="above"] .qr-invite-link {inset:auto 6px 0 auto}

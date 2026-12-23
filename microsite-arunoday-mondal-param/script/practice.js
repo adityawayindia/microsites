@@ -157,9 +157,37 @@
   const name = document.querySelector('.hero-title');
   const original = Array.from(name.childNodes);
   const targets = ['.site-header', 'main', '.footer-inner'];
+  const qrLabels = {
+    show_qr:'ডাক্তারের QR কোড দেখুন',close_qr:'QR কোড বন্ধ করুন',share:'শেয়ার',
+    qr_title:'আপনার ডাক্তারকে জানুন',qr_label:'QR কোড দেখুন',qr_studio:'KYD-QR Studio',
+    qr_subtitle:'আপনার ডাক্তারকে জানুন – QR কোড',qr_prompt:'সর্বত্র আপনার পেশাগত পরিচয়',
+    qr_alt:'ডাক্তারের প্রোফাইলের QR কোড',qr_loading:'QR কোড লোড হচ্ছে…',
+    qr_unavailable:'QR কোড পাওয়া যাচ্ছে না। এই উইন্ডোটি বন্ধ করে শেয়ার ব্যবহার করুন।',
+    qr_share:'QR কোড শেয়ার করুন',qr_download_short:'ডাউনলোড',qr_download:'QR কোড ডাউনলোড করুন',
+    qr_back:'QR কোডে ফিরুন',qr_format:'একটি আকার বেছে নিন',qr_square:'বর্গাকার',qr_portrait:'পোর্ট্রেট',
+    qr_story:'স্টোরি / স্ট্যাটাস',qr_pin:'পিন',qr_wide:'প্রশস্ত',
+    qr_copied:'QR ছবিটি কপি হয়েছে। আপনার বার্তায় পেস্ট করুন।',
+    qr_share_error:'শেয়ার করা যাচ্ছে না। QR কোডটি ডাউনলোড করুন।',
+    qr_error:'কার্ডটি সংরক্ষণ করা যায়নি। ছবি এবং QR কোডটি পরীক্ষা করুন।'
+  };
+  function translateQR(bengali) {
+    for (const el of document.querySelectorAll('[data-profile-qr], [data-profile-qr] *, #profile-qr *')) {
+      for (const attr of ['', 'aria-label', 'alt']) {
+        const key = el.getAttribute('data-l10n'+(attr ? '-'+attr : ''))?.split('.')[1];
+        if (!Object.hasOwn(qrLabels, key)) continue;
+        const memo = 'data-original-'+(attr || 'text');
+        if (!el.hasAttribute(memo)) el.setAttribute(memo, attr ? el.getAttribute(attr) : el.textContent);
+        const value = bengali ? qrLabels[key] : el.getAttribute(memo);
+        if (attr) el.setAttribute(attr, value);
+        else el.textContent = value;
+      }
+    }
+  }
+
   const translated = new Map();
   function update(bengali) {
     root.lang = bengali ? 'bn' : 'en';
+    translateQR(bengali);
     if (bengali) {
       for (const selector of targets) {
         const region = document.querySelector(selector);
@@ -271,3 +299,34 @@
   sync();
   motion.addEventListener('change',sync);
 })();
+
+/* Keep service images decorative and independent of the server's service order. */
+(() => {
+  const scene = document.querySelector('.service-scene');
+  const rows = Array.from(document.querySelectorAll('#services .service-card'));
+  if (!scene || !rows.length) return;
+  function activate(row, image) {
+    rows.forEach(el => el.classList.toggle('current-care', el === row));
+    for (const photo of scene.children) photo.classList.toggle('showing', photo === image);
+  }
+  rows.forEach((row, i) => {
+    const title = row.querySelector('h3').textContent;
+    const type = /nutrit|exercise|lifestyle|diet/i.test(title) ? 'habits'
+      : /follow.?up|review|report/i.test(title) ? 'review'
+      : /prevent|check|screen|blood pressure|hypertension/i.test(title) ? 'check' : 'consult';
+    const photo = scene.querySelector('[data-scene="' + type + '"]');
+    const icon = row.querySelector('.service-icon');
+    const preview = photo.cloneNode(false);
+    preview.className = 'service-preview';
+    icon.append(preview);
+    if (!i) activate(row, photo);
+    if (rows.length > 1) row.tabIndex = 0;
+    for (const event of ['pointerenter','focusin','click']) {
+      row.addEventListener(event, () => activate(row, photo));
+    }
+  });
+  for (const image of scene.querySelectorAll('img')) {
+    if (!rows.some(row => row.querySelector('.service-preview')?.src === image.src)) image.remove();
+  }
+})();
+

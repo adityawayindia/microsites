@@ -1,10 +1,9 @@
 # Microsite Parameterization Playbook
 
-How to convert any finished, non-parameterized microsite into a Mustache-style template that
-the DigiDr backend renders for each doctor. Everything needed is in this file: the placeholder
-vocabulary, the markup patterns, the head and SEO files, the JavaScript that is allowed to
-change, the shared files a template may be missing (Appendix P), and the checks to run. No other
-microsite and no other document is needed.
+Use this playbook to convert a finished microsite into a Mustache-style template that the DigiDr
+backend renders for each doctor. It covers placeholders, markup, head and SEO files, JavaScript
+changes, shared assets (Appendix P) and release checks. The shared header code lives in
+[AGENTS.md A.2a](AGENTS.md#a2a-quick-action-rail) and [A.2b](AGENTS.md#a2b-adaptive-qr-card).
 
 > **IMPORTANT — Step 3 static image URLs (mandatory).** In the `-param` version, static
 > content images must use
@@ -12,12 +11,12 @@ microsite and no other document is needed.
 > Keep `{{slug}}` as the backend placeholder and preserve the actual filename and extension.
 > For example:
 > `https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/family-consultation.jpg`.
-> **Doctor profile and gallery images are excluded**: keep `{{profile}}` and the existing
-> `{{#images}}` / `{{image}}` gallery mapping. Do not rewrite those dynamic image values.
+> **Dynamic images are excluded.** Keep the doctor portrait `{{profile}}`, QR image URL `{{qrcode}}` and
+> gallery mapping `{{#images}}` / `{{image}}`. Preserve these backend URLs.
 > This applies during Step 3; the original non-parameterized site's image paths stay unchanged.
 
 > **JavaScript scope during conversion.** Apply the stat counter (§4),
-> chatbot widget (§4a), booking/appointment code (§4b, §4c), research initializer (§5d), doctor FAQ initializer (§5e), video initializer (§5f) and conditional gallery (§5h). Do not modify any
+> chatbot widget (§4a), booking/appointment code (§4b, §4c), profile rail and adaptive QR module (§5c), research initializer (§5d), doctor FAQ initializer (§5e), video initializer (§5f) and conditional gallery (§5h). Do not modify any
 > other `script/*.js` code until the backend team's code is available for it (analytics,
 > banner and auto-open-modal, see §5).
 
@@ -61,7 +60,7 @@ Rules that apply to every conversion:
   filename and extension; `abc.jpg` in an example is not a filename to ship. Apply the rule
   to each static image reference, including `src`, `srcset` and background-image sources.
   Resolve `{{slug}}` through the backend-rendered markup; do not put an unresolved Mustache
-  tag into an ordinary, untemplated CSS or JavaScript file. Doctor profile and gallery
+  tag into an ordinary, untemplated CSS or JavaScript file. Doctor profile, QR and gallery
   images keep their existing dynamic placeholders. Configurable banner fields remain
   backend-provided values rather than being converted into static filenames.
 - **The big profile image appears only once on the site.** The large doctor photo
@@ -76,6 +75,7 @@ Rules that apply to every conversion:
   `{{profile}}` image in the header (logo area) and the footer is unchanged and is not
   affected by the "only once" rule above — that rule applies to the *big* profile image only.
   The Physician JSON-LD `image` uses `{{profile}}`. Social preview images use `{{ogimage}}` (§3).
+  The QR invitation, card and exported PNG reuse the header avatar. The QR itself comes from `{{qrcode}}` (§5c).
 - **Disabled-social CSS:** if the template has no `.is-disabled` / `data-tooltip` styling for
   social icons, add the block in §1.1 (it dims the glyph and surface, not the whole element, so
   the "Not Enabled" tooltip stays readable). Also add `html, body { overflow-x: clip; }` so the
@@ -121,8 +121,9 @@ Syntax: `{{var}}` for values, `{{#flag}}…{{/flag}}` for sections that show or 
 
 ### Doctor
 `full_name`, `speciality`, `introduction`, `education`,
-`awards`, `experience`, `totalpatient`, `languages`, `council`, `mci`, `profile`
+`awards`, `experience`, `totalpatient`, `languages`, `council`, `mci`, `profile`, `qrcode`
 
+- **`{{qrcode}}`** is the current hosted microsite’s QR image URL. Supply a full HTTPS URL returning a PNG or an empty string if unavailable. Bind it directly to `data-qrcode` on Home and Myth Busters ([§5c](#5c-profile-quick-action-rail)). It needs no availability flag or loop.
 - **Dynamic text must inherit the owning surface's readable colours.** Set foreground and
   background roles together on the content container, particularly About biographies on
   dark panels. A rule that colours only `p` or the first paragraph is insufficient: direct
@@ -513,6 +514,7 @@ backend doctor name and specialty.
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/css/intlTelInput.css" />
 <link rel="stylesheet" href="{{path}}/styles/style.css" />
 <link rel="stylesheet" href="{{path}}/styles/chatbot.css" id="chatbot-css" />
+<link rel="stylesheet" href="{{path}}/styles/profile-qr.css?v=kyd-motion-8" />
 
 <script type="application/ld+json">
 {
@@ -544,6 +546,7 @@ And at the end of `<body>`, in this order (the visitor script, §5b, comes last)
 <script src="{{path}}/script/analytics.js"></script>
 <script src="{{path}}/script/index.js"></script>
 <script src="{{path}}/script/profile-share.js?v=e3e60bb6"></script>
+<script src="{{path}}/script/profile-qr.js?v=kyd-motion-9"></script>
 <script src="{{path}}/script/chatbot.js" defer></script>
 ```
 
@@ -2864,6 +2867,7 @@ Reference only (**do not implement yet**):
   | `analytics.js` | GA4 + Clarity event helper (Appendix P.3). Leave as is during a conversion; add it if missing. |
   | `banner-module.js` | Shared banner script (Appendix P.2). Leave as is; add it if missing. |
   | `profile-share.js` | Shared rail script (AGENTS.md A.2a). Bind the fields and version the script URL on each rail page as shown in §5c. |
+  | `profile-qr.js` | Use the hosted [A.2b module](AGENTS.md#a2b-adaptive-qr-card) with `styles/profile-qr.css` on both rail pages. The source-only `profile-qr-local.js` stays out of the hosted site. |
   | `chatbot.js` | In scope, §4a |
   | `auto-open-modal.js` | Not loaded by any HTML page. Leave as is; don't add a `<script>` for it. |
 
@@ -2944,18 +2948,20 @@ prefix (that is a broken link).
 
 ## 5c. Profile quick-action rail
 
-Convert the rail from [AGENTS.md §3.3](AGENTS.md#33-profile-quick-action-rail) in `index.html` and in `myth-busters.html` when present. Both pages receive the same doctor context. The desktop rail and mobile strip share one set of controls per page. Use the A.2a script for both source and template markup.
+Convert the rail from [AGENTS.md §3.3](AGENTS.md#33-profile-quick-action-rail) in `index.html` and in `myth-busters.html` when present. Both pages receive the same doctor context. The desktop rail and mobile strip share one set of controls per page. Use A.2a for profile links and contacts and [A.2b](AGENTS.md#a2b-adaptive-qr-card) for the QR image and branded PNG.
 
 | Action | Inputs | Rendered result |
 |---|---|---|
 | Share | `slug`, the public profile slug | Set `data-profile-url="https://digidr.app/{{slug}}"` on the Share button. Pass this URL and the doctor’s displayed name to the native share sheet. Use the same URL for clipboard/manual copy. `{{path}}` is for loading files. |
+| QR | `{{qrcode}}` | Place `data-qrcode="{{qrcode}}"` on the rail. The script inserts **QR** after **Share**. Opening it displays the supplied image. Choosing Share or Download inside the card opens the format picker. |
 | Call | `{{code}}` and `{{phone}}`, exactly as used in Contact | Bind each scalar directly to its own data attribute. Supply a 1–3 digit calling code starting with 1–9 and national digits without spaces or punctuation. A valid pair forms the same `tel:+{{code}}{{phone}}` as Contact (6–15 total digits). The desktop tooltip reads **Call Doctor** and the mobile label reads **Call**. A missing or invalid part disables Call. |
 | WhatsApp | `hasWhatsapp`, `noWhatsapp`, `whatsapp` | Follow §5a and the hero social icon. Use `https://wa.me/91{{whatsapp}}` for a bare ten-digit Indian WhatsApp number. `noWhatsapp` is the inverse of `hasWhatsapp`. The practice can use different numbers for calls and chat. |
 
-Place this group immediately after the navbar inside the sticky header. Use the CSS and JavaScript from [A.2a](AGENTS.md#a2a-quick-action-rail), including the visible copy confirmation and two-second icon transition. They require no doctor-specific fields.
+Place this group immediately after the navbar inside the sticky header. Keep the [A.2a rail](AGENTS.md#a2a-quick-action-rail) and its existing profile-link copy feedback. Add the QR binding to the group once. The script owns the QR button and dialog.
 
 ```html
 <div class="profile-side-rail" data-side-rail data-with-whatsapp data-share-scope
+     data-qrcode="{{qrcode}}"
      role="group" aria-label="Profile quick actions">
   <button type="button" class="share-action" data-profile-share
           data-profile-url="https://digidr.app/{{slug}}" aria-label="Share profile"
@@ -2970,6 +2976,7 @@ Place this group immediately after the navbar inside the sticky header. Use the 
     </i>
     <span class="share-label"><span>Share Profile</span><span class="compact-label">Share</span></span>
   </button>
+  <!-- profile-qr.js inserts [data-profile-qr] here when a QR image is available. -->
   <a class="share-action call-action" data-profile-call data-call-code="{{code}}" data-call-phone="{{phone}}"
      aria-label="Call practice at +{{code}}-{{phone}}" data-ga-event="phone_number_click" data-ga-label="Call practice">
     <i class="fa-solid fa-phone" aria-hidden="true"></i>
@@ -2997,19 +3004,40 @@ Place this group immediately after the navbar inside the sticky header. Use the 
 </div>
 ```
 
+### QR image binding
+
+- Supply the current doctor's PNG image URL as a scalar, escaped for a quoted HTML attribute. Preserve the host, filename and query string. Do not add `{{path}}`, a bucket prefix or `{{slug}}`. The server supplies the image URL. The frontend draws the card and never generates a replacement code from a slug. Keep `{{ogimage}}` for social metadata.
+- Set missing or invalid values to an empty string before rendering. A blank or absent attribute, literal `null`, `undefined`, unresolved placeholder or unsupported URL scheme must leave **Share / Call / WhatsApp**. A configured image that fails to load instead shows an unavailable message in the dialog. Neither case may reuse the demo image or another doctor's code.
+- Keep the header's `.avatar img` bound to `{{profile}}`, `.brand-name` to the displayed doctor name and `.brand-role` to `{{speciality}}`. Both pages use the same doctor, including `data-slug="{{slug}}"` for the export filename. The QR should scan to this doctor's public home profile even on Myth Busters.
+- Use same-origin images or allow anonymous CORS reads from the page origin for **both** the PNG and the portrait. If cross-origin display succeeds but canvas export fails, retain any scannable image, show the error and prevent an incomplete export. Keep QR URLs, query tokens, phone numbers and image bytes out of analytics.
+- In the non-param preview only, the example rail uses `data-qrcode="./assets/qr%20code.webp"`. Replace the entire value with `{{qrcode}}` during conversion. Do not publish the preview image helper or fetch a demo asset as a fallback.
+
+### Contact and release checks
+
 Derive `hasWhatsapp` and `noWhatsapp` once per doctor and reuse them for the rail and social icons. When WhatsApp is unconfigured, supply `hasWhatsapp: false` and `noWhatsapp: true` so the disabled control still occupies its place in the strip. Exactly one branch should render.
 
 Let A.2a read `data-call-code` and `data-call-phone` and build the Call href after both values pass validation. The publisher substitutes these scalar values directly. Wrapping the href in `{{#code}}{{#phone}}` can leave literal section markers in the published HTML. The explicit pair also works on Myth Busters, which has no Contact section. Use the fixed analytics label `Call practice` so the accessible name containing the number does not become an event label. Invalid contacts keep their colour and compact action name, show **Not Enabled** on hover or focus, and have neither a destination nor a click event.
 
-**Publishing the rail script.** Upload the updated stylesheet and `script/profile-share.js` before publishing the two HTML pages. Both pages must reference the same version of the script shown in §3.1.
+**Publishing the rail assets.** Load the QR stylesheet after the theme in the head. Load the two external scripts once in the order below at the end of the body (§3.1). Publish the assets before both HTML pages. Use matching versions on Home and Myth Busters.
 
 ```html
+<!-- Head, after the practice theme -->
+<link rel="stylesheet" href="{{path}}/styles/profile-qr.css?v=kyd-motion-8" />
+
+<!-- End of body -->
 <script src="{{path}}/script/profile-share.js?v=e3e60bb6"></script>
+<script src="{{path}}/script/profile-qr.js?v=kyd-motion-9"></script>
 ```
 
-The example uses the cardiology script’s release identifier. Set `v` to a fresh literal release identifier or content hash whenever the script changes. It belongs to the asset URL and does not require a backend parameter. A cached older script can show **Not Enabled** even when both phone fields rendered correctly. Verify the exact versioned request from each published page against the [rail checks](verification.md#header-quick-action-rail).
+Change the corresponding literal version or content hash when an asset changes. Keep these versions out of the backend field list. A stale rail script can disable a valid number or omit QR. Compare the exact requests and responses on both published pages using the [rail checks](verification.md#header-quick-action-rail).
 
-For a smoke test, render `{"slug":"qa-heart","code":"44","phone":"2079460123","hasWhatsapp":true,"noWhatsapp":false,"whatsapp":"9123456789"}`. Expect `https://digidr.app/qa-heart`, `tel:+442079460123` and `https://wa.me/919123456789`. Repeat with each contact absent and with both disabled. Run the [rail verification matrix](verification.md#header-quick-action-rail) on the rendered page.
+For a smoke test, serve a known PNG for the test doctor's public profile at the example URL below in a local fixture, or substitute a working test image URL. The example domain is illustrative.
+
+```json
+{"slug":"qa-heart","code":"44","phone":"2079460123","hasWhatsapp":true,"noWhatsapp":false,"whatsapp":"9123456789","qrcode":"https://images.example.org/qa-heart.png"}
+```
+
+Expect **Share / QR / Call / WhatsApp**. Check `https://digidr.app/qa-heart`, the supplied PNG, `tel:+442079460123` and `https://wa.me/919123456789` respectively. Repeat with `qrcode` empty, with a different doctor and with each or both contacts unavailable. Only QR disappears when its input is missing. Run the [QR verification matrix](verification.md#adaptive-qr-card).
 
 ---
 
@@ -3845,6 +3873,7 @@ For each `<Specialty>/microsite-*/` folder:
       `{{path}}/assets/` or hardcoded template-folder URLs remain for these images.
 - [ ] Doctor profile images still use `{{profile}}`; gallery images still use `{{image}}`
       inside `{{#images}}`. Do not apply the static-image URL rewrite to either.
+- [ ] Preserve the full `{{qrcode}}` PNG URL on both rail pages. Confirm the standalone WebP path and local preview helper are absent from the hosted build.
 - [ ] Render with a sample `slug` and verify static image URLs resolve to that slug's
       `/assets/` folder with no leftover `{{…}}` tags. Check that the actual assets load;
       report missing bucket assets as unverified or broken instead of assuming availability.
@@ -3907,7 +3936,7 @@ For each `<Specialty>/microsite-*/` folder:
 
 
 **Template-specific**
-- [ ] Verify the home-page rail (§5c). Share uses the rendered public slug, Call uses code + phone, and WhatsApp uses its own number and flags. Confirm valid and missing-data states on desktop and mobile.
+- [ ] Verify both rails (§5c) on desktop and mobile. Share uses the public slug, QR uses the supplied image, Call uses code + phone and WhatsApp has its own number and flags. Test missing fields independently and confirm a second doctor changes the card and exported PNG.
 - [ ] Comment out any hand-written mock `<section id="social-media">` and its `#social-media`
       links (Decision 5).
 - [ ] Keep sections unique to this template hardcoded (Decision 8).

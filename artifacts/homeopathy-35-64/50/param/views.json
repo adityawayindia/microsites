@@ -1,0 +1,95 @@
+{
+ "date": "2026-12-23T11:04:20.030Z",
+ "browser": "Chrome 159.0.8154.113",
+ "variant": "Mustache template with local profile",
+ "seconds": 3,
+ "results": [
+  {
+   "label": "Home geometry and targets",
+   "pass": true,
+   "evidence": "6 sizes, no small controls, spills, missing service icons or overlapping numbers",
+   "ms": 0
+  },
+  {
+   "label": "QR ready and interactive at three widths",
+   "pass": true,
+   "evidence": [
+    {
+     "w": 768,
+     "visible": true,
+     "shift": "0px",
+     "bounds": [
+      535.984375,
+      411.0546875,
+      184.015625,
+      59.890625
+     ],
+     "cta": [
+      85.875,
+      389.46875,
+      173.703125,
+      48
+     ],
+     "clear": true
+    },
+    {
+     "w": 1440,
+     "visible": true,
+     "shift": "0px",
+     "bounds": [
+      1207.984375,
+      411.0546875,
+      184.015625,
+      59.890625
+     ],
+     "cta": [
+      131.390625,
+      606.671875,
+      187.703125,
+      48
+     ],
+     "clear": true
+    },
+    {
+     "w": 375,
+     "visible": true,
+     "shift": "0px",
+     "bounds": [
+      55.65625,
+      112,
+      178.015625,
+      68.890625
+     ],
+     "cta": [
+      15,
+      700.640625,
+      140.609375,
+      48
+     ],
+     "clear": true
+    }
+   ],
+   "ms": 2888
+  }
+ ],
+ "errors": [],
+ "fonts": [
+  "200 https://fonts.gstatic.com/s/assistant/v24/2sDcZGJYnIjSi6H75xkzaGW5.woff2",
+  "200 https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+  "200 https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-solid-900.woff2",
+  "200 https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-brands-400.woff2"
+ ],
+ "submits": [],
+ "screens": [
+  "rail-focused",
+  "qr-768",
+  "qr-1440",
+  "qr"
+ ],
+ "requestLog": [
+  "GET /api/Patient_Appointment/getavailabledays",
+  "GET /api/Patient_Appointment/getappointment",
+  "POST /api/Microsite/review/visit",
+  "GET /api/MicrositeSocialFeed/check-50"
+ ]
+}

@@ -1,5 +1,17 @@
 # Dr. Arunoday Mondal | Design and verification
 
+## General medicine update · 23 December 2026
+
+The current desktop and mobile layouts replace the river and cutout treatments in the earlier notes. The local Dr. Ruia cardiology reference pairs an anatomical model with a moving rhythm trace. Dr. Mondal’s design uses a custom stethoscope with sound rings beside the original portrait. The profile, registration and booking controls remain readable with motion disabled. The examination room and service photographs are illustrative assets from the General Physician collection. They do not document Dr. Mondal’s clinic.
+
+The review of [One Medical](https://www.onemedical.com/) on 23 December informed the emphasis on individual reasons to visit. The site uses Dr. Mondal’s own service descriptions. Keyboard focus and pointer movement update the adjacent photograph. Each service has its own thumbnail on small screens.
+
+Local browser verification covered 320, 375, 740, 741, 768, 880, 1024, 1150, 1440 and 1900 pixels. The standalone site passed 27 layout and loading checks and 13 interaction checks. The rendered template passed 24 and 16 respectively. Checks included the booking dialog opening, language switching, reduced motion, reordered and empty services, and an alternate profile. The tests used local assets, fallback fonts and simulated API responses. Published CDN files and real submissions remain outside this review.
+
+[Desktop](../artifacts/mondal-design-review/source/desktop.jpg) · [Mobile](../artifacts/mondal-design-review/source/mobile.jpg) · [Services](../artifacts/mondal-design-review/source/services1440.jpg) · [Template](../artifacts/mondal-design-review/param/desktop.jpg)
+
+## Earlier verification
+
 22 December 2026 · General practice in Kolkata and the Sundarbans
 
 ## Booking modal comparison

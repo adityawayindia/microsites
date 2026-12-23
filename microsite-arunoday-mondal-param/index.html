@@ -27,7 +27,7 @@
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dr. {{full_name}} | {{speciality}} — General Physician</title>
+  <title>Dr. {{full_name}} | {{speciality}} — Primary care in Kolkata</title>
   <meta name="description" content="Dr. {{full_name}}, {{speciality}}. See clinic timings, contact details and appointment options." />
   <link rel="icon" href="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/favicon.svg" type="image/svg+xml" />
   <meta name="robots" content="index, follow" />
@@ -85,6 +85,7 @@
   <link rel="stylesheet" href="{{path}}/styles/type-scale.css">
 
 <link rel="stylesheet" href="{{path}}/styles/profile-myths.css"><link rel="stylesheet" href="{{path}}/styles/practice.css">
+  <link rel="stylesheet" href="{{path}}/styles/profile-qr.css?v=kyd-motion-8">
 </head>
 <body data-record="{{full_name}}" data-micrositeid="{{micrositeId}}" data-slug="{{slug}}">
 
@@ -120,7 +121,7 @@
         </button>
       </div>
     </div>
-<div class="profile-side-rail" data-side-rail data-with-whatsapp data-share-scope role="group" aria-label="Profile quick actions">
+<div class="profile-side-rail" data-side-rail data-qrcode="{{qrcode}}" data-with-whatsapp data-share-scope role="group" aria-label="Profile quick actions">
  <button type="button" class="share-action" data-profile-share data-profile-url="https://digidr.app/{{slug}}" aria-label="Share profile" data-ga-event="profile_share_click">
    <i class="fa-solid fa-share-nodes" aria-hidden="true">
      <svg class="share-copy-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
@@ -188,14 +189,18 @@
               <svg class="lotus" aria-hidden="true" viewBox="0 0 60 42"><path d="M30 38Q10 20 30 2Q50 20 30 38ZM30 38Q6 38 8 10Q19 12 22 18M30 38Q54 38 52 10Q41 12 38 18M30 38Q8 43 2 23L10 24M30 38Q52 43 58 23L50 24"/></svg>
               <span>Padma Shri Awardee</span><b>2020</b>
             </a>
-            <button type="button" class="language" aria-label="Read profile in Bengali" lang="bn"><i aria-hidden="true" class="fa-solid fa-language"></i><span>বাংলা</span></button>
+            <button type="button" class="language" aria-label="বাংলায় পড়ুন" lang="bn"><i aria-hidden="true" class="fa-solid fa-language"></i><span>বাংলা</span></button>
           </div>
           <h1 class="hero-title">Dr. {{full_name}}</h1>
-          <h2 class="specialty">{{speciality}}</h2>
+          <h2 class="specialty"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3H2v5a6 6 0 0 0 12 0V3h-3M8 14v1a6 6 0 0 0 12 0v-3m2-2a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM5 2v2m6-2v2"/></svg>{{speciality}}</h2>
         </div>
         <figure class="portrait">
           <div class="hero-setting" aria-hidden="true"><img class="hero-backdrop" src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/primary-care.jpg" alt="" width="1672" height="941" fetchpriority="high"></div>
-          <div class="person"><img src="{{profile}}" alt="Dr. {{full_name}}, {{speciality}}" class="hero-image" width="1122" height="1402" fetchpriority="high" loading="eager"></div>
+          <div class="person">
+            <span class="consulting-room" aria-hidden="true"><img src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/exam-room.webp" alt=""></span>
+            <img src="{{profile}}" alt="Dr. {{full_name}}, {{speciality}}" class="hero-image" width="1122" height="1402" fetchpriority="high" loading="eager">
+            <span class="instrument" aria-hidden="true"><img src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/stethoscope.svg" width="262" height="474" alt=""></span>
+          </div>
         </figure>
         <div class="profile-body">
           <div class="profile-facts">
@@ -306,6 +311,12 @@
           {{#has_service_section_subtitle}}{{service_section_subtitle}}{{/has_service_section_subtitle}}
           {{#no_service_section_subtitle}}Bring recent reports and a list of your medicines to your visit.{{/no_service_section_subtitle}}
         </p>
+        <div class="service-scene" aria-hidden="true">
+          <img data-scene="consult" class="showing" src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/consult.webp" loading="lazy" alt="">
+          <img data-scene="check" src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/prevention.webp" loading="lazy" alt="">
+          <img data-scene="habits" src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/wellbeing.webp" loading="lazy" alt="">
+          <img data-scene="review" src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/follow-up.webp" loading="lazy" alt="">
+        </div>
       </div>
 
       <div class="services-grid">
@@ -796,6 +807,7 @@
   <script src="{{path}}/script/index.js"></script>
   <script src="{{path}}/script/practice.js"></script>
   <script src="{{path}}/script/profile-share.js?v=dd3fe5d17b"></script>
+  <script src="{{path}}/script/profile-qr.js?v=kyd-motion-9"></script>
   <script src="{{path}}/script/chatbot.js" defer></script>
 
 <aside class="myths-peek" aria-label="General Physician Myth Busters" hidden>
