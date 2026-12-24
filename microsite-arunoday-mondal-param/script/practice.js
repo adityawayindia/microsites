@@ -89,30 +89,20 @@
   motion.addEventListener('change',sync);
 })();
 
-/* Keep service images decorative and independent of the server's service order. */
+/* Highlight the current service for pointer and keyboard users. */
 (() => {
-  const scene = document.querySelector('.service-scene');
+  // Older published pages still include the hidden photo collection.
+  document.querySelector('#services .service-scene')?.remove();
   const rows = Array.from(document.querySelectorAll('#services .service-card'));
-  if (!scene || !rows.length) return;
   function activate(row) {
     rows.forEach(el => el.classList.toggle('current-care', el === row));
   }
   rows.forEach((row, i) => {
-    const title = row.querySelector('h3').textContent;
-    const type = /nutrit|exercise|lifestyle|diet/i.test(title) ? 'habits'
-      : /follow.?up|review|report/i.test(title) ? 'review'
-      : /prevent|check|screen|blood pressure|hypertension/i.test(title) ? 'check' : 'consult';
-    const photo = scene.querySelector('[data-scene="' + type + '"]');
-    const icon = row.querySelector('.service-icon');
-    const preview = photo.cloneNode(false);
-    preview.className = 'service-preview';
-    icon.prepend(preview);
     if (!i) activate(row);
     if (rows.length > 1) row.tabIndex = 0;
     for (const event of ['pointerenter','focusin','click']) {
       row.addEventListener(event, () => activate(row));
     }
   });
-  scene.remove();
 })();
 

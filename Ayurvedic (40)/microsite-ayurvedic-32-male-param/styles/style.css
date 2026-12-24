@@ -1206,9 +1206,8 @@ body .hero-actions .cta-btn {padding:15px 24px;min-height:54px;justify-content:c
 body .cta-btn:hover {filter:brightness(.91)}
 body .hero-section {background:#471125;padding:0}
 .hero-stage {position:relative;isolation:isolate;overflow:clip;background:radial-gradient(ellipse at 12% 33%,var(--brand),transparent 64%);padding:clamp(24px,3.7vw,60px) 0}
-.hero-stage .hero-layout {position:relative;width:min(89%,1280px);margin:auto;max-width:none;display:grid;grid-template-columns:minmax(0,34fr) minmax(0,38fr) minmax(0,28fr);grid-template-areas:"h h a" "p m r" "p s r" "p t t";align-items:center;gap:clamp(15px,1.65vw,28px);padding:0;text-align:center;}
-.hero-backdrop {display:block;position:relative;grid-area:r;min-height:110px;align-self:stretch;border-radius:var(--edge);overflow:hidden}
-.hero-backdrop img,.hero-stage .hero-portrait img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-stage .hero-layout {position:relative;width:min(89%,1280px);margin:auto;max-width:none;display:grid;grid-template-columns:minmax(0,36fr) minmax(0,36fr) minmax(0,28fr);grid-template-areas:"h h a" "p m m" "p s s" "p t t";align-items:center;gap:clamp(15px,1.65vw,28px);padding:0;text-align:center;}
+.hero-stage .hero-portrait img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero-stage .hero-content {display:contents}
 .hero-summary {grid-area:h;min-width:0}
 .hero-stage .hero-role {font:600 calc(16px * var(--type-scale))/1.4 var(--font-body);letter-spacing:.072em;text-transform:uppercase;background:none;border:0;padding:0;color:#ffcfda;margin:0 0 15px;align-items:center}
@@ -1223,7 +1222,12 @@ body .hero-section {background:#471125;padding:0}
 .hero-stage .social {display:grid;place-items:center;width:44px;height:44px;background:#ffffffc9;color:var(--brand-dark);border:1px solid #fffd;box-shadow:0 2px 8px var(--shade);border-radius:50%;opacity:1}
 .hero-stage .social i {color:inherit}
 .hero-stage .hero-visual {position:relative;grid-area:p;isolation:isolate;align-self:stretch;min-height:clamp(345px,30vw,470px);width:100%;max-width:100%;margin:0;display:grid;place-items:center;padding:0}
-.hero-stage .hero-visual::before {content:none}
+.hero-stage .hero-visual::before {content:"";position:absolute;inset:5% -3%;pointer-events:none;opacity:1;border-radius:var(--edge);background:var(--ayurveda-hero) center/cover;transform:rotate(-5deg);z-index:-1}
+@media (width > 1060px) {
+ .hero-stage .hero-layout {column-gap:clamp(44px,5vw,80px)}
+ .hero-stage .hero-visual {width:94%;max-width:438px;justify-self:center}
+ .hero-stage .hero-visual::before {inset:4% -5%;box-shadow:0 12px 32px var(--shade)}
+}
 .hero-stage .hero-portrait {width:100%;height:100%;position:relative;max-width:none;overflow:hidden;aspect-ratio:auto;border:7px solid #ffffffa8;margin:0;border-radius:50% 50% 0 0;box-shadow:0 0 0 1px #ffffffe0,0 20px 56px -14px var(--shade);background:var(--glass)}
 .hero-stage .hero-portrait img {object-position:50% 49%}
 .hero-stage .hero-visual::after {content:'';position:absolute;pointer-events:none;width:clamp(108px,12vw,190px);aspect-ratio:1;right:-5%;bottom:-3%;background:var(--ayurveda-botanical) center/contain no-repeat;filter:drop-shadow(0 13px 10px #25150836);z-index:2}
@@ -1311,7 +1315,6 @@ body .legal-section h2 {font-size:calc(22px*var(--type-scale))}
  .hero-stage .hero-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"h p" "m p" "a p" "s p" "t t";gap:22px;width:86%}
  .hero-stage .hero-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
  .hero-stage .hero-stat-box+.hero-stat-box{border:0;border-left:1px solid var(--shade)}
- .hero-backdrop{display:none}
  body .service-card{flex-basis:calc(50% - 8px)}
 }
 @media(max-width:960px){
@@ -1381,7 +1384,6 @@ body .hero-stage .hero-summary h1 {padding:0}
  .hero-stage .social-links {max-width:210px;justify-self:center}
  .hero-stage .hero-layout {grid-template-areas:"h h" "t t" "m p" "a p" "s p"}
 }
-@media(max-width:1060px){.hero-stage .hero-visual::before {content:"";position:absolute;inset:5% -3%;opacity:1;border-radius:var(--edge);background:var(--ayurveda-hero) center/cover;transform:rotate(-5deg);z-index:-1}}
 .hero-stage .hero-stats{background:var(--brand-light)}
 
 /* FAQ — centred introduction and a single reading column */
