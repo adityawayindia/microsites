@@ -124,7 +124,7 @@ h3 {letter-spacing:-.02em}
 .hero-stage {
  --brand:#524a39;--brand-dark:#322e28;--muted:#5d564c;--brand-light:#f6f1e8;
  position:relative;isolation:isolate;overflow:clip;
- background:#fcf9f2 url('../assets/clinical-waves.svg') center/100% 100% no-repeat;
+ background:#fcf9f2 var(--clinical-waves,none) center/100% 100% no-repeat;
 }
 .hero-content {display:grid;grid-template-columns:52% 48%;grid-template-rows:1fr auto auto;min-height:clamp(610px,45vw,678px)}
 .identity,.profile-body,.tide {grid-column:1;position:relative;min-width:0}
@@ -193,9 +193,9 @@ html body .hero-section .expert-badge:is(:hover,:focus-visible) {background-posi
  width:min(89%,508px);--crop:.92;margin-block:36px;
 }
 .portrait-stethoscope {
- position:absolute;left:clamp(-14%,calc(390px - 33vw),-6%);bottom:-3%;width:28%;height:auto;pointer-events:none;
- rotate:-14deg;
- filter:contrast(.56) brightness(1.29) sepia(.13) drop-shadow(0 2px 2px #36271130) drop-shadow(0 9px 8px #48341629);
+ position:absolute;left:clamp(-14%,calc(390px - 33vw),-6%);bottom:-3%;width:30%;height:auto;pointer-events:none;
+ rotate:7deg;
+ filter:drop-shadow(0 2px 2px #352d2138) drop-shadow(0 9px 7px #4d3c222b);
 }
 .portrait-glass {
  position:relative;aspect-ratio:var(--crop);border-radius:21% 7% 21% 7%;
@@ -267,7 +267,7 @@ html body .tide .consultation-modes-empty {font-size:calc(clamp(22px,2vw,26px)*v
  .hero-stage {display:grid;grid-template-columns:100%;background:linear-gradient(#fffefb,#f8f0df 40%,#fdfbf6 65%)}
  .portrait:before {
    content:"";position:absolute;inset:-56px auto -23px 50%;width:100vw;transform:translateX(-50%);z-index:-1;
-   background:url('../assets/clinical-waves.svg') 83% center/183% 100% no-repeat;
+   background:var(--clinical-waves,none) 83% center/183% 100% no-repeat;
    mask-image:linear-gradient(transparent,#000 22%,#000 80%,transparent);
  }
  .hero-stage .hero-content {display:contents}
@@ -275,7 +275,7 @@ html body .tide .consultation-modes-empty {font-size:calc(clamp(22px,2vw,26px)*v
  .specialty,.hero-tools,.social-links {justify-content:center}
  .hero-title,.expert-badge + .hero-title {margin:10px 0;line-height:1.1}
  .portrait {grid-area:2/1;width:min(78%,374px);margin:20px auto 7px;--crop:1.02}
- .portrait-stethoscope {width:25%;left:-7%;bottom:-2%}
+ .portrait-stethoscope {width:28%;left:-8%;bottom:-2%}
  .portrait-glass {box-shadow:inset 2px 2px 4px white,inset -2px -2px 5px #ffffffdc,0 2px 3px #85541933,0 14px 36px -14px #58431e45}
  .person:not([data-photo]) {top:3%}
  .profile-body {grid-row:3;width:100%;padding:20px 4%;background:linear-gradient(transparent,#fdfbf6 40%)}
@@ -540,7 +540,7 @@ html body .tide .consultation-modes-empty {font-size:calc(clamp(22px,2vw,26px)*v
   :is(.ceremony,.site-header .cta-btn):is(:hover,:focus-visible):after {transition:transform .92s var(--satin);transform:translateX(130%) skew(-25deg)}
   @keyframes surface-up {from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
   @keyframes portrait-light {from{opacity:.5;translate:0 9px}}
-  @keyframes stethoscope-float {50% {translate:0 -7px;rotate:-11deg}}
+  @keyframes stethoscope-float {50% {translate:0 -7px;rotate:10deg}}
   .portrait-stethoscope {animation:stethoscope-float 5.5s ease-in-out infinite}
   @keyframes dawn {from{scale:1.038}}
   @media (hover:hover) and (pointer:fine) {

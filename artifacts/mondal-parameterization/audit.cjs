@@ -1,0 +1,49 @@
+const fs=require('fs'),m=require('mustache'),{chromium}=require('playwright'),dir='microsite-arunoday-mondal-param/',ex=JSON.parse(fs.readFileSync(dir+'profile-example.json','utf8')),read=f=>fs.readFileSync(dir+f,'utf8'),files=fs.readdirSync(dir).filter(n=>/\.(html|txt|xml)$/.test(n)),source=files.map(read).join('\n');
+const keys=new Set([...source.matchAll(/{{[#/]?([^{}]+)}}/g)].map(x=>x[1]));
+const vocab='full_name speciality introduction education awards experience totalpatient languages council mci profile qrcode practising_since languages_count consultation_modes_count hasmic hasFellowship fellowship clinicname address city district state pincode phone code email whatsapp website slug path micrositeId userid date googleanalyticsid ogimage has_banner banner_src banner_src_mobile banner_alt banner_start banner_end services title description images image researchpaper hasresearchpaper journal coauthor year link hasdoctorfaq doctorfaq faqquestion faqanswer hasdoctoryoutube doctoryoutube youtubevideoid youtubeembedurl youtubetitle youtubethumbnail youtubelink youtubelinkname youtubepublisheddate youtubedescription hasyoutubechannel youtubechannelurl'.split(' ');
+const socials='Facebook FacebookPage Instagram Linkedin Twitter Youtube Whatsapp Website'.split(' ');for(let n of socials)vocab.push(n.toLowerCase(),'has'+n,'no'+n);
+const pairs=['about','service','philosophy','gallery'].flatMap(n=>[n+'_section_title',n+'_section_subtitle']).concat('process_section_about_title','process_section_about_subtitle','contact_us_subtitle','philosophy_section_pillar_text_1','philosophy_section_pillar_subtext_1','philosophy_section_pillor_text_2','philosophy_section_piller_subtext_2','philosophy_section_pillar_text_3','philosophy_section_pillar_subtext_3',...[1,2,3,4].flatMap(n=>['process_section_step_body_text_'+n,'process_section_step_body_subtext_'+n]));for(const k of pairs)vocab.push(k,'has_'+k,'no_'+k);
+console.log('unknown', [...keys].filter(n=>!vocab.includes(n)), 'unused',vocab.filter(n=>!keys.has(n)),'IDs',source.match(/\sid="[^"]*{{/g),'illegal',source.match(/{{[^#/a-zA-Z][^{}]*}}/g));
+const fields={services:['title','description'],images:['image'],researchpaper:['title','journal','coauthor','year','link'],doctorfaq:['faqquestion','faqanswer'],doctoryoutube:vocab.filter(x=>x.startsWith('youtube')&&!['youtube','youtubechannelurl'].includes(x))};
+function walk(tokens,parents=[]){for(const t of tokens){if(t[0]==='#')walk(t[4],parents.concat(t[1]));if(t[0]==='name'&&Object.values(fields).flat().includes(t[1])&&!parents.some(key=>fields[key]?.includes(t[1])))console.log('scope',t[1],parents)}}
+for(let f of files){const s=read(f);walk(m.parse(s));console.log(f,'images/faq',...( ['images','doctorfaq'].map(n=>s.split('{{#'+n+'}}').length-1)), 'ga',s.split('gtag/js?id={{googleanalyticsid}}').length-1,s.split("gtag('config', '{{googleanalyticsid}}')").length-1,'unprefixed',s.match(/(?:src|href)="(?!{{path}})[^"{}]*?(?:\.html|\/styles\/|\/script\/)[^"]*"/g))}
+const base={full_name:"Ananya D'Souza",speciality:'Family & Community Medicine',profile:'https://img.test/head.webp?width=1200&crop=portrait%2Ffull',ogimage:'https://img.test/share.webp',slug:'alternate',path:'/template',micrositeId:'897',userid:'444',date:'1 May 2026',googleanalyticsid:'G-TEST1010'};
+const rich={...ex,...base,qrcode:'https://img.test/qr.png',hasFellowship:true,fellowship:'Clinical Medicine',has_banner:true,banner_src:'https://img.test/banner.jpg',banner_src_mobile:'https://img.test/mobile.jpg',banner_alt:'Test Banner',banner_start:'2020-01-01',banner_end:'2099-01-01',hasresearchpaper:true,researchpaper:[{title:'Test research',link:'https://research.test/',year:'2023',coauthor:'Guest',journal:'Medical Review'}],images:[{image:'https://img.test/first.webp'}],hasdoctorfaq:true,doctorfaq:[{faqquestion:'Sample question',faqanswer:'Sample answer'}],hasdoctoryoutube:true,hasyoutubechannel:true,youtubechannelurl:'https://www.youtube.com/@health',phone:'9123456789',mci:'9999',clinicname:'Sample Clinic',address:'New Street & Clinic 2\nFloor "B"',district:'Test District',state:'Test State',pincode:'111111',city:'Test City',email:'test@sample.invalid',practising_since:'2009',languages_count:3,languages:'Test languages',awards:'Test award',education:'Test university',introduction:'New profile introduction',services:[{title:'New visit',description:'Description'}],council:'Sample council'};
+const empty={...base};for(let n of socials){rich['has'+n]=true;rich['no'+n]=false;rich[n.toLowerCase()]=n==='Whatsapp'?'9123456790':'https://social.test/'+n;empty['no'+n]=true}
+for(let n of pairs){rich['has_'+n]=true;rich['no_'+n]=false;rich[n]='Test '+n;empty['no_'+n]=true;}
+const mixed={...rich,education:'',phone:'',district:'',mci:'N/A',hasFellowship:false,images:[{image:''},{image:'https://img.test/second.webp'}],doctorfaq:[{faqquestion:'Missing answer'},...rich.doctorfaq],researchpaper:[{title:'   '}],hasdoctoryoutube:false};
+rich.doctoryoutube=ex.doctoryoutube.map((v,i)=>({...v,youtubetitle:'Demo video '+i,youtubedescription:'Demo description'}));let fixtures={sample:ex,full:rich,empty,mixed};
+console.log('unsupplied full', [...keys].filter(n=>!(n in rich)&&!Object.values(fields).flat().includes(n)));
+const {renderPage}=require('../../scripts/mondal-renderer');
+for(let [mode,data] of Object.entries(fixtures))for(let f of files){let s=renderPage(f,data);if(/{{|}}/.test(s))throw new Error('residual '+mode+' '+f)}
+
+;(async()=>{const b=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH});try{
+let count=0,errors=new Set(),braceHits=[],fails=[];
+await Promise.all(Object.entries(fixtures).map(async([mode,data])=>{
+let page=await b.newPage({reducedMotion:'reduce'}),f='';
+page.on('pageerror',e=>errors.add(e.message.slice(0,125)));
+await page.route('**/*',async r=>{const u=new URL(r.request().url()),fp=u.pathname.replace(/^\/(template\/)?/,'');
+if(r.request().resourceType()==='document'&&r.request().isNavigationRequest()&&r.request().frame()===page.mainFrame())return r.fulfill({contentType:'text/html; charset=utf-8',body:renderPage(f,data)});
+if(u.host==='localhost'&&/^(script|styles)\/[\w.-]+\.(js|css)$/.test(fp)&&fs.existsSync(dir+fp))return r.fulfill({path:dir+fp});
+if(u.host==='digidrapi.digidr.app')return r.fulfill({json:fp.includes('getappointment')?(mode==='empty'?{}:{offline:true,online:false}):fp.endsWith('visit')?{visitorCount:13}:[]});
+if(r.request().resourceType()==='image')return r.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"/>'});
+return r.abort()});
+for(f of files.filter(n=>n.endsWith('html')))for(let w of [1440,768,390]){
+await page.setViewportSize({width:w,height:850});await page.goto('http://localhost/'+f,{waitUntil:'domcontentloaded'});await page.waitForTimeout(230);
+let x=await page.evaluate(()=>{let q=s=>document.querySelector(s),num=s=>document.querySelectorAll(s).length,str=s=>q(s)?.innerText?.trim().replace(/\s+/g,' '),s=document.documentElement.outerHTML,ld=q('script[type="application/ld+json"]');
+return {schema:ld?JSON.parse(ld.textContent):null,bg:q('.hero-stage')?(innerWidth>740?getComputedStyle(q('.hero-stage')):getComputedStyle(q('.portrait'),'::before')).backgroundImage:null,docTitle:document.title,braces:[s,document.body.innerText].map(s=>s.match(/.{0,30}(?:{{|}}).{0,40}/gi)?.slice(0,3)),ga:[num('script[src*="gtag/js"]'),window.dataLayer?.filter(x=>x[0]==='config').length],og:q('meta[property="og:image"]')?.content,tw:q('meta[name="twitter:image"]')?.content||q('meta[property="twitter:image"]')?.content,ld:ld?JSON.parse(ld.textContent).image:'',clinic:str('[data-profile-clinic]'),contact:str('[data-contact-info] p'),facts:str('.profile-facts'),stat:str('.hero-stats-grid'),links:['#research-papers','#gallery','#faq'].map(id=>num('a[href$="'+id+'"]')),sections:['#research-papers','#gallery','#galleryLightbox','#faq','.video-widget','[data-mondal]'].map(num),leak:document.body.innerText.match(/Arunoday|Mondal|Sundarban|Padma Shri|Bangur|41002|9433207600/g),qr:q('[data-qrcode]')?.dataset.qrcode,canonical:q('link[rel="canonical"]')?.href};});count++;
+if(x.braces.some(Boolean))braceHits.push([mode,f,w,x.braces]);if(mode!=='sample'&&x.leak)fails.push([mode,f,w,'leak',x.leak]);
+let flag=(v,key)=>{if(!v)fails.push([mode,f,w,key])};flag(x.ga.join()==='1,1','ga');flag(x.og===data.ogimage&&x.tw===data.ogimage,'og');
+if(['index.html','myth-busters.html'].includes(f)){
+flag(x.ld===data.profile,'portrait');flag(x.schema?.address.streetAddress===data.address,'multiline address');flag(x.schema?.url==='https://digidr.app/'+data.slug+'/','physician URL');flag(x.schema?.name==='Dr. '+data.full_name&&x.schema?.medicalSpecialty===data.speciality,'identity');
+flag(x.docTitle.includes(data.speciality),'title');flag(x.qr===(data.qrcode||''),'qr');
+}
+if(f==='index.html'){
+flag(x.bg.includes('/microsites/'+data.slug+'/assets/clinical-waves.svg'),'background');
+if(mode==='empty')flag(x.clinic==='NA'&&x.contact==='Phone number: NA Email: NA'&&x.stat.includes('Not Enabled'),'fallbacks');
+if(mode==='mixed')flag(x.clinic.includes('Test City')&&!x.contact.includes('tel:+'),'mixed contact');
+}
+if(mode==='empty')flag(!x.links.some(Boolean)&&!x.sections.some(Boolean),'empty sections');
+if(mode==='full'||mode==='mixed')flag(x.links.join()===[mode==='mixed'?0:['index.html','myth-busters.html'].includes(f)?2:1,1,1].join(),'shortcut counts');
+if(w===1440&&mode==='full')console.log(f,x.leak,x.links,x.sections,x.ld);if(w===1440&&mode==='empty')console.log(f,x.stat,x.links);}
+await page.close()}));let result={count,braceHits,errors:[...errors],fails};fs.writeFileSync(__dirname+'/audit.json',JSON.stringify(result,null,2));console.log(result);if(fails.length||braceHits.length||errors.size)process.exitCode=1}finally{await b.close()}})()

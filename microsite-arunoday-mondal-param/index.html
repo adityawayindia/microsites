@@ -27,7 +27,7 @@
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dr. {{full_name}} | {{speciality}} — Primary care in Kolkata</title>
+  <title>Dr. {{full_name}} | {{speciality}} — Clinic and appointments</title>
   <meta name="description" content="Dr. {{full_name}}, {{speciality}}. Find the clinic address, contact details and appointment options." />
   <link rel="icon" href="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/favicon.svg" type="image/svg+xml" />
   <meta name="robots" content="index, follow" />
@@ -58,12 +58,12 @@
   <link rel="stylesheet" href="{{path}}/styles/style.css" />
   <link rel="stylesheet" href="{{path}}/styles/chatbot.css" id="chatbot-css" />
 
-  <script type="application/ld+json">
+  <script type="application/ld+json" data-physician-email="{{email}}">
   {
     "@context": "https://schema.org",
     "@type": "Physician",
     "name": "Dr. {{full_name}}",
-    "medicalSpecialty": "General Physician",
+    "medicalSpecialty": "{{speciality}}",
     "image": "{{profile}}",
     "url": "https://digidr.app/{{slug}}/",
     "telephone": "+{{code}}-{{phone}}",
@@ -180,7 +180,7 @@
 {{/has_banner}}
     <!-- END OF MODULAR BANNER MODULE -->
 
-    <div class="hero-stage">
+    <div class="hero-stage" style="--clinical-waves:url('https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/clinical-waves.svg')">
       <div class="container hero-content">
         <div class="identity">
           <a class="expert-badge" data-mondal href="#padma-shri">
@@ -199,7 +199,7 @@
               </div>
             </div>
           </div>
-          <img class="portrait-stethoscope" src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/stethoscope-steel.webp" alt="" width="490" height="565" decoding="async">
+          <img class="portrait-stethoscope" src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/stethoscope-burgundy.webp" alt="" width="600" height="600" decoding="async">
         </figure>
         <div class="profile-body">
           <div class="profile-facts">
@@ -811,7 +811,7 @@
   <script src="{{path}}/script/profile-qr.js?v=kyd-motion-9"></script>
   <script src="{{path}}/script/chatbot.js" defer></script>
 
-<aside class="myths-peek" aria-label="General Physician Myth Busters" hidden>
+<aside class="myths-peek" aria-label="{{speciality}} Myth Busters" hidden>
   <div class="myths-peek-head">
     <svg class="myths-peek-art" viewBox="0 0 52 46" aria-hidden="true" focusable="false">
       <rect x="6" y="7" width="27" height="34" rx="5" transform="rotate(-14 20 24)" fill="var(--brand-light)" stroke="currentColor"/>

@@ -3,6 +3,41 @@ function profileValue(value) {
   return /\{\{|\}\}|%7b%7b|^(?:n\s*\/?\s*a|none|null|undefined|not (?:provided|available|specified|supplied|listed|enabled)|(?:clinic address )?to be configured|clinic address available on registration|0+|[-–—.,\s]+)$/i.test(text) ? '' : text;
 }
 
+// Mustache escapes for HTML, but JSON-LD is raw text. Serialize the decoded
+// bindings so URL queries, quoted names and multiline addresses survive intact.
+(function renderPhysicianMetadata() {
+  const schema = document.querySelector('script[data-physician-email]');
+  if (!schema) return;
+  const header = document.querySelector('.site-header');
+  const clinic = document.getElementById('bookingForm')?.dataset || {};
+  const call = header?.querySelector('[data-profile-call]')?.dataset || {};
+  const name = header?.querySelector('.brand-name');
+  const specialty = header?.querySelector('.brand-role');
+  const portrait = header?.querySelector('.avatar img');
+  if (!name || !specialty || !portrait) return;
+  const code = profileValue(call.callCode);
+  const phone = profileValue(call.callPhone);
+  const doctor = {
+    '@context': 'https://schema.org',
+    '@type': 'Physician',
+    name: name.textContent.trim(),
+    medicalSpecialty: specialty.textContent.trim(),
+    image: portrait.getAttribute('src'),
+    url: 'https://digidr.app/' + document.body.dataset.slug + '/',
+    telephone: code && phone ? '+' + code + '-' + phone : undefined,
+    email: profileValue(schema.dataset.physicianEmail) || undefined,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: profileValue(clinic.address) || undefined,
+      addressLocality: profileValue(clinic.city) || profileValue(clinic.district) || undefined,
+      addressRegion: profileValue(clinic.state) || undefined,
+      postalCode: profileValue(clinic.pincode) || undefined,
+      addressCountry: 'IN'
+    }
+  };
+  schema.textContent = JSON.stringify(doctor, null, 2).replace(/</g, '\\u003c');
+})();
+
 (function renderProfileFields() {
   const qualification = document.querySelector('[data-profile-awards]');
   if (qualification) {

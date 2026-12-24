@@ -27,8 +27,8 @@
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>General Physician Myth Busters | Dr. {{full_name}}</title>
-  <meta name="description" content="Explore illustrated general physician questions and their evidence with Dr. {{full_name}}." />
+  <title>{{speciality}} Myth Busters | Dr. {{full_name}}</title>
+  <meta name="description" content="Explore common myths in {{speciality}} and the evidence behind them with Dr. {{full_name}}." />
   <link rel="icon" href="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/favicon.svg" type="image/svg+xml" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://digidr.app/{{slug}}/myth-busters" />
@@ -36,8 +36,8 @@
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://digidr.app/{{slug}}/myth-busters" />
-  <meta property="og:title" content="General Physician Myth Busters | Dr. {{full_name}}" />
-  <meta property="og:description" content="Explore illustrated general physician questions and their evidence with Dr. {{full_name}}." />
+  <meta property="og:title" content="{{speciality}} Myth Busters | Dr. {{full_name}}" />
+  <meta property="og:description" content="Explore common myths in {{speciality}} and the evidence behind them with Dr. {{full_name}}." />
   <meta property="og:image" content="{{ogimage}}" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:alt" content="Dr. {{full_name}}, {{speciality}}" />
@@ -45,8 +45,8 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="General Physician Myth Busters | Dr. {{full_name}}" />
-  <meta name="twitter:description" content="Explore illustrated general physician questions and their evidence with Dr. {{full_name}}." />
+  <meta name="twitter:title" content="{{speciality}} Myth Busters | Dr. {{full_name}}" />
+  <meta name="twitter:description" content="Explore common myths in {{speciality}} and the evidence behind them with Dr. {{full_name}}." />
   <meta name="twitter:image" content="{{ogimage}}" />
 
   
@@ -59,12 +59,12 @@
   <link rel="stylesheet" href="{{path}}/styles/style.css" />
   <link rel="stylesheet" href="{{path}}/styles/chatbot.css" id="chatbot-css" />
 
-  <script type="application/ld+json">
+  <script type="application/ld+json" data-physician-email="{{email}}">
   {
     "@context": "https://schema.org",
     "@type": "Physician",
     "name": "Dr. {{full_name}}",
-    "medicalSpecialty": "General Physician",
+    "medicalSpecialty": "{{speciality}}",
     "image": "{{profile}}",
     "url": "https://digidr.app/{{slug}}/",
     "telephone": "+{{code}}-{{phone}}",
