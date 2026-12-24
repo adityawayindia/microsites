@@ -104,9 +104,7 @@ body #home::before,body #home::after{display:none}
  #home .neuro-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"p" "h" "d" "a" "s";gap:11px;padding-block:16px 26px}
  #home .neuro-layout .neuro-image{width:100%;height:clamp(320px,96vw,490px);min-height:0;max-height:none;justify-self:center;transform:none}
  #home .neuro-layout .neuro-image img{object-position:center 13%}
- #home .neuro-layout .neuro-art{grid-area:p;height:0;min-height:0;overflow:visible;display:block;background:none;border:none;z-index:2;align-self:end;pointer-events:none}
- #home .neuro-layout .neuro-art::before,#home .neuro-layout .neuro-art::after{display:none}
- #home .neuro-layout .neuro-art img{inset:auto 1% 8px auto;width:clamp(100px,31vw,138px);height:auto;max-width:38%;transform:none}
+ #home .neuro-layout .neuro-art{display:none}
  #home .neuro-layout :is(.neuro-data,.neuro-links,.neuro-name){padding:17px;gap:10px}
  #home .neuro-layout .neuro-links{justify-content:center}
  #home .neuro-layout .social-links{justify-content:center}
@@ -275,15 +273,8 @@ body #home .neuro-layout .neuro-data p span{font-family:var(--font-body);font-si
 #home .neuro-facts .hero-stat-box .consultation-modes strong{font:inherit;color:inherit}
 #home .neuro-facts .hero-stat-box :is(.stat-card-num,.profile-mode-row){font-family:var(--font-heading)}
 body #home .neuro-image img{object-position:center top}
-#home .neuro-image .study-detail{display:none}
-@media(min-width:1101px){
- #home .neuro-layout .neuro-image.wide-study{display:grid;grid-template-columns:56% 44%;gap:0;min-height:clamp(355px,32vw,500px)}
- #home .neuro-image.wide-study img{position:absolute;left:0;width:56%}
- #home .neuro-image.wide-study .study-detail{display:block;left:56%;width:44%;object-position:65% center}
-}
 @media(min-width:641px) and (max-width:780px){
  #home .neuro-layout .neuro-image{max-width:450px}
- #home .neuro-layout .neuro-art{max-width:450px;justify-self:center;width:100%}
 }
 @media(max-width:640px){
  body .chatbot-fab-wrap .chatbot-fab-text{display:none}
@@ -299,8 +290,7 @@ body main .clinical-view{margin:0}
 /* Let the full portrait remain visible when long qualifications enlarge the adjoining panel. */
 #home .neuro-layout .neuro-links{align-content:center}
 #home .neuro-layout .neuro-image{container-type:inline-size}
-#home .neuro-layout .neuro-image:not(.wide-study){max-height:clamp(440px,44vw,660px);align-self:center;height:100%}
-#home .neuro-layout .neuro-image.wide-study{max-height:clamp(390px,37vw,525px);align-self:center;height:100%}
+#home .neuro-layout .neuro-image{max-height:clamp(440px,44vw,660px);align-self:center;height:100%}
 
 #home .neuro-links .social:not(:hover,:focus-visible)::after,
 #home .neuro-links .social:not(:hover,:focus-visible)::before{display:none}
@@ -319,10 +309,10 @@ body main #process .process-step{max-width:none;margin:0}
 #process .process-step .step-number{opacity:1}
 body .site-footer .footer-tagline,body .site-footer .footer-social-label,body .site-footer .footer-links-group h3{color:white!important}
 @media(max-width:1100px){
- #home .neuro-layout .neuro-image:not(.wide-study),#home .neuro-layout .neuro-image.wide-study{max-height:510px}
+ #home .neuro-layout .neuro-image{max-height:510px}
 }
 @media(max-width:780px){
- #home .neuro-layout .neuro-image:not(.wide-study),#home .neuro-layout .neuro-image.wide-study{height:clamp(320px,99vw,485px)}
+ #home .neuro-layout .neuro-image{height:clamp(320px,99vw,485px)}
  #home .neuro-layout .neuro-links .social-links{width:fit-content;max-width:200px;display:grid;grid-template-columns:repeat(4,44px);gap:5px}
  #home .neuro-layout .neuro-links .social[data-tooltip]:nth-child(4n+1)::after{left:0;transform:none}
  #home .neuro-layout .neuro-links .social[data-tooltip]:nth-child(4n)::after{left:auto;right:0;transform:none}
@@ -333,8 +323,7 @@ body .site-footer .footer-tagline,body .site-footer .footer-social-label,body .s
 }
 @media(prefers-reduced-motion:reduce){#home .neuro-layout *{animation:none!important;transition:none!important}}
 
-@media(max-width:780px){#home .neuro-layout .neuro-art img{left:1%;right:auto}}
-@media(max-width:780px){#home .neuro-layout .neuro-name{margin:-28px 12px 0;z-index:3;box-shadow:var(--lift);background:var(--glass);border:1px solid #fff9;border-radius:var(--curve);backdrop-filter:blur(22px);color:var(--text)}#home .neuro-layout .neuro-art img{bottom:34px}#home .neuro-layout .neuro-image{height:clamp(350px,108vw,500px)!important}}
+@media(max-width:780px){#home .neuro-layout .neuro-name{margin:-28px 12px 0;z-index:3;box-shadow:var(--lift);background:var(--glass);border:1px solid #fff9;border-radius:var(--curve);backdrop-filter:blur(22px);color:var(--text)}#home .neuro-layout .neuro-image{height:clamp(350px,108vw,500px)!important}}
 @media(min-width:1101px){#home .neuro-layout .neuro-art{box-shadow:inset 0 1px 3px #fff9}#home .neuro-art img{width:97%;inset-inline:1.5%}}
 /* Navigation and controls on translucent and dark surfaces */
 #chatbotFab .chatbot-fab-text { font-size: calc(16px * var(--type-scale)); }
@@ -382,13 +371,10 @@ body #home .neuro-layout .neuro-data p strong{color:inherit}
 body main #process .step-marker .step-number{color:white;background:var(--brand-dark)}
 #home .neuro-layout .neuro-art .study-strip{opacity:.64}
 @media(min-width:1101px){
-#home .neuro-layout .neuro-image.wide-study{grid-template-columns:68% 32%}
-#home .neuro-layout .neuro-image.wide-study img:first-child{width:68%}
-#home .neuro-layout .neuro-image.wide-study .study-detail{left:68%;width:32%}
 #home .neuro-layout .neuro-art img:not(.study-strip){inset-block:3%;height:94%}
 #home .neuro-layout .neuro-art .study-strip+img{width:41%;left:4%}
 #home .neuro-layout .neuro-image{outline:1px solid #ffffff80;outline-offset:-6px}
-#home .neuro-layout .neuro-image img:first-child{object-position:50% 19%}
+#home .neuro-layout .neuro-image img{object-position:50% 19%}
 #home .neuro-layout .neuro-links .social-links{display:grid;grid-template-columns:repeat(4,44px);gap:6px}
 #home .neuro-layout .neuro-links{justify-content:space-evenly}
 #home .neuro-layout .neuro-data{padding:clamp(18px,1.8vw,32px)}
@@ -403,6 +389,6 @@ body #chatbotFabWrap #chatbotFab{height:46px;min-width:46px;width:46px}
 body #chatbotFabWrap{right:7px;bottom:7px}
 }
 @media(prefers-reduced-motion:no-preference){
-#home .neuro-layout .neuro-image img:first-child{transition:scale .8s ease-out}
-#home .neuro-layout .neuro-image:hover img:first-child{scale:1.025}
+#home .neuro-layout .neuro-image img{transition:scale .8s ease-out}
+#home .neuro-layout .neuro-image:hover img{scale:1.025}
 }

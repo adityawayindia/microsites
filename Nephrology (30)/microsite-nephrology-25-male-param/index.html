@@ -93,7 +93,7 @@
 
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;display=swap">
-<link rel="stylesheet" href="{{path}}/styles/nephrology-edition.css?v=451a4f49c8">
+<link rel="stylesheet" href="{{path}}/styles/nephrology-edition.css?v=5be9f508cd">
 <link rel="stylesheet" href="{{path}}/styles/profile-qr.css?v=kyd-motion-8">
 </head>
 <body data-micrositeid="{{micrositeId}}" data-slug="{{slug}}">
@@ -198,7 +198,7 @@
 
 <div class="suite-layout">
 <div class="suite-name"><span class="hero-role"><i class="fa-solid fa-droplet" aria-hidden="true"></i> {{speciality}}</span><h1 class="hero-title">Dr. {{full_name}}</h1></div>
-<figure class="suite-image wide-study"><img src="{{profile}}" alt="Dr. {{full_name}}, {{speciality}}, portrait"  width="600" height="760" fetchpriority="high" loading="eager" /><img class="study-detail" src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/hero.webp" alt=""></figure>
+<figure class="suite-image"><img src="{{profile}}" alt="Dr. {{full_name}}, {{speciality}}, portrait"  width="600" height="760" fetchpriority="high" loading="eager" /></figure>
 <div class="suite-data"><p class="hero-credentials"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span> <span data-profile-awards="{{awards}}" data-profile-education="{{education}}">{{awards}}, {{education}}</span></span></p>
         <p class="hero-reg-id"><i class="fa-solid fa-id-card" aria-hidden="true"></i><span> Medical Regd. No.: <span data-profile-mci>{{#hasmic}}{{mci}}{{/hasmic}}</span></span></p>
         <!-- {{#hasFellowship}} -->
@@ -219,7 +219,7 @@
             <strong class="stat-card-num" data-consultation-count data-profile-mode-count>{{consultation_modes_count}}</strong><ul class="consultation-modes" data-consultation-modes aria-label="Available consultation modes" hidden><li data-consultation-mode="online"><i class="fa-solid fa-video" aria-hidden="true"></i><strong>Online</strong></li><li data-consultation-mode="offline"><i class="fa-solid fa-house-medical" aria-hidden="true"></i><strong>Offline</strong></li></ul><span data-consultation-empty hidden>Not Enabled</span>
             <span>Consultation modes</span>
           </div></div></div>
-<div class="suite-links"><button type="button" class="cta-btn" data-ga-event="book_appointment_click" data-ga-label="Hero">Book Appointment <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button><div class="social-links" aria-label="Social media links">
+<div class="suite-links"><div class="suite-actions"><button type="button" class="cta-btn" data-ga-event="book_appointment_click" data-ga-label="Hero">Book Appointment <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button><a class="suite-services" href="#services" data-ga-event="nav_click" data-ga-label="Services">Services <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a></div><div class="social-links" aria-label="Social media links">
           {{#hasFacebook}}<a href="{{facebook}}" class="social" aria-label="Facebook Profile" data-tooltip="Facebook Profile" data-ga-event="hero_social_link_click" data-ga-label="Facebook Profile" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook"></i></a>{{/hasFacebook}}
           {{#noFacebook}}<span class="social is-disabled" aria-label="Facebook not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0"><i class="fa-brands fa-facebook"></i></span>{{/noFacebook}}
 

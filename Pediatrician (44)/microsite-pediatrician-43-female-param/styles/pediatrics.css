@@ -104,9 +104,7 @@ body #home::before,body #home::after{display:none}
  #home .play-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"p" "h" "d" "a" "s";gap:11px;padding-block:16px 26px}
  #home .play-layout .play-image{width:100%;height:clamp(320px,96vw,490px);min-height:0;max-height:none;justify-self:center;transform:none}
  #home .play-layout .play-image img{object-position:center 13%}
- #home .play-layout .play-art{grid-area:p;height:0;min-height:0;overflow:visible;display:block;background:none;border:none;z-index:2;align-self:end;pointer-events:none}
- #home .play-layout .play-art::before,#home .play-layout .play-art::after{display:none}
- #home .play-layout .play-art img{inset:auto 1% 8px auto;width:clamp(100px,31vw,138px);height:auto;max-width:38%;transform:none}
+ #home .play-layout .play-art{display:none}
  #home .play-layout :is(.play-data,.play-links,.play-name){padding:17px;gap:10px}
  #home .play-layout .play-links{justify-content:center}
  #home .play-layout .social-links{justify-content:center}
@@ -275,15 +273,8 @@ body #home .play-layout .play-data p span{font-family:var(--font-body);font-size
 #home .play-facts .hero-stat-box .consultation-modes strong{font:inherit;color:inherit}
 #home .play-facts .hero-stat-box :is(.stat-card-num,.profile-mode-row){font-family:var(--font-heading)}
 body #home .play-image img{object-position:center top}
-#home .play-image .study-detail{display:none}
-@media(min-width:1101px){
- #home .play-layout .play-image.wide-study{display:grid;grid-template-columns:56% 44%;gap:0;min-height:clamp(355px,32vw,500px)}
- #home .play-image.wide-study img{position:absolute;left:0;width:56%}
- #home .play-image.wide-study .study-detail{display:block;left:56%;width:44%;object-position:65% center}
-}
 @media(min-width:641px) and (max-width:780px){
  #home .play-layout .play-image{max-width:450px}
- #home .play-layout .play-art{max-width:450px;justify-self:center;width:100%}
 }
 @media(max-width:640px){
  body .chatbot-fab-wrap .chatbot-fab-text{display:none}
@@ -299,8 +290,7 @@ body main .clinical-view{margin:0}
 /* Let the full portrait remain visible when long qualifications enlarge the adjoining panel. */
 #home .play-layout .play-links{align-content:center}
 #home .play-layout .play-image{container-type:inline-size}
-#home .play-layout .play-image:not(.wide-study){max-height:clamp(440px,44vw,660px);align-self:center;height:100%}
-#home .play-layout .play-image.wide-study{max-height:clamp(390px,37vw,525px);align-self:center;height:100%}
+#home .play-layout .play-image{max-height:clamp(440px,44vw,660px);align-self:center;height:100%}
 
 #home .play-links .social:not(:hover,:focus-visible)::after,
 #home .play-links .social:not(:hover,:focus-visible)::before{display:none}
@@ -319,10 +309,10 @@ body main #process .process-step{max-width:none;margin:0}
 #process .process-step .step-number{opacity:1}
 body .site-footer .footer-tagline,body .site-footer .footer-social-label,body .site-footer .footer-links-group h3{color:white!important}
 @media(max-width:1100px){
- #home .play-layout .play-image:not(.wide-study),#home .play-layout .play-image.wide-study{max-height:510px}
+ #home .play-layout .play-image{max-height:510px}
 }
 @media(max-width:780px){
- #home .play-layout .play-image:not(.wide-study),#home .play-layout .play-image.wide-study{height:clamp(320px,99vw,485px)}
+ #home .play-layout .play-image{height:clamp(320px,99vw,485px)}
  #home .play-layout .play-links .social-links{width:fit-content;max-width:200px;display:grid;grid-template-columns:repeat(4,44px);gap:5px}
  #home .play-layout .play-links .social[data-tooltip]:nth-child(4n+1)::after{left:0;transform:none}
  #home .play-layout .play-links .social[data-tooltip]:nth-child(4n)::after{left:auto;right:0;transform:none}
@@ -335,8 +325,7 @@ body .site-footer .footer-tagline,body .site-footer .footer-social-label,body .s
 
 #home .play-layout .play-art .study-strip{display:none}
 @media(min-width:1101px){#home .play-layout .play-art .study-strip{display:block;position:absolute;width:100%;height:100%;object-fit:cover;object-position:75% 56%;inset:0;filter:none;animation:none;opacity:.81}#home .play-layout .play-art .study-strip+img{left:2%;width:35%}#home .play-art::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,var(--brand-light),transparent)}}
-@media(max-width:780px){#home .play-layout .play-art img{left:1%;right:auto}}
-@media(max-width:780px){#home .play-layout .play-name{margin:-28px 12px 0;z-index:3;box-shadow:var(--lift);background:var(--glass);border:1px solid #fff9;border-radius:var(--curve);backdrop-filter:blur(22px);color:var(--text)}#home .play-layout .play-art img{bottom:34px}#home .play-layout .play-image{height:clamp(350px,108vw,500px)!important}}
+@media(max-width:780px){#home .play-layout .play-name{margin:-28px 12px 0;z-index:3;box-shadow:var(--lift);background:var(--glass);border:1px solid #fff9;border-radius:var(--curve);backdrop-filter:blur(22px);color:var(--text)}#home .play-layout .play-image{height:clamp(350px,108vw,500px)!important}}
 /* Navigation and controls on translucent and dark surfaces */
 #chatbotFab .chatbot-fab-text { font-size: calc(16px * var(--type-scale)); }
 #digidrBannerLink { display: block; }
@@ -383,13 +372,10 @@ body #home .play-layout .play-data p strong{color:inherit}
 body main #process .step-marker .step-number{color:white;background:var(--brand-dark)}
 #home .play-layout .play-art .study-strip{opacity:.64}
 @media(min-width:1101px){
-#home .play-layout .play-image.wide-study{grid-template-columns:68% 32%}
-#home .play-layout .play-image.wide-study img:first-child{width:68%}
-#home .play-layout .play-image.wide-study .study-detail{left:68%;width:32%}
 #home .play-layout .play-art img:not(.study-strip){inset-block:3%;height:94%}
 #home .play-layout .play-art .study-strip+img{width:41%;left:4%}
 #home .play-layout .play-image{outline:1px solid #ffffff80;outline-offset:-6px}
-#home .play-layout .play-image img:first-child{object-position:50% 19%}
+#home .play-layout .play-image img{object-position:50% 19%}
 #home .play-layout .play-links .social-links{display:grid;grid-template-columns:repeat(4,44px);gap:6px}
 #home .play-layout .play-links{justify-content:space-evenly}
 #home .play-layout .play-data{padding:clamp(18px,1.8vw,32px)}
@@ -404,8 +390,8 @@ body #chatbotFabWrap #chatbotFab{height:46px;min-width:46px;width:46px}
 body #chatbotFabWrap{right:7px;bottom:7px}
 }
 @media(prefers-reduced-motion:no-preference){
-#home .play-layout .play-image img:first-child{transition:scale .8s ease-out}
-#home .play-layout .play-image:hover img:first-child{scale:1.025}
+#home .play-layout .play-image img{transition:scale .8s ease-out}
+#home .play-layout .play-image:hover img{scale:1.025}
 }
 
 /* The playroom */
@@ -421,7 +407,7 @@ body #home.hero-section{background:radial-gradient(ellipse at 21% 0%,var(--bg-3)
 #home .play-layout .play-links{background:transparent;border:0;box-shadow:none}
 #home .play-layout .play-links .cta-btn{box-shadow:0 6px 0 var(--brand-dark),0 16px 25px -15px var(--brand);padding-block:13px;border-radius:99px}
 #home .play-layout .play-image{border-radius:52px;border:4px solid white;outline:0;box-shadow:0 24px 66px -38px var(--brand-dark)}
-#home .play-layout .play-image img:first-child{object-position:center 17%}
+#home .play-layout .play-image img{object-position:center 17%}
 #home .play-layout .play-art{border:0;box-shadow:none;background:none;overflow:visible;pointer-events:none}
 #home .play-layout .play-art::before{display:none}
 #home .play-layout .play-art .study-strip{object-fit:cover;opacity:.86;border-radius:92px}
@@ -439,9 +425,8 @@ body main #faq.faq-section .faq-list{gap:12px;box-shadow:none;border:none;backgr
 body main #faq .faq-list .faq-item{background:white;overflow:hidden;border-radius:22px;border:1px solid var(--border-light)}
 body main #faq .faq-list .faq-item.is-active{box-shadow:var(--lift);border-color:var(--brand)}
 @media(min-width:1101px){
-#home .play-layout .play-image:not(.wide-study){min-height:clamp(415px,34vw,550px)}
+#home .play-layout .play-image{min-height:clamp(415px,34vw,550px)}
 #home .play-layout .play-links{padding-inline:5px}
-#home .play-layout .play-image.wide-study .study-detail{border-left:5px solid white;object-position:center}
 
 
 
