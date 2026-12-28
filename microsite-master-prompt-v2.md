@@ -6,6 +6,7 @@ create 2 new Unani microsites. 1 for male doctors and 1 for female doctors, and 
 Refer to the attached `<microsite-name>` microsite and create a new microsite for `<specialty>` named `<microsite-name>`. Create this microsite for a `<gender>` doctor, ensuring that all text, images, and visual elements are appropriate for the specified gender. 
 
 - Follow `agents.md` and the existing project architecture.
+- Use the [shared video card CSS](AGENTS.md#a7b-youtube-videos) in the non-param site. Even a single sample video keeps the width of one regular grid column.
 - Create a unique visual identity with specialty-inspired hero backgrounds, a different font style, a distinct color palette, and selected section layout changes.
 - Each section should look creative and unique in a way that looks good and professional.
 - Use high-quality, free-to-use images with verified licensing or generate appropriate and relevant images as needed.
@@ -28,6 +29,7 @@ Parameterize `<template-name>` according to `parameterization.md`.
 - Ensure all required content, branding, banners, and settings are configurable and working correctly.
 - Smoke-test the microsite along with complete appointment booking flow, including validation, submission, and confirmation modals for both **online and offline bookings**.
 - Verify the banner system, Facebook widgets, chatbot, and overall website after parameterization.
+- [Compare video card sizes](verification.md#youtube-videos) in the standalone and rendered `-param` pages using the same video and caption at desktop, tablet and phone widths.
 - Check responsiveness, console errors, broken assets, and regressions.
 - Keep the appointment booking system logic same as the live microsites.
 

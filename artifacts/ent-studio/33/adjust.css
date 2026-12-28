@@ -1,0 +1,30 @@
+
+/* Listening room */
+#home .hero-image{object-position:50% 13%}
+@media(min-width:1051px){}
+@media(min-width:761px) and (max-width:1050px){#home .social-links{justify-content:center}}
+#home .hero-content .hero-tools .visit-link{box-shadow:0 6px 20px -10px var(--brand);border:1px solid var(--border)}
+#main-content #heart-videos .video-heading{isolation:isolate;position:relative}
+#main-content #heart-videos .video-heading::after{pointer-events:none;content:"";position:absolute;inset:0 0 auto auto;z-index:-1;mask:var(--engraving) center/contain no-repeat;background:var(--brand);opacity:.12;aspect-ratio:1;width:clamp(68px,10vw,180px)}
+#main-content #gallery .gallery-grid .gallery-item{border:4px solid white;outline:1px solid var(--border);outline-offset:0}
+#main-content #gallery .gallery-grid .gallery-item:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#main-content #contact-us .contact-card{position:relative;isolation:isolate}
+#main-content #contact-us .contact-card::before{content:"";z-index:-1;position:absolute;inset:auto 4% 0 auto;background:var(--brand);mask:var(--engraving) center/contain no-repeat;transform:rotate(207deg);opacity:.075;width:29%;aspect-ratio:1;pointer-events:none}
+@media(min-width:1000px){
+#main-content #gallery .gallery-grid{align-items:end}#main-content #gallery .gallery-item:nth-child(odd) img{aspect-ratio:1.1}#main-content #gallery .gallery-header{max-width:640px;border-bottom:2px solid var(--border);margin:0 auto 30px;padding-bottom:18px}
+#main-content #contact-us .contact-card{border-radius:8px 76px 8px 8px;border-bottom:7px solid var(--pop)}
+#main-content #about .practice-photograph{border-radius:32px}
+}
+@media(max-width:640px){#main-content #gallery .gallery-header{border-inline-start:3px solid var(--brand);padding-inline:16px;text-align:left}#main-content #contact-us .contact-card::before{width:42%}}
+
+/* Phone action labels */
+@media(max-width:480px){
+ #home .visit-actions .hero-tools .visit-link{flex:0 0 auto;white-space:nowrap;min-width:86px}
+ #home .visit-actions .hero-tools .hero-book{flex:0 0 auto}
+}
+@media(max-width:374px){
+ #home .visit-actions .hero-tools{flex-direction:column;align-items:stretch;padding-right:68px;gap:8px}
+ #home .visit-actions .hero-tools :is(.hero-book,.visit-link){width:100%;justify-content:center;min-height:48px}
+}
+/* Optical corrections */
+#home .hero-image{object-position:50% top}

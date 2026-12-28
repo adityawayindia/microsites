@@ -1,0 +1,38 @@
+# ENT profile variations
+
+[Browse the collection](index.html) · [Verification](heroes.md)
+
+The portrait and profile keep their original order. Each comparison shows the standalone page above the template with example data. The first sheet uses 1440, 768 and 375 CSS pixels. The second uses 1900, 1024 and 320.
+
+| Site | Detail | Comparison |
+|---|---|---|
+ | 24 | One blue surface connects the portrait to the sapphire inner ear. Fine rules separate the qualifications. | [Desktop, tablet and phone](24/hero.jpg) · [Wide, compact and narrow](24/widths.jpg) · [Measurements](24/arrangement.json) |
+ | 25 | A deeper arch frames the portrait. The social links sit beneath the photo on wide screens. | [Desktop, tablet and phone](25/hero.jpg) · [Wide, compact and narrow](25/widths.jpg) · [Measurements](25/arrangement.json) |
+ | 26 | The name runs above the information and nose illustration. The three statistics share a single tinted band. | [Desktop, tablet and phone](26/hero.jpg) · [Wide, compact and narrow](26/widths.jpg) · [Measurements](26/arrangement.json) |
+ | 27 | The rose panel has a centred name and aligned actions, with a slim Mulberry edge on the statistics. | [Desktop, tablet and phone](27/hero.jpg) · [Wide, compact and narrow](27/widths.jpg) · [Measurements](27/arrangement.json) |
+ | 28 | A white mount separates the portrait from the microphone. A slate strip groups the figures. | [Desktop, tablet and phone](28/hero.jpg) · [Wide, compact and narrow](28/widths.jpg) · [Measurements](28/arrangement.json) |
+ | 29 | The portrait meets the green panel at a narrow seam. On wide screens the framed facts line up with the three statistics below. | [Desktop, tablet and phone](29/hero.jpg) · [Wide, compact and narrow](29/widths.jpg) · [Measurements](29/arrangement.json) |
+ | 30 | A softly arched picture sits beside a ruled list of credentials. Rounded ends connect the lower tiles. | [Desktop, tablet and phone](30/hero.jpg) · [Wide, compact and narrow](30/widths.jpg) · [Measurements](30/arrangement.json) |
+ | 31 | The portrait sits just inside the upper margin and the profile reads as one glass card next to the microphone. | [Desktop, tablet and phone](31/hero.jpg) · [Wide, compact and narrow](31/widths.jpg) · [Measurements](31/arrangement.json) |
+ | 32 | Two rounded corners pick up the direction of the tuning forks. A continuous pale bar groups the figures. | [Desktop, tablet and phone](32/hero.jpg) · [Wide, compact and narrow](32/widths.jpg) · [Measurements](32/arrangement.json) |
+ | 33 | A wide heading sits above a compact list and the ear illustration, with thin coloured lines on the lower tiles. | [Desktop, tablet and phone](33/hero.jpg) · [Wide, compact and narrow](33/widths.jpg) · [Measurements](33/arrangement.json) |
+ | 34 | The centred profile sits beside a recessed photograph. Social links align with the portrait at desktop widths. | [Desktop, tablet and phone](34/hero.jpg) · [Wide, compact and narrow](34/widths.jpg) · [Measurements](34/arrangement.json) |
+ | 35 | The copper background runs through the join. A column of figures below the photo leads into the consultation options. | [Desktop, tablet and phone](35/hero.jpg) · [Wide, compact and narrow](35/widths.jpg) · [Measurements](35/arrangement.json) |
+ | 36 | A translucent panel holds the name and details alongside the headlamp. Colour runs along the top of the statistic tiles. | [Desktop, tablet and phone](36/hero.jpg) · [Wide, compact and narrow](36/widths.jpg) · [Measurements](36/arrangement.json) |
+ | 37 | The qualifications have their own ruled inset. Blue statistics ground the pale hearing aid panel. | [Desktop, tablet and phone](37/hero.jpg) · [Wide, compact and narrow](37/widths.jpg) · [Measurements](37/arrangement.json) |
+ | 38 | The purple inset around the portrait repeats in the specialty label and the ends of the statistics row. | [Desktop, tablet and phone](38/hero.jpg) · [Wide, compact and narrow](38/widths.jpg) · [Measurements](38/arrangement.json) |
+ | 39 | The name sits across the profile above a shorter row for the details and head mirror. Two broad corners soften the portrait. | [Desktop, tablet and phone](39/hero.jpg) · [Wide, compact and narrow](39/widths.jpg) · [Measurements](39/arrangement.json) |
+ | 40 | The portrait has a paper border, with a centred short name opposite it and coloured tabs below. | [Desktop, tablet and phone](40/hero.jpg) · [Wide, compact and narrow](40/widths.jpg) · [Measurements](40/arrangement.json) |
+ | 41 | A single rose panel holds the photo, glass profile and ear illustration. The lower figures share a surface. | [Desktop, tablet and phone](41/hero.jpg) · [Wide, compact and narrow](41/widths.jpg) · [Measurements](41/arrangement.json) |
+ | 42 | An arched portrait mirrors the curved glass nose. The first two numbers read as a stacked pair beneath the photograph. | [Desktop, tablet and phone](42/hero.jpg) · [Wide, compact and narrow](42/widths.jpg) · [Measurements](42/arrangement.json) |
+ | 43 | A short title opens the page above the facts. The social tray aligns with the raised photograph on a wide display. | [Desktop, tablet and phone](43/hero.jpg) · [Wide, compact and narrow](43/widths.jpg) · [Measurements](43/arrangement.json) |
+ | 44 | Diagonal corner accents frame the portrait. Fine lines between facts contrast with the solid navy statistics bar. | [Desktop, tablet and phone](44/hero.jpg) · [Wide, compact and narrow](44/widths.jpg) · [Measurements](44/arrangement.json) |
+ | 45 | A champagne mount and three narrow coloured edges frame the numbers without competing with the otoscope. | [Desktop, tablet and phone](45/hero.jpg) · [Wide, compact and narrow](45/widths.jpg) · [Measurements](45/arrangement.json) |
+ | 46 | The joined blue panels leave space for the longer surname. A narrow line leads each lower statistic. | [Desktop, tablet and phone](46/hero.jpg) · [Wide, compact and narrow](46/widths.jpg) · [Measurements](46/arrangement.json) |
+ | 47 | A slim white border around the photograph repeats around the glass profile, with the first two figures stacked below. | [Desktop, tablet and phone](47/hero.jpg) · [Wide, compact and narrow](47/widths.jpg) · [Measurements](47/arrangement.json) |
+ | 48 | A raised portrait balances the emerald ear model. The lower numbers and social controls form one rounded row. | [Desktop, tablet and phone](48/hero.jpg) · [Wide, compact and narrow](48/widths.jpg) · [Measurements](48/arrangement.json) |
+ | 49 | A short name opens the lilac panel above the illustration. A deeper plum bar carries the figures. | [Desktop, tablet and phone](49/hero.jpg) · [Wide, compact and narrow](49/widths.jpg) · [Measurements](49/arrangement.json) |
+ | 50 | The portrait meets the pale panel directly. The centred name and buttons balance the angled otoscope. | [Desktop, tablet and phone](50/hero.jpg) · [Wide, compact and narrow](50/widths.jpg) · [Measurements](50/arrangement.json) |
+ | 51 | The rose gold otoscope sits opposite the curved portrait corners. Social actions follow the portrait column on desktop. | [Desktop, tablet and phone](51/hero.jpg) · [Wide, compact and narrow](51/widths.jpg) · [Measurements](51/arrangement.json) |
+ | 52 | A second fine frame surrounds the profile within the jade panel. A slim colour bar marks each figure. | [Desktop, tablet and phone](52/hero.jpg) · [Wide, compact and narrow](52/widths.jpg) · [Measurements](52/arrangement.json) |
+ | 53 | The portrait has a narrow white surround. Ruled qualifications and a softly divided statistics band repeat the alignment. | [Desktop, tablet and phone](53/hero.jpg) · [Wide, compact and narrow](53/widths.jpg) · [Measurements](53/arrangement.json) |

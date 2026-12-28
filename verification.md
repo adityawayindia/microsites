@@ -348,6 +348,8 @@ Use the [source example](AGENTS.md#a7a-research-and-articles) and the [parameter
 
 ### YouTube videos
 
+**Single-card sizing.** Compare the non-param preview and the rendered `-param` page with the same video, caption and viewport. Their card and poster dimensions should match within 2 CSS pixels. Repeat with three videos. The first card must keep its width. Check both sides of the 640px and 1100px breakpoints. A lone card should sit at the left edge of the full-width list below the heading. Check for overrides in the practice stylesheet as well as the shared component.
+
 Test the [source example](AGENTS.md#a7b-youtube-videos) and the [rendered doctor video template](parameterization.md#5f-youtube-videos). Count visible cards after initialization, in backend order. An inert `<template>` in each card holds its iframe until the user activates the poster. Compare the caption, poster and control with this rendered card example.
 
 <details>
@@ -425,6 +427,13 @@ Use a source fixture and a rendered template with three titled publications and 
     check(getComputedStyle(card.querySelector('h3')).webkitLineClamp === '2', 'Publication title clamp');
   }
   check(rowCount(visible) === Math.min(visible.length, phone ? 1 : desktop ? 3 : 2), 'Video columns');
+  const list = visible[0].closest('.video-list');
+  const container = list.parentElement;
+  const style = getComputedStyle(container);
+  const available = container.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+  const expectedWidth = phone ? Math.min(available, 480) : desktop ? (available - 28) / 3 : (available - 14) / 2;
+  check(same(rect(list).width, available), 'Video list must span its container');
+  check(visible.every(card => same(rect(card).width, expectedWidth)), 'Video card must occupy one column even when alone');
   check(alignedLastRow(visible, visible[0].closest('ul')), 'Last video row alignment');
   check(!document.querySelector('#heart-videos iframe'), 'Player mounted before activation');
   for (const card of visible) {
@@ -637,6 +646,7 @@ the gallery, lightbox and gallery shortcuts are absent. Run the additional grid 
     | Main section heading | 26.505 | 32.49 | 32.49 |
     | Body, navigation links, profile-image badges | 15.39 | 15.39 | 15.39 |
     | Hero kicker above the doctor's name | 12.825 | 13.68 | 13.68 |
+    | Ordinary section kickers | 15.39 | 15.39 | 15.39 |
     | Publication title | 17.955 | 18.81 | 18.81 |
     | YouTube card title | 18 | 18 | 22 |
     | Booking input and chatbot input | 13.68 | 13.68 | 13.68 |
@@ -667,6 +677,7 @@ visual evidence.
 | D4 — Unorthodox yet professional | Identify one or two intentional unconventional decisions in the screenshots and explain how they support the practice's identity or content. Check that patients can immediately identify the doctor, read the services, find contact details and book. Fail hidden actions, confusing reading order, obscured information or novelty that impairs keyboard, touch or reduced-motion use. |
 | D5 — Mobile composition | Compare the desktop idea with tablet and phone views. Its distinctive alignment, portrait treatment, rhythm or details remain recognisable after reflow. Check purposeful spacing, natural reading order, readable content and accessible actions in long-content and open-overlay states. A polished desktop with an unresolved mobile layout fails. |
 | D6 — Coherent practice identity | Follow the palette, imagery and visual details through the home page, legal pages and secondary-page shells. Verify that the rendered `-param` version matches its source with real data and documented fallbacks. Keep the Myth Busters layout and required publication/video structures intact while applying the site's permitted theming. |
+| D7 — Kicker icons and styling | Inspect every kicker in the standalone and rendered `-param` pages at all six required widths. Record each label, its icon and its visual treatment. Apply the [kicker checks below](#kicker-icons-and-styling) and recheck any fixes. |
 
 For D2, include a compact comparison table:
 
@@ -680,6 +691,14 @@ Repeat the comparison for desktop and phone. A failed D check requires a fix and
 visual recheck before declaring a new design complete. On maintenance-only tasks,
 record the limited scope and assess the affected surfaces; do not trigger a
 whole-site redesign to satisfy this comparison.
+
+#### Kicker icons and styling
+
+- Look for the short label above or beside each heading, regardless of its CSS class. Include the hero, custom sections, secondary pages and optional sections with populated data. When a section is omitted, its kicker should disappear with it.
+- Give every kicker a small, relevant icon beside the text. A decorative dot or line alone fails this check. Confirm the icon actually renders, including where a section stylesheet might hide it. Hide decorative icons from assistive technology with `aria-hidden="true"` and keep the label readable on its own.
+- Give the icon and label a subtle treatment that fits the practice, such as a lightly tinted pill, a fine outlined capsule or a small icon tile beside a label with a short rule. Keep the heading dominant and make the label visually distinct from buttons.
+- Check icon alignment, padding, spacing and long labels on light, dark and photographic backgrounds. Allow wrapping without clipping, shrinking the icon or separating it from the first line. Keep the prescribed kicker sizes in item 47, text contrast of at least 4.5:1 and icon contrast per item 57a.
+- Record missing, hidden or broken icons and plain, undifferentiated labels as **FAIL**. Fix both versions and inspect the affected widths again. Link the corrected screenshots in the report.
 
 ## R. RESPONSIVENESS & STRESS TESTS
 50. Visually inspect the pages at all six widths in the visual evidence requirement above. Use screenshots to check portrait prominence, reading order, wrapping, cropping, overlap and clipping. Also measure horizontal overflow. A `scrollWidth` check alone cannot establish a visual pass.
@@ -811,11 +830,12 @@ events in S2/S3 that are missing here, and events here that aren't in S2/S3.
 57. No broken links, no missing assets, no console errors or warnings, no 404s in the network tab,
     no mixed content. External links use `rel="noopener noreferrer"` and `target="_blank"`. Internal
     links are relative.
-57a. **Icon visibility (AGENTS.md §45).** On all three pages at 1440px, 768px and 375px, every icon
+57a. **Icon visibility (AGENTS.md §45).** On every delivered page at 1440px, 768px and 375px, every icon
     renders and is clearly visible: header, hero (profile-line, stat, social and decorative icons),
     services, static specialty sections, contact, FAQ chevrons, carousel and lightbox controls, booking
     modal (close, info "i", calendar arrows, date/select/upload icons), consent panel, footer social
     icons and visitor badge, legal Back arrow, and the chatbot (FAB logo, avatar, close, send). Check:
+    - Include [every kicker](#kicker-icons-and-styling) in the visual check. Flag missing icons even when no icon element exists in the markup.
     - Each `<i>` glyph loads: Font Awesome 6.7.2 is linked on the page, the class exists in FA 6 with
       the right family (`fa-brands` / `fa-solid`), and
       `getComputedStyle(i, "::before").content` is not `"none"` or empty. No empty boxes.

@@ -5426,6 +5426,8 @@ Use [parameterization.md §5d](parameterization.md#5d-research-and-articles) for
 
 ### A.7b YouTube videos
 
+**Standalone and template sizing.** Use the same full-width `.video-list` and `.video-widget` sizing in the non-param preview and the rendered `-param` site. A single sample video occupies one normal column, left-aligned under the heading. Keep the 14px gap and reserve three columns above 1100px, two at 641–1100px and one capped at 480px at 640px or below. Do not use `:only-child` to enlarge the card, switch the list to block layout or move the heading beside the list. Check [video card sizing](verification.md#youtube-videos) with one and three records.
+
 Place **Videos** after Research (or Contact when Research is absent) and before Gallery. Use the bordered poster-and-caption cards below. Desktop fits three per row, tablet two and phone one. Align a single visible video or an even count to the left. Centre the final row for odd counts of three or more. Count the cards again after expansion or collapse. Apply the practice’s palette and fonts. Test both collapsed and expanded views with long titles.
 
 Use one list item per video, in display order. With one to three playable videos, show them all. With four to six, show three initially and use **View more** and **View less** to expand and collapse the rest. With zero playable videos, omit the whole section, including its heading and channel link. The source example shows one card. Use the doctor's selected videos and channel in a finished site. Include playable sample cards in the standalone site. Save the following as `assets/youtube-play.svg` for both the poster and channel link.

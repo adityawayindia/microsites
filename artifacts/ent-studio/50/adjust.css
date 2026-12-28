@@ -1,0 +1,30 @@
+
+/* Listening room */
+#home .hero-image{object-position:50% 13%}
+@media(min-width:1051px){#home .social-links{display:grid;grid-template-columns:repeat(4,44px);align-content:center;gap:7px}}
+@media(min-width:761px) and (max-width:1050px){#home .social-links{justify-content:center}}
+#home .hero-content .hero-tools .visit-link{box-shadow:0 6px 20px -10px var(--brand);border:1px solid var(--border)}
+#main-content #heart-videos .video-heading{isolation:isolate;position:relative}
+#main-content #heart-videos .video-heading::after{pointer-events:none;content:"";position:absolute;inset:0 0 auto auto;z-index:-1;mask:var(--engraving) center/contain no-repeat;background:var(--brand);opacity:.12;aspect-ratio:1;width:clamp(68px,10vw,180px)}
+#main-content #gallery .gallery-grid .gallery-item{border:4px solid white;outline:1px solid var(--border);outline-offset:0}
+#main-content #gallery .gallery-grid .gallery-item:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#main-content #contact-us .contact-card{position:relative;isolation:isolate}
+#main-content #contact-us .contact-card::before{content:"";z-index:-1;position:absolute;inset:0 5% auto auto;background:var(--brand);mask:var(--engraving) center/contain no-repeat;transform:rotate(598deg);opacity:.075;width:29%;aspect-ratio:1;pointer-events:none}
+@media(min-width:1000px){
+#main-content #gallery .gallery-header{display:grid;grid-template-columns:1fr 1fr;text-align:left;align-items:end}#main-content #gallery .gallery-header .section-kicker{grid-column:1/-1}#main-content #gallery .gallery-grid{border-bottom:4px double var(--brand);padding-block:24px}
+#main-content #contact-us .contact-card{border-radius:60px 12px 60px 12px}#main-content #contact-us .contact-item{box-shadow:0 14px 30px -22px var(--brand)}
+#main-content #about .practice-photograph{border-radius:35% 15% 49% 14% / 22% 13% 42% 21%}
+}
+@media(max-width:640px){#main-content #gallery .gallery-header{border-inline-start:3px solid var(--brand);padding-inline:16px;text-align:left}#main-content #contact-us .contact-card::before{width:42%}}
+
+/* Phone action labels */
+@media(max-width:480px){
+ #home .visit-actions .hero-tools .visit-link{flex:0 0 auto;white-space:nowrap;min-width:86px}
+ #home .visit-actions .hero-tools .hero-book{flex:0 0 auto}
+}
+@media(max-width:374px){
+ #home .visit-actions .hero-tools{flex-direction:column;align-items:stretch;padding-right:68px;gap:8px}
+ #home .visit-actions .hero-tools :is(.hero-book,.visit-link){width:100%;justify-content:center;min-height:48px}
+}
+/* Optical corrections */
+#main-content #about .practice-photograph{object-position:center 4%}

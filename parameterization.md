@@ -3371,6 +3371,8 @@ See [verification.md §J](verification.md#j-faq) for empty, partial and populate
 
 ## 5f. YouTube videos
 
+Keep the [A.7b card widths and breakpoints](AGENTS.md#a7b-youtube-videos) identical in the non-param and rendered `-param` pages. If the source enlarges a lone sample video, remove that override from the source and any copied styles. Verify that the first card keeps its width when the list changes from one video to three at the same viewport.
+
 Preserve the source site’s poster, inert player template, caption and toggle. If adding the section during conversion, the markup, stylesheet, play asset and initializer below reproduce the [source cards](AGENTS.md#a7b-youtube-videos). The backend supplies up to six videos for the current doctor in display order. The Research and Videos lists each use their own visible card count. A single card and even counts align left. Odd counts of three or more centre the final row. Hidden and discarded records do not count. Use the following fields in the home page.
 
 | Parameter | Binding |
