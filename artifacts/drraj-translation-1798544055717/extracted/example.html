@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Language preview</title>
+<style>
+:root{--brand-dark:#174644;--type-scale:.855;--font-body:system-ui,sans-serif}
+body{margin:0;font:500 calc(18px * var(--type-scale))/1.6 var(--font-body);color:#203c39}
+.navbar,main,footer{padding:16px 5vw}.navbar{display:flex;align-items:center;gap:16px;border-bottom:1px solid #ccdeda}
+.brand{margin-right:auto;font-weight:700}.site-header{position:sticky;background:white;z-index:2}
+main{min-height:48vh}.site-footer{background:var(--brand-dark);color:white}
+button{min-height:44px;padding:0 16px}h1{font-size:calc(38px * var(--type-scale))}
+</style>
+<link rel="stylesheet" href="./styles/language-picker.css">
+<script defer src="./script/language-picker.js"></script>
+<script id="digidr-i18n-config" type="application/json">{"micrositeId":900001,"manifestUrl":"./drafts/language_manifest.json","catalogBaseUrl":"./"}</script>
+<script defer src="./script/language.js"></script>
+<script defer src="./script/language-supplement.js"></script>
+<script defer src="./script/myths-language.js"></script>
+</head>
+<body data-micrositeid="900001" data-slug="preview" data-google-locales="hi">
+<div id="siteLanguageFacts" hidden data-doctor_name="Dr. Example" data-speciality="General Medicine"></div>
+<header class="site-header">
+  <div class="language-picker" hidden>
+    <select id="siteLanguage" aria-label="Website language"></select>
+    <span id="languageStatus" role="status" aria-live="polite"></span>
+  </div>
+  <div class="navbar"><span class="brand" data-l10n-fact="speciality">General Medicine</span>
+    <div class="nav-actions"></div>
+  </div>
+</header>
+<main>
+  <p data-l10n-fact="doctor_name">Dr. Example</p>
+  <h1 data-l10n="header.services">Services</h1>
+  <p data-l10n-source>Appointments are available at the clinic.</p>
+  <button type="button" id="demo" data-l10n="booking.select_date">Select date</button>
+  <p role="status" id="output"></p>
+  <p data-i18n-extra="call">Call</p>
+  <demo-myths data-i18n-myths></demo-myths>
+</main>
+<footer class="site-footer"><div class="footer-disclaimer" data-l10n="footer.demo">Translation preview</div></footer>
+<script>
+customElements.define('demo-myths',class extends HTMLElement {
+  connectedCallback(){
+    if (this.shadowRoot) return;
+    const root = this.attachShadow({mode:'open'});
+    root.innerHTML = '<p class="question">Does the Moon make its own light?</p><button type="button">Reveal answer</button>';
+    root.querySelector('button').onclick = () => {
+      const answer = document.createElement('p');
+      answer.className = 'answer';
+      answer.textContent = 'No. It reflects sunlight.';
+      root.querySelector('button').replaceWith(answer);
+    };
+  }
+});
+document.getElementById('demo').onclick=()=>{
+  const node=document.getElementById('output'), source='Choose a date.';
+  if(window.micrositeLanguage?.setMessage) window.micrositeLanguage.setMessage(node,'booking',source);
+  else node.textContent=source;
+};
+</script>
+</body>
+</html>

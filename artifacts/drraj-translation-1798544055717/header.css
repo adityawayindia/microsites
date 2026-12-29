@@ -1,0 +1,16 @@
+/* The existing navigation uses display:contents for its tablet actions. */
+.site-header.read-active .brand-role {
+  white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;
+}
+.site-header.read-active .navbar > .read-dropdown {order:0}
+@media (max-width:1024px) {
+  .site-header.read-active .navbar > .read-dropdown {order:1}
+}
+@media (min-width:1025px) and (max-width:1200px) {
+  .site-header.read-active .nav-links {gap:14px}
+  .site-header.read-active .navbar {gap:12px}
+}
+@media (max-width:640px) {
+  .site-header .language-picker {--read-bg:var(--iv-deep);--brand-light:#ede6fa}
+}
+

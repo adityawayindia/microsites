@@ -1,0 +1,17 @@
+/* Reserve the picker’s space only while translation is available. */
+@media (min-width:1201px) {
+  .site-header.read-active .nav-links {flex-shrink:0}
+}
+@media (min-width:1201px) and (max-width:1360px) {
+  .site-header.read-active .navbar {gap:12px}
+  .site-header.read-active .nav-links {gap:2px}
+  .site-header.read-active .nav-links a {padding-inline:7px}
+}
+@media (max-width:640px) {
+  body:has(.read-active) .site-footer .read-in-credit {
+    padding-bottom:calc(66px + env(safe-area-inset-bottom,0px));
+  }
+  body:has(.read-active):has(.myths-peek:not([hidden])) .site-footer .read-in-credit {
+    padding-bottom:calc(120px + env(safe-area-inset-bottom,0px));
+  }
+}

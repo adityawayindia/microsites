@@ -1,0 +1,33 @@
+/* Optional compact controls and footer. Leave desktop navigation unchanged. */
+@media (max-width:640px), (pointer:coarse) and (orientation:landscape) and (max-height:480px) {
+  .site-footer .footer-nav {
+    flex-wrap:wrap;
+    row-gap:0;
+    overflow:visible;
+  }
+  .site-footer .footer-nav a:not([hidden]) {
+    display:inline-flex;
+    align-items:center;
+    min-height:44px;
+  }
+  .site-footer .footer-nav {align-items:center}
+  .site-footer .read-in-credit {
+    padding-bottom:calc(66px + env(safe-area-inset-bottom,0px));
+  }
+  body:has(.myths-peek:not([hidden])) .site-footer .read-in-credit {
+    padding-bottom:calc(120px + env(safe-area-inset-bottom,0px));
+  }
+}
+@media (max-width:399px) {
+  html[lang="hi"] .site-header .profile-side-rail:has(.qr-action) .share-action {
+    flex-direction:column;
+    flex:1 0 auto;
+    min-height:52px;
+    gap:2px;
+    padding-inline:2px;
+  }
+  html[lang="hi"] .profile-side-rail:has(.qr-action) .share-action .compact-label {
+    font-size:calc(16px * var(--type-scale,.855));
+    line-height:1.4;
+  }
+}

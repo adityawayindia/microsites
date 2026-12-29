@@ -459,11 +459,11 @@ h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 700; color: var(
    section, so its copy needs the same light-on-dark treatment. */
 .hero-section .hero-title { color: #ffffff; }
 .hero-section .hero-credentials,
-.hero-section .hero-reg-id { color: #fff; }
+.hero-section .hero-reg-id,
+.hero-section .languages { color: #fff; }
 .hero-section .hero-credentials span,
-.hero-section .hero-reg-id span { color: inherit; }
-.hero-section .languages { color: rgba(255, 255, 255, 0.8); }
-.hero-section .languages strong { color: #ffffff; }
+.hero-section .hero-reg-id span,
+.hero-section .languages span { color: inherit; }
 .hero-section .hero-cta-secondary { color: #ffffff; }
 
 /* Dark glass surfaces for badge/stat-cards/socials so they sit into the
@@ -637,8 +637,8 @@ h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 700; color: var(
   color: var(--amber);
 }
 
-.hero-reg-id {
-  display: inline-flex;
+.hero-reg-id,
+.languages {
   align-items: center;
   gap: 8px;
   font-size: 18px;
@@ -650,7 +650,9 @@ h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 700; color: var(
   background: none;
   border: none;
 }
-.hero-reg-id i { color: var(--amber); }
+.hero-reg-id { display: inline-flex; }
+.hero-reg-id i,
+.languages i { color: var(--amber); }
 
 .hero-stats-grid {
   display: grid;
@@ -707,14 +709,8 @@ h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 700; color: var(
 .languages {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin: 0 0 22px;
-  font-size: 18px;
-  color: var(--muted);
 }
-.languages i { color: var(--amber); }
-.languages strong { color: var(--sky-dark); font-weight: 700; }
+.languages strong { font-weight: 700; }
 
 .hero-actions {
   display: flex;
