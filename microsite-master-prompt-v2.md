@@ -8,6 +8,7 @@ Refer to the attached `<microsite-name>` microsite and create a new microsite fo
 - Follow `agents.md` and the existing project architecture.
 - Use the [shared video card CSS](AGENTS.md#a7b-youtube-videos) in the non-param site. Even a single sample video keeps the width of one regular grid column.
 - Create a unique visual identity with specialty-inspired hero backgrounds, a different font style, a distinct color palette, and selected section layout changes.
+- Give every microsite a unique, ultra-modern, ultra-luxurious design with an ultra-premium finish. Use real photography, liquid glass surfaces, and 3D effects to create a striking first impression. Tailor the composition and effects to the practice, keeping text easy to read and booking easy to find.
 - Each section should look creative and unique in a way that looks good and professional.
 - Use high-quality, free-to-use images with verified licensing or generate appropriate and relevant images as needed.
 - Ensure all sections, components, interactions, and responsiveness work correctly across mobile, tablet, and desktop.
@@ -17,6 +18,7 @@ Refer to the attached `<microsite-name>` microsite and create a new microsite fo
 ## Step 2: Verify the Microsite&#x9;
 
 - Follow `verification.md` to verify all elements and functionality.
+- Compare the finished site with the closest existing microsite on desktop, tablet, and phone. Verify that the hero and at least two later sections have distinct layouts. Check that real photography, liquid glass surfaces, and 3D effects create a striking, ultra-modern, luxurious impression across the site. Fix any generic sections, poor contrast, or effects that obscure content or booking, then review again.
 - Test navigation, forms, social media sections, Facebook widgets, banners, and other integrations.
 - Visually inspect the booking system flow, chatbot window for layout, spacing, usability, icons, text sizing and responsiveness.
 - Fix identified issues and re-verify the affected elements.

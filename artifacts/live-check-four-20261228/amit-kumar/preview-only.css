@@ -1,0 +1,26 @@
+/* Diagnostic override for the temporary Chrome session only. */
+body main :is(#about,#services,#philosophy,#process,#contact-us,#gallery,#faq) :is(.section-kicker,.about-kicker,.services-kicker,.process-kicker,.philosophy-kicker) {
+  display: inline-flex;
+  flex: 0 1 auto;
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--brand-light);
+  color: var(--brand-dark);
+}
+body main #about .container.about-layout .about-content .about-kicker {color:var(--brand-dark)}
+@media(min-width:861px) {
+  #about .container.about-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, .94fr);
+    grid-template-areas: "k i" "h i" "l i" "b i";
+    align-items: start;
+    row-gap: 16px;
+  }
+  #about .about-content .read-more-wrap {justify-self:start; width:100%;max-width:100%}
+  #about .about-aside .about-photo { aspect-ratio: 1.24; }
+  body main #about .about-content .about-aside {align-self:start}
+}

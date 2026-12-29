@@ -1,0 +1,55 @@
+Gastroenterology 26 · Dr Kavya Rao · illustrative Pune practice
+Design brief recorded 28 December 2026 before implementation
+People coming with recurring meal-related symptoms need an easy route from the doctor's profile to a first visit. Warm ivory, dark oxblood and muted copper give the information a quieter editorial character. Raspberry marks actions on light surfaces. A light booking button and clear numerals stand out against the dark glass. Lora display with Plus Jakarta Sans text.
+Live study in Chrome at 1440 and 375 on 28 December 2026
+https://www.louvre.fr/en — the dark panoramic header and offset booking block inspired a clear separation between identity and appointment facts. On the phone the ticket shortcut remains in the compact header even with a consent notice open.
+https://www.aman.com/ — the generous breathing room around serif text and the wide mobile reservation action informed the title and mobile appointment area.
+Comparison | Gastroenterology 24 | New design
+Hero | A flower and tall photo below the name | A portrait shaped like a leaf between the profile and a frosted consultation panel over sweeping copper glass. On phones the silhouette becomes a shorter cut with the facts below it.
+About | Notebook next to combined title and prose | A short introduction, still life and narrative form three distinct editorial columns. On phones the heading introduces the picture and biography.
+Services | Image-led introduction to a card group | One ruled index, with the heading and description occupying separate tracks. Mobile keeps each icon beside a stacked entry.
+Specialty | Selectable follow-up scenes | A diary for the appointment with three visible prompts, beside a photograph of pomegranates.
+
+
+Standalone example · local Chrome at 100% zoom, 28 December 2026
+
+Evidence directory outside the package
+C:\Users\Lenovo\.codex\visualizations\2026\12\28\01a2bc05-5c41-70d1-a0f8-9c7289213e99/
+26-final.json and 26-flow.json contain the per-viewport results. Matched captures use 26-{ref,base,param}-{width}-{page or state}.jpg. Widths 320, 375, 768, 1024, 1440, 1900. Pages index, myth-busters, privacy-policy and terms-of-service. Reference home at 375, 768 and 1440. States at those widths include hero, offline, online, offline-consent, online-consent, offline-confirmation, online-confirmation, chat, lightbox, faq and qr. The template also has empty and long. Contact sheets 26-{heads,source,render,refs,other,dialogs}.jpg.
+
+47 | CSS px by viewport | h1, specialty, body, header name, navbar CTA, service title, FAQ, disclaimer, video title | portrait px | video card / screen / caption px
+base-320 | 37.62, 25.65, 15.39, 13.68, 11.115, 19.665, 17.955, 11.97, 18 | 166 | 282×285 / 280×158 / 280×126
+base-375 | 37.62, 25.65, 15.39, 13.68, 11.115, 19.665, 17.955, 11.97, 18 | 202 | 337×316 / 335×188 / 335×126
+base-768 | 47.059, 25.65, 15.39, 14.535, 12.825, 20.52, 19.665, 11.97, 18 | 273 | 325×309 / 323×182 / 323×126
+base-1024 | 53.626, 25.65, 15.39, 14.535, 12.825, 20.52, 19.665, 11.97, 18 | 373 | 438×373 / 436×245 / 436×126
+base-1440 | 61.56, 30.78, 15.39, 15.39, 15.39, 20.52, 19.665, 11.97, 22 | 397 | 407×361 / 405×228 / 405×131
+base-1900 | 61.56, 34.2, 15.39, 15.39, 15.39, 20.52, 19.665, 11.97, 22 | 397 | 407×361 / 405×228 / 405×131
+Expected per §0.2 at 375 / 768 / 1440. Name 37.62 / 47.059 / 61.56. Body 15.39 and disclaimer 11.97 throughout. Actual loaded fonts Lora, Plus Jakarta Sans, Font Awesome 6 Brands, Font Awesome 6 Free. See network evidence in final.json for font binary responses.
+
+Item | Status | Evidence | Fix applied or observation
+D1–D2, 43 | PASS | 26-refs.jpg and 26-heads.jpg | Live references and structural comparison above. The same changes carry into the mobile stack.
+D3–D5 | PASS | 26-source.jpg and 26-render.jpg | Separate the blurred surface from the fixed action rail. Start chat in compact mode on phones to keep the statistics visible. Keep depth effects decorative and disable pointer movement under reduced motion.
+D6 | PASS | 26-other.jpg | Consistent identity on legal shells, common footer and themed shared Myth Busters widget.
+D7 | PASS | index.html:135, index.html:226 | Inset icon tiles. Specialty stethoscope, About user-doctor, Services briefcase-medical, social share-nodes, visit clipboard-list, contact location-dot, reading book-open, gallery images, questions circle-question, legal scale-balanced.
+Header, rail, QR | PASS | index.html:52, script/profile-qr.js:17 | Content-measured navigation. Opened studio at three sizes and verified five desktop PNG exports.
+Hero, About, Services | PASS | index.html:128, index.html:220, index.html:252 | Checked counts, profile hierarchy and biography expansion.
+Contact and reading | PASS | index.html:54, index.html:420 | Removed disabled research substitutes. Titles control links.
+Video geometry | PASS | index.html:463 | Independent card heights prevent a longer neighbour from stretching the first card. Same first video and caption at matched desktop, tablet and phone sizes.
+details | PASS | index.html:509 | FAQ toggle, gallery lightbox, Read More and YouTube iframe activation
+offline | PASS | index.html:652 | Form validation, gated consent, one matching fixture POST and correct confirmation
+online | PASS | index.html:652 | Form validation, gated consent, one matching fixture POST and correct confirmation
+chat | PASS | script/chatbot.js:46 | Browser interaction at 375, 768 and 1440
+myths | PASS | myth-busters.html:101 | Browser interaction at 375, 768 and 1440
+Footer and legal | PASS | index.html:819, privacy-policy.html:42, terms-of-service.html:42 | Reused one footer across all pages and retained legal language.
+44, palette and axe | PASS | styles/style.css:19 and final.json | White contrast on brand 9.97, action 7.18, dark 17.06. Automated WCAG A/AA home checks at 375 and 1440.
+50–53, 57, rendering | PASS | final.json | 24 page/width views. No horizontal overflow, missing visible images or test console errors.
+36–39, 58–59 | PASS | index.html:9 and assets/IMAGE-SOURCES.txt | Scoped new folders, local assets, sitemap, robots, llms and source-specific image records.
+
+Additional browser checks after mobile refinement
+26-finish.json, 26-mini.json and 26-base-{320,375}-{compact,opened,landscape,nav-open}.jpg
+Header | PASS | script/index.js and finish.json | No header collision in the 641–1440 px sweep. First wide sample 964 px with the example name. The switch uses measured widths.
+Chat | PASS | script/chatbot.js:335 | Compact 56 px launcher, mobile menu, open chat and landscape window at 812 by 375. Rechecked profile clearance at 320 and 375.
+QR | PASS | script/profile-qr.js:17 | Desktop PNG dimensions square 1080×1080, portrait 1080×1350, wide 1200×628, story 1080×1920, pin 1080×1620. GA4 and Clarity event queues received the launcher and download actions.
+
+Unverified or simulated
+No deployment. Cloud template assets mapped to corresponding local files. Google and Font Awesome binaries requested from their live CDNs in local Chrome. Production origins, actual doctor information, caller numbers, analytics delivery, external links, social provider playback, native sharing, physical devices, screen readers and exhaustive manual WCAG review remain unverified. Backend, visitor, Facebook SDK, player, chat, measurement and booking endpoints isolated. The standalone interaction test supplied a synthetic user ID. No live registrations or patient data were sent. Preview profile, registration, credentials, clinic and photos are illustrative. Confirm real records, legal dates and identifiers before publication.

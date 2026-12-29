@@ -1569,3 +1569,75 @@ body.harbour{font-weight:450}
   :is(body,#main-content) #faq .faq-item .faq-question {padding-block:15px; gap:12px; font-size:calc(21px * var(--type-scale,.855))}
   #faq.faq-section .faq-item .faq-question i {width:28px; height:28px}
 }
+
+/* Keep each label on the same axis as its heading, including wrapped labels. */
+body main :is(.section-kicker, .social-media-kicker, .legal-meta),
+body main #faq.faq-section .section-kicker,
+body main #research-papers .section-heading .section-kicker {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  align-items: flex-start;
+  vertical-align: top;
+  gap: 9px;
+  padding: 4px 0;
+  margin: 0 0 10px;
+  font-size: calc(18px * var(--type-scale));
+  line-height: 22px;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+body main .legal-article .legal-meta {
+  display: flex;
+  font-weight: 600;
+}
+body main .section-kicker::before,
+body main .section-kicker::after,
+body main #faq.faq-section .section-kicker::before,
+body main #faq.faq-section .section-kicker::after {
+  content: none;
+}
+body main :is(.section-kicker, .social-media-kicker, .legal-meta) > i,
+body main #faq.faq-section .section-kicker > i {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  margin: -4px 0;
+  color: inherit;
+  border-radius: 10px;
+  font-size: calc(17px * var(--type-scale));
+  background: color-mix(in srgb, currentColor 9%, transparent);
+}
+/* Specialty above the name is a small label. */
+body main .hero-section :is(.identity, .hero-copy, .profile-layout) .hero-role {
+  display: inline-flex;
+  align-items: flex-start;
+  vertical-align: top;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 3px 0;
+  font: 600 calc(16px * var(--type-scale))/20px var(--font-body);
+  letter-spacing: .02em;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+body main .hero-section .hero-role > i {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 9px;
+  margin: -3px 0;
+  font-size: calc(16px * var(--type-scale));
+  color: inherit;
+  background: color-mix(in srgb, currentColor 9%, transparent);
+}
+@media (max-width:640px) {
+  body main .hero-section :is(.identity, .hero-copy, .profile-layout) .hero-role {
+    font-size: calc(15px * var(--type-scale));
+  }
+}

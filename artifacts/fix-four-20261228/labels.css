@@ -1,0 +1,34 @@
+/* Keep each label content-sized, even when its header is a grid or flex row. */
+body[data-slug] main :is(#about,#services,#philosophy,#process,#contact-us,#gallery,#faq,#social-media,#research-papers,#heart-videos) :is(.section-kicker,.about-kicker,.services-kicker,.process-kicker,.philosophy-kicker,.social-media-kicker),
+body[data-slug] main #home :is(.suite-name,.identity) .hero-role {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 1 auto;
+  gap: 9px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--brand-light);
+  color: var(--brand-dark) !important;
+  text-shadow: none;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+body[data-slug] main #home :is(.suite-name,.identity) .hero-role {
+  padding: 5px 12px;
+  font-weight: 600;
+  letter-spacing: .025em;
+  text-transform: none;
+}
+body[data-slug] main #home .suite-layout .suite-name .hero-role::before,
+body[data-slug="awinash-kumar"] main section[id] .section-kicker::before,
+body[data-slug="awinash-kumar"] main section[id] .section-kicker::after {
+  content: none;
+  display: none;
+}
+body[data-slug] main section[id] :is(.section-kicker,.services-kicker,.process-kicker,.philosophy-kicker,.hero-role) i {
+  color: inherit !important;
+}

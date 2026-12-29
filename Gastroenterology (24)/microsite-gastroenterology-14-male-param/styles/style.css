@@ -1911,7 +1911,7 @@ body main .hero-section .practice-stage .profile-layout{
   & .about-aside .about-photo{position:relative;aspect-ratio:auto;min-height:205px;height:100%;border-radius:4px;box-shadow:var(--lift);overflow:hidden}
   & .about-aside .about-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
   & .about-content .section-kicker{grid-area:kicker;margin:0;align-self:end;position:relative}
-  & .about-content .about-title{grid-area:heading;border:0;margin:0;padding:0;position:relative;text-wrap:balance;}
+  & .about-content .about-title{grid-area:heading;align-self:start;border:0;margin:0;padding:0;position:relative;text-wrap:balance;}
   & .about-content .about-lede{grid-area:intro;align-self:center;position:relative;margin:0;max-width:none;padding:0;border:0;}
   & .about-content .read-more-wrap{grid-area:bio;padding:0;position:relative;align-self:center;background:none;margin:0;box-shadow:none;max-width:none;min-width:0;background:var(--surface);box-shadow:var(--lift);border-radius:var(--radius);padding:clamp(24px,2.5vw,40px);}
 
@@ -1924,8 +1924,8 @@ body main .hero-section .practice-stage .profile-layout{
   display:grid;align-items:start;gap:30px 4%;grid-template-columns:minmax(0,1fr);
   & .section-heading{grid-column:1;grid-row:1;margin:0;width:100%;max-width:none;min-height:0;position:relative;padding:0;background:none;border-radius:var(--radius);text-align:left;display:grid;align-items:center;gap:14px 3%;grid-template-columns:minmax(0,42fr) minmax(0,58fr);grid-template-areas:"image kicker" "image heading" "image intro"}
   & .section-heading :is(h2,p,.section-kicker){position:relative;margin:0;max-width:none;min-width:0;text-align:inherit;color:var(--brand-dark);padding:0;background:none}
-  & .section-heading .section-kicker{grid-area:kicker}
-  & .section-heading h2{grid-area:heading;text-wrap:balance}
+  & .section-heading .section-kicker{grid-area:kicker;align-self:end}
+  & .section-heading h2{grid-area:heading;align-self:start;text-wrap:balance}
   & .section-heading p{grid-area:intro}
   & .section-heading .service-study{grid-area:image;position:relative;inset:auto;transform:none;margin:0;align-self:stretch;max-height:none;height:auto;min-height:183px;width:100%;border:0;border-radius:7px 54px 7px 7px}
   & .section-heading .service-study img{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;border-radius:0}
@@ -2014,4 +2014,90 @@ body main #research-papers .section-heading :is(.section-kicker, h2) {
       var(--research-bg-image) center -45px / max(100%, 635px) auto no-repeat var(--paper-ground);
   }
   body main #research-papers .section-heading { margin-bottom: 106px; }
+}
+
+/* Keep each label on the same axis as its heading, including wrapped labels. */
+body main :is(.section-kicker, .social-media-kicker, .legal-meta),
+body main #faq.faq-section .section-kicker,
+body main #research-papers .section-heading .section-kicker {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  align-items: flex-start;
+  vertical-align: top;
+  gap: 9px;
+  padding: 4px 0;
+  margin: 0 0 10px;
+  font-size: calc(18px * var(--type-scale));
+  line-height: 22px;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+body main .legal-article .legal-meta {
+  display: flex;
+  font-weight: 600;
+}
+body main .section-kicker::before,
+body main .section-kicker::after,
+body main #faq.faq-section .section-kicker::before,
+body main #faq.faq-section .section-kicker::after {
+  content: none;
+}
+body main :is(.section-kicker, .social-media-kicker, .legal-meta) > i,
+body main #faq.faq-section .section-kicker > i {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  margin: -4px 0;
+  color: inherit;
+  border-radius: 10px;
+  font-size: calc(17px * var(--type-scale));
+  background: color-mix(in srgb, currentColor 9%, transparent);
+}
+/* Specialty above the name is a small label. */
+body main .hero-section :is(.identity, .hero-copy, .profile-layout) .hero-role {
+  display: inline-flex;
+  align-items: flex-start;
+  vertical-align: top;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 3px 0;
+  font: 600 calc(16px * var(--type-scale))/20px var(--font-body);
+  letter-spacing: .02em;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+body main .hero-section .hero-role > i {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 9px;
+  margin: -3px 0;
+  font-size: calc(16px * var(--type-scale));
+  color: inherit;
+  background: color-mix(in srgb, currentColor 9%, transparent);
+}
+@media (max-width:640px) {
+  body main .hero-section :is(.identity, .hero-copy, .profile-layout) .hero-role {
+    font-size: calc(15px * var(--type-scale));
+  }
+}
+@media (min-width:1111px) {
+  body main #services > .container .section-heading .section-kicker,
+  body main .about-section .about-layout .about-content .section-kicker {
+    align-self: end;
+    margin-bottom: 0;
+    padding-block: 4px;
+  }
+}
+@media (min-width:1111px) {
+  body main .about-section .about-layout { row-gap: 14px; }
+}
+@media (min-width:641px) and (max-width:1110px) {
+  body main #services .section-heading { row-gap: 0; }
 }
