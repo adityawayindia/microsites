@@ -34,7 +34,7 @@
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Neurology Microsite</title>
+  <title data-l10n="metadata.neurology_microsite">Neurology Microsite</title>
   <link rel="canonical" href="https://digidr.app/microsite-neurology-1-male/" />
   <meta property="og:url" content="https://digidr.app/microsite-neurology-1-male/" />
   <script type="application/ld+json">
@@ -47,12 +47,12 @@
   "url": "https://digidr.app/microsite-neurology-1-male/"
 }
 </script>
-  <meta name="description" content="Dr. Arjun Mehta is a neurologist offering comprehensive neurological care." />
+  <meta name="description" content="Dr. Arjun Mehta is a neurologist offering comprehensive neurological care." data-l10n-content="metadata.doctor_name_is_a_neurologist_offering_comprehensive_neur" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Dr. Arjun Mehta | Neurologist" />
-  <meta property="og:description" content="Dr. Arjun Mehta, Neurologist." />
+  <meta property="og:title" content="Dr. Arjun Mehta | Neurologist" data-l10n-content="metadata.doctor_name_neurologist" />
+  <meta property="og:description" content="Dr. Arjun Mehta, Neurologist." data-l10n-content="metadata.doctor_name_neurologist_04d05c" />
   <meta property="og:image" content="assets/dr-arjun-mehta.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:alt" content="Dr. Arjun Mehta, Neurologist" />
@@ -60,8 +60,8 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Dr. Arjun Mehta | Neurologist" />
-  <meta name="twitter:description" content="Dr. Arjun Mehta, Neurologist." />
+  <meta name="twitter:title" content="Dr. Arjun Mehta | Neurologist" data-l10n-content="metadata.doctor_name_neurologist" />
+  <meta name="twitter:description" content="Dr. Arjun Mehta, Neurologist." data-l10n-content="metadata.doctor_name_neurologist_04d05c" />
   <meta name="twitter:image" content="assets/dr-arjun-mehta.jpg" />
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%231e3a8a'/%3E%3Cpath d='M32 46s-16-9.5-16-21a9 9 0 0 1 16-5.6A9 9 0 0 1 48 25c0 11.5-16 21-16 21z' fill='%23fff'/%3E%3C/svg%3E" />
@@ -83,20 +83,31 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@500;600;700&amp;display=swap">
 <link rel="stylesheet" href="styles/neurology.css?v=046942b3b0">
 <link rel="stylesheet" href="./styles/profile-qr.css?v=kyd-motion-8">
+<link rel="stylesheet" href="./styles/language-picker.css">
+<script defer src="./script/language-picker.js"></script>
+<script id="digidr-i18n-config" type="application/json">{"micrositeId":7801508,"manifestUrl":"./drafts/language_manifest.json","catalogBaseUrl":"./"}</script>
+<script defer src="./script/language.js"></script>
 </head>
 <body data-micrositeid="microsite-neurology-1-male" data-slug="microsite-neurology-1-male">
+<div id="siteLanguageFacts" hidden data-doctor_name="Dr. Arjun Mehta" data-speciality="Neurologist"></div>
+
   <header class="site-header">
+<div class="language-picker" hidden>
+  <select id="siteLanguage" aria-label="Website language"></select>
+  <span id="languageStatus" role="status" aria-live="polite"></span>
+</div>
+
     <div class="container navbar">
-      <a href="#" class="brand" aria-label="Dr. Arjun Mehta">
+      <a href="#" class="brand" aria-label="Dr. Arjun Mehta" data-l10n-fact-aria-label="doctor_name">
         <span class="avatar" aria-hidden="true">
           <img
             src="assets/dr-arjun-mehta.jpg"
-            alt="Dr. Arjun Mehta"
+            alt="Dr. Arjun Mehta" data-l10n-fact-alt="doctor_name"
           />
         </span>
         <span class="brand-text">
-          <span class="brand-name">Dr. Arjun Mehta</span>
-          <span class="brand-role">Neurologist</span>
+          <span class="brand-name" data-l10n-fact="doctor_name">Dr. Arjun Mehta</span>
+          <span class="brand-role" data-l10n-fact="speciality">Neurologist</span>
         </span>
       </a>
 
@@ -105,32 +116,32 @@
         id="menuToggle"
         aria-label="Toggle navigation menu"
         aria-expanded="false"
-        aria-controls="mainNav"
+        aria-controls="mainNav" data-l10n-aria-label="header.toggle_navigation_menu"
       >
         <span></span>
         <span></span>
         <span></span>
       </button>
 
-      <nav class="nav-links" id="mainNav" aria-label="Main Navigation">
+      <nav class="nav-links" id="mainNav" aria-label="Main Navigation" data-l10n-aria-label="header.main_navigation">
 
-        <a href="#services">Services</a>
-        <a href="#contact-us">Contact</a>
-        <a href="#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="nav_link_click" data-ga-label="Research" hidden>Research</a>
+        <a href="#services" data-l10n="header.services">Services</a>
+        <a href="#contact-us" data-l10n="header.contact">Contact</a>
+        <a href="#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="nav_link_click" data-ga-label="Research" hidden data-l10n="header.research">Research</a>
 
 
-      <a href="myth-busters.html" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a>
+      <a href="myth-busters.html" data-ga-event="nav_link_click" data-ga-label="Mythbuster" data-l10n="header.mythbuster">Mythbuster</a>
       <!-- <a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a> -->
-        <a class="doc-login" href="https://web.digidr.app/" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
+        <a class="doc-login" href="https://web.digidr.app/" data-ga-event="nav_link_click" data-ga-label="Dr Login" data-l10n="header.dr_login">Dr Login</a>
 </nav>
 
       <a href="#" class="cta-btn" id="openBookingBtn" data-ga-event="book_appointment_click" data-ga-label="Navbar">
-        <span class="cta-text-desktop">Book Appointment</span>
-        <span class="cta-text-mobile">Book Appointment</span>
+        <span class="cta-text-desktop" data-l10n="header.book_appointment">Book Appointment</span>
+        <span class="cta-text-mobile" data-l10n="header.book_appointment">Book Appointment</span>
       </a>
     </div>
-<div class="profile-side-rail" data-side-rail data-qrcode="./assets/qr-demo.png" data-with-whatsapp data-share-scope role="group" aria-label="Profile quick actions">
- <button type="button" class="share-action" data-profile-share data-profile-url="https://digidr.app/microsite-neurology-1-male/" aria-label="Share profile" data-ga-event="profile_share_click">
+<div class="profile-side-rail" data-side-rail data-qrcode="./assets/qr-demo.png" data-with-whatsapp data-share-scope role="group" aria-label="Profile quick actions" data-l10n-aria-label="header.profile_quick_actions">
+ <button type="button" class="share-action" data-profile-share data-profile-url="https://digidr.app/microsite-neurology-1-male/" aria-label="Share profile" data-ga-event="profile_share_click" data-l10n-aria-label="header.share_profile">
    <i class="fa-solid fa-share-nodes" aria-hidden="true">
      <svg class="share-copy-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
        <path d="M6 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2"/>
@@ -138,11 +149,11 @@
        <path d="m10.5 14.5 2.5 2.5 5-5.5"/>
      </svg>
    </i>
-   <span class="share-label"><span class="share-default">Share Profile</span><span class="share-default compact-label">Share</span></span>
+   <span class="share-label"><span class="share-default" data-l10n="header.share_profile_5f83e2">Share Profile</span><span class="share-default compact-label" data-l10n="header.share">Share</span></span>
  </button>
- <a class="share-action call-action" data-profile-call aria-label="Call practice" data-ga-event="phone_number_click"><i class="fa-solid fa-phone" aria-hidden="true"></i><span class="share-label"><span data-disabled-label="Not Enabled">Call Doctor</span><span class="compact-label">Call</span></span></a>
- <a class="share-action whatsapp-share" data-profile-whatsapp href="https://wa.me/919068935571" target="_blank" rel="noopener noreferrer" aria-label="Message the practice on WhatsApp" data-ga-event="whatsapp_contact_click"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span class="share-label"><span data-disabled-label="Not Enabled">WhatsApp</span><span class="compact-label">WhatsApp</span></span></a>
- <label data-profile-copy hidden>Copy profile link<input type="text" readonly aria-label="Profile link" spellcheck="false"></label><span data-profile-share-status role="status" aria-live="polite"></span>
+ <a class="share-action call-action" data-profile-call aria-label="Call practice" data-ga-event="phone_number_click" data-l10n-aria-label="header.call_practice"><i class="fa-solid fa-phone" aria-hidden="true"></i><span class="share-label"><span data-disabled-label="Not Enabled" data-l10n="header.call_doctor">Call Doctor</span><span class="compact-label" data-l10n="header.call">Call</span></span></a>
+ <a class="share-action whatsapp-share" data-profile-whatsapp href="https://wa.me/919068935571" target="_blank" rel="noopener noreferrer" aria-label="Message the practice on WhatsApp" data-ga-event="whatsapp_contact_click" data-l10n-aria-label="header.message_the_practice_on_whatsapp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span class="share-label"><span data-disabled-label="Not Enabled" data-l10n="header.whatsapp">WhatsApp</span><span class="compact-label" data-l10n="header.whatsapp">WhatsApp</span></span></a>
+ <label data-profile-copy hidden><span class="locale-fragment" data-l10n="header.copy_profile_link">Copy profile link</span><input type="text" readonly aria-label="Profile link" spellcheck="false" data-l10n-aria-label="header.profile_link"></label><span data-profile-share-status role="status" aria-live="polite"></span>
 </div>
 </header>
 
@@ -169,7 +180,7 @@
       aria-label="Main Clinic Banner"
       data-banner-src="assets/neurology-independence-banner.svg"
       data-banner-src-mobile=""
-      data-banner-alt="Neurology Independence Day care banner"
+      data-banner-alt="Neurology Independence Day care banner" data-l10n-aria-label="home.main_clinic_banner"
     >
       <div class="container digidr-banner-container single-image-banner-container">
         <a class="digidr-banner-link" id="digidrBannerLink">
@@ -181,7 +192,7 @@
                 alt="Neurology Independence Day care banner"
                 class="digidr-banner-img single-image-banner-img"
                 id="digidrBannerImg"
-                loading="eager"
+                loading="eager" data-l10n-alt="home.neurology_independence_day_care_banner"
               />
             </picture>
           </div>
@@ -191,35 +202,35 @@
     <!-- END OF MODULAR BANNER MODULE -->
 
 <div class="neuro-layout">
-<div class="neuro-name"><span class="hero-role"><i class="fa-solid fa-brain" aria-hidden="true"></i> Neurologist</span><h1 class="hero-title">Dr. Arjun Mehta</h1></div>
+<div class="neuro-name"><span class="hero-role"><i class="fa-solid fa-brain" aria-hidden="true"></i> <span class="locale-fragment" data-l10n-fact="speciality">Neurologist</span></span><h1 class="hero-title" data-l10n-fact="doctor_name">Dr. Arjun Mehta</h1></div>
 <figure class="neuro-image"><img
           src="assets/dr-arjun-mehta.jpg"
           alt="Dr. Arjun Mehta portrait"
-          fetchpriority="high"
+          fetchpriority="high" data-l10n-alt="home.doctor_name_portrait"
         /></figure>
-<div class="neuro-data"><p class="hero-subtitle">MD (Medicine), DM (Neurology)</p>
-        <p class="hero-reg">Medical Regd. No.: NA</p>
-        <p class="hero-subtitle"><i class="fa-solid fa-award" aria-hidden="true"></i><span> Fellowship: Stroke &amp; Neurocritical Care</span></p><p class="languages">
-          <strong>Language Proficiency:</strong> English, Hindi, Odia
+<div class="neuro-data"><p class="hero-subtitle" data-l10n="home.md_medicine_dm_neurology">MD (Medicine), DM (Neurology)</p>
+        <p class="hero-reg" data-l10n="home.medical_regd_no_na">Medical Regd. No.: NA</p>
+        <p class="hero-subtitle"><i class="fa-solid fa-award" aria-hidden="true"></i><span data-l10n="home.fellowship_stroke_neurocritical_care"> Fellowship: Stroke &amp; Neurocritical Care</span></p><p class="languages">
+          <strong data-l10n="home.language_proficiency">Language Proficiency:</strong> <span class="locale-fragment" data-l10n="home.english_hindi_odia">English, Hindi, Odia</span>
         </p></div>
 <div class="neuro-facts"><div class="neuro-fact-row"><div class="hero-stat-box">
-            <strong data-practising-since>NA</strong>
-            <span>Practising since</span>
+            <strong data-practising-since data-l10n="home.na">NA</strong>
+            <span data-l10n="home.practising_since">Practising since</span>
           </div>
 <div class="hero-stat-box">
             <strong data-counter data-languages-count>3</strong>
-            <span>Languages</span>
+            <span data-l10n="home.languages">Languages</span>
           </div>
-<div class="hero-stat-box consultation-stat"><strong data-consultation-count data-profile-mode-count>2</strong><ul class="consultation-modes" data-consultation-modes aria-label="Available consultation modes" hidden><li data-consultation-mode="online"><i class="fa-solid fa-video" aria-hidden="true"></i><strong>Online</strong></li><li data-consultation-mode="offline"><i class="fa-solid fa-house-medical" aria-hidden="true"></i><strong>Offline</strong></li></ul><span data-consultation-empty hidden>Not Enabled</span><span>Consultation modes</span></div></div></div>
-<div class="neuro-links"><button type="button" class="cta-btn" data-ga-event="book_appointment_click" data-ga-label="Hero">Book Appointment <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button><div class="social-links" aria-label="Social media links">
-          <a href="#" class="social social-facebook" aria-label="Facebook Page"><i class="fa-brands fa-facebook-f"></i></a>
-          <a href="#" class="social social-facebook-alt" aria-label="Facebook Profile"><i class="fa-brands fa-facebook"></i></a>
-          <a href="#" class="social social-instagram" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-          <a href="#" class="social social-x" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
-          <a href="#" class="social social-linkedin" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-          <a href="#" class="social social-website" aria-label="Website"><i class="fa-solid fa-globe"></i></a>
-          <a href="https://wa.me/919068935571" class="social social-whatsapp" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-          <a href="#" class="social social-youtube" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+<div class="hero-stat-box consultation-stat"><strong data-consultation-count data-profile-mode-count>2</strong><ul class="consultation-modes" data-consultation-modes aria-label="Available consultation modes" hidden data-l10n-aria-label="home.available_consultation_modes"><li data-consultation-mode="online"><i class="fa-solid fa-video" aria-hidden="true"></i><strong data-l10n="home.online">Online</strong></li><li data-consultation-mode="offline"><i class="fa-solid fa-house-medical" aria-hidden="true"></i><strong data-l10n="home.offline">Offline</strong></li></ul><span data-consultation-empty hidden data-l10n="home.not_enabled">Not Enabled</span><span data-l10n="home.consultation_modes">Consultation modes</span></div></div></div>
+<div class="neuro-links"><button type="button" class="cta-btn" data-ga-event="book_appointment_click" data-ga-label="Hero"><span class="locale-fragment" data-l10n="header.book_appointment">Book Appointment</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button><div class="social-links" aria-label="Social media links" data-l10n-aria-label="home.social_media_links">
+          <a href="#" class="social social-facebook" aria-label="Facebook Page" data-l10n-aria-label="home.facebook_page"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="social social-facebook-alt" aria-label="Facebook Profile" data-l10n-aria-label="home.facebook_profile"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#" class="social social-instagram" aria-label="Instagram" data-l10n-aria-label="home.instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social social-x" aria-label="X" data-l10n-aria-label="home.x"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" class="social social-linkedin" aria-label="LinkedIn" data-l10n-aria-label="home.linkedin"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" class="social social-website" aria-label="Website" data-l10n-aria-label="home.website"><i class="fa-solid fa-globe"></i></a>
+          <a href="https://wa.me/919068935571" class="social social-whatsapp" aria-label="WhatsApp" data-l10n-aria-label="header.whatsapp"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="#" class="social social-youtube" aria-label="YouTube" data-l10n-aria-label="home.youtube"><i class="fa-brands fa-youtube"></i></a>
         </div></div>
 <div class="neuro-art" aria-hidden="true"><img src="assets/synapse.webp" alt="" width="500" height="500" decoding="async"></div>
 </div>
@@ -227,20 +238,20 @@
 
   <section class="about-section" id="about">
     <div class="container about-layout">
-      <div class="about-layout"><div class="about-aside"><div class="about-photo"><img src="assets/consultation.webp" alt="Notes during a consultation" loading="lazy"></div></div>
+      <div class="about-layout"><div class="about-aside"><div class="about-photo"><img src="assets/consultation.webp" alt="Notes during a consultation" loading="lazy" data-l10n-alt="about.notes_during_a_consultation"></div></div>
         <div class="about-content">
           <span class="section-kicker">
             <i class="fa-solid fa-brain"></i>
-            About My Practice
+            <span class="locale-fragment" data-l10n="about.about_my_practice">About My Practice</span>
           </span>
-          <h2 class="about-title">Trusted Neurology Expertise In Orlando</h2>
-          <p class="about-lede">
+          <h2 class="about-title" data-l10n="about.trusted_neurology_expertise_in_orlando">Trusted Neurology Expertise In Orlando</h2>
+          <p class="about-lede" data-l10n="about.combining_extensive_clinical_experience_with_compassiona">
             Combining extensive clinical experience with compassionate, patient‑first care.
           </p>
 
           <div class="about-description read-more-wrap">
             <div class="read-more-content">
-              <p>
+              <p data-l10n="about.doctor_name_is_a_neurologist_specializing_in_the_diagnos">
                 Dr. Arjun Mehta is a neurologist specializing in the diagnosis and
                 treatment of complex brain, spine, and nerve conditions, including stroke, epilepsy,
                 migraine disorders, movement disorders, and neuropathies. He is known for his calm,
@@ -254,7 +265,7 @@
               </p>
             </div>
             <button type="button" class="read-more-btn" aria-expanded="false">
-              <span>Read More</span>
+              <span data-l10n="about.read_more">Read More</span>
               <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
             </button>
           </div>
@@ -268,10 +279,10 @@
       <div class="services-header">
         <span class="services-badge">
           <i class="fa-solid fa-brain"></i>
-          Specialized Services
+          <span class="locale-fragment" data-l10n="services.specialized_services">Specialized Services</span>
         </span>
-        <h2 class="services-title">Comprehensive Neurology Care</h2>
-        <p class="services-subtitle">
+        <h2 class="services-title" data-l10n="services.comprehensive_neurology_care">Comprehensive Neurology Care</h2>
+        <p class="services-subtitle" data-l10n="services.offering_a_complete_range_of_neurology_services_with_sta">
           Offering A Complete Range Of Neurology Services With State-Of-The-Art Technology And Personalized Treatment Plans.
         </p>
       </div>
@@ -282,48 +293,48 @@
           <div class="service-icon">
             <i class="fa-solid fa-brain"></i>
           </div>
-          <h3 class="service-card-title">Stroke & Emergency Neurology Care</h3>
-          <p class="service-card-desc">Rapid Evaluation, Early Intervention, And Recovery Planning For Stroke And Acute Neurological Events</p>
+          <h3 class="service-card-title" data-l10n="services.stroke_emergency_neurology_care">Stroke & Emergency Neurology Care</h3>
+          <p class="service-card-desc" data-l10n="services.rapid_evaluation_early_intervention_and_recovery_plannin">Rapid Evaluation, Early Intervention, And Recovery Planning For Stroke And Acute Neurological Events</p>
         </article>
 
         <article class="service-card">
           <div class="service-icon">
             <i class="fa-solid fa-brain"></i>
           </div>
-          <h3 class="service-card-title">Neuro Diagnostics</h3>
-          <p class="service-card-desc">EEG, EMG-NCV, Nerve Conduction Studies, And Advanced Brain Imaging Review</p>
+          <h3 class="service-card-title" data-l10n="services.neuro_diagnostics">Neuro Diagnostics</h3>
+          <p class="service-card-desc" data-l10n="services.eeg_emg_ncv_nerve_conduction_studies_and_advanced_brain">EEG, EMG-NCV, Nerve Conduction Studies, And Advanced Brain Imaging Review</p>
         </article>
 
         <article class="service-card">
           <div class="service-icon">
             <i class="fa-solid fa-brain"></i>
           </div>
-          <h3 class="service-card-title">Epilepsy & Seizure Management</h3>
-          <p class="service-card-desc">Long-Term Seizure Control Plans, Medication Optimization, And Lifestyle Guidance</p>
+          <h3 class="service-card-title" data-l10n="services.epilepsy_seizure_management">Epilepsy & Seizure Management</h3>
+          <p class="service-card-desc" data-l10n="services.long_term_seizure_control_plans_medication_optimization">Long-Term Seizure Control Plans, Medication Optimization, And Lifestyle Guidance</p>
         </article>
 
         <article class="service-card">
           <div class="service-icon">
             <i class="fa-solid fa-brain"></i>
           </div>
-          <h3 class="service-card-title">Headache & Migraine Clinic</h3>
-          <p class="service-card-desc">Personalized Plans For Chronic Migraine, Trigger Reduction, And Preventive Therapies</p>
+          <h3 class="service-card-title" data-l10n="services.headache_migraine_clinic">Headache & Migraine Clinic</h3>
+          <p class="service-card-desc" data-l10n="services.personalized_plans_for_chronic_migraine_trigger_reductio">Personalized Plans For Chronic Migraine, Trigger Reduction, And Preventive Therapies</p>
         </article>
 
         <article class="service-card">
           <div class="service-icon">
             <i class="fa-solid fa-brain"></i>
           </div>
-          <h3 class="service-card-title">Parkinson's & Movement Disorders</h3>
-          <p class="service-card-desc">Comprehensive Evaluation, Symptom Control, Rehabilitation, And Long-Term Follow-Up</p>
+          <h3 class="service-card-title" data-l10n="services.parkinson_s_movement_disorders">Parkinson's & Movement Disorders</h3>
+          <p class="service-card-desc" data-l10n="services.comprehensive_evaluation_symptom_control_rehabilitation">Comprehensive Evaluation, Symptom Control, Rehabilitation, And Long-Term Follow-Up</p>
         </article>
 
         <article class="service-card">
           <div class="service-icon">
             <i class="fa-solid fa-brain"></i>
           </div>
-          <h3 class="service-card-title">Memory & Cognitive Health</h3>
-          <p class="service-card-desc">Assessment And Care For Memory Concerns, Dementia Screening, And Family Counseling</p>
+          <h3 class="service-card-title" data-l10n="services.memory_cognitive_health">Memory & Cognitive Health</h3>
+          <p class="service-card-desc" data-l10n="services.assessment_and_care_for_memory_concerns_dementia_screeni">Assessment And Care For Memory Concerns, Dementia Screening, And Family Counseling</p>
         </article>
       </div>
     </div>
@@ -333,19 +344,19 @@
   <div class="container">
     <div class="services-header social-media-header">
       <span class="services-kicker social-media-kicker">
-        <i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Latest Updates
+        <i class="fa-solid fa-share-nodes" aria-hidden="true"></i> <span class="locale-fragment" data-l10n="home.latest_updates">Latest Updates</span>
       </span>
-      <h2 class="services-title social-media-title">From My Social Media</h2>
-      <p class="services-subtitle social-media-subtitle">
+      <h2 class="services-title social-media-title" data-l10n="home.from_my_social_media">From My Social Media</h2>
+      <p class="services-subtitle social-media-subtitle" data-l10n="home.the_latest_updates_from_the_practice">
         The latest updates from the practice.
       </p>
     </div>
 
     <div class="social-media-carousel-wrap">
-      <button type="button" class="social-carousel-btn social-carousel-prev" aria-label="Previous posts">
+      <button type="button" class="social-carousel-btn social-carousel-prev" aria-label="Previous posts" data-l10n-aria-label="home.previous_posts">
         <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
       </button>
-      <button type="button" class="social-carousel-btn social-carousel-next" aria-label="Next posts">
+      <button type="button" class="social-carousel-btn social-carousel-next" aria-label="Next posts" data-l10n-aria-label="home.next_posts">
         <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
       </button>
 
@@ -362,14 +373,14 @@
       <!-- Left: Visual Column -->
       <div class="philosophy-visual">
         <div class="philosophy-img-frame">
-          <img src="assets/philosophy-workspace.png" alt="Clinical workspace flat-lay" class="philosophy-photo" loading="lazy" />
+          <img src="assets/philosophy-workspace.png" alt="Clinical workspace flat-lay" class="philosophy-photo" loading="lazy" data-l10n-alt="home.clinical_workspace_flat_lay" />
         </div>
       </div>
       <!-- Right: Content Column -->
       <div class="philosophy-content">
-        <p class="about-kicker"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i> Neurology Philosophy</p>
-        <h2 class="about-title">Advanced Neurological Care & Brain Health</h2>
-        <p class="about-subtitle">
+        <p class="about-kicker"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i> <span class="locale-fragment" data-l10n="home.neurology_philosophy">Neurology Philosophy</span></p>
+        <h2 class="about-title" data-l10n="home.advanced_neurological_care_brain_health">Advanced Neurological Care & Brain Health</h2>
+        <p class="about-subtitle" data-l10n="home.specialized_diagnosis_and_management_of_brain_spine_and">
           Specialized diagnosis and management of brain, spine, and nerve disorders.
         </p>
         <div class="philosophy-pillars">
@@ -377,24 +388,24 @@
           <div class="philosophy-pillar">
             <div class="pillar-icon"><i class="fa-solid fa-brain"></i></div>
             <div class="pillar-text">
-              <h3>Precision Neuro-Diagnostics</h3>
-              <p>Evaluating headaches, neuropathy, epilepsy, and stroke risks with modern diagnostic tools.</p>
+              <h3 data-l10n="home.precision_neuro_diagnostics">Precision Neuro-Diagnostics</h3>
+              <p data-l10n="home.evaluating_headaches_neuropathy_epilepsy_and_stroke_risk">Evaluating headaches, neuropathy, epilepsy, and stroke risks with modern diagnostic tools.</p>
             </div>
           </div>
 
           <div class="philosophy-pillar">
             <div class="pillar-icon"><i class="fa-solid fa-stethoscope"></i></div>
             <div class="pillar-text">
-              <h3>Evidence-Based Treatment</h3>
-              <p>Tailored neurological protocols designed to preserve nerve function and cognitive health.</p>
+              <h3 data-l10n="home.evidence_based_treatment">Evidence-Based Treatment</h3>
+              <p data-l10n="home.tailored_neurological_protocols_designed_to_preserve_ner">Tailored neurological protocols designed to preserve nerve function and cognitive health.</p>
             </div>
           </div>
 
           <div class="philosophy-pillar">
             <div class="pillar-icon"><i class="fa-solid fa-hands-holding-child"></i></div>
             <div class="pillar-text">
-              <h3>Rehabilitation Support</h3>
-              <p>Comprehensive long-term care plans for neurological recovery and quality of life.</p>
+              <h3 data-l10n="home.rehabilitation_support">Rehabilitation Support</h3>
+              <p data-l10n="home.comprehensive_long_term_care_plans_for_neurological_reco">Comprehensive long-term care plans for neurological recovery and quality of life.</p>
             </div>
           </div>
         </div>
@@ -405,9 +416,9 @@
   <section class="process-section" id="process">
     <div class="container">
       <div class="process-header">
-        <p class="about-kicker"><i class="fa-solid fa-route" aria-hidden="true"></i> Consultation Journey</p>
-        <h2 class="about-title" style="text-align: center;">Your Neurological Care Journey</h2>
-        <p class="about-subtitle" style="text-align: center; max-width: 700px; margin: 0 auto 50px;">
+        <p class="about-kicker"><i class="fa-solid fa-route" aria-hidden="true"></i> <span class="locale-fragment" data-l10n="home.consultation_journey">Consultation Journey</span></p>
+        <h2 class="about-title" style="text-align: center;" data-l10n="home.your_neurological_care_journey">Your Neurological Care Journey</h2>
+        <p class="about-subtitle" style="text-align: center; max-width: 700px; margin: 0 auto 50px;" data-l10n="home.a_structured_diagnostic_and_treatment_pathway_for_nervou">
           A structured diagnostic and treatment pathway for nervous system health.
         </p>
       </div>
@@ -427,8 +438,8 @@
             </div>
             <div class="step-body">
               <span class="step-number">01</span>
-              <h3>Appointment Booking</h3>
-              <p>Schedule a consultation and bring any prior MRI, CT, or nerve study reports.</p>
+              <h3 data-l10n="home.appointment_booking">Appointment Booking</h3>
+              <p data-l10n="home.schedule_a_consultation_and_bring_any_prior_mri_ct_or_ne">Schedule a consultation and bring any prior MRI, CT, or nerve study reports.</p>
             </div>
           </div>
 
@@ -443,8 +454,8 @@
             </div>
             <div class="step-body">
               <span class="step-number">02</span>
-              <h3>Neurological Examination</h3>
-              <p>Detailed assessment of reflexes, nerve function, cognitive markers, and motor skills.</p>
+              <h3 data-l10n="home.neurological_examination">Neurological Examination</h3>
+              <p data-l10n="home.detailed_assessment_of_reflexes_nerve_function_cognitive">Detailed assessment of reflexes, nerve function, cognitive markers, and motor skills.</p>
             </div>
           </div>
 
@@ -459,8 +470,8 @@
             </div>
             <div class="step-body">
               <span class="step-number">03</span>
-              <h3>Personalized Neuro Blueprint</h3>
-              <p>Targeted medication plan, diagnostic referrals, and lifestyle recommendations.</p>
+              <h3 data-l10n="home.personalized_neuro_blueprint">Personalized Neuro Blueprint</h3>
+              <p data-l10n="home.targeted_medication_plan_diagnostic_referrals_and_lifest">Targeted medication plan, diagnostic referrals, and lifestyle recommendations.</p>
             </div>
           </div>
 
@@ -475,8 +486,8 @@
             </div>
             <div class="step-body">
               <span class="step-number">04</span>
-              <h3>Progress Review & Tracking</h3>
-              <p>Regular follow-ups to monitor nerve health, adjust doses, and track recovery.</p>
+              <h3 data-l10n="home.progress_review_tracking">Progress Review & Tracking</h3>
+              <p data-l10n="home.regular_follow_ups_to_monitor_nerve_health_adjust_doses">Regular follow-ups to monitor nerve health, adjust doses, and track recovery.</p>
             </div>
           </div>
         </div>
@@ -488,8 +499,8 @@
     <div class="container">
       <div class="contact-card">
         <div class="contact-header">
-          <h2>Contact Us</h2>
-          <p>
+          <h2 data-l10n="contact_us.contact_us">Contact Us</h2>
+          <p data-l10n="contact_us.take_the_first_step_towards_better_brain_health_schedule">
             Take The First Step Towards Better Brain Health. Schedule A Consultation With Me Today.
           </p>
         </div>
@@ -499,14 +510,14 @@
             <div class="contact-item-icon">
               <i class="fa-solid fa-location-dot"></i>
             </div>
-            <h3>Address</h3>
+            <h3 data-l10n="contact_us.address">Address</h3>
             <p>
-              <strong>Building Number: 1800</strong><br />
-              Street Name: Orchids Lane<br />
-              Street Address: Walt Disney World, Bay Lake<br />
-              State: FL<br />
-              City: Orlando<br />
-              Post Code: 32805
+              <strong data-l10n="contact_us.building_number_1800">Building Number: 1800</strong><br />
+              <span class="locale-fragment" data-l10n="contact_us.street_name_orchids_lane">Street Name: Orchids Lane</span><br />
+              <span class="locale-fragment" data-l10n="contact_us.street_address_walt_disney_world_bay_lake">Street Address: Walt Disney World, Bay Lake</span><br />
+              <span class="locale-fragment" data-l10n="contact_us.state_fl">State: FL</span><br />
+              <span class="locale-fragment" data-l10n="contact_us.city_orlando">City: Orlando</span><br />
+              <span class="locale-fragment" data-l10n="contact_us.post_code_32805">Post Code: 32805</span>
             </p>
           </article>
 
@@ -514,7 +525,7 @@
             <div class="contact-item-icon">
               <i class="fa-solid fa-phone"></i>
             </div>
-            <h3>Contact Information</h3>
+            <h3 data-l10n="contact_us.contact_information">Contact Information</h3>
             <p>
             <a data-contact-phone href="tel:+919068935571">+91-9068935571</a><br />
             <a data-contact-email href="mailto:dr.mehta@minneasotahospitals.com">dr.mehta@minneasotahospitals.com</a>
@@ -528,8 +539,8 @@
 <section class="research-section" id="research-papers" aria-labelledby="research-title" hidden>
   <div class="container">
     <div class="section-heading">
-      <span class="section-kicker">Independent reading</span>
-      <h2 id="research-title">Research &amp; Articles</h2>
+      <span class="section-kicker" data-l10n="research_papers.independent_reading">Independent reading</span>
+      <h2 id="research-title" data-l10n="research_papers.research_articles">Research &amp; Articles</h2>
     </div>
     <ol class="research-list" role="list">
       <li class="research-item">
@@ -538,14 +549,14 @@
           <div class="research-content">
             <div class="research-meta">
               <span class="research-year"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <span data-paper-value>2023</span></span>
-              <p class="research-journal"><strong>Journal:</strong> <span data-paper-value>Epilepsia</span></p>
+              <p class="research-journal"><strong data-l10n="research_papers.journal">Journal:</strong> <span data-paper-value data-l10n="research_papers.epilepsia">Epilepsia</span></p>
             </div>
-            <h3>Routine and sleep EEG: Minimum recording standards of the International Federation of Clinical Neurophysiology and the International League Against Epilepsy</h3>
+            <h3 data-l10n="research_papers.routine_and_sleep_eeg_minimum_recording_standards_of_the">Routine and sleep EEG: Minimum recording standards of the International Federation of Clinical Neurophysiology and the International League Against Epilepsy</h3>
             <div class="research-card-bottom">
-              <p class="research-coauthor"><strong>Authors:</strong> <span data-paper-value>Peltola ME et al.</span></p>
+              <p class="research-coauthor"><strong data-l10n="research_papers.authors">Authors:</strong> <span data-paper-value data-l10n="research_papers.peltola_me_et_al">Peltola ME et al.</span></p>
               <a class="research-link" href="https:&#x2F;&#x2F;pubmed.ncbi.nlm.nih.gov&#x2F;36762397&#x2F;" target="_blank" rel="noopener noreferrer"
                  aria-label="View Routine and sleep EEG: Minimum recording standards of the International Federation of Clinical Neurophysiology and the International League Against Epilepsy (opens in a new tab)"
-                 data-ga-event="research_publication_click" data-ga-label="Routine and sleep EEG: Minimum recording standards of the International Federation of Clinical Neurophysiology and the International League Against Epilepsy">View <i class="fa-solid fa-book-open" aria-hidden="true"></i></a>
+                 data-ga-event="research_publication_click" data-ga-label="Routine and sleep EEG: Minimum recording standards of the International Federation of Clinical Neurophysiology and the International League Against Epilepsy" data-l10n-aria-label="research_papers.view_routine_and_sleep_eeg_minimum_recording_standards_o"><span class="locale-fragment" data-l10n="research_papers.view">View</span> <i class="fa-solid fa-book-open" aria-hidden="true"></i></a>
             </div>
           </div>
         </article>
@@ -557,7 +568,7 @@
 <section class="heart-videos" id="heart-videos" aria-labelledby="heart-videos-title" hidden>
   <div class="container">
     <div class="video-heading">
-      <h2 id="heart-videos-title">Videos</h2>
+      <h2 id="heart-videos-title" data-l10n="home.videos">Videos</h2>
 
     </div>
     <ul class="video-list" id="heart-video-list" role="list">
@@ -579,12 +590,12 @@
         </div>
         <div class="video-caption">
           <small class="video-date"></small>
-          <h3>Neurophysiology EEG Patient Information</h3>
-          <p class="video-description">NHS Greater Glasgow and Clyde</p>
+          <h3 data-l10n="home.neurophysiology_eeg_patient_information">Neurophysiology EEG Patient Information</h3>
+          <p class="video-description" data-l10n="home.nhs_greater_glasgow_and_clyde">NHS Greater Glasgow and Clyde</p>
         </div>
       </li>
     </ul>
-    <button type="button" class="video-toggle" aria-controls="heart-video-list" aria-expanded="false" hidden>View more</button>
+    <button type="button" class="video-toggle" aria-controls="heart-video-list" aria-expanded="false" hidden data-l10n="home.view_more">View more</button>
   </div>
 </section>
 
@@ -622,30 +633,30 @@
   <section class="gallery-section" id="gallery">
     <div class="container">
       <div class="gallery-header">
-        <h2 class="gallery-title">A Look Inside My Practice</h2>
-        <p class="gallery-subtitle">
+        <h2 class="gallery-title" data-l10n="gallery.a_look_inside_my_practice">A Look Inside My Practice</h2>
+        <p class="gallery-subtitle" data-l10n="gallery.a_glimpse_into_my_modern_neurology_clinic_patient_areas">
           A glimpse into my modern neurology clinic, patient areas, and advanced diagnostic facilities.
         </p>
       </div>
 
       <div class="gallery-grid">
         <figure class="gallery-item">
-          <img tabindex="0" role="button" aria-label="Enlarge image 1" src="assets/practice-1.webp" alt="A hallway of a hospital" />
+          <img tabindex="0" role="button" aria-label="Enlarge image 1" src="assets/practice-1.webp" alt="A hallway of a hospital" data-l10n-alt="gallery.a_hallway_of_a_hospital" data-l10n-aria-label="gallery.enlarge_image_1" />
         </figure>
         <figure class="gallery-item">
-          <img tabindex="0" role="button" aria-label="Enlarge image 2" src="assets/practice-2.webp" alt="Reception and seating in a clinic" />
+          <img tabindex="0" role="button" aria-label="Enlarge image 2" src="assets/practice-2.webp" alt="Reception and seating in a clinic" data-l10n-alt="gallery.reception_and_seating_in_a_clinic" data-l10n-aria-label="gallery.enlarge_image_2" />
         </figure>
         <figure class="gallery-item">
-          <img tabindex="0" role="button" aria-label="Enlarge image 3" src="assets/practice-3.webp" alt="Sunlight in a waiting area" />
+          <img tabindex="0" role="button" aria-label="Enlarge image 3" src="assets/practice-3.webp" alt="Sunlight in a waiting area" data-l10n-alt="gallery.sunlight_in_a_waiting_area" data-l10n-aria-label="gallery.enlarge_image_3" />
         </figure>
         <figure class="gallery-item">
-          <img tabindex="0" role="button" aria-label="Enlarge image 4" src="assets/practice-4.webp" alt="Scanner in a medical imaging room" />
+          <img tabindex="0" role="button" aria-label="Enlarge image 4" src="assets/practice-4.webp" alt="Scanner in a medical imaging room" data-l10n-alt="gallery.scanner_in_a_medical_imaging_room" data-l10n-aria-label="gallery.enlarge_image_4" />
         </figure>
         <figure class="gallery-item">
-          <img tabindex="0" role="button" aria-label="Enlarge image 5" src="assets/practice-5.webp" alt="CT scanner and examination bed" />
+          <img tabindex="0" role="button" aria-label="Enlarge image 5" src="assets/practice-5.webp" alt="CT scanner and examination bed" data-l10n-alt="gallery.ct_scanner_and_examination_bed" data-l10n-aria-label="gallery.enlarge_image_5" />
         </figure>
         <figure class="gallery-item">
-          <img tabindex="0" role="button" aria-label="Enlarge image 6" src="assets/practice-6.webp" alt="Notes taken during a consultation" />
+          <img tabindex="0" role="button" aria-label="Enlarge image 6" src="assets/practice-6.webp" alt="Notes taken during a consultation" data-l10n-alt="gallery.notes_taken_during_a_consultation" data-l10n-aria-label="gallery.enlarge_image_6" />
         </figure>
       </div>
     </div>
@@ -654,9 +665,9 @@
   <div class="gallery-lightbox" id="galleryLightbox" aria-hidden="true">
     <div class="gallery-lightbox-backdrop" id="galleryLightboxBackdrop"></div>
     <figure class="gallery-lightbox-content">
-      <img src="" alt="Enlarged gallery image" id="galleryLightboxImage" />
+      <img src="" alt="Enlarged gallery image" id="galleryLightboxImage" data-l10n-alt="home.enlarged_gallery_image" />
     </figure>
-    <button class="gallery-lightbox-close" id="galleryLightboxClose" aria-label="Close image">
+    <button class="gallery-lightbox-close" id="galleryLightboxClose" aria-label="Close image" data-l10n-aria-label="home.close_image">
       &times;
     </button>
   </div>
@@ -665,8 +676,8 @@
   <section class="faq-section" id="faq">
     <div class="container">
       <div class="faq-header">
-        <h2 class="faq-title">Frequently Asked Questions</h2>
-        <p class="faq-subtitle">
+        <h2 class="faq-title" data-l10n="faq.frequently_asked_questions">Frequently Asked Questions</h2>
+        <p class="faq-subtitle" data-l10n="faq.answers_to_the_questions_patients_ask_most_before_their">
           Answers to the questions patients ask most before their first neurology consultation.
         </p>
       </div>
@@ -674,72 +685,72 @@
       <div class="faq-list">
         <div class="faq-item is-active">
           <button type="button" class="faq-question" aria-expanded="true">
-            <span>What causes tremors apart from Parkinson's disease?</span>
+            <span data-l10n="faq.what_causes_tremors_apart_from_parkinson_s_disease">What causes tremors apart from Parkinson's disease?</span>
             <i class="fa-solid fa-chevron-down faq-icon" aria-hidden="true"></i>
           </button>
           <div class="faq-answer">
             <div class="faq-answer-inner">
-              <p>Essential tremor, anxiety, thyroid problems and some medicines can all cause shaking. A specialist can tell them apart, and most types are treatable.</p>
+              <p data-l10n="faq.essential_tremor_anxiety_thyroid_problems_and_some_medic">Essential tremor, anxiety, thyroid problems and some medicines can all cause shaking. A specialist can tell them apart, and most types are treatable.</p>
             </div>
           </div>
         </div>
 
         <div class="faq-item">
           <button type="button" class="faq-question" aria-expanded="false">
-            <span>What is trigeminal neuralgia?</span>
+            <span data-l10n="faq.what_is_trigeminal_neuralgia">What is trigeminal neuralgia?</span>
             <i class="fa-solid fa-chevron-down faq-icon" aria-hidden="true"></i>
           </button>
           <div class="faq-answer">
             <div class="faq-answer-inner">
-              <p>It causes sudden, electric shock like pain in the face, often set off by touch, chewing or wind. Specific nerve medicines work well, and procedures help when they stop working.</p>
+              <p data-l10n="faq.it_causes_sudden_electric_shock_like_pain_in_the_face_of">It causes sudden, electric shock like pain in the face, often set off by touch, chewing or wind. Specific nerve medicines work well, and procedures help when they stop working.</p>
             </div>
           </div>
         </div>
 
         <div class="faq-item">
           <button type="button" class="faq-question" aria-expanded="false">
-            <span>What causes restless legs syndrome?</span>
+            <span data-l10n="faq.what_causes_restless_legs_syndrome">What causes restless legs syndrome?</span>
             <i class="fa-solid fa-chevron-down faq-icon" aria-hidden="true"></i>
           </button>
           <div class="faq-answer">
             <div class="faq-answer-inner">
-              <p>An urge to move the legs with crawling sensations, worse at night, is linked to low iron, pregnancy and kidney problems. Treating the cause and gentle evening stretches help.</p>
+              <p data-l10n="faq.an_urge_to_move_the_legs_with_crawling_sensations_worse">An urge to move the legs with crawling sensations, worse at night, is linked to low iron, pregnancy and kidney problems. Treating the cause and gentle evening stretches help.</p>
             </div>
           </div>
         </div>
 
         <div class="faq-item">
           <button type="button" class="faq-question" aria-expanded="false">
-            <span>What is multiple sclerosis?</span>
+            <span data-l10n="faq.what_is_multiple_sclerosis">What is multiple sclerosis?</span>
             <i class="fa-solid fa-chevron-down faq-icon" aria-hidden="true"></i>
           </button>
           <div class="faq-answer">
             <div class="faq-answer-inner">
-              <p>It is an immune condition in which the body attacks the protective covering of nerves, causing vision problems, weakness or numbness in episodes. Modern medicines reduce relapses and slow progression.</p>
+              <p data-l10n="faq.it_is_an_immune_condition_in_which_the_body_attacks_the">It is an immune condition in which the body attacks the protective covering of nerves, causing vision problems, weakness or numbness in episodes. Modern medicines reduce relapses and slow progression.</p>
             </div>
           </div>
         </div>
 
         <div class="faq-item">
           <button type="button" class="faq-question" aria-expanded="false">
-            <span>What is a mini stroke or TIA?</span>
+            <span data-l10n="faq.what_is_a_mini_stroke_or_tia">What is a mini stroke or TIA?</span>
             <i class="fa-solid fa-chevron-down faq-icon" aria-hidden="true"></i>
           </button>
           <div class="faq-answer">
             <div class="faq-answer-inner">
-              <p>A TIA causes stroke like symptoms that disappear within minutes to hours because of a temporary blockage. It is a strong warning, so urgent evaluation can prevent a major stroke.</p>
+              <p data-l10n="faq.a_tia_causes_stroke_like_symptoms_that_disappear_within">A TIA causes stroke like symptoms that disappear within minutes to hours because of a temporary blockage. It is a strong warning, so urgent evaluation can prevent a major stroke.</p>
             </div>
           </div>
         </div>
 
         <div class="faq-item">
           <button type="button" class="faq-question" aria-expanded="false">
-            <span>How can stroke be prevented?</span>
+            <span data-l10n="faq.how_can_stroke_be_prevented">How can stroke be prevented?</span>
             <i class="fa-solid fa-chevron-down faq-icon" aria-hidden="true"></i>
           </button>
           <div class="faq-answer">
             <div class="faq-answer-inner">
-              <p>Controlling blood pressure, sugar and cholesterol, quitting tobacco and staying active lowers risk the most. Irregular heartbeats like atrial fibrillation also need treatment.</p>
+              <p data-l10n="faq.controlling_blood_pressure_sugar_and_cholesterol_quittin">Controlling blood pressure, sugar and cholesterol, quitting tobacco and staying active lowers risk the most. Irregular heartbeats like atrial fibrillation also need treatment.</p>
             </div>
           </div>
         </div>
@@ -749,21 +760,21 @@
 
   <!-- Booking Form Modal -->
   </main>
-<div class="booking-modal" id="bookingModal" aria-label="Book an appointment" aria-hidden="true" role="dialog" aria-modal="true">
+<div class="booking-modal" id="bookingModal" aria-label="Book an appointment" aria-hidden="true" role="dialog" aria-modal="true" data-l10n-aria-label="bookingModal.book_an_appointment">
     <div class="booking-modal-backdrop" id="bookingModalBackdrop"></div>
     <div class="booking-modal-dialog" role="document">
       <div class="booking-modal-header">
-        <button class="booking-modal-close" id="bookingModalClose" aria-label="Close booking form">
+        <button class="booking-modal-close" id="bookingModalClose" aria-label="Close booking form" data-l10n-aria-label="bookingModal.close_booking_form">
           &times;
         </button>
 
-        <div class="booking-modal-tabs" role="tablist" aria-label="Appointment type">
+        <div class="booking-modal-tabs" role="tablist" aria-label="Appointment type" data-l10n-aria-label="bookingModal.appointment_type">
           <button
             type="button"
             class="booking-tab is-active"
             id="clinicVisitTab"
             role="tab"
-            aria-selected="true"
+            aria-selected="true" data-l10n="bookingModal.clinic_visit"
           >
             Clinic Visit
           </button>
@@ -774,35 +785,35 @@
             role="tab"
             aria-selected="false" aria-describedby="onlineConsultTip"
           >
-            Online Consultation<span class="booking-tab-info" id="onlineConsultInfo" aria-hidden="true"><i class="fa-solid fa-circle-info"></i></span></button>
+            <span class="locale-fragment" data-l10n="bookingModal.online_consultation">Online Consultation</span><span class="booking-tab-info" id="onlineConsultInfo" aria-hidden="true"><i class="fa-solid fa-circle-info"></i></span></button>
         </div>
-        <div class="booking-tab-tip" id="onlineConsultTip" role="tooltip" hidden>Online consultations are governed by the Telemedicine Practice Guidelines, 2020. They are not for emergencies, and the doctor may advise an in-person visit where an examination is needed.</div>
+        <div class="booking-tab-tip" id="onlineConsultTip" role="tooltip" hidden data-l10n="bookingModal.online_consultations_are_governed_by_the_telemedicine_pr">Online consultations are governed by the Telemedicine Practice Guidelines, 2020. They are not for emergencies, and the doctor may advise an in-person visit where an examination is needed.</div>
       </div>
 
       <form id="bookingForm" class="booking-form" novalidate>
         <div class="booking-form-row">
           <div class="booking-field">
-            <label for="fullName">Full Name</label>
+            <label for="fullName" data-l10n="bookingModal.full_name">Full Name</label>
             <input
               type="text"
               id="fullName"
               name="fullName"
               placeholder="Enter Your Full Name"
-              required
+              required data-l10n-placeholder="bookingModal.enter_your_full_name"
             />
             <p class="booking-error" data-error-for="fullName"></p>
           </div>
 
           <div class="booking-field">
-            <label for="phone">Phone</label>
-            <input type="tel" id="phone" name="phone" placeholder="Enter mobile number" inputmode="numeric" required />
+            <label for="phone" data-l10n="bookingModal.phone">Phone</label>
+            <input type="tel" id="phone" name="phone" placeholder="Enter mobile number" inputmode="numeric" required data-l10n-placeholder="bookingModal.enter_mobile_number" />
             <p class="booking-error" data-error-for="phone"></p>
           </div>
         </div>
 
         <div class="booking-form-row">
           <div class="booking-field">
-            <label for="email">Email</label>
+            <label for="email" data-l10n="bookingModal.email">Email</label>
             <input
               type="email"
               id="email"
@@ -814,7 +825,7 @@
           </div>
 
           <div class="booking-field booking-field--date">
-            <label for="preferredDateText">Preferred Date</label>
+            <label for="preferredDateText" data-l10n="bookingModal.preferred_date">Preferred Date</label>
             <div class="booking-datepicker" id="preferredDateField">
               <div class="booking-input-with-icon">
                 <input
@@ -823,18 +834,18 @@
                   class="booking-date-display"
                   placeholder="Select a date"
                   readonly
-                  autocomplete="off"
+                  autocomplete="off" data-l10n-placeholder="bookingModal.select_a_date"
                 />
               </div>
               <input type="hidden" id="preferredDate" name="preferredDate" />
               <div class="booking-calendar" id="preferredDateCalendar" hidden>
                 <div class="booking-calendar-header">
-                  <button type="button" class="booking-calendar-nav" data-cal-prev aria-label="Previous month"><i class="fa-solid fa-chevron-left"></i></button>
+                  <button type="button" class="booking-calendar-nav" data-cal-prev aria-label="Previous month" data-l10n-aria-label="bookingModal.previous_month"><i class="fa-solid fa-chevron-left"></i></button>
                   <span class="booking-calendar-title" data-cal-title></span>
-                  <button type="button" class="booking-calendar-nav" data-cal-next aria-label="Next month"><i class="fa-solid fa-chevron-right"></i></button>
+                  <button type="button" class="booking-calendar-nav" data-cal-next aria-label="Next month" data-l10n-aria-label="bookingModal.next_month"><i class="fa-solid fa-chevron-right"></i></button>
                 </div>
                 <div class="booking-calendar-weekdays">
-                  <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+                  <span data-l10n="bookingModal.su">Su</span><span data-l10n="bookingModal.mo">Mo</span><span data-l10n="bookingModal.tu">Tu</span><span data-l10n="bookingModal.we">We</span><span data-l10n="bookingModal.th">Th</span><span data-l10n="bookingModal.fr">Fr</span><span data-l10n="bookingModal.sa">Sa</span>
                 </div>
                 <div class="booking-calendar-grid" data-cal-grid></div>
               </div>
@@ -845,16 +856,16 @@
 
         <div class="booking-form-row">
           <div class="booking-field">
-            <label for="preferredTime">Preferred Time</label>
+            <label for="preferredTime" data-l10n="bookingModal.preferred_time">Preferred Time</label>
             <div class="booking-select-wrap">
               <select id="preferredTime" name="preferredTime" required>
-                <option value="">Select Time Slot</option>
-                <option value="09:00-10:00">09:00 - 10:00 AM</option>
-                <option value="10:00-11:00">10:00 - 11:00 AM</option>
-                <option value="11:00-12:00">11:00 - 12:00 PM</option>
-                <option value="14:00-15:00">02:00 - 03:00 PM</option>
-                <option value="15:00-16:00">03:00 - 04:00 PM</option>
-                <option value="16:00-17:00">04:00 - 05:00 PM</option>
+                <option value="" data-l10n="bookingModal.select_time_slot">Select Time Slot</option>
+                <option value="09:00-10:00" data-l10n="bookingModal.09_00_10_00_am">09:00 - 10:00 AM</option>
+                <option value="10:00-11:00" data-l10n="bookingModal.10_00_11_00_am">10:00 - 11:00 AM</option>
+                <option value="11:00-12:00" data-l10n="bookingModal.11_00_12_00_pm">11:00 - 12:00 PM</option>
+                <option value="14:00-15:00" data-l10n="bookingModal.02_00_03_00_pm">02:00 - 03:00 PM</option>
+                <option value="15:00-16:00" data-l10n="bookingModal.03_00_04_00_pm">03:00 - 04:00 PM</option>
+                <option value="16:00-17:00" data-l10n="bookingModal.04_00_05_00_pm">04:00 - 05:00 PM</option>
               </select>
               <i class="fa-solid fa-chevron-down booking-select-icon" aria-hidden="true"></i>
             </div>
@@ -863,7 +874,7 @@
         </div>
 
         <div class="booking-field">
-          <label for="reason">Reason For Visit</label>
+          <label for="reason" data-l10n="bookingModal.reason_for_visit">Reason For Visit</label>
           <textarea
             id="reason"
             name="reason"
@@ -875,16 +886,16 @@
         </div>
 
         <div class="booking-field booking-field--file">
-          <label for="report">Upload Report</label>
+          <label for="report" data-l10n="bookingModal.upload_report">Upload Report</label>
           <div class="booking-upload-row">
-            <label class="booking-upload-btn" for="report">Upload</label>
+            <label class="booking-upload-btn" for="report" data-l10n="bookingModal.upload">Upload</label>
             <input
               type="file"
               id="report"
               name="report"
               accept=".jpg,.jpeg,.png,.pdf,image/*,application/pdf"
             />
-            <span class="booking-upload-help">(JPEG, PNG, PDF file formats supported)</span>
+            <span class="booking-upload-help" data-l10n="bookingModal.jpeg_png_pdf_file_formats_supported">(JPEG, PNG, PDF file formats supported)</span>
           </div>
           <p class="booking-error" data-error-for="report"></p>
         </div>
@@ -892,10 +903,10 @@
 
           <div class="booking-field booking-consent-field">
               <input type="checkbox" id="consentCheckbox" name="consentCheckbox" required />
-              <label for="consentCheckbox">I agree to the Privacy Policy and consent to Dr. Arjun Mehta and DigiDr using my details to provide my consultation. I can withdraw consent or request data deletion at info@digidr.app.</label>
+              <label for="consentCheckbox" data-l10n="bookingModal.i_agree_to_the_privacy_policy_and_consent_to_doctor_name">I agree to the Privacy Policy and consent to Dr. Arjun Mehta and DigiDr using my details to provide my consultation. I can withdraw consent or request data deletion at info@digidr.app.</label>
           </div>
 
-<button type="submit" id="submitBtn" class="booking-submit-btn" disabled>
+<button type="submit" id="submitBtn" class="booking-submit-btn" disabled data-l10n="header.book_appointment">
           Book Appointment
         </button>
       </form>
@@ -907,37 +918,37 @@
     <div class="booking-modal-backdrop" id="consentModalBackdrop"></div>
     <div class="booking-modal-dialog consent-modal-dialog" role="document">
       <div class="booking-modal-header consent-modal-header">
-        <button class="booking-modal-close" id="consentModalClose" aria-label="Close consent notice">&times;</button>
-        <h2 class="consent-modal-title" id="consentModalTitle">Patient Consent &amp; Data Privacy</h2>
+        <button class="booking-modal-close" id="consentModalClose" aria-label="Close consent notice" data-l10n-aria-label="consentModal.close_consent_notice">&times;</button>
+        <h2 class="consent-modal-title" id="consentModalTitle" data-l10n="consentModal.patient_consent_data_privacy">Patient Consent &amp; Data Privacy</h2>
       </div>
 
       <div class="consent-modal-body">
-        <p>By submitting this form, I consent to <strong>digidr.app</strong> collecting and processing the personal and health information provided by me, including my <strong>name, phone number, email address, appointment details, symptoms/reason for consultation, and uploaded medical reports</strong>, for scheduling, managing, and facilitating my consultation with the doctor.</p>
+        <p><span class="locale-fragment" data-l10n="consentModal.by_submitting_this_form_i_consent_to">By submitting this form, I consent to</span> <strong data-l10n="consentModal.digidr_app">digidr.app</strong> <span class="locale-fragment" data-l10n="consentModal.collecting_and_processing_the_personal_and_health_inform">collecting and processing the personal and health information provided by me, including my</span> <strong data-l10n="consentModal.name_phone_number_email_address_appointment_details_symp">name, phone number, email address, appointment details, symptoms/reason for consultation, and uploaded medical reports</strong><span class="locale-fragment" data-l10n="consentModal.for_scheduling_managing_and_facilitating_my_consultation">, for scheduling, managing, and facilitating my consultation with the doctor.</span></p>
 
-        <h3>How we protect your information</h3>
+        <h3 data-l10n="consentModal.how_we_protect_your_information">How we protect your information</h3>
         <ul>
-          <li>Your personal and health information will be <strong>kept secure and confidential</strong> using appropriate safeguards.</li>
-          <li>Your information will <strong>not be sold or shared for marketing or unrelated purposes</strong>.</li>
-          <li>Information may be shared only where necessary to facilitate the requested healthcare service, with my authorisation, or where required or permitted by applicable law.</li>
-          <li>Medical reports and health information will be handled only for legitimate healthcare and related service purposes.</li>
+          <li><span class="locale-fragment" data-l10n="consentModal.your_personal_and_health_information_will_be">Your personal and health information will be</span> <strong data-l10n="consentModal.kept_secure_and_confidential">kept secure and confidential</strong> <span class="locale-fragment" data-l10n="consentModal.using_appropriate_safeguards">using appropriate safeguards.</span></li>
+          <li><span class="locale-fragment" data-l10n="consentModal.your_information_will">Your information will</span> <strong data-l10n="consentModal.not_be_sold_or_shared_for_marketing_or_unrelated_purpose">not be sold or shared for marketing or unrelated purposes</strong>.</li>
+          <li data-l10n="consentModal.information_may_be_shared_only_where_necessary_to_facili">Information may be shared only where necessary to facilitate the requested healthcare service, with my authorisation, or where required or permitted by applicable law.</li>
+          <li data-l10n="consentModal.medical_reports_and_health_information_will_be_handled_o">Medical reports and health information will be handled only for legitimate healthcare and related service purposes.</li>
         </ul>
 
-        <h3>Your rights</h3>
-        <p>Subject to applicable law and necessary medical-record retention requirements, you may request <strong>access, correction, deletion, or withdrawal of consent</strong> regarding your personal information.</p>
+        <h3 data-l10n="consentModal.your_rights">Your rights</h3>
+        <p><span class="locale-fragment" data-l10n="consentModal.subject_to_applicable_law_and_necessary_medical_record_r">Subject to applicable law and necessary medical-record retention requirements, you may request</span> <strong data-l10n="consentModal.access_correction_deletion_or_withdrawal_of_consent">access, correction, deletion, or withdrawal of consent</strong> <span class="locale-fragment" data-l10n="consentModal.regarding_your_personal_information">regarding your personal information.</span></p>
 
-        <h3>Questions or Complaints</h3>
-        <p>For any privacy concern, complaint, or request relating to your personal data, you may contact:</p>
-        <p class="consent-contact"><strong>Compliance Officer &ndash; DigiDr.app</strong><br /><strong>Email:</strong> <a href="mailto:info@digidr.app">info@digidr.app</a></p>
+        <h3 data-l10n="consentModal.questions_or_complaints">Questions or Complaints</h3>
+        <p data-l10n="consentModal.for_any_privacy_concern_complaint_or_request_relating_to">For any privacy concern, complaint, or request relating to your personal data, you may contact:</p>
+        <p class="consent-contact"><strong data-l10n="consentModal.compliance_officer_digidr_app">Compliance Officer &ndash; DigiDr.app</strong><br /><strong data-l10n="consentModal.email">Email:</strong> <a href="mailto:info@digidr.app">info@digidr.app</a></p>
 
-        <p>By clicking on I Agree button, I confirm that I have <strong>read and understood this consent notice and agree to the processing of my information for the purposes stated above.</strong></p>
+        <p><span class="locale-fragment" data-l10n="consentModal.by_clicking_on_i_agree_button_i_confirm_that_i_have">By clicking on I Agree button, I confirm that I have</span> <strong data-l10n="consentModal.read_and_understood_this_consent_notice_and_agree_to_the">read and understood this consent notice and agree to the processing of my information for the purposes stated above.</strong></p>
 
-        <p class="consent-modal-links"><a href="privacy-policy.html">Privacy Policy</a> | <a href="terms-of-service.html">Terms &amp; Conditions</a></p>
+        <p class="consent-modal-links"><a href="privacy-policy.html" data-l10n="consentModal.privacy_policy">Privacy Policy</a> | <a href="terms-of-service.html" data-l10n="consentModal.terms_conditions">Terms &amp; Conditions</a></p>
       </div>
 
       <div class="consent-modal-footer" id="consentModalFooter">
-        <p class="consent-scroll-hint" id="consentScrollHint"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i> Please read the full notice to continue</p>
+        <p class="consent-scroll-hint" id="consentScrollHint"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i> <span class="locale-fragment" data-l10n="consentModal.please_read_the_full_notice_to_continue">Please read the full notice to continue</span></p>
         <button type="button" class="booking-submit-btn consent-agree-btn" id="consentAgreeBtn" disabled>
-          <span class="consent-agree-label" id="consentAgreeLabel">I Agree</span>
+          <span class="consent-agree-label" id="consentAgreeLabel" data-l10n="consentModal.i_agree">I Agree</span>
         </button>
       </div>
     </div>
@@ -946,58 +957,58 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <nav class="footer-nav" aria-label="Footer navigation">
-        <a href="#about">About</a>
-        <a href="#services">Services</a>
-        <a href="#contact-us">Contact</a>
-        <a href="#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>
-        <a href="#faq">FAQ</a>
-<a href="myth-busters.html" data-ga-event="footer_nav_link_click" data-ga-label="Myth Busters">Myth Busters</a>
+      <nav class="footer-nav" aria-label="Footer navigation" data-l10n-aria-label="footer.footer_navigation">
+        <a href="#about" data-l10n="footer.about">About</a>
+        <a href="#services" data-l10n="header.services">Services</a>
+        <a href="#contact-us" data-l10n="header.contact">Contact</a>
+        <a href="#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden data-l10n="header.research">Research</a>
+        <a href="#faq" data-l10n="footer.faq">FAQ</a>
+<a href="myth-busters.html" data-ga-event="footer_nav_link_click" data-ga-label="Myth Busters" data-l10n="footer.myth_busters">Myth Busters</a>
 
-<a href="#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery">Gallery</a>
+<a href="#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery" data-l10n="footer.gallery">Gallery</a>
 </nav>
 
       <div class="footer-social-wrap">
-        <span class="footer-social-label">Follow me on:</span>
-        <div class="footer-social" aria-label="Footer social links">
-          <a href="#" class="footer-social-icon footer-social-facebook" aria-label="Facebook Page">
+        <span class="footer-social-label" data-l10n="footer.follow_me_on">Follow me on:</span>
+        <div class="footer-social" aria-label="Footer social links" data-l10n-aria-label="footer.footer_social_links">
+          <a href="#" class="footer-social-icon footer-social-facebook" aria-label="Facebook Page" data-l10n-aria-label="home.facebook_page">
             <i class="fa-brands fa-facebook-f"></i>
           </a>
-          <a href="#" class="footer-social-icon footer-social-facebook-alt" aria-label="Facebook Profile">
+          <a href="#" class="footer-social-icon footer-social-facebook-alt" aria-label="Facebook Profile" data-l10n-aria-label="home.facebook_profile">
             <i class="fa-brands fa-facebook"></i>
           </a>
-          <a href="#" class="footer-social-icon footer-social-instagram" aria-label="Instagram">
+          <a href="#" class="footer-social-icon footer-social-instagram" aria-label="Instagram" data-l10n-aria-label="home.instagram">
             <i class="fa-brands fa-instagram"></i>
           </a>
-          <a href="#" class="footer-social-icon footer-social-x" aria-label="X">
+          <a href="#" class="footer-social-icon footer-social-x" aria-label="X" data-l10n-aria-label="home.x">
             <i class="fa-brands fa-x-twitter"></i>
           </a>
-          <a href="#" class="footer-social-icon footer-social-linkedin" aria-label="LinkedIn">
+          <a href="#" class="footer-social-icon footer-social-linkedin" aria-label="LinkedIn" data-l10n-aria-label="home.linkedin">
             <i class="fa-brands fa-linkedin-in"></i>
           </a>
-          <a href="#" class="footer-social-icon footer-social-website" aria-label="Website">
+          <a href="#" class="footer-social-icon footer-social-website" aria-label="Website" data-l10n-aria-label="home.website">
             <i class="fa-solid fa-globe"></i>
           </a>
-          <a href="https://wa.me/919068935571" class="footer-social-icon footer-social-whatsapp" aria-label="WhatsApp">
+          <a href="https://wa.me/919068935571" class="footer-social-icon footer-social-whatsapp" aria-label="WhatsApp" data-l10n-aria-label="header.whatsapp">
             <i class="fa-brands fa-whatsapp"></i>
           </a>
-          <a href="#" class="footer-social-icon footer-social-youtube" aria-label="YouTube">
+          <a href="#" class="footer-social-icon footer-social-youtube" aria-label="YouTube" data-l10n-aria-label="home.youtube">
             <i class="fa-brands fa-youtube"></i>
           </a>
         </div>
       </div>
 
       <div class="footer-links">
-        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="privacy-policy.html" data-l10n="consentModal.privacy_policy">Privacy Policy</a>
         <span class="footer-divider">|</span>
-        <a href="terms-of-service.html">Terms of Service</a>
+        <a href="terms-of-service.html" data-l10n="footer.terms_of_service">Terms of Service</a>
       </div>
 
-      <p class="footer-copy">Dr. Arjun Mehta. All rights reserved</p>
+      <p class="footer-copy" data-l10n="footer.doctor_name_all_rights_reserved">Dr. Arjun Mehta. All rights reserved</p>
     </div>
-      <p class="footer-disclaimer">Information, not advice. Content on this site is for general public awareness. It is not medical advice, does not create a doctor–patient relationship and does not replace a consultation.<br>In an emergency, call 112 or go to the nearest hospital.</p>
+      <p class="footer-disclaimer"><span class="locale-fragment" data-l10n="footer.information_not_advice_content_on_this_site_is_for_gener">Information, not advice. Content on this site is for general public awareness. It is not medical advice, does not create a doctor–patient relationship and does not replace a consultation.</span><br><span class="locale-fragment" data-l10n="footer.in_an_emergency_call_112_or_go_to_the_nearest_hospital">In an emergency, call 112 or go to the nearest hospital.</span></p>
 
-<div class="footer-visitor-badge" role="status" aria-label="Visitors"><i class="fa-solid fa-users footer-visitor-badge-icon" aria-hidden="true"></i> <span class="footer-visitor-badge-label">No. of Visitors</span> <strong class="footer-visitor-badge-count" id="visitorCount">0</strong></div>
+<div class="footer-visitor-badge" role="status" aria-label="Visitors" data-l10n-aria-label="footer.visitors"><i class="fa-solid fa-users footer-visitor-badge-icon" aria-hidden="true"></i> <span class="footer-visitor-badge-label" data-l10n="footer.no_of_visitors">No. of Visitors</span> <strong class="footer-visitor-badge-count" id="visitorCount">0</strong></div>
 </footer>
 
   <script src="./script/banner-module.js"></script>
@@ -1006,8 +1017,8 @@
   <script src="./script/index.js?v=40dbfc35ed"></script>
   <script src="./script/keyboard.js?v=7425d10be4" defer></script>
 <script src="./script/profile-share.js?v=dd3fe5d17b"></script>
-<script src="./script/profile-qr.js?v=kyd-motion-9"></script>
-<aside class="myths-peek" aria-label="Neurology Myth Busters" hidden>
+<script src="./script/profile-qr.js?v=3cfb413aad94"></script>
+<aside class="myths-peek" aria-label="Neurology Myth Busters" hidden data-l10n-aria-label="home.neurology_myth_busters">
   <div class="myths-peek-head">
     <svg class="myths-peek-art" viewBox="0 0 52 46" aria-hidden="true" focusable="false">
       <rect x="6" y="7" width="27" height="34" rx="5" transform="rotate(-14 20 24)" fill="var(--brand-light)" stroke="currentColor"/>
@@ -1018,15 +1029,15 @@
       </g>
       <path d="m45 2 .9 2.8L49 6l-3.1 1.1L45 10l-1-2.9L41 6l3-1.2Z" fill="var(--accent)"/>
     </svg>
-    <strong>Myth or fact?</strong>
-    <button class="myths-peek-close" type="button" aria-label="Dismiss Myth Busters invitation">
+    <strong data-l10n="home.myth_or_fact">Myth or fact?</strong>
+    <button class="myths-peek-close" type="button" aria-label="Dismiss Myth Busters invitation" data-l10n-aria-label="home.dismiss_myth_busters_invitation">
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8"/></svg>
     </button>
   </div>
-  <p class="myths-peek-question">Stroke only happens to older people.</p>
+  <p class="myths-peek-question" data-l10n="home.stroke_only_happens_to_older_people">Stroke only happens to older people.</p>
   <a class="myths-peek-link" href="myth-busters.html" data-ga-event="myth_busters_card_click" data-ga-label="Floating invitation">
-    <span class="myths-peek-title"><span class="myths-peek-verb">Explore </span>Myth Busters</span>
-    <span class="myths-peek-action">See the facts</span>
+    <span class="myths-peek-title"><span class="myths-peek-verb" data-l10n="home.explore">Explore </span><span class="locale-fragment" data-l10n="footer.myth_busters">Myth Busters</span></span>
+    <span class="myths-peek-action" data-l10n="home.see_the_facts">See the facts</span>
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="var(--brand-light)"/><path d="M7.5 12h9m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </a>
 </aside>

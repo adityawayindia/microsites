@@ -33,6 +33,8 @@ Sections A–N organise this audit by component. Visit the sections in the readi
 
 ## RULES FOR THE AUDIT
 
+Complete the [mandatory per-microsite compliance gate](#mandatory-per-microsite-compliance-gate) for each source and template pair.
+
 - Verify by reading the actual files (index.html, myth-busters.html, privacy-policy.html,
   terms-of-service.html, styles/style.css, styles/profile-qr.css, script/index.js, script/profile-share.js, script/profile-qr.js and the Myth Busters assets
   listed in section V). Use `rg` and diffs. Do not rely on memory of what you wrote.
@@ -43,12 +45,39 @@ Sections A–N organise this audit by component. Visit the sections in the readi
 - Fix every FAIL, then re-verify. Follow Appendix A where the build rules require its markup
   or text. For the static specialty sections, apply AGENTS.md §39 and items 10–11 below.
 - Do not commit or push unless told to.
-- **Static specialty sections.** Accept both defaults, either default with a replacement, or one
-  or more replacements for both. Either retained section can also have a custom design. Apply
-  the visual review in item 11 to each section actually shown. Other custom designs still follow
-  their section's content, behaviour and accessibility requirements.
+- **Specialty sections.** Require both Care Philosophy and Consultation Journey. Accept custom designs that preserve the fields, counts and behaviour. Apply item 11 to both and to any additional specialty sections.
 - Assess the chosen visual design of each section. Keep required text, field bindings, interactive hooks and accessible behaviour. For FAQ, run item 14 with actual rendered data.
 - Finish with a table: Item | Status | Evidence | Fix applied. List unverified items separately.
+
+---
+
+## Mandatory per-microsite compliance gate
+
+Run this gate on **each final standalone and rendered `-param` pair before starting the next microsite**, including the last or only site. Run the full audit below and every applicable requirement in [parameterization.md](parameterization.md), including its §6 checklist. Use the current playbook for template fields, shared scripts and routes if an example or copied site differs. The checks below highlight recurring failures and supplement the full audit.
+
+### Before implementation
+
+- Read the current guides. List the required sections, field names, flags, loops, fallbacks and script hooks by page and owning section. Check any donor template or generator against this list before reuse. A previous site's result cannot count as evidence for this site.
+- Work on one pair at a time. Do not generate later sites in advance, in parallel or while checks are pending. For a scoped audit or repair, respect the requested edit boundaries and report any blocking findings outside them.
+
+### Required checks on the delivered files
+
+Run automated checks on the actual files and assembled templates, then test the rendered behaviour in a browser. Record each result separately.
+
+1. **Source and template parity.** Compare Home, Myth Busters, Privacy Policy and Terms of Service in both versions. Verify the standalone preview stays populated without backend data. Match the populated template to it section by section, including kickers, navigation, footer, assets and actions. Check the complete §1 vocabulary, exact spellings, scope, balanced tags, field order, counts and every `has`/`no` pair. Reject invented keys, leaked demo data and unresolved tokens in rendered text, attributes, metadata or structured data.
+2. **Philosophy and Process.** Require the Philosophy title, subtitle and three pillar pairs, including the backend spellings for pillar 2. Require `#process` with its title, subtitle and exactly four ordered steps in both versions. Check all ten Process fields and their matching `has_` and `no_` branches in the template. Render distinct values for each field, then omit them and compare the fallbacks with the source. Keep both sets of bindings when using a custom design.
+3. **Loops and navigation.** Count opening and closing tags after assembling the homepage, including shared footers. Require exactly one `{{#images}}` loop inside `#gallery` and one `{{#doctorfaq}}` loop inside `#faq`. Fail extra copies in attributes, menus or footers. Derive homepage shortcuts from valid rendered items and check secondary shortcuts separately. Test Services, Research, videos, Gallery and FAQ with valid, empty, mixed and disabled data as applicable. Verify order, counts, interactions and removal of unavailable sections and links under §§5d–5h.
+4. **Routes, assets and metadata.** Verify all cross-page and consent links on Home and Myth Busters use the current slug in templates, including `/{{slug}}/privacy-policy` and `/{{slug}}/terms-of-service`, without `.html`. Check §0 static image URLs, dynamic portrait, QR and gallery bindings, and `{{path}}` for local styles and scripts. Render two different doctor names, specialties, slugs, profile and social image URLs. Verify canonical URLs, Open Graph, Twitter, JSON-LD, GA4 and Clarity. Where metadata names the specialty, use `{{speciality}}`. Legal descriptions must describe their own pages. Check all three SEO drafts against §3.3, including the combined `Sitemap: https://digidr.app/sitemap.xml` in `robots.txt`.
+5. **Shared code.** Run `node --check` on the delivered booking and chatbot scripts. Compare the template chatbot verbatim with §4a and all four booking blocks in their correct scopes with §§4b–4c, allowing only the differences documented there. Fail missing, altered or duplicate handlers. Check the phone CSS, JavaScript and utilities load from the jsDelivr URLs pinned to the version specified in §4c in the required order. Verify actual font and icon loads, chatbot interaction and the remaining shared integrations.
+6. **Booking and consultation modes.** Use synthetic records and intercepted requests for the §4c tests on Home and Myth Busters. With a missing doctor ID, verify no availability, slot or booking request is sent. Exercise both modes, each alone and neither. Check missing, zero, one and two initial modes. A count of one must retain `1 mode` on a failed or incomplete response until both boolean settings are confirmed. Verify calendar restrictions, slots, validation, consent refusal and acceptance, upload, exactly one correctly formed submission and the appropriate confirmation for each mode.
+7. **Browser evidence.** Run the full viewport matrix above and the §0 placeholder checks at desktop and 390px. Exercise populated, empty, partial, mixed, long and second-doctor records. Check for console errors, broken assets, clipping, contrast failures and displaced labels or controls. Record real browser observations alongside the automated results.
+
+### Decision before advancing
+
+- Give each pair its own dated report with the reviewer, both folder paths, tested revision or file hashes, checklist item, expected and actual result, status, file and line, fixture, viewport, test output or screenshot, fix and retest. Mark a genuinely conditional item **N/A** only with its documented reason. Missing data must still exercise the fallback.
+- **BLOCKED** if any required build check fails, is skipped, lacks evidence or remains unverified. Fix the cause, rerun the checks on the final files and record the new results. If a shared defect is found, stop propagation, correct the reusable source within scope and recheck every affected pair in the current batch. If blocked, report the outstanding check and stop before the next site.
+- **PASS** only when every required build check has passed for this pair with evidence. Only then may work begin on the next site. Reopen the audit after any later edit. A batch summary, sample site, screenshot or successful smoke test alone cannot establish compliance.
+- Record deployment-only checks separately. Local results cannot establish live storage, deployed CDN access, real booking acceptance or email delivery. Keep release verification pending until the required checks, including the authorized §4c pre-release booking, pass. Never submit live bookings or messages as part of a local audit.
 
 ---
 
@@ -274,11 +303,7 @@ no dead nav link, no leftover carousel markup or script errors.
 
 ## F. STATIC SPECIALTY SECTIONS
 
-10. Record the headings of the chosen static specialty sections. For each replacement, name the patient question it answers and check
-    that the copy adds information beyond Services and FAQ. Check that any navigation links
-    match the visible headings and land on the intended sections, including from the mobile
-    menu and footer. Original IDs, pillar counts and timeline steps apply only to their default
-    designs. When a `-param` preview exists, verify that it shows the same selection.
+10. Record the Philosophy and Process headings. Check the three pillars and four ordered steps against the [required checks](#required-checks-on-the-delivered-files) in both versions. For any additional section, identify the patient question it answers and check that it adds information beyond Services and FAQ. Verify that navigation, mobile menu and footer links match the visible sections and reach their intended targets.
 
 ## G. VISUAL REVIEW OF THE STATIC SPECIALTY SECTIONS
 
@@ -1000,6 +1025,8 @@ runtime cases **UNVERIFIED (needs browser)**.
 ---
 
 ## OUTPUT
+
+Begin each site's report with its [decision before advancing](#decision-before-advancing), unresolved build checks and separate release status. Preserve the evidence for each pair when summarising a batch.
 
 Give the results table (Item | Status | Evidence | Fix applied), the item 47 computed font-size comparison, the design brief, reference links, D1–D6 results and structural comparison table, and the screenshot evidence by page, viewport and state. Identify the fixes that were visually rechecked. List missing evidence and unverified views separately. For a maintenance-only task, state which design checks were outside its scope.
 

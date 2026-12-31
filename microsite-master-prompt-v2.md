@@ -1,6 +1,8 @@
 create 2 new Unani microsites. 1 for male doctors and 1 for female doctors, and follow the Unani  microsite naming scheme inside the Unani  folder
 
 
+**Mandatory for every microsite.** Work on one standalone and `-param` pair at a time. Read [AGENTS.md](AGENTS.md), [parameterization.md](parameterization.md) and [verification.md](verification.md) before building. Complete Steps 1–4 for this pair before starting another. Never generate a batch first and audit it afterwards.
+
 ## Step 1: Create a New Specialty Microsite
 
 Refer to the attached `<microsite-name>` microsite and create a new microsite for `<specialty>` named `<microsite-name>`. Create this microsite for a `<gender>` doctor, ensuring that all text, images, and visual elements are appropriate for the specified gender. 
@@ -33,7 +35,13 @@ Parameterize `<template-name>` according to `parameterization.md`.
 - Verify the banner system, Facebook widgets, chatbot, and overall website after parameterization.
 - [Compare video card sizes](verification.md#youtube-videos) in the standalone and rendered `-param` pages using the same video and caption at desktop, tablet and phone widths.
 - Check responsiveness, console errors, broken assets, and regressions.
-- Keep the appointment booking system logic same as the live microsites.
+- Match the template booking code to the four reference blocks in [parameterization.md](parameterization.md) §§4b–4c.
+
+## Step 4: Mandatory compliance check before the next microsite
+
+- Run the [per-microsite compliance gate](verification.md#mandatory-per-microsite-compliance-gate) and the complete `parameterization.md` §6 checklist on the final files. Verify all four pages in both versions, including the three Philosophy pillars, four Process steps, conditional loops, links, metadata, shared scripts and booking behaviour.
+- Record a separate result with evidence for this pair. Any failed, skipped or unverified required build check means **BLOCKED**. Fix and retest before proceeding. If a check cannot run, report the blocker and stop.
+- Only an evidenced **PASS** permits starting the next microsite or reporting the last one complete. Keep outstanding live release checks explicit.
 
 do not change anything else.
 

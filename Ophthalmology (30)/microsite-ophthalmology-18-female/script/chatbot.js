@@ -140,6 +140,7 @@
                 '</div>';
         }
 
+        if (arguments[2] === true) msgEl.querySelector('.chatbot-msg-bubble')?.setAttribute('data-l10n-welcome', '');
         messagesEl.appendChild(msgEl);
         scrollToBottom();
     }
@@ -185,7 +186,7 @@
         if (!hasOpened) {
             hasOpened = true;
             addDivider('Today');
-            addMessage(WELCOME_MSG, 'bot');
+            addMessage(WELCOME_MSG, 'bot', true);
         }
 
         /* Hide badge */

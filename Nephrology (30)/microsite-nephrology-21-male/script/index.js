@@ -36,7 +36,7 @@ function showProfileModes(online, offline) {
   const qualification = document.querySelector('[data-profile-awards]');
   if (qualification) {
     qualification.textContent = [qualification.dataset.profileAwards, qualification.dataset.profileEducation]
-      .map(profileValue).filter(Boolean).join(', ') || 'NA';
+      .map(profileValue).filter(Boolean).join(', ').replace(/\u00a0/g, ' ') || 'NA';
   }
   const registration = document.querySelector('[data-profile-mci]');
   if (registration) registration.textContent = profileValue(registration.textContent) || 'NA';

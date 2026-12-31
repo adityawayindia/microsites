@@ -1,5 +1,9 @@
 # DigiDr Microsites — Design and Implementation Guide
 
+**Mandatory before the next microsite.** Build and verify one standalone and `-param` pair at a time. Before implementation, read the current [parameterization.md](parameterization.md) and [verification.md](verification.md). Apply the [per-microsite compliance gate](verification.md#mandatory-per-microsite-compliance-gate) to every pair, including the last or only one. Do not start another pair or declare completion until the current pair has a documented **PASS**. A failed, missing or unverified required build check blocks progression. Fix and retest before continuing.
+
+For `-param` fields, shared scripts, asset paths and routes, [parameterization.md](parameterization.md) governs over copied templates and illustrative examples in this guide. Preserve its contracts through every design change.
+
 **Every microsite must have a unique, luxurious, ultra-premium design that is somewhat unorthodox yet unmistakably professional.** Give each practice its own visual identity and composition, including variants in the same specialty. Use confident, unexpected arrangements with the clarity and restraint appropriate to a medical practice. Draw colour from the portrait or specialty imagery where it suits the practice. A richer combination of brand hues can bring a section to life or guide the eye to the appointment action. Carry the chosen colours through the site and check contrast on every surface (§1.1). A colour, font or image swap on an existing layout is insufficient. The layouts, CSS dimensions, decorative details and breakpoints below illustrate possible designs. Accessibility, the responsive font sizes in §0.1–§0.2, content, data and interaction requirements apply to every design.
 
 **Redesign bland sections.** Treat any bland-looking part within the site being built or redesigned as unfinished work. Improve its composition, visual hierarchy, surfaces, imagery or details until it feels distinctive, modern and consistent with the practice's premium identity. Review every section, including contact areas and supporting content. Preserve readability, accessibility, required shared component structures and working interactions; keep source and `-param` versions aligned.
@@ -14,15 +18,27 @@
 
 **Website translation.** Before adding or updating translation on any microsite, read and follow [TRANSLATION_MODULE.md](TRANSLATION_MODULE.md). Check whether DigiDr already supplies the translation runtime on the rendered site. Use the target practice’s own ID, public content and language catalogs. Keep the source and `-param` versions aligned, and treat the doctor’s spoken languages separately from the website’s available translations.
 
+**Translation scope and identity.** Follow the [inventory rules](TRANSLATION_MODULE.md#inventory-and-scope) before editing. Group siblings within the same parent, account for status suffixes and track each physical copy by full path. For unassigned work, exclude both siblings if either is live or assigned. Verify aliases and exclude test fixtures. Record missing counterparts and distinguish interactive pages, redirects, placeholders and missing routes. Preserve existing behavior in a scoped repair. Check for duplicate hooks and runtimes. Keep standalone preview IDs unique, use English only without reviewed targets and resolve assets with the actual base URL. Keep config, runtime and catalogs under DigiDr control in managed templates. No test markers, example identities or preview manifests may enter those templates.
+
 **Mandatory translation coverage.** Every new or updated translation integration must translate the [doctor’s name and specialty](TRANSLATION_MODULE.md#required-doctor-name-and-specialty) wherever they appear and [all public Myth Busters content](TRANSLATION_MODULE.md#required-myth-busters-coverage) in every enabled website language. Apply this to the source and rendered `-param` pages. Require matching `display_facts.doctor_name` and `display_facts.speciality` entries in the English and target doctor catalogs. Verify the reviewed name spelling or transliteration and specialty in the header, hero, footer, secondary pages and accessible text.
 
 Include the home invitation, every public question and answer, explanations, warnings, controls and announcements. Export the full specialty catalog even when the widget shows a random subset. Translate its shadow DOM with the module adapter or inside the widget. Exclude private submissions, saved personal questions and typed input. Keep language availability under DigiDr control.
+
+**Mandatory translation audit.** Follow the [public text inventory](TRANSLATION_MODULE.md#public-text-inventory), [dynamic export instructions](TRANSLATION_MODULE.md#exporting-dynamic-labels) and [coverage audit](TRANSLATION_MODULE.md#coverage-audit) for every practice. Check source and rendered `-param` pages individually with populated, empty and disabled states. Bind the exact text and accessible attributes that remain after scripts run. Include split names, distinct footer and legal specialties, registration labels, service and FAQ content, publications, video play labels, numbered gallery controls, contact fallbacks, Share and QR, booking and consent, upload and validation states, calendar, chat controls, disclaimers and legal pages. Export public JavaScript-only strings and conditional fallbacks even when the corresponding branch is hidden. Verify the actual exported keys.
+
+**Myth Busters and privacy.** Run the [complete widget checks](TRANSLATION_MODULE.md#required-myth-busters-coverage) on both the normal rotating selection and every underlying card by ID. Check the invitation, both faces, warnings, analysis, takeaways, sources, animated wordmark, captions, counts, vote ranks, navigation, announcements, browse, add, saved and about dialogs. Exercise preview, connected and error states, plus community, inbox and follow-up labels where available. Include the distinct privacy notices. Test with synthetic data only. Preserve saved questions in headings, paragraphs and textareas, private context, replies, chat history, typed values and files, even if a value matches a translatable phrase. Do not submit real forms, votes or messages during checks.
+
+**Generated controls and widget variants.** Follow [generated practice controls](TRANSLATION_MODULE.md#generated-practice-controls) and [widget text and phone layout](TRANSLATION_MODULE.md#generated-widget-text-and-phone-layout). Export practice-guide topic labels and counts, the actual fixed welcome at creation, QR messages, generated confirmation and media labels, full voting explanations in preview and connected modes, both privacy notices, count-dependent browse titles, combined safety and verdict announcements, dated review labels and public SVG scene descriptions. Preserve checkboxes, dates, private values and animation slots. Fit overflowing translated wordmarks on phones and restore the original size on English and desktop.
+
+**Verification banner on mobile.** Apply the [stacked header fix](TRANSLATION_MODULE.md#mobile-verification-banner) whenever the verification strip and picker share a sticky wrapper. Keep the language bar below a visible strip during scroll, resize, focus and tap. Verify switching both ways at 320px, 360px and 640px, crossing 641px and returning. Preserve the strip's original action and normal scrolling when the strip is absent.
 
 **Required translation icon and animation.** On every translated page in both source and `-param` sites, use the exact **A / अ** speech-bubble SVG and animation from [the shared picker in §3](TRANSLATION_MODULE.md#3-add-the-picker). Reuse the module’s picker JavaScript and CSS together, preserving the icon sizes, keyframes and timing. At 640px and below, show the top language bar with its once-per-session introduction. Above 640px, animate the two bubbles and trace the dropdown button’s border with a subtle clockwise glow once on page load. Keep the button, label and background still. Respect reduced motion and allow immediate interaction.
 
 **Translation button and dropdown.** Above 640px, use the [Option A button and menu in §3](TRANSLATION_MODULE.md#3-add-the-picker) on every translated page in both source and `-param` sites. Keep the pill shape, transparent border, chevron, 44px minimum height and visible keyboard focus ring. Match the menu’s outer width to the current language button and align their right edges. Only widen the menu when a longer option needs more space, up to 166px. If the button itself is wider than 166px, match its width. Wrap longer labels without clipping the checkmark or adding horizontal scrolling.
 
 **Desktop translation and booking spacing.** On every new or updated translation integration, follow [the desktop spacing rule in §3](TRANSLATION_MODULE.md#desktop-booking-gap). In both source and rendered `-param` headers, place the translate button immediately before Book Appointment with exactly **12 CSS px** between their visible edges whenever both appear in the desktop layout. Keep spare space around the navigation links. Use the site's own desktop breakpoint and preserve tablet and mobile spacing. Leave no reserved gap if either control is absent.
+
+**Header variants.** Follow [the header checks](TRANSLATION_MODULE.md#header-variants) separately on each page. Home and Myth Busters can use different class prefixes. Check the actual booking trigger, flex or grid placement, `display: contents`, hidden controls and the compact breakpoint. Include the picker width and booking gap once in measured headers and recalculate after font, label and visibility changes. Keep legal Back links usable.
 
 **Mandatory adaptive translation colours.** For every new or updated integration, follow [the picker colour rules in §3](TRANSLATION_MODULE.md#adaptive-dropdown-colours). Bind `--read-bg` and `--read-surface` on the picker to the target site’s dark brand and light surface colours in both source and `-param`. Verify the tokens resolve in the header and on legal pages. Derive the pill fills, text, A / अ icon, chevron, focus rings, clockwise glow, menu surface, border, shadow, hover and selected states and checkmark from those colours. Never copy another practice’s palette or hard-code a fixed hue. Keep the shared sizing, animations and mobile bar behaviour.
 
@@ -31,6 +47,8 @@ Include the home invitation, every public question and answer, explanations, war
 **Translation visibility.** Start with the picker hidden in the HTML on all four pages. If the backend disables translation, the language list is unresolved or unavailable, or only English is usable, never show a button, dropdown, mobile bar, loading placeholder or empty space, even for one frame. A config alone, a saved preference and the doctor’s spoken languages do not establish eligibility. Show the control immediately when the backend confirms English and at least one selectable non-English language. Never wait for a timer, the page load event, fonts, images or animations.
 
 **Independent translation glow.** Keep the glow independent of the icon and mobile bar animations. Clicks anywhere, tapping, scrolling, keyboard input, opening or closing the dropdown and switching languages must neither cancel nor restart its single 2.4-second pass. Honour reduced motion and keep the glow clear of pointer and keyboard interaction.
+
+**Translation recheck.** Run the [independent second pass](TRANSLATION_MODULE.md#independent-second-pass) on the saved files of every entry, including the last. Use a fresh browser context and compare the final hashes. Recheck sparse records, switching and restoration, all card IDs and narrow-screen overflow against the original English layout. Rerun both passes after fixes. Report automated, visual and language review separately. The per-microsite gate still applies. Respect explicit edit boundaries and obtain separate authorization for publication.
 
 Use the publication and YouTube card components in [A.7a](#a7a-research-and-articles) and [A.7b](#a7b-youtube-videos) for both static examples and rendered doctor records. Keep their card structure and responsive behaviour as you adapt the surrounding sections to each practice.
 
@@ -473,7 +491,7 @@ Keep each service's heading, description and specialty icon together within Serv
 
 ## 7. Care Philosophy (Split-Screen)
 
-These dimensions apply to the default Care Philosophy design. See §39 for custom designs and replacements.
+These dimensions apply to the default Care Philosophy design. See §39 for custom designs that preserve the required fields.
 
 | Element | Value |
 |---|---|
@@ -489,7 +507,7 @@ These dimensions apply to the default Care Philosophy design. See §39 for custo
 
 ## 8. Consultation Journey (4-Step Timeline)
 
-These dimensions apply to the default Consultation Journey design. See §39 for custom designs and replacements.
+These dimensions apply to the default Consultation Journey design. See §39 for custom designs that preserve the required fields.
 
 | Element | Value |
 |---|---|
@@ -1036,7 +1054,7 @@ Use the following inventory to keep content in its named section. The numbering 
 | 3 | About | Doctor biography, Read More toggle if long and large portrait when About owns it. | §5, §24 |
 | 4 | Services | Core clinical services with their titles, descriptions and specialty icons | §6, §23 |
 | 5 | Social Media widget | Optional Facebook-posts carousel, hidden when there are no qualifying posts | §30, §30.1, A.4 |
-| 6–7 | Static specialty sections | Care Philosophy followed by Consultation Journey by default. Keep both, replace either, or replace both with one or more specialty-specific sections. | §39 (choice and design), §7/A.5 and §8/A.6 (defaults) |
+| 6–7 | Static specialty sections | Care Philosophy with three pillars and Consultation Journey with four steps are required. Additional specialty content may supplement them. | §39 (content and design), §7/A.5 and §8/A.6 (defaults) |
 | 8 | Contact | Dedicated address/phone/email card (mandatory section) | §18.1, §35, A.7 |
 | 8a | Research & Articles | After Contact. Populate the standalone preview. In the template, require a titled publication. All Research links follow section availability. | [A.7a](#a7a-research-and-articles) |
 | 8b | YouTube videos | Playable standalone examples. In the template, show only valid supplied videos, with expansion from three to six. | [A.7b](#a7b-youtube-videos) |
@@ -1551,6 +1569,9 @@ implementation. Verify those differences in the rendered desktop and phone views
    Clarity snippet + `microsite`/`specialty` tags on every page (§27).
    If the site includes translation, follow [TRANSLATION_MODULE.md](TRANSLATION_MODULE.md) and verify language switching and English fallback on Home, Myth Busters, Privacy Policy and Terms of Service.
    For each enabled language, record the displayed doctor’s name and specialty and the count of fully translated public Myth Busters cards against the full inventory. Verify new cards, revealed answers, navigation, reload and return to English on desktop and mobile. Report missing or unverified coverage as pending until the current catalogs and rendered content pass §7 of the translation module.
+   Complete the [coverage audit](TRANSLATION_MODULE.md#coverage-audit) with isolated marker catalogs and visual checks on desktop, tablet and phone. Record page and dialog results, missed strings, intentional exclusions, screenshots, English restoration and privacy checks. Identify absent or placeholder pages separately. A marker pass verifies bindings only. Keep real language coverage pending until the rendered wording and published catalogs have been checked for that practice. Keep test data out of release assets and obtain explicit authorization before publishing.
+   Check [each header variant](TRANSLATION_MODULE.md#header-variants), [generated controls](TRANSLATION_MODULE.md#generated-practice-controls), [public scene and voting text](TRANSLATION_MODULE.md#generated-widget-text-and-phone-layout) and [both passes](TRANSLATION_MODULE.md#independent-second-pass). Record any inherited issues separately.
+
    Run the [translation checks in §7](TRANSLATION_MODULE.md#7-release-and-verify) on the source and rendered `-param` pages. Verify the A / अ icon and animation on mobile, tablet and desktop, including the 640px and 641px boundary, reduced motion and language selection during the introduction in WebKit and Chromium.
    On all four pages, check the button and menu colours in the source and rendered `-param` site. In a local browser session, temporarily swap the theme tokens and confirm every state follows, including the glow. Restore the practice’s theme and verify at least 4.5:1 text contrast and clearly visible focus and selection.
    On Home and Myth Busters, measure the 12px gap between the translate and Book Appointment buttons at the narrowest full desktop width and on a wide desktop. Repeat after language changes and reload. Verify hidden controls leave no empty slot and the compact header retains its spacing.
@@ -1594,6 +1615,7 @@ implementation. Verify those differences in the rendered desktop and phone views
     of `verification.md` for both the source and rendered `-param` site.
 21. Check content accuracy and template hygiene (§42), then run the audit in
     `verification.md` (§43).
+22. Complete the [mandatory compliance gate](verification.md#mandatory-per-microsite-compliance-gate) and record a separate decision for this pair before starting the next microsite.
 
 ---
 
@@ -2227,13 +2249,15 @@ Use exactly one `{{#doctorfaq}}` loop on the parameterized homepage, inside `#fa
 
 **Section placement and FAQ design.** Keep each specialty topic in its own section and each FAQ pair in `#faq`. Design the FAQ heading, groups, widths and surfaces to fit the site. Each question must operate its own accessible answer panel, with a clear expanded state and a sensible reading order on phones.
 
-**Choosing static specialty sections.** Care Philosophy and Consultation Journey are defaults.
-Keep or redesign either one, or replace either or both with one or more static sections. A
-single section can cover the space previously occupied by both. Choose a topic that answers a
+**Required specialty sections.** Keep Care Philosophy and Consultation Journey in both versions.
+Their layouts and headings may vary. Preserve the title, subtitle and three pillar pairs for
+Philosophy and the title, subtitle and four ordered step pairs for Process. Bind the exact
+fields and fallback flags from [parameterization.md](parameterization.md) §1 in their owning
+sections. Custom content may supplement these sections. Choose a topic that answers a
 patient question the surrounding sections leave open. For example, an orthopaedic site might
 show which prior scans and reports to bring, while a dental site might use a captioned
 instrument photograph to explain a first examination. Use accurate content specific to the
-practice (§42) and carry the chosen sections through to its `-param` template. Give replacements
+practice (§42) and carry the chosen sections through to its `-param` template. Give additional sections
 descriptive headings and IDs, and update any header, mobile menu or footer links to them.
 
 **Designing a premium section.** Give the reader a clear focal point and use the §0.2 type
@@ -2602,7 +2626,7 @@ Contact card:
 
 ## 43. Post-Build Verification
 
-After building or editing a microsite, run [verification.md](verification.md). Review the rendered pages and interactive states across the viewport matrix, including the rendered template when available. Record visual evidence and recheck fixes before marking the build verified.
+After building or editing a microsite, run [verification.md](verification.md), including the [mandatory per-site decision](verification.md#decision-before-advancing). Review the rendered pages and interactive states across the viewport matrix, including the rendered template when available. Record visual evidence and recheck fixes before marking the build verified.
 
 ---
 

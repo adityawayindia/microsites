@@ -22,7 +22,9 @@
     const available = bar.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
     const gap = parseFloat(style.columnGap) || 18;
     const hasBooking = booking && !booking.hidden && getComputedStyle(booking).display !== 'none';
-    const required = intrinsicWidth(brand) + intrinsicWidth(nav) + (hasBooking ? intrinsicWidth(booking) : 0) + gap * 2 + 16;
+    const language = bar.querySelector('.read-dropdown:not([hidden])');
+    const languageWidth = language?.getBoundingClientRect().width || 0;
+    const required = (languageWidth ? languageWidth + 12 : 0) + intrinsicWidth(brand) + intrinsicWidth(nav) + (hasBooking ? intrinsicWidth(booking) : 0) + gap * 2 + 16;
     const wide = innerWidth > 480 && available >= required;
     bar.classList.add('nav-fit-ready');
     bar.classList.toggle('nav-fit-wide', wide);
@@ -38,6 +40,8 @@
   let lastWidth = -1;
   const resize = new ResizeObserver(entries => { const width = entries[0].contentRect.width; if (Math.abs(width - lastWidth) > .5) { lastWidth = width; schedule(); } });
   resize.observe(bar);
+  const picker = document.getElementById('siteLanguage')?.closest('.language-picker');
+  if (picker) new ResizeObserver(schedule).observe(picker);
   const changes = new MutationObserver(schedule);
   changes.observe(nav, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['hidden'] });
   changes.observe(brand, { childList: true, subtree: true, characterData: true });

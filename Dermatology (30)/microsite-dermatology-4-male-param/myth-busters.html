@@ -27,8 +27,8 @@
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dermatology Myth Busters | Dr. {{full_name}}</title>
-  <meta name="description" content="Dr. {{full_name}}, {{speciality}}. Explore consultations, prepare for a visit and request a clinic or online consultation." />
+  <title data-l10n="metadata.dermatology_myth_busters_doctor_name">Dermatology Myth Busters | Dr. {{full_name}}</title>
+  <meta name="description" content="Dr. {{full_name}}, {{speciality}}. Explore consultations, prepare for a visit and request a clinic or online consultation." data-l10n-source-content />
   <link rel="icon" href="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/favicon.svg" type="image/svg+xml" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://digidr.app/{{slug}}/myth-busters" />
@@ -36,8 +36,8 @@
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://digidr.app/{{slug}}/myth-busters" />
-  <meta property="og:title" content="Dr. {{full_name}} | {{speciality}}" />
-  <meta property="og:description" content="Dr. {{full_name}}, {{speciality}}." />
+  <meta property="og:title" content="Dr. {{full_name}} | {{speciality}}" data-l10n-source-content />
+  <meta property="og:description" content="Dr. {{full_name}}, {{speciality}}." data-l10n-source-content />
   <meta property="og:image" content="{{ogimage}}" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:alt" content="Dr. {{full_name}}, {{speciality}}" />
@@ -45,8 +45,8 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Dr. {{full_name}} | {{speciality}}" />
-  <meta name="twitter:description" content="Dr. {{full_name}}, {{speciality}}." />
+  <meta name="twitter:title" content="Dr. {{full_name}} | {{speciality}}" data-l10n-source-content />
+  <meta name="twitter:description" content="Dr. {{full_name}}, {{speciality}}." data-l10n-source-content />
   <meta name="twitter:image" content="{{ogimage}}" />
 
 
@@ -94,43 +94,53 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Fraunces:wght@500;600;700;800&amp;display=swap">
 <link rel="stylesheet" href="{{path}}/styles/practice.css?v=4e53db0113">
 <link rel="stylesheet" href="{{path}}/styles/profile-qr.css?v=kyd-motion-8">
+<link rel="stylesheet" href="{{path}}/styles/language-picker.css">
+<script defer src="{{path}}/script/language-picker.js"></script>
+<script defer src="{{path}}/script/myths-language.js"></script>
 </head>
 <body data-micrositeid="{{micrositeId}}" data-slug="{{slug}}">
+<div id="siteLanguageFacts" hidden data-doctor_name="Dr. {{full_name}}" data-speciality="{{speciality}}" data-doctor_url="https://digidr.app/{{slug}}/" data-effective_date="{{date}}" data-registration_number="{{mci}}"></div>
+
 
   <!-- ====== HEADER ====== -->
-  <a class="skip-link" href="#main-content">Skip to content</a>
+  <a class="skip-link" href="#main-content" data-l10n="home.skip_to_content">Skip to content</a>
   <header class="site-header">
+<div class="language-picker" hidden>
+  <select id="siteLanguage" aria-label="Website language"></select>
+  <span id="languageStatus" role="status" aria-live="polite"></span>
+</div>
+
     <div class="container navbar">
-      <a href="/{{slug}}/#home" class="brand" aria-label="Dr. {{full_name}}">
+      <a href="/{{slug}}/#home" class="brand" aria-label="Dr. {{full_name}}" data-l10n-fact-aria-label="doctor_name">
         <span class="avatar">
-          <img src="{{profile}}" alt="Dr. {{full_name}}" />
+          <img src="{{profile}}" alt="Dr. {{full_name}}" data-l10n-fact-alt="doctor_name" />
         </span>
         <span class="brand-text">
-          <span class="brand-name" title="Dr. {{full_name}}">Dr. {{full_name}}</span>
-          <span class="brand-role">{{speciality}}</span>
+          <span class="brand-name" title="Dr. {{full_name}}" data-l10n-fact-title="doctor_name" data-l10n-fact="doctor_name">Dr. {{full_name}}</span>
+          <span class="brand-role" data-l10n-fact="speciality">{{speciality}}</span>
         </span>
       </a>
 
-      <nav class="nav-links" id="mainNav" aria-label="Main Navigation">
-        <a href="/{{slug}}/#services" data-ga-event="nav_link_click" data-ga-label="Services">Services</a>
-        <a href="/{{slug}}/#contact-us" data-ga-event="nav_link_click" data-ga-label="Contact">Contact</a>
-        {{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}" data-ga-event="nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}
-        <a href="/{{slug}}/myth-busters" aria-current="page" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a>
+      <nav class="nav-links" id="mainNav" aria-label="Main Navigation" data-l10n-aria-label="header.main_navigation">
+        <a href="/{{slug}}/#services" data-ga-event="nav_link_click" data-ga-label="Services" data-l10n="header.services">Services</a>
+        <a href="/{{slug}}/#contact-us" data-ga-event="nav_link_click" data-ga-label="Contact" data-l10n="header.contact">Contact</a>
+        {{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}" data-ga-event="nav_link_click" data-ga-label="Research" hidden data-l10n="header.research">Research</a>{{/hasresearchpaper}}
+        <a href="/{{slug}}/myth-busters" aria-current="page" data-ga-event="nav_link_click" data-ga-label="Mythbuster" data-l10n="header.mythbuster">Mythbuster</a>
         <!-- <a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a> -->
-        <a href="https://web.digidr.app/" class="doc-login" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
+        <a href="https://web.digidr.app/" class="doc-login" data-ga-event="nav_link_click" data-ga-label="Dr Login" data-l10n="header.dr_login">Dr Login</a>
       </nav>
 
       <div class="nav-actions">
-        <a href="#" class="cta-btn" id="openBookingBtn" aria-label="Book Appointment" data-ga-event="book_appointment_click" data-ga-label="Navbar"><span class="booking-label">Book Appointment</span>
+        <a href="#" class="cta-btn" id="openBookingBtn" aria-label="Book Appointment" data-ga-event="book_appointment_click" data-ga-label="Navbar" data-l10n-aria-label="header.book_appointment"><span class="booking-label" data-l10n="header.book_appointment">Book Appointment</span>
         </a>
 
-        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mainNav">
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mainNav" data-l10n-aria-label="header.toggle_navigation_menu">
           <span></span><span></span><span></span>
         </button>
       </div>
     </div>
-<div class="profile-side-rail" data-side-rail data-qrcode="{{qrcode}}" data-with-whatsapp data-share-scope role="group" aria-label="Profile quick actions">
- <button type="button" class="share-action" data-profile-share data-profile-url="https://digidr.app/{{slug}}" aria-label="Share profile" data-ga-event="profile_share_click">
+<div class="profile-side-rail" data-side-rail data-qrcode="{{qrcode}}" data-with-whatsapp data-share-scope role="group" aria-label="Profile quick actions" data-l10n-aria-label="header.profile_quick_actions">
+ <button type="button" class="share-action" data-profile-share data-profile-url="https://digidr.app/{{slug}}" aria-label="Share profile" data-ga-event="profile_share_click" data-l10n-aria-label="header.share_profile">
    <i class="fa-solid fa-share-nodes" aria-hidden="true">
      <svg class="share-copy-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
        <path d="M6 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2"/>
@@ -138,17 +148,17 @@
        <path d="m10.5 14.5 2.5 2.5 5-5.5"/>
      </svg>
    </i>
-   <span class="share-label"><span class="share-default">Share Profile</span><span class="share-default compact-label">Share</span></span>
+   <span class="share-label"><span class="share-default" data-l10n="header.share_profile_5f83e2">Share Profile</span><span class="share-default compact-label" data-l10n="header.share">Share</span></span>
  </button>
- <a class="share-action call-action" data-profile-call data-call-code="{{code}}" data-call-phone="{{phone}}" aria-label="Call practice" data-ga-event="phone_number_click" data-ga-label="Call practice"><i class="fa-solid fa-phone" aria-hidden="true"></i><span class="share-label"><span data-disabled-label="Not Enabled">Call Doctor</span><span class="compact-label">Call</span></span></a>
- {{#hasWhatsapp}}<a class="share-action whatsapp-share" data-profile-whatsapp href="https://wa.me/91{{whatsapp}}" target="_blank" rel="noopener noreferrer" aria-label="Message the practice on WhatsApp" data-ga-event="whatsapp_contact_click"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span class="share-label"><span data-disabled-label="Not Enabled">WhatsApp</span><span class="compact-label">WhatsApp</span></span></a>{{/hasWhatsapp}}
- {{#noWhatsapp}}<span class="share-action whatsapp-share is-disabled" aria-disabled="true" aria-label="WhatsApp not linked" role="link" tabindex="0"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span class="share-label"><span>Not Enabled</span><span class="compact-label">WhatsApp</span></span></span>{{/noWhatsapp}}
- <label data-profile-copy hidden>Copy profile link<input type="text" readonly aria-label="Profile link" spellcheck="false"></label><span data-profile-share-status role="status" aria-live="polite"></span>
+ <a class="share-action call-action" data-profile-call data-call-code="{{code}}" data-call-phone="{{phone}}" aria-label="Call practice" data-ga-event="phone_number_click" data-ga-label="Call practice" data-l10n-aria-label="header.call_practice"><i class="fa-solid fa-phone" aria-hidden="true"></i><span class="share-label"><span data-disabled-label="Not Enabled" data-l10n="header.call_doctor">Call Doctor</span><span class="compact-label" data-l10n="header.call">Call</span></span></a>
+ {{#hasWhatsapp}}<a class="share-action whatsapp-share" data-profile-whatsapp href="https://wa.me/91{{whatsapp}}" target="_blank" rel="noopener noreferrer" aria-label="Message the practice on WhatsApp" data-ga-event="whatsapp_contact_click" data-l10n-aria-label="header.message_the_practice_on_whatsapp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span class="share-label"><span data-disabled-label="Not Enabled" data-l10n="header.whatsapp">WhatsApp</span><span class="compact-label" data-l10n="header.whatsapp">WhatsApp</span></span></a>{{/hasWhatsapp}}
+ {{#noWhatsapp}}<span class="share-action whatsapp-share is-disabled" aria-disabled="true" aria-label="WhatsApp not linked" role="link" tabindex="0" data-l10n-aria-label="header.whatsapp_not_linked"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span class="share-label"><span data-l10n="header.not_enabled">Not Enabled</span><span class="compact-label" data-l10n="header.whatsapp">WhatsApp</span></span></span>{{/noWhatsapp}}
+ <label data-profile-copy hidden><span class="locale-fragment" data-l10n="header.copy_profile_link">Copy profile link</span><input type="text" readonly aria-label="Profile link" spellcheck="false" data-l10n-aria-label="header.profile_link"></label><span data-profile-share-status role="status" aria-live="polite"></span>
 </div>
 </header>
 
   <!-- Hero -->
-  <main id="main-content" class="myths-page"><div class="container"><div class="myths-tools"><a class="myths-back" href="/{{slug}}/">← Back to profile</a></div><digidr-dermatology-myths storage-key="{{slug}}" data-clarity-mask="true"></digidr-dermatology-myths><noscript>Enable JavaScript to explore the illustrated myths and their evidence.</noscript></div></main><template id="profile-shortcut-records">
+  <main id="main-content" class="myths-page"><div class="container"><div class="myths-tools"><a class="myths-back" href="/{{slug}}/" data-l10n="myths.back_to_profile">← Back to profile</a></div><digidr-dermatology-myths storage-key="{{slug}}" data-clarity-mask="true" data-i18n-myths></digidr-dermatology-myths><noscript>Enable JavaScript to explore the illustrated myths and their evidence.</noscript></div></main><template id="profile-shortcut-records">
   {{#images}}<i data-image="{{image}}"></i>{{/images}}
   {{#hasdoctorfaq}}{{#doctorfaq}}<i data-question="{{faqquestion}}" data-answer="{{faqanswer}}"></i>{{/doctorfaq}}{{/hasdoctorfaq}}
 </template>
@@ -156,51 +166,51 @@
     <div class="booking-modal-backdrop" id="bookingModalBackdrop"></div>
     <div class="booking-modal-dialog" role="document">
       <div class="booking-modal-header">
-        <button class="booking-modal-close" id="bookingModalClose" aria-label="Close booking form">&times;</button>
+        <button class="booking-modal-close" id="bookingModalClose" aria-label="Close booking form" data-l10n-aria-label="bookingModal.close_booking_form">&times;</button>
 
-        <div class="booking-modal-tabs" role="tablist" aria-label="Appointment type">
-          <button type="button" class="booking-tab is-active" id="clinicVisitTab" role="tab" aria-selected="true" data-ga-event="clinic_visit_tab_click">Clinic Visit</button>
-          <button type="button" class="booking-tab" id="onlineConsultTab" role="tab" aria-selected="false" aria-describedby="onlineConsultTip" data-ga-event="online_consult_tab_click">Online Consultation<span class="booking-tab-info" id="onlineConsultInfo" aria-hidden="true"><i class="fa-solid fa-circle-info"></i></span></button>
+        <div class="booking-modal-tabs" role="tablist" aria-label="Appointment type" data-l10n-aria-label="bookingModal.appointment_type">
+          <button type="button" class="booking-tab is-active" id="clinicVisitTab" role="tab" aria-selected="true" data-ga-event="clinic_visit_tab_click" data-l10n="bookingModal.clinic_visit">Clinic Visit</button>
+          <button type="button" class="booking-tab" id="onlineConsultTab" role="tab" aria-selected="false" aria-describedby="onlineConsultTip" data-ga-event="online_consult_tab_click"><span class="locale-fragment" data-l10n="bookingModal.online_consultation">Online Consultation</span><span class="booking-tab-info" id="onlineConsultInfo" aria-hidden="true"><i class="fa-solid fa-circle-info"></i></span></button>
         </div>
-        <div class="booking-tab-tip" id="onlineConsultTip" role="tooltip" hidden>Online consultations are governed by the Telemedicine Practice Guidelines, 2020. They are not for emergencies, and the doctor may advise an in-person visit where an examination is needed.</div>
+        <div class="booking-tab-tip" id="onlineConsultTip" role="tooltip" hidden data-l10n="bookingModal.online_consultations_are_governed_by_the_telemedicine_pr">Online consultations are governed by the Telemedicine Practice Guidelines, 2020. They are not for emergencies, and the doctor may advise an in-person visit where an examination is needed.</div>
       </div>
 
       <form id="bookingForm" class="booking-form" novalidate data-userid="{{userid}}" data-address="{{address}}" data-clinicname="{{clinicname}}" data-pincode="{{pincode}}" data-state="{{state}}" data-district="{{district}}" data-city="{{city}}">
         <div class="booking-form-row">
           <div class="booking-field">
-            <label for="fullName">Full Name</label>
-            <input type="text" id="fullName" name="fullName" placeholder="Enter Your Full Name" required />
+            <label for="fullName" data-l10n="bookingModal.full_name">Full Name</label>
+            <input type="text" id="fullName" name="fullName" placeholder="Enter Your Full Name" required data-l10n-placeholder="bookingModal.enter_your_full_name" />
             <p class="booking-error" data-error-for="fullName"></p>
           </div>
           <div class="booking-field">
-            <label for="phone">Phone</label>
-            <input type="tel" id="phone" name="phone" placeholder="Enter mobile number" autocomplete="tel" required />
+            <label for="phone" data-l10n="bookingModal.phone">Phone</label>
+            <input type="tel" id="phone" name="phone" placeholder="Enter mobile number" autocomplete="tel" required data-l10n-placeholder="bookingModal.enter_mobile_number" />
             <p class="booking-error" data-error-for="phone"></p>
           </div>
         </div>
 
         <div class="booking-form-row">
           <div class="booking-field">
-            <label for="email">Email</label>
+            <label for="email" data-l10n="bookingModal.email">Email</label>
             <input type="email" id="email" name="email" placeholder="your@email.com" required />
             <p class="booking-error" data-error-for="email"></p>
           </div>
           <div class="booking-field booking-field--date">
-            <label for="preferredDateText">Preferred Date</label>
+            <label for="preferredDateText" data-l10n="bookingModal.preferred_date">Preferred Date</label>
             <div class="booking-datepicker" id="preferredDateField">
               <div class="booking-input-with-icon">
-                <input type="text" id="preferredDateText" class="booking-date-display" placeholder="Select a date" readonly autocomplete="off" />
+                <input type="text" id="preferredDateText" class="booking-date-display" placeholder="Select a date" readonly autocomplete="off" data-l10n-placeholder="bookingModal.select_a_date" />
                 <i class="fa-solid fa-calendar-days booking-date-icon" aria-hidden="true"></i>
               </div>
               <input type="hidden" id="preferredDate" name="preferredDate" />
               <div class="booking-calendar" id="preferredDateCalendar" hidden>
                 <div class="booking-calendar-header">
-                  <button type="button" class="booking-calendar-nav" data-cal-prev aria-label="Previous month"><i class="fa-solid fa-chevron-left"></i></button>
+                  <button type="button" class="booking-calendar-nav" data-cal-prev aria-label="Previous month" data-l10n-aria-label="bookingModal.previous_month"><i class="fa-solid fa-chevron-left"></i></button>
                   <span class="booking-calendar-title" data-cal-title></span>
-                  <button type="button" class="booking-calendar-nav" data-cal-next aria-label="Next month"><i class="fa-solid fa-chevron-right"></i></button>
+                  <button type="button" class="booking-calendar-nav" data-cal-next aria-label="Next month" data-l10n-aria-label="bookingModal.next_month"><i class="fa-solid fa-chevron-right"></i></button>
                 </div>
                 <div class="booking-calendar-weekdays">
-                  <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+                  <span data-l10n="bookingModal.su">Su</span><span data-l10n="bookingModal.mo">Mo</span><span data-l10n="bookingModal.tu">Tu</span><span data-l10n="bookingModal.we">We</span><span data-l10n="bookingModal.th">Th</span><span data-l10n="bookingModal.fr">Fr</span><span data-l10n="bookingModal.sa">Sa</span>
                 </div>
                 <div class="booking-calendar-grid" data-cal-grid></div>
               </div>
@@ -211,10 +221,10 @@
 
         <div class="booking-form-row">
           <div class="booking-field">
-            <label for="preferredTime">Preferred Time</label>
+            <label for="preferredTime" data-l10n="bookingModal.preferred_time">Preferred Time</label>
             <div class="booking-select-wrap">
               <select id="preferredTime" name="preferredTime" required>
-                <option value="">Select Time Slot</option>
+                <option value="" data-l10n="bookingModal.select_time_slot">Select Time Slot</option>
               </select>
               <i class="fa-solid fa-chevron-down booking-select-icon" aria-hidden="true"></i>
             </div>
@@ -223,17 +233,17 @@
         </div>
 
         <div class="booking-field">
-          <label for="reason">Reason For Visit</label>
+          <label for="reason" data-l10n="bookingModal.reason_for_visit">Reason For Visit</label>
           <textarea id="reason" name="reason" rows="3" placeholder="Please describe your symptoms or reason for consultation..." required></textarea>
           <p class="booking-error" data-error-for="reason"></p>
         </div>
 
         <div class="booking-field booking-field--file">
-          <label for="report">Upload Report</label>
+          <label for="report" data-l10n="bookingModal.upload_report">Upload Report</label>
           <div class="booking-upload-row">
-            <label class="booking-upload-btn" role="button" tabindex="0" for="report" data-ga-event="upload_report_click">Upload</label>
+            <label class="booking-upload-btn" role="button" tabindex="0" for="report" data-ga-event="upload_report_click" data-l10n="bookingModal.upload">Upload</label>
             <input type="file" id="report" name="report" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf" />
-            <span class="booking-upload-help">JPEG, PNG or PDF, up to 5 MB</span>
+            <span class="booking-upload-help" data-l10n="bookingModal.jpeg_png_or_pdf_up_to_5_mb">JPEG, PNG or PDF, up to 5 MB</span>
           </div>
           <div id="filePreview" class="file-preview" style="display: none;"></div>
           <p class="booking-error" data-error-for="report"></p>
@@ -241,15 +251,15 @@
 
         <div class="booking-field booking-consent-field">
           <input type="checkbox" id="consentCheckbox" name="consentCheckbox" required />
-          <label for="consentCheckbox">I agree to the Privacy Policy and consent to Dr. {{full_name}} and DigiDr using my details to provide my consultation. I can withdraw consent or request data deletion at info@digidr.app.</label>
+          <label for="consentCheckbox" data-l10n="bookingModal.i_agree_to_the_privacy_policy_and_consent_to_doctor_name">I agree to the Privacy Policy and consent to Dr. {{full_name}} and DigiDr using my details to provide my consultation. I can withdraw consent or request data deletion at info@digidr.app.</label>
           <p class="booking-error" data-error-for="consentCheckbox"></p>
         </div>
 
-        <button type="submit" id="submitBtn" class="booking-submit-btn" disabled>Book Appointment</button>
+        <button type="submit" id="submitBtn" class="booking-submit-btn" disabled data-l10n="header.book_appointment">Book Appointment</button>
 
         <div class="booking-loader" id="bookingLoader" aria-hidden="true">
           <div class="loader-spinner"></div>
-          <p>Booking your appointment...</p>
+          <p data-l10n="bookingModal.booking_your_appointment">Booking your appointment...</p>
         </div>
       </form>
     </div>
@@ -260,37 +270,37 @@
     <div class="booking-modal-backdrop" id="consentModalBackdrop"></div>
     <div class="booking-modal-dialog consent-modal-dialog" role="document">
       <div class="booking-modal-header consent-modal-header">
-        <button class="booking-modal-close" id="consentModalClose" aria-label="Close consent notice">&times;</button>
-        <h2 class="consent-modal-title" id="consentModalTitle">Patient Consent &amp; Data Privacy</h2>
+        <button class="booking-modal-close" id="consentModalClose" aria-label="Close consent notice" data-l10n-aria-label="consentModal.close_consent_notice">&times;</button>
+        <h2 class="consent-modal-title" id="consentModalTitle" data-l10n="consentModal.patient_consent_data_privacy">Patient Consent &amp; Data Privacy</h2>
       </div>
 
       <div class="consent-modal-body">
-        <p>By submitting this form, I consent to <strong>digidr.app</strong> collecting and processing the personal and health information provided by me, including my <strong>name, phone number, email address, appointment details, symptoms/reason for consultation, and uploaded medical reports</strong>, for scheduling, managing, and facilitating my consultation with the doctor.</p>
+        <p><span class="locale-fragment" data-l10n="consentModal.by_submitting_this_form_i_consent_to">By submitting this form, I consent to</span> <strong data-l10n="consentModal.digidr_app">digidr.app</strong> <span class="locale-fragment" data-l10n="consentModal.collecting_and_processing_the_personal_and_health_inform">collecting and processing the personal and health information provided by me, including my</span> <strong data-l10n="consentModal.name_phone_number_email_address_appointment_details_symp">name, phone number, email address, appointment details, symptoms/reason for consultation, and uploaded medical reports</strong><span class="locale-fragment" data-l10n="consentModal.for_scheduling_managing_and_facilitating_my_consultation">, for scheduling, managing, and facilitating my consultation with the doctor.</span></p>
 
-        <h3>How we protect your information</h3>
+        <h3 data-l10n="consentModal.how_we_protect_your_information">How we protect your information</h3>
         <ul>
-          <li>Your personal and health information will be <strong>kept secure and confidential</strong> using appropriate safeguards.</li>
-          <li>Your information will <strong>not be sold or shared for marketing or unrelated purposes</strong>.</li>
-          <li>Information may be shared only where necessary to facilitate the requested healthcare service, with my authorisation, or where required or permitted by applicable law.</li>
-          <li>Medical reports and health information will be handled only for legitimate healthcare and related service purposes.</li>
+          <li><span class="locale-fragment" data-l10n="consentModal.your_personal_and_health_information_will_be">Your personal and health information will be</span> <strong data-l10n="consentModal.kept_secure_and_confidential">kept secure and confidential</strong> <span class="locale-fragment" data-l10n="consentModal.using_appropriate_safeguards">using appropriate safeguards.</span></li>
+          <li><span class="locale-fragment" data-l10n="consentModal.your_information_will">Your information will</span> <strong data-l10n="consentModal.not_be_sold_or_shared_for_marketing_or_unrelated_purpose">not be sold or shared for marketing or unrelated purposes</strong>.</li>
+          <li data-l10n="consentModal.information_may_be_shared_only_where_necessary_to_facili">Information may be shared only where necessary to facilitate the requested healthcare service, with my authorisation, or where required or permitted by applicable law.</li>
+          <li data-l10n="consentModal.medical_reports_and_health_information_will_be_handled_o">Medical reports and health information will be handled only for legitimate healthcare and related service purposes.</li>
         </ul>
 
-        <h3>Your rights</h3>
-        <p>Subject to applicable law and necessary medical-record retention requirements, you may request <strong>access, correction, deletion, or withdrawal of consent</strong> regarding your personal information.</p>
+        <h3 data-l10n="consentModal.your_rights">Your rights</h3>
+        <p><span class="locale-fragment" data-l10n="consentModal.subject_to_applicable_law_and_necessary_medical_record_r">Subject to applicable law and necessary medical-record retention requirements, you may request</span> <strong data-l10n="consentModal.access_correction_deletion_or_withdrawal_of_consent">access, correction, deletion, or withdrawal of consent</strong> <span class="locale-fragment" data-l10n="consentModal.regarding_your_personal_information">regarding your personal information.</span></p>
 
-        <h3>Questions or Complaints</h3>
-        <p>For any privacy concern, complaint, or request relating to your personal data, you may contact:</p>
-        <p class="consent-contact"><strong>Compliance Officer &ndash; DigiDr.app</strong><br /><strong>Email:</strong> <a href="mailto:info@digidr.app">info@digidr.app</a></p>
+        <h3 data-l10n="consentModal.questions_or_complaints">Questions or Complaints</h3>
+        <p data-l10n="consentModal.for_any_privacy_concern_complaint_or_request_relating_to">For any privacy concern, complaint, or request relating to your personal data, you may contact:</p>
+        <p class="consent-contact"><strong data-l10n="consentModal.compliance_officer_digidr_app">Compliance Officer &ndash; DigiDr.app</strong><br /><strong data-l10n="consentModal.email">Email:</strong> <a href="mailto:info@digidr.app">info@digidr.app</a></p>
 
-        <p>By clicking on I Agree button, I confirm that I have <strong>read and understood this consent notice and agree to the processing of my information for the purposes stated above.</strong></p>
+        <p><span class="locale-fragment" data-l10n="consentModal.by_clicking_on_i_agree_button_i_confirm_that_i_have">By clicking on I Agree button, I confirm that I have</span> <strong data-l10n="consentModal.read_and_understood_this_consent_notice_and_agree_to_the">read and understood this consent notice and agree to the processing of my information for the purposes stated above.</strong></p>
 
-        <p class="consent-modal-links"><a href="/{{slug}}/privacy-policy">Privacy Policy</a> | <a href="/{{slug}}/terms-of-service">Terms &amp; Conditions</a></p>
+        <p class="consent-modal-links"><a href="/{{slug}}/privacy-policy" data-l10n="consentModal.privacy_policy">Privacy Policy</a> | <a href="/{{slug}}/terms-of-service" data-l10n="consentModal.terms_conditions">Terms &amp; Conditions</a></p>
       </div>
 
       <div class="consent-modal-footer" id="consentModalFooter">
-        <p class="consent-scroll-hint" id="consentScrollHint"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i> Please read the full notice to continue</p>
+        <p class="consent-scroll-hint" id="consentScrollHint"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i> <span class="locale-fragment" data-l10n="consentModal.please_read_the_full_notice_to_continue">Please read the full notice to continue</span></p>
         <button type="button" class="booking-submit-btn consent-agree-btn" id="consentAgreeBtn" disabled>
-          <span class="consent-agree-label" id="consentAgreeLabel">I Agree</span>
+          <span class="consent-agree-label" id="consentAgreeLabel" data-l10n="consentModal.i_agree">I Agree</span>
         </button>
       </div>
     </div>
@@ -303,76 +313,76 @@
       <div class="footer-brand-col">
         <a href="/{{slug}}" class="brand">
           <span class="avatar">
-            <img src="{{profile}}" alt="Dr. {{full_name}}" />
+            <img src="{{profile}}" alt="Dr. {{full_name}}" data-l10n-fact-alt="doctor_name" />
           </span>
           <span class="brand-text">
-            <span class="brand-name">Dr. {{full_name}}</span>
-            <span class="brand-role">{{speciality}}</span>
+            <span class="brand-name" data-l10n-fact="doctor_name">Dr. {{full_name}}</span>
+            <span class="brand-role" data-l10n-fact="speciality">{{speciality}}</span>
           </span>
         </a>
         <div class="footer-social-wrap">
-          <span class="footer-social-label">Follow me on:</span>
+          <span class="footer-social-label" data-l10n="footer.follow_me_on">Follow me on:</span>
           <div class="footer-social">
-            {{#hasFacebook}}<a href="{{facebook}}" aria-label="Facebook Profile" data-tooltip="Facebook Profile" data-ga-event="footer_social_link_click" data-ga-label="Facebook Profile" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook"></i></a>{{/hasFacebook}}
-            {{#noFacebook}}<span class="is-disabled" aria-label="Facebook not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0"><i class="fa-brands fa-facebook"></i></span>{{/noFacebook}}
+            {{#hasFacebook}}<a href="{{facebook}}" aria-label="Facebook Profile" data-tooltip="Facebook Profile" data-ga-event="footer_social_link_click" data-ga-label="Facebook Profile" target="_blank" rel="noopener noreferrer" data-l10n-aria-label="home.facebook_profile" data-l10n-data-tooltip="home.facebook_profile"><i class="fa-brands fa-facebook"></i></a>{{/hasFacebook}}
+            {{#noFacebook}}<span class="is-disabled" aria-label="Facebook not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0" data-l10n-aria-label="home.facebook_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-brands fa-facebook"></i></span>{{/noFacebook}}
 
-            {{#hasFacebookPage}}<a href="{{facebookpage}}" aria-label="Facebook Page" data-tooltip="Facebook Page" data-ga-event="footer_social_link_click" data-ga-label="Facebook Page" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f"></i></a>{{/hasFacebookPage}}
-            {{#noFacebookPage}}<span class="is-disabled" aria-label="Facebook page not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0"><i class="fa-brands fa-facebook-f"></i></span>{{/noFacebookPage}}
+            {{#hasFacebookPage}}<a href="{{facebookpage}}" aria-label="Facebook Page" data-tooltip="Facebook Page" data-ga-event="footer_social_link_click" data-ga-label="Facebook Page" target="_blank" rel="noopener noreferrer" data-l10n-aria-label="home.facebook_page" data-l10n-data-tooltip="home.facebook_page"><i class="fa-brands fa-facebook-f"></i></a>{{/hasFacebookPage}}
+            {{#noFacebookPage}}<span class="is-disabled" aria-label="Facebook page not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0" data-l10n-aria-label="home.facebook_page_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-brands fa-facebook-f"></i></span>{{/noFacebookPage}}
 
-            {{#hasInstagram}}<a href="{{instagram}}" aria-label="Instagram" data-tooltip="Instagram" data-ga-event="footer_social_link_click" data-ga-label="Instagram" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a>{{/hasInstagram}}
-            {{#noInstagram}}<span class="is-disabled" aria-label="Instagram not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0"><i class="fa-brands fa-instagram"></i></span>{{/noInstagram}}
+            {{#hasInstagram}}<a href="{{instagram}}" aria-label="Instagram" data-tooltip="Instagram" data-ga-event="footer_social_link_click" data-ga-label="Instagram" target="_blank" rel="noopener noreferrer" data-l10n-aria-label="home.instagram" data-l10n-data-tooltip="home.instagram"><i class="fa-brands fa-instagram"></i></a>{{/hasInstagram}}
+            {{#noInstagram}}<span class="is-disabled" aria-label="Instagram not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0" data-l10n-aria-label="home.instagram_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-brands fa-instagram"></i></span>{{/noInstagram}}
 
-            {{#hasTwitter}}<a href="{{twitter}}" aria-label="X" data-tooltip="X (Twitter)" data-ga-event="footer_social_link_click" data-ga-label="Twitter" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-x-twitter"></i></a>{{/hasTwitter}}
-            {{#noTwitter}}<span class="is-disabled" aria-label="X not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0"><i class="fa-brands fa-x-twitter"></i></span>{{/noTwitter}}
+            {{#hasTwitter}}<a href="{{twitter}}" aria-label="X" data-tooltip="X (Twitter)" data-ga-event="footer_social_link_click" data-ga-label="Twitter" target="_blank" rel="noopener noreferrer" data-l10n-aria-label="home.x" data-l10n-data-tooltip="home.x_twitter"><i class="fa-brands fa-x-twitter"></i></a>{{/hasTwitter}}
+            {{#noTwitter}}<span class="is-disabled" aria-label="X not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0" data-l10n-aria-label="home.x_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-brands fa-x-twitter"></i></span>{{/noTwitter}}
 
-            {{#hasLinkedin}}<a href="{{linkedin}}" aria-label="LinkedIn" data-tooltip="LinkedIn" data-ga-event="footer_social_link_click" data-ga-label="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin-in"></i></a>{{/hasLinkedin}}
-            {{#noLinkedin}}<span class="is-disabled" aria-label="LinkedIn not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0"><i class="fa-brands fa-linkedin-in"></i></span>{{/noLinkedin}}
+            {{#hasLinkedin}}<a href="{{linkedin}}" aria-label="LinkedIn" data-tooltip="LinkedIn" data-ga-event="footer_social_link_click" data-ga-label="LinkedIn" target="_blank" rel="noopener noreferrer" data-l10n-aria-label="home.linkedin" data-l10n-data-tooltip="home.linkedin"><i class="fa-brands fa-linkedin-in"></i></a>{{/hasLinkedin}}
+            {{#noLinkedin}}<span class="is-disabled" aria-label="LinkedIn not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0" data-l10n-aria-label="home.linkedin_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-brands fa-linkedin-in"></i></span>{{/noLinkedin}}
 
-            {{#hasWebsite}}<a href="{{website}}" aria-label="Website" data-tooltip="Website" data-ga-event="footer_social_link_click" data-ga-label="Website" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-globe"></i></a>{{/hasWebsite}}
-            {{#noWebsite}}<span class="is-disabled" aria-label="Website not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0"><i class="fa-solid fa-globe"></i></span>{{/noWebsite}}
+            {{#hasWebsite}}<a href="{{website}}" aria-label="Website" data-tooltip="Website" data-ga-event="footer_social_link_click" data-ga-label="Website" target="_blank" rel="noopener noreferrer" data-l10n-aria-label="home.website" data-l10n-data-tooltip="home.website"><i class="fa-solid fa-globe"></i></a>{{/hasWebsite}}
+            {{#noWebsite}}<span class="is-disabled" aria-label="Website not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0" data-l10n-aria-label="home.website_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-solid fa-globe"></i></span>{{/noWebsite}}
 
-            {{#hasWhatsapp}}<a href="https://wa.me/91{{whatsapp}}" aria-label="WhatsApp" data-tooltip="WhatsApp" data-ga-event="footer_social_link_click" data-ga-label="WhatsApp" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i></a>{{/hasWhatsapp}}
-            {{#noWhatsapp}}<span class="is-disabled" aria-label="WhatsApp not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0"><i class="fa-brands fa-whatsapp"></i></span>{{/noWhatsapp}}
+            {{#hasWhatsapp}}<a href="https://wa.me/91{{whatsapp}}" aria-label="WhatsApp" data-tooltip="WhatsApp" data-ga-event="footer_social_link_click" data-ga-label="WhatsApp" target="_blank" rel="noopener noreferrer" data-l10n-aria-label="header.whatsapp" data-l10n-data-tooltip="header.whatsapp"><i class="fa-brands fa-whatsapp"></i></a>{{/hasWhatsapp}}
+            {{#noWhatsapp}}<span class="is-disabled" aria-label="WhatsApp not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0" data-l10n-aria-label="header.whatsapp_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-brands fa-whatsapp"></i></span>{{/noWhatsapp}}
 
-            {{#hasYoutube}}<a href="{{youtube}}" aria-label="YouTube" data-tooltip="YouTube" data-ga-event="footer_social_link_click" data-ga-label="YouTube" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i></a>{{/hasYoutube}}
-            {{#noYoutube}}<span class="is-disabled" aria-label="YouTube not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0"><i class="fa-brands fa-youtube"></i></span>{{/noYoutube}}
+            {{#hasYoutube}}<a href="{{youtube}}" aria-label="YouTube" data-tooltip="YouTube" data-ga-event="footer_social_link_click" data-ga-label="YouTube" target="_blank" rel="noopener noreferrer" data-l10n-aria-label="home.youtube" data-l10n-data-tooltip="home.youtube"><i class="fa-brands fa-youtube"></i></a>{{/hasYoutube}}
+            {{#noYoutube}}<span class="is-disabled" aria-label="YouTube not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0" data-l10n-aria-label="home.youtube_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-brands fa-youtube"></i></span>{{/noYoutube}}
           </div>
         </div>
 
-        <div class="footer-visitor-badge" role="status" aria-label="No. of Visitors">
+        <div class="footer-visitor-badge" role="status" aria-label="No. of Visitors" data-l10n-aria-label="footer.no_of_visitors">
           <i class="fa-solid fa-users footer-visitor-badge-icon" aria-hidden="true"></i>
-          <span class="footer-visitor-badge-label">No. of Visitors:</span>
+          <span class="footer-visitor-badge-label" data-l10n="footer.no_of_visitors_815f19">No. of Visitors:</span>
           <span class="footer-visitor-badge-count" id="visitorCount">0</span>
         </div>
       </div>
 
       <div class="footer-right-col">
         <div class="footer-links-group">
-          <h4>Quick Links</h4>
+          <h4 data-l10n="footer.quick_links">Quick Links</h4>
           <nav class="footer-nav">
-            <a href="/{{slug}}/#about" data-ga-event="footer_nav_link_click" data-ga-label="About">About</a>
-            <a href="/{{slug}}/#services" data-ga-event="footer_nav_link_click" data-ga-label="Services">Services</a>
-            <a href="/{{slug}}/#contact-us" data-ga-event="footer_nav_link_click" data-ga-label="Contact">Contact</a>
-            <a href="/{{slug}}/#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery" data-profile-images hidden>Gallery</a>
-            <a href="/{{slug}}/#faq" data-ga-event="footer_nav_link_click" data-ga-label="FAQ" data-profile-faqs hidden>FAQ</a>
-            {{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}<a class="footer-research-unavailable" role="link" aria-disabled="true" title="No publications available">Research</a>
-            <a href="/{{slug}}/myth-busters" data-ga-event="footer_nav_link_click" data-ga-label="Myth Busters">Myth Busters</a>
+            <a href="/{{slug}}/#about" data-ga-event="footer_nav_link_click" data-ga-label="About" data-l10n="footer.about">About</a>
+            <a href="/{{slug}}/#services" data-ga-event="footer_nav_link_click" data-ga-label="Services" data-l10n="header.services">Services</a>
+            <a href="/{{slug}}/#contact-us" data-ga-event="footer_nav_link_click" data-ga-label="Contact" data-l10n="header.contact">Contact</a>
+            <a href="/{{slug}}/#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery" data-profile-images hidden data-l10n="footer.gallery">Gallery</a>
+            <a href="/{{slug}}/#faq" data-ga-event="footer_nav_link_click" data-ga-label="FAQ" data-profile-faqs hidden data-l10n="footer.faq">FAQ</a>
+            {{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden data-l10n="header.research">Research</a>{{/hasresearchpaper}}<a class="footer-research-unavailable" role="link" aria-disabled="true" title="No publications available" data-l10n-title="footer.no_publications_available" data-l10n="header.research">Research</a>
+            <a href="/{{slug}}/myth-busters" data-ga-event="footer_nav_link_click" data-ga-label="Myth Busters" data-l10n="footer.myth_busters">Myth Busters</a>
           </nav>
         </div>
 
         <div class="footer-links-group">
-          <h4>Legal</h4>
+          <h4 data-l10n="footer.legal">Legal</h4>
           <nav class="footer-nav">
-            <a href="/{{slug}}/privacy-policy" data-ga-event="footer_nav_link_click" data-ga-label="Privacy Policy">Privacy Policy</a>
-            <a href="/{{slug}}/terms-of-service" data-ga-event="footer_nav_link_click" data-ga-label="Terms of Service">Terms of Service</a>
+            <a href="/{{slug}}/privacy-policy" data-ga-event="footer_nav_link_click" data-ga-label="Privacy Policy" data-l10n="consentModal.privacy_policy">Privacy Policy</a>
+            <a href="/{{slug}}/terms-of-service" data-ga-event="footer_nav_link_click" data-ga-label="Terms of Service" data-l10n="footer.terms_of_service">Terms of Service</a>
           </nav>
         </div>
       </div>
     </div>
 
     <div class="footer-bottom-row">
-      <p>&copy; 2026 Dr. {{full_name}}. All rights reserved.</p>
-      <p class="footer-disclaimer">Information, not advice. Content on this site is for general public awareness. It is not medical advice, does not create a doctor–patient relationship and does not replace a consultation.<br>In an emergency, call 112 or go to the nearest hospital.</p>
+      <p data-l10n="footer.2026_doctor_name_all_rights_reserved">&copy; 2026 Dr. {{full_name}}. All rights reserved.</p>
+      <p class="footer-disclaimer"><span class="locale-fragment" data-l10n="footer.information_not_advice_content_on_this_site_is_for_gener">Information, not advice. Content on this site is for general public awareness. It is not medical advice, does not create a doctor–patient relationship and does not replace a consultation.</span><br><span class="locale-fragment" data-l10n="footer.in_an_emergency_call_112_or_go_to_the_nearest_hospital">In an emergency, call 112 or go to the nearest hospital.</span></p>
     </div>
   </footer>
 
@@ -384,10 +394,443 @@
   <script src="{{path}}/script/chatbot.js?v=e6232c5d05" defer></script>
 
 <script src="{{path}}/script/profile-share.js?v=dd3fe5d17b"></script>
-<script src="{{path}}/script/profile-qr.js?v=kyd-motion-9"></script>
+<script src="{{path}}/script/profile-qr.js?v=bc32498821f5"></script>
 <script defer src="{{path}}/script/myths-events.js"></script>
 <script defer src="{{path}}/script/header-fit.js"></script>
   <script defer src="{{path}}/script/publications-videos.js"></script>
 
-<script defer src="{{path}}/script/specialty-myths.js"></script></body>
+<script defer src="{{path}}/script/specialty-myths.js"></script><div hidden inert data-language-sources>
+<span data-l10n="header.read_in">Read in:</span>
+<span data-l10n="header.website_language">Website language</span>
+<span data-l10n="header.translation_notice">Translation notice</span>
+<span data-l10n="header.know_your_doctor">Know Your Doctor</span>
+<span data-l10n="header.know_your_doctor_qr_code">Know Your Doctor - QR Code</span>
+<span data-l10n="header.your_professional_identity_for_every_touchpoint">Your Professional Identity for every touchpoint</span>
+<span data-l10n="header.view_qr_code">View QR code</span>
+<span data-l10n="header.loading_qr_code">Loading QR code…</span>
+<span data-l10n="header.qr_code_unavailable_close_this_window_and_use_share_prof">QR code unavailable. Close this window and use Share Profile instead.</span>
+<span data-l10n="header.square">Square</span>
+<span data-l10n="header.portrait">Portrait</span>
+<span data-l10n="header.story_status">Story / Status</span>
+<span data-l10n="header.pin">Pin</span>
+<span data-l10n="header.wide">Wide</span>
+<span data-l10n="header.download">Download</span>
+<span data-l10n="header.choose_a_format">Choose a format</span>
+<span data-l10n="header.qr_image_copied_paste_it_into_your_message">QR image copied. Paste it into your message.</span>
+<span data-l10n="header.sharing_is_unavailable_download_the_qr_code_and_attach_i">Sharing is unavailable. Download the QR code and attach it to your message.</span>
+<span data-l10n="header.couldn_t_save_the_complete_card_check_that_the_photo_is">Couldn’t save the complete card. Check that the photo is available and try again.</span>
+<span data-l10n="chatbot.assistant">Assistant</span>
+<span data-l10n="chatbot.assistant_chat_window">Assistant chat window</span>
+<span data-l10n="chatbot.close_chat">Close chat</span>
+<span data-l10n="chatbot.chat_messages">Chat messages</span>
+<span data-l10n="chatbot.type_your_message">Type your message…</span>
+<span data-l10n="chatbot.type_your_message_08d738">Type your message</span>
+<span data-l10n="chatbot.send_message">Send message</span>
+<span data-l10n="chatbot.informational_only_not_medical_advice">Informational only, not medical advice.</span>
+<span data-l10n="chatbot.consult_your_doctor">Consult your doctor.</span>
+<span data-l10n="chatbot.ask_doctor">Ask Doctor</span>
+<span data-l10n="chatbot.ask_doctor_1_new_message">Ask Doctor 1 new message</span>
+<span data-l10n="chatbot.1_new_message">1 new message</span>
+<span data-l10n="chatbot.today">Today</span>
+<span data-l10n="chatbot.the_assistant_is_currently_unavailable_please_contact_th">The assistant is currently unavailable. Please contact the practice to arrange a consultation.</span>
+<span data-l10n="chatbot.sorry_i_m_having_trouble_responding_right_now_please_cal">Sorry, I'm having trouble responding right now. Please call or visit our support page for immediate assistance.</span>
+<span data-l10n="booking.appointments_are_not_available_yet">Appointments are not available yet</span>
+<span data-l10n="booking.no_slots_available">No Slots Available</span>
+<span data-l10n="booking.please_enter_your_full_name">Please enter your full name.</span>
+<span data-l10n="booking.please_enter_your_email_address">Please enter your email address.</span>
+<span data-l10n="booking.please_enter_a_valid_email_address">Please enter a valid email address.</span>
+<span data-l10n="booking.please_enter_your_phone_number">Please enter your phone number.</span>
+<span data-l10n="booking.please_enter_a_valid_phone_number">Please enter a valid phone number.</span>
+<span data-l10n="booking.please_select_a_preferred_date">Please select a preferred date.</span>
+<span data-l10n="booking.date_cannot_be_in_the_past">Date cannot be in the past.</span>
+<span data-l10n="booking.please_select_a_time_slot">Please select a time slot.</span>
+<span data-l10n="booking.please_provide_a_brief_description_min_10_characters">Please provide a brief description (min 10 characters).</span>
+<span data-l10n="booking.please_provide_consent_to_proceed">Please provide consent to proceed.</span>
+<span data-l10n="booking.something_went_wrong_while_booking_your_appointment">Something went wrong while booking your appointment.</span>
+<span data-l10n="booking.something_went_wrong">Something went wrong.</span>
+<span data-l10n="booking.success">Success</span>
+<span data-l10n="booking.error">Error</span>
+<span data-l10n="booking.ok">OK</span>
+<span data-l10n="calendar.january">January</span>
+<span data-l10n="calendar.february">February</span>
+<span data-l10n="calendar.march">March</span>
+<span data-l10n="calendar.april">April</span>
+<span data-l10n="calendar.may">May</span>
+<span data-l10n="calendar.june">June</span>
+<span data-l10n="calendar.july">July</span>
+<span data-l10n="calendar.august">August</span>
+<span data-l10n="calendar.september">September</span>
+<span data-l10n="calendar.october">October</span>
+<span data-l10n="calendar.november">November</span>
+<span data-l10n="calendar.december">December</span>
+<span data-l10n="header.call_not_enabled">Call not enabled</span>
+<span data-l10n="header.whatsapp_not_enabled">WhatsApp not enabled</span>
+<span data-l10n="header.a_public_profile_link_is_not_configured_yet">A public profile link is not configured yet.</span>
+<span data-l10n="header.profile_link_copied">Profile link copied.</span>
+<span data-l10n="header.select_and_copy_the_profile_link">Select and copy the profile link.</span>
+<span data-l10n="booking.your_appointment_is_confirmed">Your appointment is confirmed.</span>
+<span data-l10n="booking.please_join_5_minutes_before_your_scheduled_time_check_y">Please join 5 minutes before your scheduled time. Check your email for details.</span>
+<span data-l10n="booking.your_online_consultation_has_been_booked_successfully">Your online consultation has been booked successfully.</span>
+<span data-l10n="booking.your_appointment_is_confirmed_4de05f">Your Appointment is Confirmed!</span>
+<span data-l10n="booking.appointment_location">Appointment Location:</span>
+<span data-l10n="booking.confirmation_details_have_been_sent_to_your_registered_e">Confirmation details have been sent to your registered email</span>
+<span data-l10n="booking.please_arrive_15_minutes_before_your_scheduled_appointme">Please arrive 15 minutes before your scheduled appointment to complete any necessary check-in.</span>
+<span data-l10n="booking.appointment_confirmation">Appointment confirmation</span>
+<span data-l10n="booking.change_phone_country">Change phone country.</span>
+<span data-l10n="booking.remove_report">Remove report</span>
+<span data-l10n="booking.compressing_image">Compressing image</span>
+<span data-l10n="booking.preview">Preview</span>
+<span data-l10n="booking.error_compressing_image_please_try_another_file">Error compressing image. Please try another file.</span>
+<span data-l10n="calendar.sun">Sun</span>
+<span data-l10n="calendar.mon">Mon</span>
+<span data-l10n="calendar.tue">Tue</span>
+<span data-l10n="calendar.wed">Wed</span>
+<span data-l10n="calendar.thu">Thu</span>
+<span data-l10n="calendar.fri">Fri</span>
+<span data-l10n="calendar.sat">Sat</span>
+<span data-l10n="calendar.am">AM</span>
+<span data-l10n="calendar.pm">PM</span>
+<span data-l10n="booking.hello">Hello</span>
+<span data-l10n="booking.compressing_image_07ce37">Compressing image...</span>
+<span data-l10n="chatbot.consult_your_doctor_6530f2">Consult your doctor</span>
+<span data-l10n="chatbot.open_assistant">Open Assistant</span>
+<span data-l10n="chatbot.hi_there_i_m_your_assistant_how_can_i_help_you_today">Hi there! 👋 I'm your Assistant. How can I help you today?</span>
+<span data-l10n="chatbot.thanks_for_your_message_our_team_will_get_back_to_you_sh">Thanks for your message! Our team will get back to you shortly. For immediate assistance, please call or visit our support page.</span>
+<span data-l10n="myths.of">of</span>
+<span data-l10n="myths.rash_creams">Rash creams</span>
+<span data-l10n="myths.the_itch_stopped_did_the_fungus">The itch stopped. Did the fungus?</span>
+<span data-l10n="myths.fast_relief_can_hide_a_different_story">Fast relief can hide a different story.</span>
+<span data-l10n="myths.myth">Myth</span>
+<span data-l10n="myths.less_itching_does_not_mean_the_fungus_is_gone">Less itching does not mean the fungus is gone.</span>
+<span data-l10n="myths.if_a_rash_cream_contains_a_steroid_it_may_calm_symptoms">If a rash cream contains a steroid, it may calm symptoms while allowing ringworm to worsen or spread. Steroids can also change how the rash looks, making diagnosis harder. A fungal infection needs the right antifungal treatment for the recommended duration, even when the skin starts to feel better.</span>
+<span data-l10n="myths.fast_symptom_relief_cannot_identify_the_cause_of_a_rash">Fast symptom relief cannot identify the cause of a rash. Not every cream contains a steroid, so the product name and ingredient list matter. Bring the exact product rather than trying to identify it by its colour or packaging.</span>
+<span data-l10n="myths.bring_the_tube_or_a_photo_of_its_ingredients_to_your_der">Bring the tube or a photo of its ingredients to your dermatologist. Ask whether the rash is fungal and what treatment duration is appropriate.</span>
+<span data-l10n="myths.evidence_checked_awaiting_dermatologist_review">Evidence checked; awaiting dermatologist review</span>
+<span data-l10n="myths.cdc_treatment_of_ringworm">CDC · Treatment of ringworm</span>
+<span data-l10n="myths.read_the_source_cdc_treatment_of_ringworm">Read the source: CDC · Treatment of ringworm</span>
+<span data-l10n="myths.aad_ringworm_self_care">AAD · Ringworm self-care</span>
+<span data-l10n="myths.read_the_source_aad_ringworm_self_care">Read the source: AAD · Ringworm self-care</span>
+<span data-l10n="myths.myth_busted">MYTH BUSTED</span>
+<span data-l10n="myths.myth_less_itching_does_not_mean_the_fungus_is_gone">Myth. Less itching does not mean the fungus is gone.</span>
+<span data-l10n="myths.replaying_the_rash_creams_scene">Replaying the rash creams scene.</span>
+<span data-l10n="myths.hair_supplements">Hair supplements</span>
+<span data-l10n="myths.biotin_for_hair_is_just_a_vitamin_it_can_t_affect_my_blo">Biotin for hair is just a vitamin. It can’t affect my blood tests, right?</span>
+<span data-l10n="myths.a_hair_vitamin_can_change_a_blood_test_result">A hair vitamin can change a blood-test result.</span>
+<span data-l10n="myths.a_beauty_supplement_can_matter_beyond_your_hair">A beauty supplement can matter beyond your hair.</span>
+<span data-l10n="myths.biotin_can_interfere_with_some_blood_tests">Biotin can interfere with some blood tests.</span>
+<span data-l10n="myths.biotin_supplements_often_marketed_for_hair_and_nails_can">Biotin supplements, often marketed for hair and nails, can distort some laboratory results, including certain hormone and heart-related tests. This does not affect every test, and the dose and test method matter. There is also limited evidence for routine biotin supplements improving hair in people without a relevant deficiency. Your care team needs to know what you take.</span>
+<span data-l10n="myths.the_issue_is_interference_with_the_laboratory_method_not">The issue is interference with the laboratory method, not proof that biotin has caused the condition a test is investigating. The dose and the specific test matter, so there is no single pause interval that is right for everyone.</span>
+<span data-l10n="myths.tell_your_clinician_and_laboratory_about_biotin_and_othe">Tell your clinician and laboratory about biotin and other supplements before testing. Follow their instructions about whether and when to pause them.</span>
+<span data-l10n="myths.fda_biotin_interference_with_lab_tests">FDA · Biotin interference with lab tests</span>
+<span data-l10n="myths.read_the_source_fda_biotin_interference_with_lab_tests">Read the source: FDA · Biotin interference with lab tests</span>
+<span data-l10n="myths.nih_ods_biotin_consumer_fact_sheet">NIH ODS · Biotin consumer fact sheet</span>
+<span data-l10n="myths.read_the_source_nih_ods_biotin_consumer_fact_sheet">Read the source: NIH ODS · Biotin consumer fact sheet</span>
+<span data-l10n="myths.myth_biotin_can_interfere_with_some_blood_tests">Myth. Biotin can interfere with some blood tests.</span>
+<span data-l10n="myths.replaying_the_hair_supplements_scene">Replaying the hair supplements scene.</span>
+<span data-l10n="myths.diy_skin_care">DIY skin care</span>
+<span data-l10n="myths.lemon_juice_is_natural_how_could_it_harm_my_skin">Lemon juice is natural. How could it harm my skin?</span>
+<span data-l10n="myths.natural_can_still_burn">Natural can still burn.</span>
+<span data-l10n="myths.one_kitchen_ingredient_one_surprising_reaction">One kitchen ingredient. One surprising reaction.</span>
+<span data-l10n="myths.citrus_and_sunlight_can_be_a_painful_combination">Citrus and sunlight can be a painful combination.</span>
+<span data-l10n="myths.natural_ingredients_are_not_automatically_safe_on_skin_c">Natural ingredients are not automatically safe on skin. Citrus juice, including lemon and lime, can react with sunlight and cause a painful, blistering skin reaction. A kitchen ingredient is not equivalent to a formulated skin-care product. Avoid using lemon juice as a DIY facial treatment, especially before sun exposure.</span>
+<span data-l10n="myths.the_reaction_described_here_involves_citrus_juice_on_ski">The reaction described here involves citrus juice on skin followed by sunlight. It does not happen after every contact. A pleasant smell or a familiar kitchen ingredient does not establish that something is suitable for a facial treatment.</span>
+<span data-l10n="myths.if_citrus_juice_gets_on_your_skin_rinse_it_off_promptly">If citrus juice gets on your skin, rinse it off promptly. Ask about tested options for the skin concern you want to treat.</span>
+<span data-l10n="myths.aad_citrus_and_sunlight_precautions">AAD · Citrus and sunlight precautions</span>
+<span data-l10n="myths.read_the_source_aad_citrus_and_sunlight_precautions">Read the source: AAD · Citrus and sunlight precautions</span>
+<span data-l10n="myths.myth_citrus_and_sunlight_can_be_a_painful_combination">Myth. Citrus and sunlight can be a painful combination.</span>
+<span data-l10n="myths.replaying_the_diy_skin_care_scene">Replaying the diy skin care scene.</span>
+<span data-l10n="myths.sun_protection">Sun protection</span>
+<span data-l10n="myths.my_skin_is_dark_and_rarely_burns_i_don_t_really_need_sun">My skin is dark and rarely burns. I don’t really need sunscreen, do I?</span>
+<span data-l10n="myths.more_melanin_not_immunity">More melanin. Not immunity.</span>
+<span data-l10n="myths.your_skin_tone_is_only_part_of_the_story">Your skin tone is only part of the story.</span>
+<span data-l10n="myths.darker_skin_still_needs_sun_protection">Darker skin still needs sun protection.</span>
+<span data-l10n="myths.darker_skin_is_not_immune_to_sun_damage_sun_exposure_can">Darker skin is not immune to sun damage. Sun exposure can contribute to premature ageing and dark spots, and people of every skin tone can develop skin cancer. Dermatologists recommend shade, protective clothing and a broad-spectrum, water-resistant sunscreen with SPF 30 or higher. Tinted sunscreen with iron oxide can also help protect against visible-light-related dark spots.</span>
+<span data-l10n="myths.more_natural_pigment_does_not_give_complete_protection_s">More natural pigment does not give complete protection. Sun protection is also relevant to uneven pigmentation and early skin ageing. The aim is to protect your own skin tone, not to make it lighter.</span>
+<span data-l10n="myths.ask_which_sunscreen_texture_and_tint_suit_your_skin_use">Ask which sunscreen texture and tint suit your skin. Use it alongside shade and protective clothing.</span>
+<span data-l10n="myths.aad_sun_protection_in_darker_skin_tones">AAD · Sun protection in darker skin tones</span>
+<span data-l10n="myths.read_the_source_aad_sun_protection_in_darker_skin_tones">Read the source: AAD · Sun protection in darker skin tones</span>
+<span data-l10n="myths.myth_darker_skin_still_needs_sun_protection">Myth. Darker skin still needs sun protection.</span>
+<span data-l10n="myths.replaying_the_sun_protection_scene">Replaying the sun protection scene.</span>
+<span data-l10n="myths.changing_spots">Changing spots</span>
+<span data-l10n="myths.my_mole_is_changing_but_it_doesn_t_hurt_so_it_can_t_be_s">My mole is changing, but it doesn’t hurt. So it can’t be skin cancer, right?</span>
+<span data-l10n="myths.no_pain_is_not_an_all_clear">No pain is not an all-clear.</span>
+<span data-l10n="myths.what_a_spot_does_can_matter_more_than_how_it_feels">What a spot does can matter more than how it feels.</span>
+<span data-l10n="myths.a_changing_spot_deserves_a_check">A changing spot deserves a check.</span>
+<span data-l10n="myths.early_skin_cancer_may_cause_no_pain_and_leave_you_feelin">Early skin cancer may cause no pain and leave you feeling completely well. A new or changing spot, a sore that does not heal, or a mark that looks different from your others deserves medical assessment. Many skin changes are harmless, but pain alone cannot tell you which ones need attention.</span>
+<span data-l10n="myths.many_skin_changes_are_harmless_this_illustration_cannot">Many skin changes are harmless. This illustration cannot identify cancer, and a change does not establish a diagnosis. The useful action is to have an unexplained new or changing spot examined rather than waiting for it to hurt.</span>
+<span data-l10n="myths.arrange_a_dermatologist_visit_for_a_new_or_changing_susp">Arrange a dermatologist visit for a new or changing suspicious spot. Do not wait for pain before getting it checked.</span>
+<span data-l10n="myths.aad_skin_cancer_signs_and_symptoms">AAD · Skin cancer signs and symptoms</span>
+<span data-l10n="myths.read_the_source_aad_skin_cancer_signs_and_symptoms">Read the source: AAD · Skin cancer signs and symptoms</span>
+<span data-l10n="myths.aad_melanoma_signs_and_symptoms">AAD · Melanoma signs and symptoms</span>
+<span data-l10n="myths.read_the_source_aad_melanoma_signs_and_symptoms">Read the source: AAD · Melanoma signs and symptoms</span>
+<span data-l10n="myths.myth_a_changing_spot_deserves_a_check">Myth. A changing spot deserves a check.</span>
+<span data-l10n="myths.replaying_the_changing_spots_scene">Replaying the changing spots scene.</span>
+<span data-l10n="myths.vitiligo">Vitiligo</span>
+<span data-l10n="myths.can_i_catch_vitiligo_by_touching_someone_or_sharing_food">Can I catch vitiligo by touching someone or sharing food?</span>
+<span data-l10n="myths.a_change_in_colour_not_something_you_catch">A change in colour. Not something you catch.</span>
+<span data-l10n="myths.this_answer_should_change_how_we_treat_people">This answer should change how we treat people.</span>
+<span data-l10n="myths.vitiligo_is_not_contagious">Vitiligo is not contagious.</span>
+<span data-l10n="myths.you_cannot_catch_vitiligo_from_another_person_or_pass_it">You cannot catch vitiligo from another person or pass it on through ordinary contact. Vitiligo causes areas of skin to lose colour; it is not a contagious infection. Sharing food, touching or spending time together does not transmit it. New pale patches should be assessed because not every change in skin colour is vitiligo.</span>
+<span data-l10n="myths.you_do_not_need_to_avoid_ordinary_contact_with_someone_w">You do not need to avoid ordinary contact with someone who has vitiligo. The appearance of a pale patch alone cannot confirm its cause, which is why new or unexplained patches deserve an assessment.</span>
+<span data-l10n="myths.there_is_no_need_to_avoid_contact_with_someone_because_t">There is no need to avoid contact with someone because they have vitiligo. Ask a dermatologist about any new unexplained skin patches.</span>
+<span data-l10n="myths.aad_vitiligo_faqs">AAD · Vitiligo FAQs</span>
+<span data-l10n="myths.read_the_source_aad_vitiligo_faqs">Read the source: AAD · Vitiligo FAQs</span>
+<span data-l10n="myths.myth_vitiligo_is_not_contagious">Myth. Vitiligo is not contagious.</span>
+<span data-l10n="myths.replaying_the_vitiligo_scene">Replaying the vitiligo scene.</span>
+<span data-l10n="myths.skin_care_reactions">Skin-care reactions</span>
+<span data-l10n="myths.my_new_serum_burns_that_means_it_s_working_right">My new serum burns. That means it’s working, right?</span>
+<span data-l10n="myths.pain_is_not_proof_of_progress">Pain is not proof of progress.</span>
+<span data-l10n="myths.your_skin_may_be_sending_a_different_message">Your skin may be sending a different message.</span>
+<span data-l10n="myths.burning_is_not_proof_that_a_product_works">Burning is not proof that a product works.</span>
+<span data-l10n="myths.some_ingredients_can_cause_mild_temporary_irritation_but">Some ingredients can cause mild, temporary irritation, but burning is not a measure of effectiveness. A product can also irritate your skin or trigger a reaction. If a new cosmetic causes a skin reaction, wash it off gently and stop using it. Seek advice for persistent or severe symptoms, and ask your prescriber about reactions to prescribed treatment.</span>
+<span data-l10n="myths.a_mild_temporary_response_to_an_active_ingredient_is_dif">A mild, temporary response to an active ingredient is different from a worsening skin reaction. More discomfort does not mean better results. Ask your prescriber how to handle irritation from a prescribed treatment instead of guessing.</span>
+<span data-l10n="myths.test_new_products_on_a_small_area_first_do_not_push_thro">Test new products on a small area first. Do not push through a worsening reaction to chase faster results.</span>
+<span data-l10n="myths.aad_testing_skin_care_products">AAD · Testing skin-care products</span>
+<span data-l10n="myths.read_the_source_aad_testing_skin_care_products">Read the source: AAD · Testing skin-care products</span>
+<span data-l10n="myths.myth_burning_is_not_proof_that_a_product_works">Myth. Burning is not proof that a product works.</span>
+<span data-l10n="myths.replaying_the_skin_care_reactions_scene">Replaying the skin-care reactions scene.</span>
+<span data-l10n="myths.sunscreen_labels">Sunscreen labels</span>
+<span data-l10n="myths.i_put_on_spf_50_this_morning_doesn_t_that_protect_me_all">I put on SPF 50 this morning. Doesn’t that protect me all day?</span>
+<span data-l10n="myths.spf_is_not_a_countdown_clock">SPF is not a countdown clock.</span>
+<span data-l10n="myths.a_higher_number_does_not_buy_unlimited_time">A higher number does not buy unlimited time.</span>
+<span data-l10n="myths.high_spf_still_needs_reapplication">High SPF still needs reapplication.</span>
+<span data-l10n="myths.spf_describes_protection_against_sunburn_causing_uvb_und">SPF describes protection against sunburn-causing UVB under test conditions; it is not the number of hours a sunscreen lasts. A high-SPF product does not remove the need to reapply. When outdoors, reapply about every two hours and after swimming or sweating, following the product directions. Keep using shade and protective clothing too.</span>
+<span data-l10n="myths.the_reapplication_guidance_here_is_for_time_spent_outdoo">The reapplication guidance here is for time spent outdoors. Higher SPF does not turn sunscreen into an all-day shield. Water resistance also has limits; follow the label when swimming or sweating.</span>
+<span data-l10n="myths.choose_broad_spectrum_spf_30_or_higher_plan_to_reapply_w">Choose broad-spectrum SPF 30 or higher. Plan to reapply when outdoors rather than relying on one morning application.</span>
+<span data-l10n="myths.aad_sunscreen_faqs">AAD · Sunscreen FAQs</span>
+<span data-l10n="myths.read_the_source_aad_sunscreen_faqs">Read the source: AAD · Sunscreen FAQs</span>
+<span data-l10n="myths.aad_how_to_apply_sunscreen">AAD · How to apply sunscreen</span>
+<span data-l10n="myths.read_the_source_aad_how_to_apply_sunscreen">Read the source: AAD · How to apply sunscreen</span>
+<span data-l10n="myths.myth_high_spf_still_needs_reapplication">Myth. High SPF still needs reapplication.</span>
+<span data-l10n="myths.replaying_the_sunscreen_labels_scene">Replaying the sunscreen labels scene.</span>
+<span data-l10n="myths.pimples_scars">Pimples &amp; scars</span>
+<span data-l10n="myths.if_i_pop_a_pimple_properly_won_t_it_heal_faster">If I pop a pimple properly, won’t it heal faster?</span>
+<span data-l10n="myths.the_quick_squeeze_that_can_leave_a_longer_mark">The quick squeeze that can leave a longer mark.</span>
+<span data-l10n="myths.a_quick_fix_can_change_what_happens_underneath">A quick fix can change what happens underneath.</span>
+<span data-l10n="myths.squeezing_can_prolong_the_problem">Squeezing can prolong the problem.</span>
+<span data-l10n="myths.squeezing_a_pimple_can_push_its_contents_deeper_into_the">Squeezing a pimple can push its contents deeper into the skin and increase inflammation. It can make acne take longer to clear and raise the risk of scarring and dark marks. Gentle skin care and appropriate acne treatment are safer approaches. Deep, painful or persistent acne deserves a dermatologist’s assessment.</span>
+<span data-l10n="myths.a_professional_procedure_is_different_from_squeezing_a_s">A professional procedure is different from squeezing a spot at home. A dermatologist can choose a suitable treatment for the kind of acne you have. Even careful skin care cannot guarantee that every breakout will leave no mark.</span>
+<span data-l10n="myths.keep_your_hands_off_the_spot_ask_about_an_acne_plan_espe">Keep your hands off the spot. Ask about an acne plan, especially if breakouts are painful or leaving marks.</span>
+<span data-l10n="myths.aad_pimple_popping">AAD · Pimple popping</span>
+<span data-l10n="myths.read_the_source_aad_pimple_popping">Read the source: AAD · Pimple popping</span>
+<span data-l10n="myths.aad_acne_care_tips">AAD · Acne care tips</span>
+<span data-l10n="myths.read_the_source_aad_acne_care_tips">Read the source: AAD · Acne care tips</span>
+<span data-l10n="myths.myth_squeezing_can_prolong_the_problem">Myth. Squeezing can prolong the problem.</span>
+<span data-l10n="myths.replaying_the_pimples_scars_scene">Replaying the pimples &amp; scars scene.</span>
+<span data-l10n="myths.hair_shedding">Hair shedding</span>
+<span data-l10n="myths.hair_falls_out_when_i_shampoo_should_i_stop_washing_to_p">Hair falls out when I shampoo. Should I stop washing to prevent baldness?</span>
+<span data-l10n="myths.the_shower_is_not_always_the_cause">The shower is not always the cause.</span>
+<span data-l10n="myths.where_you_notice_the_hair_is_only_one_clue">Where you notice the hair is only one clue.</span>
+<span data-l10n="myths.skipping_washes_does_not_find_the_cause">Skipping washes does not find the cause.</span>
+<span data-l10n="myths.seeing_hair_in_the_shower_does_not_by_itself_prove_that">Seeing hair in the shower does not, by itself, prove that shampoo is causing baldness. Normal shedding and several kinds of hair loss can become noticeable during washing. Dermatologists recommend gentle washing and conditioning, even for thinning hair. New excessive shedding, bald patches or a widening part need assessment of the underlying cause.</span>
+<span data-l10n="myths.the_shower_may_be_where_you_first_notice_loose_hair_that">The shower may be where you first notice loose hair. That observation alone does not identify the cause. The pattern of thinning, the timing of the change and your scalp symptoms help a dermatologist decide what to investigate.</span>
+<span data-l10n="myths.wash_gently_according_to_your_hair_and_scalp_needs_seek">Wash gently according to your hair and scalp needs. Seek an assessment if shedding increases or you notice visible thinning.</span>
+<span data-l10n="myths.aad_managing_hair_loss">AAD · Managing hair loss</span>
+<span data-l10n="myths.read_the_source_aad_managing_hair_loss">Read the source: AAD · Managing hair loss</span>
+<span data-l10n="myths.aad_hair_loss_or_hair_shedding">AAD · Hair loss or hair shedding?</span>
+<span data-l10n="myths.read_the_source_aad_hair_loss_or_hair_shedding">Read the source: AAD · Hair loss or hair shedding?</span>
+<span data-l10n="myths.myth_skipping_washes_does_not_find_the_cause">Myth. Skipping washes does not find the cause.</span>
+<span data-l10n="myths.replaying_the_hair_shedding_scene">Replaying the hair shedding scene.</span>
+<span data-l10n="myths.hair_removal">Hair removal</span>
+<span data-l10n="myths.i_shaved_my_face_once_have_i_made_the_hair_grow_back_thi">I shaved my face once. Have I made the hair grow back thicker?</span>
+<span data-l10n="myths.a_blunt_tip_is_not_a_thicker_root">A blunt tip is not a thicker root.</span>
+<span data-l10n="myths.what_you_feel_is_not_always_what_changed">What you feel is not always what changed.</span>
+<span data-l10n="myths.shaving_changes_the_tip_not_the_growth_rate">Shaving changes the tip, not the growth rate.</span>
+<span data-l10n="myths.shaving_does_not_change_a_hair_s_thickness_colour_or_spe">Shaving does not change a hair’s thickness, colour or speed of growth. It cuts the hair at the surface, leaving a blunt tip that can feel coarse and look more noticeable as it grows out. That stubbly sensation can create the impression of thicker hair even though shaving has not changed the follicle.</span>
+<span data-l10n="myths.a_newly_cut_tip_can_feel_different_to_a_tapered_hair_tha">A newly cut tip can feel different to a tapered hair. That change in texture does not mean the follicle has become larger. Shaving can still irritate some skin, so technique and the removal method should suit you.</span>
+<span data-l10n="myths.choose_a_hair_removal_method_that_suits_your_skin_ask_ab">Choose a hair-removal method that suits your skin. Ask about a sudden increase in facial or body hair rather than blaming the razor.</span>
+<span data-l10n="myths.mayo_clinic_shaving_and_hair_thickness">Mayo Clinic · Shaving and hair thickness</span>
+<span data-l10n="myths.read_the_source_mayo_clinic_shaving_and_hair_thickness">Read the source: Mayo Clinic · Shaving and hair thickness</span>
+<span data-l10n="myths.myth_shaving_changes_the_tip_not_the_growth_rate">Myth. Shaving changes the tip, not the growth rate.</span>
+<span data-l10n="myths.replaying_the_hair_removal_scene">Replaying the hair removal scene.</span>
+<span data-l10n="myths.fast_relief_the_full_answer">Fast relief. The full answer?</span>
+<span data-l10n="myths.a_cream_can_ease_symptoms_before_you_know_the_cause">A cream can ease symptoms before you know the cause.</span>
+<span data-l10n="myths.relief_and_cure_are_different">Relief and cure are different.</span>
+<span data-l10n="myths.bring_the_cream_s_tube_to_your_appointment">Bring the cream’s tube to your appointment.</span>
+<span data-l10n="myths.different_tones_the_same_sun">Different tones. The same sun.</span>
+<span data-l10n="myths.does_natural_pigment_change_the_protection_you_need">Does natural pigment change the protection you need?</span>
+<span data-l10n="myths.every_skin_tone_deserves_protection">Every skin tone deserves protection.</span>
+<span data-l10n="myths.use_sunscreen_along_with_shade_and_clothing">Use sunscreen along with shade and clothing.</span>
+<span data-l10n="myths.one_squeeze_a_quick_fix">One squeeze. A quick fix?</span>
+<span data-l10n="myths.what_happens_beneath_the_surface_matters">What happens beneath the surface matters.</span>
+<span data-l10n="myths.pause_before_you_pick">Pause before you pick.</span>
+<span data-l10n="myths.ask_about_a_plan_for_painful_or_persistent_breakouts">Ask about a plan for painful or persistent breakouts.</span>
+<span data-l10n="myths.a_kitchen_ingredient_a_skin_shortcut">A kitchen ingredient. A skin shortcut?</span>
+<span data-l10n="myths.a_familiar_ingredient_can_have_an_unexpected_side">A familiar ingredient can have an unexpected side.</span>
+<span data-l10n="myths.natural_is_not_a_safety_test">Natural is not a safety test.</span>
+<span data-l10n="myths.citrus_sunlight_and_skin_deserve_a_closer_look">Citrus, sunlight and skin deserve a closer look.</span>
+<span data-l10n="myths.a_skin_difference_a_reason_to_keep_away">A skin difference. A reason to keep away?</span>
+<span data-l10n="myths.can_touch_or_a_shared_meal_pass_on_the_patches">Can touch or a shared meal pass on the patches?</span>
+<span data-l10n="myths.connection_without_the_contagion_myth">Connection, without the contagion myth.</span>
+<span data-l10n="myths.you_can_share_touch_and_meals_without_catching_vitiligo">You can share touch and meals without catching vitiligo.</span>
+<span data-l10n="myths.no_pain_nothing_to_check">No pain. Nothing to check?</span>
+<span data-l10n="myths.a_new_or_changing_spot_can_deserve_attention">A new or changing spot can deserve attention.</span>
+<span data-l10n="myths.a_change_is_worth_checking">A change is worth checking.</span>
+<span data-l10n="myths.arrange_a_check_for_a_new_or_changing_suspicious_spot">Arrange a check for a new or changing suspicious spot.</span>
+<span data-l10n="myths.a_bigger_number_a_longer_day">A bigger number. A longer day?</span>
+<span data-l10n="myths.what_does_the_number_really_tell_you">What does the number really tell you?</span>
+<span data-l10n="myths.protection_still_needs_a_routine">Protection still needs a routine.</span>
+<span data-l10n="myths.follow_reapplication_directions_even_with_high_spf">Follow reapplication directions, even with high SPF.</span>
+<span data-l10n="myths.a_different_tip_a_different_follicle">A different tip. A different follicle?</span>
+<span data-l10n="myths.compare_what_you_feel_with_what_actually_grows">Compare what you feel with what actually grows.</span>
+<span data-l10n="myths.the_cut_changes_the_tip">The cut changes the tip.</span>
+<span data-l10n="myths.a_blunt_tip_can_feel_different_without_thicker_growth">A blunt tip can feel different without thicker growth.</span>
+<span data-l10n="myths.hair_in_the_drain_shampoo_to_blame">Hair in the drain. Shampoo to blame?</span>
+<span data-l10n="myths.seeing_strands_does_not_explain_why_they_fell">Seeing strands does not explain why they fell.</span>
+<span data-l10n="myths.look_for_the_cause">Look for the cause.</span>
+<span data-l10n="myths.a_dermatologist_can_help_distinguish_shedding_from_hair">A dermatologist can help distinguish shedding from hair loss.</span>
+<span data-l10n="myths.a_burning_feeling_a_working_product">A burning feeling. A working product?</span>
+<span data-l10n="myths.is_it_a_result_or_a_reaction_worth_noticing">Is it a result, or a reaction worth noticing?</span>
+<span data-l10n="myths.discomfort_is_not_proof_of_benefit">Discomfort is not proof of benefit.</span>
+<span data-l10n="myths.ask_about_persistent_burning_redness_or_irritation">Ask about persistent burning, redness or irritation.</span>
+<span data-l10n="myths.a_hair_supplement_a_lab_connection">A hair supplement. A lab connection?</span>
+<span data-l10n="myths.even_a_vitamin_can_matter_before_a_blood_test">Even a vitamin can matter before a blood test.</span>
+<span data-l10n="myths.the_lab_needs_the_whole_picture">The lab needs the whole picture.</span>
+<span data-l10n="myths.tell_your_clinician_and_lab_which_supplements_you_take">Tell your clinician and lab which supplements you take.</span>
+<span data-l10n="myths.a_cream_tube_and_fast_calendar_sit_above_a_skin_patch_wi">A cream tube and fast calendar sit above a skin patch with a persistent rash, examined through a magnifier. Relief and cure are separate questions.</span>
+<span data-l10n="myths.a_sunscreen_tube_sun_and_three_unchanged_skin_tone_swatc">A sunscreen tube, sun and three unchanged skin-tone swatches. On reveal, a blue shade canopy covers all three.</span>
+<span data-l10n="myths.a_magnified_pimple_stays_unchanged_reaching_fingers_give">A magnified pimple stays unchanged. Reaching fingers give way to a hands-off pause symbol when the answer is revealed.</span>
+<span data-l10n="myths.a_swaying_lemon_slice_sun_rising_bubbles_and_a_skin_patc">A swaying lemon slice, sun, rising bubbles and a skin patch with an irritation mark. A caution symbol appears on reveal.</span>
+<span data-l10n="myths.two_friendly_skin_swatches_have_different_skin_tones_and">Two friendly skin swatches have different skin tones and permanent lighter patches. The answer reveals a reassuring connection symbol, without changing either skin tone.</span>
+<span data-l10n="myths.a_skin_spot_is_examined_through_a_magnifying_glass_besid">A skin spot is examined through a magnifying glass beside a check reminder. The spot remains unchanged; the illustration does not diagnose it.</span>
+<span data-l10n="myths.a_high_spf_tube_sits_beside_a_sun_moving_clock_and_water">A high-SPF tube sits beside a sun, moving clock and water drop. The answer adds a reapply reminder.</span>
+<span data-l10n="myths.tapered_and_blunt_hair_tips_are_shown_above_follicles_of">Tapered and blunt hair tips are shown above follicles of the same width. A razor and equality symbol illustrate the difference between feel and growth.</span>
+<span data-l10n="myths.a_shower_gentle_wash_bottle_comb_and_a_few_hairs_near_a">A shower, gentle-wash bottle, comb and a few hairs near a drain sit beside a checklist asking why. The illustration does not diagnose hair loss.</span>
+<span data-l10n="myths.a_serum_bottle_sits_beside_a_skin_patch_with_irritation">A serum bottle sits beside a skin patch with irritation marks. On reveal, a pause symbol replaces a question mark; the marks do not disappear.</span>
+<span data-l10n="myths.a_biotin_supplement_bottle_capsule_laboratory_sample_and">A biotin supplement bottle, capsule, laboratory sample and test report. The answer connects the supplement with a reminder to tell the laboratory.</span>
+<span data-l10n="myths.a_small_skin_patch_character_exploring_a_dermatology_que">A small skin-patch character exploring a dermatology question</span>
+<span data-l10n="myths.digidr_dermatology_myth_busters">DigiDr Dermatology Myth Busters</span>
+<span data-l10n="myths.animate_the_skin_character">Animate the skin character</span>
+<span data-l10n="myths.tap_the_skin_character_to_celebrate">Tap the skin character to celebrate</span>
+<span data-l10n="myths.replay_the_myth_busters_celebration">Replay the Myth Busters celebration</span>
+<span data-l10n="myths.replay_the_celebration">Replay the celebration</span>
+<span data-l10n="myths.dermatology_myth_collections">Dermatology myth collections</span>
+<span data-l10n="myths.choose_your_myth_collection">Choose your myth collection</span>
+<span data-l10n="myths.slide">slide</span>
+<span data-l10n="myths.myth_1_of_11">Myth 1 of 11</span>
+<span data-l10n="myths.choose_a_myth">Choose a myth</span>
+<span data-l10n="myths.upvote_means_this_topic_is_worth_exploring_not_that_you">Upvote means this topic is worth exploring, not that you agree with the myth</span>
+<span data-l10n="myths.discover_the_answer">Discover the answer</span>
+<span data-l10n="myths.close_dialog">Close dialog</span>
+<span data-l10n="myths.all_11_skin_and_hair_myths">All 11 skin and hair myths</span>
+<span data-l10n="myths.discovered">Discovered</span>
+<span data-l10n="myths.i_ve_heard_that_is_that_really_true">I’ve heard that… Is that really true?</span>
+<span data-l10n="myths.saved_question">Saved question</span>
+<span data-l10n="myths.the_dermatology_edition">The dermatology edition</span>
+<span data-l10n="myths.by_digidr">By DigiDr</span>
+<span data-l10n="myths.myth_b2625b">MYTH</span>
+<span data-l10n="myths.11_skin_myths">11 skin myths.</span>
+<span data-l10n="myths.big_surprises">Big surprises.</span>
+<span data-l10n="myths.skin_hair_things_you_ve_heard">Skin. Hair. Things you’ve heard.</span>
+<span data-l10n="myths.pick_a_myth_see_what_the_evidence_says">Pick a myth. See what the evidence says.</span>
+<span data-l10n="myths.no_timer_your_pace">No timer. Your pace.</span>
+<span data-l10n="myths.short_answers_trusted_sources">Short answers. Trusted sources.</span>
+<span data-l10n="myths.top">Top</span>
+<span data-l10n="myths.mine">Mine</span>
+<span data-l10n="myths.show_all_11">Show all 11</span>
+<span data-l10n="myths.previous">Previous</span>
+<span data-l10n="myths.next_myth">Next myth</span>
+<span data-l10n="myths.swipe_a_card_or_choose_a_number_no_rush">Swipe a card or choose a number. No rush.</span>
+<span data-l10n="myths.heard_a_myth_we_haven_t_busted">Heard a myth we haven’t busted?</span>
+<span data-l10n="myths.add_your_question_find_it_under_mine">Add your question. Find it under Mine.</span>
+<span data-l10n="myths.add_your_myth">Add your myth</span>
+<span data-l10n="myths.general_skin_and_hair_education_a_starting_point_for_you">General skin and hair education. A starting point for your next conversation.</span>
+<span data-l10n="myths.about_the_answers">About the answers</span>
+<span data-l10n="myths.interactive_preview_votes_and_saved_myths_stay_on_this_d">Interactive preview · Votes and saved myths stay on this device. No community totals or doctor replies are simulated.</span>
+<span data-l10n="myths.card">CARD</span>
+<span data-l10n="myths.the_myth">THE MYTH</span>
+<span data-l10n="myths.replay_scene">Replay scene</span>
+<span data-l10n="myths.11_myths">11 myths</span>
+<span data-l10n="myths.a_little_curiosity">A LITTLE CURIOSITY</span>
+<span data-l10n="myths.one_tap_a_clearer_picture">One tap. A clearer picture.</span>
+<span data-l10n="myths.let_s_uncover_the_answer">Let’s uncover the answer.</span>
+<span data-l10n="myths.reveal_the_answer">Reveal the answer</span>
+<span data-l10n="myths.a_short_explanation_sources_included">A short explanation. Sources included.</span>
+<span data-l10n="myths.a_closer_look">A closer look</span>
+<span data-l10n="myths.ask_your_dermatologist">Ask your dermatologist</span>
+<span data-l10n="myths.sources">Sources:</span>
+<span data-l10n="myths.hide_answer">Hide answer</span>
+<span data-l10n="myths.your_myths">Your myths</span>
+<span data-l10n="myths.questions_you_ve_saved_for_your_dermatologist">Questions you’ve saved for your dermatologist.</span>
+<span data-l10n="myths.add_a_myth">Add a myth</span>
+<span data-l10n="myths.your_myth">YOUR MYTH</span>
+<span data-l10n="myths.copy_question">Copy question</span>
+<span data-l10n="myths.remove_local_copy">Remove local copy</span>
+<span data-l10n="myths.what_myth_have_you_heard">What myth have you heard?</span>
+<span data-l10n="myths.keep_it_general_leave_out_personal_health_details">Keep it general. Leave out personal health details.</span>
+<span data-l10n="myths.what_would_you_like_to_do_with_it">What would you like to do with it?</span>
+<span data-l10n="myths.ask_my_doctor">Ask my doctor</span>
+<span data-l10n="myths.a_question_for_my_next_visit">A question for my next visit.</span>
+<span data-l10n="myths.suggest_a_future_topic">Suggest a future topic</span>
+<span data-l10n="myths.allow_a_deidentified_topic_after_review">Allow a deidentified topic after review.</span>
+<span data-l10n="myths.view_mine">View Mine</span>
+<span data-l10n="myths.curated_for_curiosity">Curated for curiosity.</span>
+<span data-l10n="myths.these_11_skin_and_hair_topics_are_an_editorial_selection">These 11 skin and hair topics are an editorial selection, not a ranking from a patient survey. Top is the featured collection; vote ranks reflect the available counts. “Card 01” describes its position in the deck.</span>
+<span data-l10n="myths.evidence_you_can_open">Evidence you can open.</span>
+<span data-l10n="myths.each_answer_links_to_a_source_from_a_professional_medica">Each answer links to a source from a professional medical organization or clinical guideline. The explanations have linked evidence and await dermatologist review. They are general education, not a diagnosis or a personal treatment plan.</span>
+<span data-l10n="myths.a_vote_means_worth_exploring">A vote means “worth exploring.”</span>
+<span data-l10n="myths.it_does_not_mean_that_the_myth_is_true">It does not mean that the myth is true.</span>
+<span data-l10n="myths.your_privacy">Your privacy.</span>
+<span data-l10n="myths.busters">BUSTERS</span>
+<span data-l10n="myths.your_device_has_reduced_motion_enabled_the_illustration">Your device has reduced motion enabled. The illustration stays still.</span>
+<span data-l10n="myths.motion_is_paused_resume_it_to_replay_the_burst">Motion is paused. Resume it to replay the burst.</span>
+<span data-l10n="myths.vote_rank">Vote rank</span>
+<span data-l10n="myths.preview_rank">Preview rank</span>
+<span data-l10n="myths.a_myth_uncovered">A myth, uncovered</span>
+<span data-l10n="myths.discovered_explore_again">Discovered · explore again</span>
+<span data-l10n="myths.tap_to_discover">Tap to discover</span>
+<span data-l10n="myths.upvote">Upvote</span>
+<span data-l10n="myths.upvoted">Upvoted</span>
+<span data-l10n="myths.back_to_first">Back to first</span>
+<span data-l10n="myths.explore_again">Explore again</span>
+<span data-l10n="myths.next_discovery">Next discovery</span>
+<span data-l10n="myths.answer_to_myth">Answer to myth</span>
+<span data-l10n="myths.submitted_local_copy">Submitted · Local copy</span>
+<span data-l10n="myths.saved_on_this_device">Saved on this device</span>
+<span data-l10n="myths.a_topic_you_d_like_explained">A topic you’d like explained.</span>
+<span data-l10n="myths.a_question_to_take_to_your_dermatologist">A question to take to your dermatologist.</span>
+<span data-l10n="myths.these_are_local_copies_of_your_questions_removing_a_copy">These are local copies of your questions. Removing a copy does not delete a submitted record.</span>
+<span data-l10n="myths.preview_saved_only_in_this_browser_nothing_has_been_sent">Preview: saved only in this browser. Nothing has been sent to a doctor.</span>
+<span data-l10n="myths.reduced_motion_is_on_the_scene_still_shows_the_same_clue">Reduced motion is on. The scene still shows the same clues.</span>
+<span data-l10n="myths.reduced_motion">Reduced motion</span>
+<span data-l10n="myths.resume_animation">Resume animation</span>
+<span data-l10n="myths.pause_animation">Pause animation</span>
+<span data-l10n="myths.your_device_s_reduced_motion_setting_is_enabled">Your device’s reduced motion setting is enabled.</span>
+<span data-l10n="myths.resume_the_decorative_animations">Resume the decorative animations</span>
+<span data-l10n="myths.pause_the_decorative_animations">Pause the decorative animations</span>
+<span data-l10n="myths.your_vote_is_kept_for_this_visit_device_storage_is_unava">Your vote is kept for this visit. Device storage is unavailable.</span>
+<span data-l10n="myths.upvoted_as_worth_exploring">Upvoted as worth exploring.</span>
+<span data-l10n="myths.upvote_removed">Upvote removed.</span>
+<span data-l10n="myths.the_vote_could_not_be_saved_please_try_again">The vote could not be saved. Please try again.</span>
+<span data-l10n="myths.what_makes_you_curious">What makes you curious?</span>
+<span data-l10n="myths.pick_any_of_the_11_there_s_no_wrong_place_to_start">Pick any of the 11. There’s no wrong place to start.</span>
+<span data-l10n="myths.your_curiosity_belongs_here">Your curiosity belongs here.</span>
+<span data-l10n="myths.something_you_heard_something_you_wonder_start_with_a_qu">Something you heard. Something you wonder. Start with a question.</span>
+<span data-l10n="myths.your_submission_starts_private_if_you_choose_a_future_to">Your submission starts private. If you choose a future topic, staff may review a deidentified version for publication. This is not an urgent care service.</span>
+<span data-l10n="myths.in_this_preview_your_myth_is_saved_only_on_this_device_i">In this preview, your myth is saved only on this device. It is not sent to a doctor or published. You can copy it to take to your next visit.</span>
+<span data-l10n="myths.submit_my_myth">Submit my myth</span>
+<span data-l10n="myths.save_my_myth">Save my myth</span>
+<span data-l10n="myths.add_a_little_more_detail_at_least_10_characters">Add a little more detail — at least 10 characters.</span>
+<span data-l10n="myths.your_myth_was_submitted_find_the_local_copy_under_mine">Your myth was submitted. Find the local copy under Mine.</span>
+<span data-l10n="myths.saved_under_mine_on_this_device">Saved under Mine on this device.</span>
+<span data-l10n="myths.saved_under_mine_for_this_visit_copy_your_question_befor">Saved under Mine for this visit. Copy your question before closing this page.</span>
+<span data-l10n="myths.your_myth_could_not_be_submitted_please_try_again">Your myth could not be submitted. Please try again.</span>
+<span data-l10n="myths.question_copied">Question copied.</span>
+<span data-l10n="myths.copy_your_question">Copy your question</span>
+<span data-l10n="myths.select_the_text_below_and_copy_it">Select the text below and copy it.</span>
+<span data-l10n="myths.removed_for_this_visit_browser_storage_could_not_be_upda">Removed for this visit. Browser storage could not be updated.</span>
+<span data-l10n="myths.a_little_context_matters">A little context matters.</span>
+<span data-l10n="myths.counts_come_from_the_connected_service">Counts come from the connected service.</span>
+<span data-l10n="myths.preview_counts_begin_at_zero_and_reflect_only_your_choic">Preview counts begin at zero and reflect only your choices on this device.</span>
+<span data-l10n="myths.the_connected_service_handles_submitted_questions_accord">The connected service handles submitted questions according to the clinic’s privacy policy.</span>
+<span data-l10n="myths.this_preview_has_no_account_analytics_third_party_tracke">This preview has no account, analytics, third-party tracker or server submission. Votes, discoveries and saved myths use this browser’s local storage. Anyone with access to the same browser can see saved myths.</span>
+<span data-l10n="myths.invalid_state_response">Invalid state response.</span>
+<span data-l10n="myths.connected_voting_new_myth_submissions_enter_private_revi">Connected voting · New myth submissions enter private review before any publication.</span>
+<span data-l10n="myths.upvote_de95f1">upvote</span>
+<span data-l10n="myths.upvote_this_topic_as_worth_exploring">Upvote this topic as worth exploring</span>
+<span data-l10n="myths.remove_upvote_from_this_topic_as_worth_exploring">Remove upvote from this topic as worth exploring</span>
+<span data-l10n="myths.it_does_not_mean_that_the_myth_is_true_counts_come_from">It does not mean that the myth is true. Counts come from the connected service.</span>
+<span data-l10n="myths.it_does_not_mean_that_the_myth_is_true_preview_counts_be">It does not mean that the myth is true. Preview counts begin at zero and reflect only your choices on this device.</span>
+</div>
+</body>
 </html>

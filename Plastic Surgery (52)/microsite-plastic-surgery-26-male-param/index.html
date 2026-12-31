@@ -27,8 +27,8 @@
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dr. {{full_name}} | {{speciality}} — Aesthetic &amp; Reconstructive Surgery</title>
-  <meta name="description" content="Dr. {{full_name}}, {{speciality}}. Explore procedures, prepare for a visit and request a clinic or online consultation." />
+  <title data-l10n-source>Dr. {{full_name}} | {{speciality}} — Aesthetic &amp; Reconstructive Surgery</title>
+  <meta name="description" content="Dr. {{full_name}}, {{speciality}}. Explore procedures, prepare for a visit and request a clinic or online consultation." data-l10n-source-content />
   <link rel="icon" href="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/favicon.svg" type="image/svg+xml" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://digidr.app/{{slug}}/" />
@@ -36,8 +36,8 @@
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://digidr.app/{{slug}}/" />
-  <meta property="og:title" content="Dr. {{full_name}} | {{speciality}}" />
-  <meta property="og:description" content="Dr. {{full_name}}, {{speciality}}." />
+  <meta property="og:title" content="Dr. {{full_name}} | {{speciality}}" data-l10n-source-content />
+  <meta property="og:description" content="Dr. {{full_name}}, {{speciality}}." data-l10n-source-content />
   <meta property="og:image" content="{{ogimage}}" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:alt" content="Dr. {{full_name}}, {{speciality}}" />
@@ -45,8 +45,8 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Dr. {{full_name}} | {{speciality}}" />
-  <meta name="twitter:description" content="Dr. {{full_name}}, {{speciality}}." />
+  <meta name="twitter:title" content="Dr. {{full_name}} | {{speciality}}" data-l10n-source-content />
+  <meta name="twitter:description" content="Dr. {{full_name}}, {{speciality}}." data-l10n-source-content />
   <meta name="twitter:image" content="{{ogimage}}" />
 
   
@@ -90,43 +90,52 @@
   <link rel="stylesheet" href="{{path}}/styles/type-scale.css">
   <link rel="stylesheet" href="{{path}}/styles/atelier.css?v=a86e02ac79">
 <link rel="stylesheet" href="{{path}}/styles/profile-qr.css?v=kyd-motion-8">
+<link rel="stylesheet" href="{{path}}/styles/language-picker.css">
+<script defer src="{{path}}/script/language-picker.js"></script>
 </head>
 <body data-atelier="26" data-micrositeid="{{micrositeId}}" data-slug="{{slug}}">
+<div id="siteLanguageFacts" hidden data-doctor_name="Dr. {{full_name}}" data-speciality="{{speciality}}" data-doctor_url="https://digidr.app/{{slug}}/" data-effective_date="{{date}}" data-registration_number="{{mci}}"></div>
+
 
   <!-- ====== HEADER ====== -->
-  <a class="skip-link" href="#main-content">Skip to content</a>
+  <a class="skip-link" href="#main-content" data-l10n="home.skip_to_content">Skip to content</a>
   <header class="site-header">
+<div class="language-picker" hidden>
+  <select id="siteLanguage" aria-label="Website language"></select>
+  <span id="languageStatus" role="status" aria-live="polite"></span>
+</div>
+
     <div class="container navbar">
-      <a href="#home" class="brand" aria-label="Dr. {{full_name}}">
+      <a href="#home" class="brand" aria-label="Dr. {{full_name}}" data-l10n-fact-aria-label="doctor_name">
         <span class="avatar">
-          <img src="{{profile}}" alt="Dr. {{full_name}}" />
+          <img src="{{profile}}" alt="Dr. {{full_name}}" data-l10n-fact-alt="doctor_name" />
         </span>
         <span class="brand-text">
-          <span class="brand-name" title="Dr. {{full_name}}">Dr. {{full_name}}</span>
-          <span class="brand-role">{{speciality}}</span>
+          <span class="brand-name" title="Dr. {{full_name}}" data-l10n-fact-title="doctor_name" data-l10n-fact="doctor_name">Dr. {{full_name}}</span>
+          <span class="brand-role" data-l10n-fact="speciality">{{speciality}}</span>
         </span>
       </a>
 
-      <nav class="nav-links" id="mainNav" aria-label="Main Navigation">
-        <a href="#services" data-ga-event="nav_link_click" data-ga-label="Services">Services</a>
-        <a href="#contact-us" data-ga-event="nav_link_click" data-ga-label="Contact">Contact</a>
-        {{#hasresearchpaper}}<a href="#research-papers" data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}" data-ga-event="nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}
+      <nav class="nav-links" id="mainNav" aria-label="Main Navigation" data-l10n-aria-label="header.main_navigation">
+        <a href="#services" data-ga-event="nav_link_click" data-ga-label="Services" data-l10n="header.services">Services</a>
+        <a href="#contact-us" data-ga-event="nav_link_click" data-ga-label="Contact" data-l10n="header.contact">Contact</a>
+        {{#hasresearchpaper}}<a href="#research-papers" data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}" data-ga-event="nav_link_click" data-ga-label="Research" hidden data-l10n="header.research">Research</a>{{/hasresearchpaper}}
         <!-- <a href="/{{slug}}/myth-busters" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a> -->
         <!-- <a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a> -->
-        <a href="https://web.digidr.app/" class="doc-login" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
+        <a href="https://web.digidr.app/" class="doc-login" data-ga-event="nav_link_click" data-ga-label="Dr Login" data-l10n="header.dr_login">Dr Login</a>
       </nav>
 
       <div class="nav-actions">
-        <a href="#" class="cta-btn" id="openBookingBtn" aria-label="Book Appointment" data-ga-event="book_appointment_click" data-ga-label="Navbar"><span class="booking-label">Book Appointment</span>
+        <a href="#" class="cta-btn" id="openBookingBtn" aria-label="Book Appointment" data-ga-event="book_appointment_click" data-ga-label="Navbar" data-l10n-aria-label="header.book_appointment"><span class="booking-label" data-l10n="header.book_appointment">Book Appointment</span>
         </a>
 
-        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mainNav">
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mainNav" data-l10n-aria-label="header.toggle_navigation_menu">
           <span></span><span></span><span></span>
         </button>
       </div>
     </div>
-<div class="profile-side-rail" data-side-rail data-qrcode="{{qrcode}}" data-with-whatsapp data-share-scope role="group" aria-label="Profile quick actions">
- <button type="button" class="share-action" data-profile-share data-profile-url="https://digidr.app/{{slug}}" aria-label="Share profile" data-ga-event="profile_share_click">
+<div class="profile-side-rail" data-side-rail data-qrcode="{{qrcode}}" data-with-whatsapp data-share-scope role="group" aria-label="Profile quick actions" data-l10n-aria-label="header.profile_quick_actions">
+ <button type="button" class="share-action" data-profile-share data-profile-url="https://digidr.app/{{slug}}" aria-label="Share profile" data-ga-event="profile_share_click" data-l10n-aria-label="header.share_profile">
    <i class="fa-solid fa-share-nodes" aria-hidden="true">
      <svg class="share-copy-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
        <path d="M6 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2"/>
@@ -134,12 +143,12 @@
        <path d="m10.5 14.5 2.5 2.5 5-5.5"/>
      </svg>
    </i>
-   <span class="share-label"><span class="share-default">Share Profile</span><span class="share-default compact-label">Share</span></span>
+   <span class="share-label"><span class="share-default" data-l10n="header.share_profile_5f83e2">Share Profile</span><span class="share-default compact-label" data-l10n="header.share">Share</span></span>
  </button>
- <a class="share-action call-action" data-profile-call data-call-code="{{code}}" data-call-phone="{{phone}}" aria-label="Call practice" data-ga-event="phone_number_click" data-ga-label="Call practice"><i class="fa-solid fa-phone" aria-hidden="true"></i><span class="share-label"><span data-disabled-label="Not Enabled">Call Doctor</span><span class="compact-label">Call</span></span></a>
- {{#hasWhatsapp}}<a class="share-action whatsapp-share" data-profile-whatsapp href="https://wa.me/91{{whatsapp}}" target="_blank" rel="noopener noreferrer" aria-label="Message the practice on WhatsApp" data-ga-event="whatsapp_contact_click"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span class="share-label"><span data-disabled-label="Not Enabled">WhatsApp</span><span class="compact-label">WhatsApp</span></span></a>{{/hasWhatsapp}}
- {{#noWhatsapp}}<span class="share-action whatsapp-share is-disabled" aria-disabled="true" aria-label="WhatsApp not linked" role="link" tabindex="0"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span class="share-label"><span>Not Enabled</span><span class="compact-label">WhatsApp</span></span></span>{{/noWhatsapp}}
- <label data-profile-copy hidden>Copy profile link<input type="text" readonly aria-label="Profile link" spellcheck="false"></label><span data-profile-share-status role="status" aria-live="polite"></span>
+ <a class="share-action call-action" data-profile-call data-call-code="{{code}}" data-call-phone="{{phone}}" aria-label="Call practice" data-ga-event="phone_number_click" data-ga-label="Call practice" data-l10n-aria-label="header.call_practice"><i class="fa-solid fa-phone" aria-hidden="true"></i><span class="share-label"><span data-disabled-label="Not Enabled" data-l10n="header.call_doctor">Call Doctor</span><span class="compact-label" data-l10n="header.call">Call</span></span></a>
+ {{#hasWhatsapp}}<a class="share-action whatsapp-share" data-profile-whatsapp href="https://wa.me/91{{whatsapp}}" target="_blank" rel="noopener noreferrer" aria-label="Message the practice on WhatsApp" data-ga-event="whatsapp_contact_click" data-l10n-aria-label="header.message_the_practice_on_whatsapp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span class="share-label"><span data-disabled-label="Not Enabled" data-l10n="header.whatsapp">WhatsApp</span><span class="compact-label" data-l10n="header.whatsapp">WhatsApp</span></span></a>{{/hasWhatsapp}}
+ {{#noWhatsapp}}<span class="share-action whatsapp-share is-disabled" aria-disabled="true" aria-label="WhatsApp not linked" role="link" tabindex="0" data-l10n-aria-label="header.whatsapp_not_linked"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span class="share-label"><span data-l10n="header.not_enabled">Not Enabled</span><span class="compact-label" data-l10n="header.whatsapp">WhatsApp</span></span></span>{{/noWhatsapp}}
+ <label data-profile-copy hidden><span class="locale-fragment" data-l10n="header.copy_profile_link">Copy profile link</span><input type="text" readonly aria-label="Profile link" spellcheck="false" data-l10n-aria-label="header.profile_link"></label><span data-profile-share-status role="status" aria-live="polite"></span>
 </div>
 </header>
 
@@ -169,14 +178,14 @@
   data-banner-src="{{banner_src}}"
   data-banner-src-mobile="{{banner_src_mobile}}"
   data-banner-alt="{{banner_alt}}"
-  data-banner-href="#"
+  data-banner-href="#" data-l10n-aria-label="home.main_clinic_banner"
 >
   <div class="container digidr-banner-container single-image-banner-container">
-    <a href="#" class="digidr-banner-link" id="digidrBannerLink" aria-label="Clinic Promo Banner">
+    <a href="#" class="digidr-banner-link" id="digidrBannerLink" aria-label="Clinic Promo Banner" data-l10n-aria-label="home.clinic_promo_banner">
       <div class="digidr-banner-wrap single-image-banner-wrap">
         <picture>
           <source media="(max-width: 768px)" srcset="{{banner_src_mobile}}" />
-          <img src="{{banner_src}}" alt="{{banner_alt}}" class="digidr-banner-img single-image-banner-img" id="digidrBannerImg" loading="eager" />
+          <img src="{{banner_src}}" alt="{{banner_alt}}" class="digidr-banner-img single-image-banner-img" id="digidrBannerImg" loading="eager" data-l10n-source-alt />
         </picture>
       </div>
     </a>
@@ -185,58 +194,58 @@
 {{/has_banner}}
     <!-- END OF MODULAR BANNER MODULE -->
 <div class="studio">
-  <div class="identity"><p class="studio-kicker">
+  <div class="identity"><p class="studio-kicker" data-l10n="home.aesthetic_reconstructive_surgery">
 
           Aesthetic &amp; Reconstructive Surgery
-        </p><h1 class="studio-name">Dr. {{full_name}}</h1></div>
-  <div class="likeness"><img src="{{profile}}" alt="Dr. {{full_name}}, {{speciality}}, portrait" class="studio-portrait" width="600" height="760" fetchpriority="high" loading="eager" /></div>
-  <div class="qualifications"><p class="hero-credentials"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> <span data-profile-awards="{{awards}}" data-profile-education="{{education}}">{{awards}}, {{education}}</span></p>
-        <p class="hero-reg-id"><i class="fa-solid fa-id-card" aria-hidden="true"></i> Medical Regd. No.: <span data-profile-mci>{{#hasmic}}{{mci}}{{/hasmic}}</span></p>
+        </p><h1 class="studio-name" data-l10n-fact="doctor_name">Dr. {{full_name}}</h1></div>
+  <div class="likeness"><img src="{{profile}}" alt="Dr. {{full_name}}, {{speciality}}, portrait" class="studio-portrait" width="600" height="760" fetchpriority="high" loading="eager" data-l10n-source-alt /></div>
+  <div class="qualifications"><p class="hero-credentials"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> <span data-profile-awards="{{awards}}" data-profile-education="{{education}}" data-l10n-source>{{awards}}, {{education}}</span></p>
+        <p class="hero-reg-id"><i class="fa-solid fa-id-card" aria-hidden="true"></i> <span class="locale-fragment" data-l10n="home.medical_regd_no">Medical Regd. No.:</span> <span data-profile-mci data-l10n-fact="registration_number">{{#hasmic}}{{mci}}{{/hasmic}}</span></p>
         <!-- {{#hasFellowship}} -->
-        <p class="hero-credentials" data-hero-fellowship><i class="fa-solid fa-award" aria-hidden="true"></i> Fellowship: {{fellowship}}</p>
+        <p class="hero-credentials" data-hero-fellowship><i class="fa-solid fa-award" aria-hidden="true"></i> <span class="locale-fragment" data-l10n-source>Fellowship: {{fellowship}}</span></p>
         <!-- {{/hasFellowship}} -->
 
-        <p class="languages"><i class="fa-solid fa-language" aria-hidden="true"></i> <strong>Languages:</strong> {{languages}}</p></div>
-  <div class="consult"><div class="hero-tools"><button type="button" class="cta-btn hero-book" data-ga-event="book_appointment_click" data-ga-label="Hero"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i>Book Appointment</button></div><div class="social-links" aria-label="Social media links">
-          {{#hasFacebook}}<a href="{{facebook}}" class="social" aria-label="Facebook Profile" data-tooltip="Facebook Profile" data-ga-event="hero_social_link_click" data-ga-label="Facebook Profile" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook"></i></a>{{/hasFacebook}}
-          {{#noFacebook}}<span class="social is-disabled" aria-label="Facebook not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0"><i class="fa-brands fa-facebook"></i></span>{{/noFacebook}}
+        <p class="languages"><i class="fa-solid fa-language" aria-hidden="true"></i> <strong data-l10n="home.languages">Languages:</strong> <span class="locale-fragment" data-l10n-source>{{languages}}</span></p></div>
+  <div class="consult"><div class="hero-tools"><button type="button" class="cta-btn hero-book" data-ga-event="book_appointment_click" data-ga-label="Hero"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i><span class="locale-fragment" data-l10n="header.book_appointment">Book Appointment</span></button></div><div class="social-links" aria-label="Social media links" data-l10n-aria-label="home.social_media_links">
+          {{#hasFacebook}}<a href="{{facebook}}" class="social" aria-label="Facebook Profile" data-tooltip="Facebook Profile" data-ga-event="hero_social_link_click" data-ga-label="Facebook Profile" target="_blank" rel="noopener noreferrer" data-l10n-aria-label="home.facebook_profile" data-l10n-data-tooltip="home.facebook_profile"><i class="fa-brands fa-facebook"></i></a>{{/hasFacebook}}
+          {{#noFacebook}}<span class="social is-disabled" aria-label="Facebook not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0" data-l10n-aria-label="home.facebook_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-brands fa-facebook"></i></span>{{/noFacebook}}
 
-          {{#hasFacebookPage}}<a href="{{facebookpage}}" class="social" aria-label="Facebook Page" data-tooltip="Facebook Page" data-ga-event="hero_social_link_click" data-ga-label="Facebook Page" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f"></i></a>{{/hasFacebookPage}}
-          {{#noFacebookPage}}<span class="social is-disabled" aria-label="Facebook page not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0"><i class="fa-brands fa-facebook-f"></i></span>{{/noFacebookPage}}
+          {{#hasFacebookPage}}<a href="{{facebookpage}}" class="social" aria-label="Facebook Page" data-tooltip="Facebook Page" data-ga-event="hero_social_link_click" data-ga-label="Facebook Page" target="_blank" rel="noopener noreferrer" data-l10n-aria-label="home.facebook_page" data-l10n-data-tooltip="home.facebook_page"><i class="fa-brands fa-facebook-f"></i></a>{{/hasFacebookPage}}
+          {{#noFacebookPage}}<span class="social is-disabled" aria-label="Facebook page not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0" data-l10n-aria-label="home.facebook_page_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-brands fa-facebook-f"></i></span>{{/noFacebookPage}}
 
-          {{#hasInstagram}}<a href="{{instagram}}" class="social" aria-label="Instagram" data-tooltip="Instagram" data-ga-event="hero_social_link_click" data-ga-label="Instagram" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a>{{/hasInstagram}}
-          {{#noInstagram}}<span class="social is-disabled" aria-label="Instagram not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0"><i class="fa-brands fa-instagram"></i></span>{{/noInstagram}}
+          {{#hasInstagram}}<a href="{{instagram}}" class="social" aria-label="Instagram" data-tooltip="Instagram" data-ga-event="hero_social_link_click" data-ga-label="Instagram" target="_blank" rel="noopener noreferrer" data-l10n-aria-label="home.instagram" data-l10n-data-tooltip="home.instagram"><i class="fa-brands fa-instagram"></i></a>{{/hasInstagram}}
+          {{#noInstagram}}<span class="social is-disabled" aria-label="Instagram not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0" data-l10n-aria-label="home.instagram_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-brands fa-instagram"></i></span>{{/noInstagram}}
 
-          {{#hasTwitter}}<a href="{{twitter}}" class="social" aria-label="X" data-tooltip="X (Twitter)" data-ga-event="hero_social_link_click" data-ga-label="Twitter" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-x-twitter"></i></a>{{/hasTwitter}}
-          {{#noTwitter}}<span class="social is-disabled" aria-label="X not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0"><i class="fa-brands fa-x-twitter"></i></span>{{/noTwitter}}
+          {{#hasTwitter}}<a href="{{twitter}}" class="social" aria-label="X" data-tooltip="X (Twitter)" data-ga-event="hero_social_link_click" data-ga-label="Twitter" target="_blank" rel="noopener noreferrer" data-l10n-aria-label="home.x" data-l10n-data-tooltip="home.x_twitter"><i class="fa-brands fa-x-twitter"></i></a>{{/hasTwitter}}
+          {{#noTwitter}}<span class="social is-disabled" aria-label="X not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0" data-l10n-aria-label="home.x_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-brands fa-x-twitter"></i></span>{{/noTwitter}}
 
-          {{#hasLinkedin}}<a href="{{linkedin}}" class="social" aria-label="LinkedIn" data-tooltip="LinkedIn" data-ga-event="hero_social_link_click" data-ga-label="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin-in"></i></a>{{/hasLinkedin}}
-          {{#noLinkedin}}<span class="social is-disabled" aria-label="LinkedIn not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0"><i class="fa-brands fa-linkedin-in"></i></span>{{/noLinkedin}}
+          {{#hasLinkedin}}<a href="{{linkedin}}" class="social" aria-label="LinkedIn" data-tooltip="LinkedIn" data-ga-event="hero_social_link_click" data-ga-label="LinkedIn" target="_blank" rel="noopener noreferrer" data-l10n-aria-label="home.linkedin" data-l10n-data-tooltip="home.linkedin"><i class="fa-brands fa-linkedin-in"></i></a>{{/hasLinkedin}}
+          {{#noLinkedin}}<span class="social is-disabled" aria-label="LinkedIn not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0" data-l10n-aria-label="home.linkedin_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-brands fa-linkedin-in"></i></span>{{/noLinkedin}}
 
-          {{#hasWebsite}}<a href="{{website}}" class="social" aria-label="Website" data-tooltip="Website" data-ga-event="hero_social_link_click" data-ga-label="Website" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-globe"></i></a>{{/hasWebsite}}
-          {{#noWebsite}}<span class="social is-disabled" aria-label="Website not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0"><i class="fa-solid fa-globe"></i></span>{{/noWebsite}}
+          {{#hasWebsite}}<a href="{{website}}" class="social" aria-label="Website" data-tooltip="Website" data-ga-event="hero_social_link_click" data-ga-label="Website" target="_blank" rel="noopener noreferrer" data-l10n-aria-label="home.website" data-l10n-data-tooltip="home.website"><i class="fa-solid fa-globe"></i></a>{{/hasWebsite}}
+          {{#noWebsite}}<span class="social is-disabled" aria-label="Website not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0" data-l10n-aria-label="home.website_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-solid fa-globe"></i></span>{{/noWebsite}}
 
-          {{#hasWhatsapp}}<a href="https://wa.me/91{{whatsapp}}" class="social" aria-label="WhatsApp" data-tooltip="WhatsApp" data-ga-event="hero_social_link_click" data-ga-label="WhatsApp" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i></a>{{/hasWhatsapp}}
-          {{#noWhatsapp}}<span class="social is-disabled" aria-label="WhatsApp not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0"><i class="fa-brands fa-whatsapp"></i></span>{{/noWhatsapp}}
+          {{#hasWhatsapp}}<a href="https://wa.me/91{{whatsapp}}" class="social" aria-label="WhatsApp" data-tooltip="WhatsApp" data-ga-event="hero_social_link_click" data-ga-label="WhatsApp" target="_blank" rel="noopener noreferrer" data-l10n-aria-label="header.whatsapp" data-l10n-data-tooltip="header.whatsapp"><i class="fa-brands fa-whatsapp"></i></a>{{/hasWhatsapp}}
+          {{#noWhatsapp}}<span class="social is-disabled" aria-label="WhatsApp not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0" data-l10n-aria-label="header.whatsapp_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-brands fa-whatsapp"></i></span>{{/noWhatsapp}}
 
-          {{#hasYoutube}}<a href="{{youtube}}" class="social" aria-label="YouTube" data-tooltip="YouTube" data-ga-event="hero_social_link_click" data-ga-label="YouTube" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i></a>{{/hasYoutube}}
-          {{#noYoutube}}<span class="social is-disabled" aria-label="YouTube not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0"><i class="fa-brands fa-youtube"></i></span>{{/noYoutube}}
+          {{#hasYoutube}}<a href="{{youtube}}" class="social" aria-label="YouTube" data-tooltip="YouTube" data-ga-event="hero_social_link_click" data-ga-label="YouTube" target="_blank" rel="noopener noreferrer" data-l10n-aria-label="home.youtube" data-l10n-data-tooltip="home.youtube"><i class="fa-brands fa-youtube"></i></a>{{/hasYoutube}}
+          {{#noYoutube}}<span class="social is-disabled" aria-label="YouTube not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0" data-l10n-aria-label="home.youtube_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-brands fa-youtube"></i></span>{{/noYoutube}}
         </div></div>
   <div class="studio-stats">
           <article class="hero-stat-box">
             <i class="fa-solid fa-award" aria-hidden="true"></i>
             <strong data-practising-since class="stat-card-num" data-counter>{{practising_since}}</strong>
-            <span>Practising since</span>
+            <span data-l10n="home.practising_since">Practising since</span>
           </article>
           <article class="hero-stat-box">
             <i class="fa-solid fa-user-check" aria-hidden="true"></i>
             <strong class="stat-card-num" data-counter>{{languages_count}}</strong>
-            <span>Languages</span>
+            <span data-l10n="home.languages_db07be">Languages</span>
           </article>
           <article class="hero-stat-box">
             <i class="fa-solid fa-star" aria-hidden="true"></i>
             <strong class="stat-card-num" data-profile-mode-count>{{consultation_modes_count}}</strong>
-            <span>Consultation modes</span>
+            <span data-l10n="home.consultation_modes">Consultation modes</span>
           </article>
         </div>
 </div>
@@ -245,22 +254,22 @@
   <!-- ====== ABOUT ====== -->
   <section id="about" class="about-section">
   <div class="biography">
-    <div class="intro"><span class="about-kicker">About the Surgeon</span><h2 class="about-title">
+    <div class="intro"><span class="about-kicker" data-l10n="about.about_the_surgeon">About the Surgeon</span><h2 class="about-title" data-l10n-source>
           {{#has_about_section_title}}{{about_section_title}}{{/has_about_section_title}}
           {{#no_about_section_title}}Deciding on the next step{{/no_about_section_title}}
         </h2></div>
-    <div class="bio-image"><img src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/hero.jpg" alt="Illustrative consultation room" loading="lazy"></div>
-    <div class="bio-text"><p class="about-description">
+    <div class="bio-image"><img src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/hero.jpg" alt="Illustrative consultation room" loading="lazy" data-l10n-alt="about.illustrative_consultation_room"></div>
+    <div class="bio-text"><p class="about-description" data-l10n-source>
           {{#has_about_section_subtitle}}{{about_section_subtitle}}{{/has_about_section_subtitle}}
           {{#no_about_section_subtitle}}We look at the alternatives together, including observation, and discuss when another review would be helpful.{{/no_about_section_subtitle}}
         </p><div class="read-more-wrap">
           <div class="read-more-content">
-            <p>
+            <p data-l10n-source>
               {{introduction}}
             </p>
           </div>
           <button type="button" class="read-more-btn" aria-expanded="false" data-ga-event="read_more_click">
-            <span>Read More</span>
+            <span data-l10n="about.read_more">Read More</span>
             <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
           </button>
         </div></div>
@@ -272,24 +281,24 @@
   <div class="procedure-layout">
     <div class="services-header">
         <span class="services-kicker">
-          <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Procedures
+          <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> <span class="locale-fragment" data-l10n="services.procedures">Procedures</span>
         </span>
-        <h2 class="services-title">
+        <h2 class="services-title" data-l10n-source>
           {{#has_service_section_title}}{{service_section_title}}{{/has_service_section_title}}
           {{#no_service_section_title}}How I can help{{/no_service_section_title}}
         </h2>
-        <p class="services-subtitle">
+        <p class="services-subtitle" data-l10n-source>
           {{#has_service_section_subtitle}}{{service_section_subtitle}}{{/has_service_section_subtitle}}
           {{#no_service_section_subtitle}}Explore the conditions and concerns you can bring to a consultation.{{/no_service_section_subtitle}}
         </p>
       </div>
-<div class="procedure-photo"><img src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/consultation.webp" alt="Operating theatre" loading="lazy"></div>
+<div class="procedure-photo"><img src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/consultation.webp" alt="Operating theatre" loading="lazy" data-l10n-alt="services.operating_theatre"></div>
 <div class="services-grid">
         {{#services}}
         <article class="service-card">
           <div class="service-icon"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i></div>
-          <h3>{{title}}</h3>
-          <p>{{description}}</p>
+          <h3 data-l10n-source>{{title}}</h3>
+          <p data-l10n-source>{{description}}</p>
         </article>
         {{/services}}
       </div>
@@ -301,19 +310,19 @@
     <div class="container">
       <div class="social-media-header">
         <span class="social-media-kicker">
-          <i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Latest Updates
+          <i class="fa-solid fa-share-nodes" aria-hidden="true"></i> <span class="locale-fragment" data-l10n="home.latest_updates">Latest Updates</span>
         </span>
-        <h2 class="social-media-title">From My Social Media</h2>
-        <p class="social-media-subtitle">
+        <h2 class="social-media-title" data-l10n="home.from_my_social_media">From My Social Media</h2>
+        <p class="social-media-subtitle" data-l10n="home.my_latest_posts_and_practical_guidance_shared_directly_f">
           My latest posts and practical guidance, shared directly from the clinic on social media.
         </p>
       </div>
 
       <div class="social-media-carousel-wrap">
-        <button type="button" class="social-carousel-btn social-carousel-prev" aria-label="Previous posts">
+        <button type="button" class="social-carousel-btn social-carousel-prev" aria-label="Previous posts" data-l10n-aria-label="home.previous_posts">
           <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
         </button>
-        <button type="button" class="social-carousel-btn social-carousel-next" aria-label="Next posts">
+        <button type="button" class="social-carousel-btn social-carousel-next" aria-label="Next posts" data-l10n-aria-label="home.next_posts">
           <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
         </button>
 
@@ -329,13 +338,13 @@
     <div class="container philosophy-layout">
       <div class="philosophy-content">
         <span class="philosophy-kicker">
-          <i class="fa-solid fa-gem" aria-hidden="true"></i> Care Philosophy
+          <i class="fa-solid fa-gem" aria-hidden="true"></i> <span class="locale-fragment" data-l10n="home.care_philosophy">Care Philosophy</span>
         </span>
-        <h2 class="philosophy-title">
+        <h2 class="philosophy-title" data-l10n-source>
           {{#has_philosophy_section_title}}{{philosophy_section_title}}{{/has_philosophy_section_title}}
                 {{#no_philosophy_section_title}}Function, comfort and appearance{{/no_philosophy_section_title}}
         </h2>
-        <p class="philosophy-subtitle">
+        <p class="philosophy-subtitle" data-l10n-source>
           {{#has_philosophy_section_subtitle}}{{philosophy_section_subtitle}}{{/has_philosophy_section_subtitle}}
                 {{#no_philosophy_section_subtitle}}Your daily activities, priorities and questions help shape the discussion.{{/no_philosophy_section_subtitle}}
         </p>
@@ -344,11 +353,11 @@
           <div class="philosophy-pillar">
             <div class="pillar-icon"><i class="fa-solid fa-ruler-combined" aria-hidden="true"></i></div>
             <div>
-              <h3>
+              <h3 data-l10n-source>
                 {{#has_philosophy_section_pillar_text_1}}{{philosophy_section_pillar_text_1}}{{/has_philosophy_section_pillar_text_1}}
                 {{#no_philosophy_section_pillar_text_1}}Start with your priorities{{/no_philosophy_section_pillar_text_1}}
               </h3>
-              <p>
+              <p data-l10n-source>
                 {{#has_philosophy_section_pillar_subtext_1}}{{philosophy_section_pillar_subtext_1}}{{/has_philosophy_section_pillar_subtext_1}}
                 {{#no_philosophy_section_pillar_subtext_1}}Describe the tasks, symptoms or changes you would most like to address.{{/no_philosophy_section_pillar_subtext_1}}
               </p>
@@ -357,11 +366,11 @@
           <div class="philosophy-pillar">
             <div class="pillar-icon"><i class="fa-solid fa-shield-heart" aria-hidden="true"></i></div>
             <div>
-              <h3>
+              <h3 data-l10n-source>
                 {{#has_philosophy_section_pillor_text_2}}{{philosophy_section_pillor_text_2}}{{/has_philosophy_section_pillor_text_2}}
                 {{#no_philosophy_section_pillor_text_2}}Understand the choices{{/no_philosophy_section_pillor_text_2}}
               </h3>
-              <p>
+              <p data-l10n-source>
                 {{#has_philosophy_section_piller_subtext_2}}{{philosophy_section_piller_subtext_2}}{{/has_philosophy_section_piller_subtext_2}}
                 {{#no_philosophy_section_piller_subtext_2}}Compare the options, their limitations and the care each would involve.{{/no_philosophy_section_piller_subtext_2}}
               </p>
@@ -370,11 +379,11 @@
           <div class="philosophy-pillar">
             <div class="pillar-icon"><i class="fa-solid fa-comments" aria-hidden="true"></i></div>
             <div>
-              <h3>
+              <h3 data-l10n-source>
                 {{#has_philosophy_section_pillar_text_3}}{{philosophy_section_pillar_text_3}}{{/has_philosophy_section_pillar_text_3}}
                 {{#no_philosophy_section_pillar_text_3}}Plan for recovery{{/no_philosophy_section_pillar_text_3}}
               </h3>
-              <p>
+              <p data-l10n-source>
                 {{#has_philosophy_section_pillar_subtext_3}}{{philosophy_section_pillar_subtext_3}}{{/has_philosophy_section_pillar_subtext_3}}
                 {{#no_philosophy_section_pillar_subtext_3}}Discuss follow-up, support at home and returning to the activities that matter to you.{{/no_philosophy_section_pillar_subtext_3}}
               </p>
@@ -386,7 +395,7 @@
       <div class="philosophy-visual">
         <div class="philosophy-img-glow" aria-hidden="true"></div>
         <div class="philosophy-img-frame">
-          <img src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/philosophy.jpg" width="720" height="600" alt="A hinged pair of surgical magnifying loupes folded beside their case." loading="lazy" />
+          <img src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/philosophy.jpg" width="720" height="600" alt="A hinged pair of surgical magnifying loupes folded beside their case." loading="lazy" data-l10n-alt="home.a_hinged_pair_of_surgical_magnifying_loupes_folded_besid" />
         </div>
       </div>
     </div>
@@ -398,13 +407,13 @@
     <div class="container">
       <div class="process-header">
         <span class="process-kicker">
-          <i class="fa-solid fa-route" aria-hidden="true"></i> Consultation Journey
+          <i class="fa-solid fa-route" aria-hidden="true"></i> <span class="locale-fragment" data-l10n="home.consultation_journey">Consultation Journey</span>
         </span>
-        <h2 class="process-title">
+        <h2 class="process-title" data-l10n-source>
           {{#has_process_section_about_title}}{{process_section_about_title}}{{/has_process_section_about_title}}
                 {{#no_process_section_about_title}}Before and after your visit{{/no_process_section_about_title}}
         </h2>
-        <p class="process-subtitle">
+        <p class="process-subtitle" data-l10n-source>
           {{#has_process_section_about_subtitle}}{{process_section_about_subtitle}}{{/has_process_section_about_subtitle}}
                 {{#no_process_section_about_subtitle}}Four steps to help you prepare for the consultation and the decisions that follow.{{/no_process_section_about_subtitle}}
         </p>
@@ -419,11 +428,11 @@
             </svg>
             <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
           </div>
-          <h3>
+          <h3 data-l10n-source>
             {{#has_process_section_step_body_text_1}}{{process_section_step_body_text_1}}{{/has_process_section_step_body_text_1}}
                 {{#no_process_section_step_body_text_1}}Book your visit{{/no_process_section_step_body_text_1}}
           </h3>
-          <p>
+          <p data-l10n-source>
             {{#has_process_section_step_body_subtext_1}}{{process_section_step_body_subtext_1}}{{/has_process_section_step_body_subtext_1}}
                 {{#no_process_section_step_body_subtext_1}}Choose a clinic or online appointment and share what you would like to discuss.{{/no_process_section_step_body_subtext_1}}
           </p>
@@ -437,11 +446,11 @@
             </svg>
             <i class="fa-solid fa-ruler-combined" aria-hidden="true"></i>
           </div>
-          <h3>
+          <h3 data-l10n-source>
             {{#has_process_section_step_body_text_2}}{{process_section_step_body_text_2}}{{/has_process_section_step_body_text_2}}
                 {{#no_process_section_step_body_text_2}}Discuss your priorities{{/no_process_section_step_body_text_2}}
           </h3>
-          <p>
+          <p data-l10n-source>
             {{#has_process_section_step_body_subtext_2}}{{process_section_step_body_subtext_2}}{{/has_process_section_step_body_subtext_2}}
                 {{#no_process_section_step_body_subtext_2}}Review your history, earlier treatment and the questions that matter most to you.{{/no_process_section_step_body_subtext_2}}
           </p>
@@ -455,11 +464,11 @@
             </svg>
             <i class="fa-solid fa-user-doctor" aria-hidden="true"></i>
           </div>
-          <h3>
+          <h3 data-l10n-source>
             {{#has_process_section_step_body_text_3}}{{process_section_step_body_text_3}}{{/has_process_section_step_body_text_3}}
                 {{#no_process_section_step_body_text_3}}Consider the options{{/no_process_section_step_body_text_3}}
           </h3>
-          <p>
+          <p data-l10n-source>
             {{#has_process_section_step_body_subtext_3}}{{process_section_step_body_subtext_3}}{{/has_process_section_step_body_subtext_3}}
                 {{#no_process_section_step_body_subtext_3}}Discuss possible approaches, risks and recovery, including the option of waiting.{{/no_process_section_step_body_subtext_3}}
           </p>
@@ -473,11 +482,11 @@
             </svg>
             <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
           </div>
-          <h3>
+          <h3 data-l10n-source>
             {{#has_process_section_step_body_text_4}}{{process_section_step_body_text_4}}{{/has_process_section_step_body_text_4}}
                 {{#no_process_section_step_body_text_4}}Arrange follow-up{{/no_process_section_step_body_text_4}}
           </h3>
-          <p>
+          <p data-l10n-source>
             {{#has_process_section_step_body_subtext_4}}{{process_section_step_body_subtext_4}}{{/has_process_section_step_body_subtext_4}}
                 {{#no_process_section_step_body_subtext_4}}Agree on the next review and how to contact the practice if questions arise.{{/no_process_section_step_body_subtext_4}}
           </p>
@@ -490,10 +499,10 @@
   <section class="contact-section" id="contact-us">
     <div class="container">
       <div class="contact-card">
-        <div class="clinic-view"><img src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/practice.webp" alt="Clinical corridor" loading="lazy"></div>
-        <div class="contact-header"><span class="section-kicker">Clinic details</span>
-          <h2>Contact Us</h2>
-          <p>
+        <div class="clinic-view"><img src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/practice.webp" alt="Clinical corridor" loading="lazy" data-l10n-alt="contact_us.clinical_corridor"></div>
+        <div class="contact-header"><span class="section-kicker" data-l10n="contact_us.clinic_details">Clinic details</span>
+          <h2 data-l10n="contact_us.contact_us">Contact Us</h2>
+          <p data-l10n-source>
             {{#has_contact_us_subtitle}}{{contact_us_subtitle}}{{/has_contact_us_subtitle}}
                 {{#no_contact_us_subtitle}}Use the practice details below or request a clinic visit or online consultation.{{/no_contact_us_subtitle}}
           </p>
@@ -502,15 +511,15 @@
         <div class="contact-grid">
           <div class="contact-item">
             <div class="contact-item-icon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></div>
-            <h3>Address</h3>
-            <p data-profile-clinic="{{clinicname}}" data-street="{{address}}" data-district="{{district}}" data-city="{{city}}" data-state="{{state}}" data-pincode="{{pincode}}"><strong>{{clinicname}}</strong><br><span data-address-street>{{address}}</span><br><span data-address-locality>{{district}}, {{state}} – {{pincode}}</span></p>
+            <h3 data-l10n="contact_us.address">Address</h3>
+            <p data-profile-clinic="{{clinicname}}" data-street="{{address}}" data-district="{{district}}" data-city="{{city}}" data-state="{{state}}" data-pincode="{{pincode}}"><strong data-l10n-source>{{clinicname}}</strong><br><span data-address-street data-l10n-source>{{address}}</span><br><span data-address-locality data-l10n-source>{{district}}, {{state}} – {{pincode}}</span></p>
           </div>
 
           <div class="contact-divider"></div>
 
           <div class="contact-item" data-contact-info>
             <div class="contact-item-icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></div>
-            <h3>Contact Information</h3>
+            <h3 data-l10n="contact_us.contact_information">Contact Information</h3>
             <p>
               <a href="tel:+{{code}}{{phone}}" data-contact-phone data-ga-event="phone_number_click" data-ga-label="Contact" data-local-phone="{{phone}}">+{{code}}-{{phone}}</a><br />
               <a href="mailto:{{email}}" data-contact-email data-ga-event="email_click" data-ga-label="Contact">{{email}}</a>
@@ -519,7 +528,7 @@
         </div>
 
         <div class="contact-actions">
-          <a href="#" class="cta-btn contact-cta-btn" data-ga-event="book_appointment_click" data-ga-label="Contact">Book Appointment</a>
+          <a href="#" class="cta-btn contact-cta-btn" data-ga-event="book_appointment_click" data-ga-label="Contact" data-l10n="header.book_appointment">Book Appointment</a>
         </div>
       </div>
     </div>
@@ -529,8 +538,8 @@
 <section class="research-section" id="research-papers" aria-labelledby="research-title" style="--research-bg-image: url('https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/research-backdrop.webp')" hidden>
   <div class="container">
     <div class="section-heading">
-      <span class="section-kicker">Publications</span>
-      <h2 id="research-title">Research &amp; Articles</h2>
+      <span class="section-kicker" data-l10n="research_papers.publications">Publications</span>
+      <h2 id="research-title" data-l10n="research_papers.research_articles">Research &amp; Articles</h2>
     </div>
     <ol class="research-list" role="list">
       {{#researchpaper}}
@@ -540,14 +549,14 @@
           <div class="research-content">
             <div class="research-meta">
               <span class="research-year"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <span data-paper-value>{{year}}</span></span>
-              <p class="research-journal"><strong>Journal:</strong> <span data-paper-value>{{journal}}</span></p>
+              <p class="research-journal"><strong data-l10n="research_papers.journal">Journal:</strong> <span data-paper-value data-l10n-source>{{journal}}</span></p>
             </div>
-            <h3>{{title}}</h3>
+            <h3 data-l10n-source>{{title}}</h3>
             <div class="research-card-bottom">
-              <p class="research-coauthor"><strong>Co-author:</strong> <span data-paper-value>{{coauthor}}</span></p>
+              <p class="research-coauthor"><strong data-l10n="research_papers.co_author">Co-author:</strong> <span data-paper-value data-l10n-source>{{coauthor}}</span></p>
               <a class="research-link" href="{{link}}" target="_blank" rel="noopener noreferrer"
                  aria-label="View {{title}} (opens in a new tab)"
-                 data-ga-event="research_publication_click" data-ga-label="{{title}}">View <i class="fa-solid fa-book-open" aria-hidden="true"></i></a>
+                 data-ga-event="research_publication_click" data-ga-label="{{title}}" data-l10n-source-aria-label><span class="locale-fragment" data-l10n="research_papers.view">View</span> <i class="fa-solid fa-book-open" aria-hidden="true"></i></a>
             </div>
           </div>
         </article>
@@ -562,8 +571,8 @@
 <section class="heart-videos" id="heart-videos" aria-labelledby="heart-videos-title" hidden>
   <div class="container">
     <div class="video-heading">
-      <h2 id="heart-videos-title">Videos</h2>
-      {{#hasyoutubechannel}}<a class="video-channel-link" data-ga-event="youtube_channel_click" href="{{youtubechannelurl}}" target="_blank" rel="noopener noreferrer"><img src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/youtube-play.svg" alt="" width="22" height="15">Visit YT Channel</a>{{/hasyoutubechannel}}
+      <h2 id="heart-videos-title" data-l10n="home.videos">Videos</h2>
+      {{#hasyoutubechannel}}<a class="video-channel-link" data-ga-event="youtube_channel_click" href="{{youtubechannelurl}}" target="_blank" rel="noopener noreferrer"><img src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/youtube-play.svg" alt="" width="22" height="15"><span class="locale-fragment" data-l10n="home.visit_yt_channel">Visit YT Channel</span></a>{{/hasyoutubechannel}}
     </div>
     <ul class="video-list" id="heart-video-list" role="list">
       {{#doctoryoutube}}
@@ -585,13 +594,13 @@
         </div>
         <div class="video-caption">
           <small class="video-date">{{youtubepublisheddate}}</small>
-          <h3>{{youtubetitle}}</h3>
-          <p class="video-description">{{youtubedescription}}</p>
+          <h3 data-l10n-source>{{youtubetitle}}</h3>
+          <p class="video-description" data-l10n-source>{{youtubedescription}}</p>
         </div>
       </li>
       {{/doctoryoutube}}
     </ul>
-    <button type="button" class="video-toggle" aria-controls="heart-video-list" aria-expanded="false" hidden>View more</button>
+    <button type="button" class="video-toggle" aria-controls="heart-video-list" aria-expanded="false" hidden data-l10n="home.view_more">View more</button>
   </div>
 </section>
 {{/hasdoctoryoutube}}
@@ -599,12 +608,12 @@
   <!-- ====== GALLERY ====== -->
   <section class="gallery-section" id="gallery">
     <div class="container">
-      <div class="gallery-header"><span class="section-kicker">Practice gallery</span>
-        <h2 class="gallery-title">
+      <div class="gallery-header"><span class="section-kicker" data-l10n="gallery.practice_gallery">Practice gallery</span>
+        <h2 class="gallery-title" data-l10n-source>
           {{#has_gallery_section_title}}{{gallery_section_title}}{{/has_gallery_section_title}}
                 {{#no_gallery_section_title}}A look around the clinic{{/no_gallery_section_title}}
         </h2>
-        <p class="gallery-subtitle">
+        <p class="gallery-subtitle" data-l10n-source>
           {{#has_gallery_section_subtitle}}{{gallery_section_subtitle}}{{/has_gallery_section_subtitle}}
                 {{#no_gallery_section_subtitle}}Consultation spaces, operating theatres and the wider clinical setting.{{/no_gallery_section_subtitle}}
         </p>
@@ -612,8 +621,8 @@
 
       <div class="gallery-grid">
         {{#images}}
-        <button type="button" class="gallery-item" aria-label="Enlarge practice photograph">
-          <img data-gallery-src="{{image}}" alt="Gallery image" loading="lazy" />
+        <button type="button" class="gallery-item" aria-label="Enlarge practice photograph" data-l10n-aria-label="gallery.enlarge_practice_photograph">
+          <img data-gallery-src="{{image}}" alt="Gallery image" loading="lazy" data-l10n-alt="gallery.gallery_image" />
         </button>
         {{/images}}
       </div>
@@ -621,12 +630,12 @@
   </section>
 
   <!-- Gallery lightbox -->
-  <div role="dialog" aria-label="Practice photograph" aria-modal="true" class="gallery-lightbox" id="galleryLightbox" aria-hidden="true">
+  <div role="dialog" aria-label="Practice photograph" aria-modal="true" class="gallery-lightbox" id="galleryLightbox" aria-hidden="true" data-l10n-aria-label="home.practice_photograph">
     <div class="gallery-lightbox-backdrop" id="galleryLightboxBackdrop"></div>
     <figure class="gallery-lightbox-content">
-      <img alt="Enlarged gallery image" id="galleryLightboxImage" />
+      <img alt="Enlarged gallery image" id="galleryLightboxImage" data-l10n-alt="home.enlarged_gallery_image" />
     </figure>
-    <button class="gallery-lightbox-close" id="galleryLightboxClose" aria-label="Close image">&times;</button>
+    <button class="gallery-lightbox-close" id="galleryLightboxClose" aria-label="Close image" data-l10n-aria-label="home.close_image">&times;</button>
   </div>
 
   <!-- ====== FAQ SECTION ====== -->
@@ -634,9 +643,9 @@
 <template id="doctor-faq-section">
 <section class="faq-section" id="faq">
     <div class="container">
-      <div class="faq-header"><span class="section-kicker">Patient questions</span>
-        <h2 class="faq-title">Frequently Asked Questions</h2>
-        <p class="faq-subtitle">
+      <div class="faq-header"><span class="section-kicker" data-l10n="faq.patient_questions">Patient questions</span>
+        <h2 class="faq-title" data-l10n="faq.frequently_asked_questions">Frequently Asked Questions</h2>
+        <p class="faq-subtitle" data-l10n="faq.answers_to_the_questions_patients_ask_most_before_consid">
           Answers to the questions patients ask most before considering a procedure.
         </p>
       </div>
@@ -645,9 +654,9 @@
 {{#doctorfaq}}
         <article class="faq-item">
           <h3><button type="button" class="faq-question">
-            <span>{{faqquestion}}</span><i class="fa-solid fa-chevron-down faq-icon" aria-hidden="true"></i>
+            <span data-l10n-source>{{faqquestion}}</span><i class="fa-solid fa-chevron-down faq-icon" aria-hidden="true"></i>
           </button></h3>
-          <div class="faq-answer" role="region"><div class="faq-answer-inner"><p>{{faqanswer}}</p></div></div>
+          <div class="faq-answer" role="region"><div class="faq-answer-inner"><p data-l10n-source>{{faqanswer}}</p></div></div>
         </article>
         {{/doctorfaq}}
 </div>
@@ -662,51 +671,51 @@
     <div class="booking-modal-backdrop" id="bookingModalBackdrop"></div>
     <div class="booking-modal-dialog" role="document">
       <div class="booking-modal-header">
-        <button class="booking-modal-close" id="bookingModalClose" aria-label="Close booking form">&times;</button>
+        <button class="booking-modal-close" id="bookingModalClose" aria-label="Close booking form" data-l10n-aria-label="bookingModal.close_booking_form">&times;</button>
 
-        <div class="booking-modal-tabs" role="tablist" aria-label="Appointment type">
-          <button type="button" class="booking-tab is-active" id="clinicVisitTab" role="tab" aria-selected="true" data-ga-event="clinic_visit_tab_click">Clinic Visit</button>
-          <button type="button" class="booking-tab" id="onlineConsultTab" role="tab" aria-selected="false" aria-describedby="onlineConsultTip" data-ga-event="online_consult_tab_click">Online Consultation<span class="booking-tab-info" id="onlineConsultInfo" aria-hidden="true"><i class="fa-solid fa-circle-info"></i></span></button>
+        <div class="booking-modal-tabs" role="tablist" aria-label="Appointment type" data-l10n-aria-label="bookingModal.appointment_type">
+          <button type="button" class="booking-tab is-active" id="clinicVisitTab" role="tab" aria-selected="true" data-ga-event="clinic_visit_tab_click" data-l10n="bookingModal.clinic_visit">Clinic Visit</button>
+          <button type="button" class="booking-tab" id="onlineConsultTab" role="tab" aria-selected="false" aria-describedby="onlineConsultTip" data-ga-event="online_consult_tab_click"><span class="locale-fragment" data-l10n="bookingModal.online_consultation">Online Consultation</span><span class="booking-tab-info" id="onlineConsultInfo" aria-hidden="true"><i class="fa-solid fa-circle-info"></i></span></button>
         </div>
-        <div class="booking-tab-tip" id="onlineConsultTip" role="tooltip" hidden>Online consultations are governed by the Telemedicine Practice Guidelines, 2020. They are not for emergencies, and the doctor may advise an in-person visit where an examination is needed.</div>
+        <div class="booking-tab-tip" id="onlineConsultTip" role="tooltip" hidden data-l10n="bookingModal.online_consultations_are_governed_by_the_telemedicine_pr">Online consultations are governed by the Telemedicine Practice Guidelines, 2020. They are not for emergencies, and the doctor may advise an in-person visit where an examination is needed.</div>
       </div>
 
       <form id="bookingForm" class="booking-form" novalidate data-userid="{{userid}}" data-address="{{address}}" data-clinicname="{{clinicname}}" data-pincode="{{pincode}}" data-state="{{state}}" data-district="{{district}}" data-city="{{city}}">
         <div class="booking-form-row">
           <div class="booking-field">
-            <label for="fullName">Full Name</label>
-            <input type="text" id="fullName" name="fullName" placeholder="Enter Your Full Name" required />
+            <label for="fullName" data-l10n="bookingModal.full_name">Full Name</label>
+            <input type="text" id="fullName" name="fullName" placeholder="Enter Your Full Name" required data-l10n-placeholder="bookingModal.enter_your_full_name" />
             <p class="booking-error" data-error-for="fullName"></p>
           </div>
           <div class="booking-field">
-            <label for="phone">Phone</label>
-            <input type="tel" id="phone" name="phone" placeholder="Enter mobile number" autocomplete="tel" required />
+            <label for="phone" data-l10n="bookingModal.phone">Phone</label>
+            <input type="tel" id="phone" name="phone" placeholder="Enter mobile number" autocomplete="tel" required data-l10n-placeholder="bookingModal.enter_mobile_number" />
             <p class="booking-error" data-error-for="phone"></p>
           </div>
         </div>
 
         <div class="booking-form-row">
           <div class="booking-field">
-            <label for="email">Email</label>
+            <label for="email" data-l10n="bookingModal.email">Email</label>
             <input type="email" id="email" name="email" placeholder="your@email.com" required />
             <p class="booking-error" data-error-for="email"></p>
           </div>
           <div class="booking-field booking-field--date">
-            <label for="preferredDateText">Preferred Date</label>
+            <label for="preferredDateText" data-l10n="bookingModal.preferred_date">Preferred Date</label>
             <div class="booking-datepicker" id="preferredDateField">
               <div class="booking-input-with-icon">
-                <input type="text" id="preferredDateText" class="booking-date-display" placeholder="Select a date" readonly autocomplete="off" />
+                <input type="text" id="preferredDateText" class="booking-date-display" placeholder="Select a date" readonly autocomplete="off" data-l10n-placeholder="bookingModal.select_a_date" />
                 <i class="fa-solid fa-calendar-days booking-date-icon" aria-hidden="true"></i>
               </div>
               <input type="hidden" id="preferredDate" name="preferredDate" />
               <div class="booking-calendar" id="preferredDateCalendar" hidden>
                 <div class="booking-calendar-header">
-                  <button type="button" class="booking-calendar-nav" data-cal-prev aria-label="Previous month"><i class="fa-solid fa-chevron-left"></i></button>
+                  <button type="button" class="booking-calendar-nav" data-cal-prev aria-label="Previous month" data-l10n-aria-label="bookingModal.previous_month"><i class="fa-solid fa-chevron-left"></i></button>
                   <span class="booking-calendar-title" data-cal-title></span>
-                  <button type="button" class="booking-calendar-nav" data-cal-next aria-label="Next month"><i class="fa-solid fa-chevron-right"></i></button>
+                  <button type="button" class="booking-calendar-nav" data-cal-next aria-label="Next month" data-l10n-aria-label="bookingModal.next_month"><i class="fa-solid fa-chevron-right"></i></button>
                 </div>
                 <div class="booking-calendar-weekdays">
-                  <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+                  <span data-l10n="bookingModal.su">Su</span><span data-l10n="bookingModal.mo">Mo</span><span data-l10n="bookingModal.tu">Tu</span><span data-l10n="bookingModal.we">We</span><span data-l10n="bookingModal.th">Th</span><span data-l10n="bookingModal.fr">Fr</span><span data-l10n="bookingModal.sa">Sa</span>
                 </div>
                 <div class="booking-calendar-grid" data-cal-grid></div>
               </div>
@@ -717,10 +726,10 @@
 
         <div class="booking-form-row">
           <div class="booking-field">
-            <label for="preferredTime">Preferred Time</label>
+            <label for="preferredTime" data-l10n="bookingModal.preferred_time">Preferred Time</label>
             <div class="booking-select-wrap">
               <select id="preferredTime" name="preferredTime" required>
-                <option value="">Select Time Slot</option>
+                <option value="" data-l10n="bookingModal.select_time_slot">Select Time Slot</option>
               </select>
               <i class="fa-solid fa-chevron-down booking-select-icon" aria-hidden="true"></i>
             </div>
@@ -729,17 +738,17 @@
         </div>
 
         <div class="booking-field">
-          <label for="reason">Reason For Visit</label>
+          <label for="reason" data-l10n="bookingModal.reason_for_visit">Reason For Visit</label>
           <textarea id="reason" name="reason" rows="3" placeholder="Please describe your symptoms or reason for consultation..." required></textarea>
           <p class="booking-error" data-error-for="reason"></p>
         </div>
 
         <div class="booking-field booking-field--file">
-          <label for="report">Upload Report</label>
+          <label for="report" data-l10n="bookingModal.upload_report">Upload Report</label>
           <div class="booking-upload-row">
-            <label class="booking-upload-btn" role="button" tabindex="0" for="report" data-ga-event="upload_report_click">Upload</label>
+            <label class="booking-upload-btn" role="button" tabindex="0" for="report" data-ga-event="upload_report_click" data-l10n="bookingModal.upload">Upload</label>
             <input type="file" id="report" name="report" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf" />
-            <span class="booking-upload-help">JPEG, PNG or PDF, up to 5 MB</span>
+            <span class="booking-upload-help" data-l10n="bookingModal.jpeg_png_or_pdf_up_to_5_mb">JPEG, PNG or PDF, up to 5 MB</span>
           </div>
           <div id="filePreview" class="file-preview" style="display: none;"></div>
           <p class="booking-error" data-error-for="report"></p>
@@ -747,15 +756,15 @@
 
         <div class="booking-field booking-consent-field">
           <input type="checkbox" id="consentCheckbox" name="consentCheckbox" required />
-          <label for="consentCheckbox">I agree to the Privacy Policy and consent to Dr. {{full_name}} and DigiDr using my details to provide my consultation. I can withdraw consent or request data deletion at info@digidr.app.</label>
+          <label for="consentCheckbox" data-l10n="bookingModal.i_agree_to_the_privacy_policy_and_consent_to_doctor_name">I agree to the Privacy Policy and consent to Dr. {{full_name}} and DigiDr using my details to provide my consultation. I can withdraw consent or request data deletion at info@digidr.app.</label>
           <p class="booking-error" data-error-for="consentCheckbox"></p>
         </div>
 
-        <button type="submit" id="submitBtn" class="booking-submit-btn" disabled>Book Appointment</button>
+        <button type="submit" id="submitBtn" class="booking-submit-btn" disabled data-l10n="header.book_appointment">Book Appointment</button>
 
         <div class="booking-loader" id="bookingLoader" aria-hidden="true">
           <div class="loader-spinner"></div>
-          <p>Booking your appointment...</p>
+          <p data-l10n="bookingModal.booking_your_appointment">Booking your appointment...</p>
         </div>
       </form>
     </div>
@@ -766,37 +775,37 @@
     <div class="booking-modal-backdrop" id="consentModalBackdrop"></div>
     <div class="booking-modal-dialog consent-modal-dialog" role="document">
       <div class="booking-modal-header consent-modal-header">
-        <button class="booking-modal-close" id="consentModalClose" aria-label="Close consent notice">&times;</button>
-        <h2 class="consent-modal-title" id="consentModalTitle">Patient Consent &amp; Data Privacy</h2>
+        <button class="booking-modal-close" id="consentModalClose" aria-label="Close consent notice" data-l10n-aria-label="consentModal.close_consent_notice">&times;</button>
+        <h2 class="consent-modal-title" id="consentModalTitle" data-l10n="consentModal.patient_consent_data_privacy">Patient Consent &amp; Data Privacy</h2>
       </div>
 
       <div class="consent-modal-body">
-        <p>By submitting this form, I consent to <strong>digidr.app</strong> collecting and processing the personal and health information provided by me, including my <strong>name, phone number, email address, appointment details, symptoms/reason for consultation, and uploaded medical reports</strong>, for scheduling, managing, and facilitating my consultation with the doctor.</p>
+        <p><span class="locale-fragment" data-l10n="consentModal.by_submitting_this_form_i_consent_to">By submitting this form, I consent to</span> <strong data-l10n="consentModal.digidr_app">digidr.app</strong> <span class="locale-fragment" data-l10n="consentModal.collecting_and_processing_the_personal_and_health_inform">collecting and processing the personal and health information provided by me, including my</span> <strong data-l10n="consentModal.name_phone_number_email_address_appointment_details_symp">name, phone number, email address, appointment details, symptoms/reason for consultation, and uploaded medical reports</strong><span class="locale-fragment" data-l10n="consentModal.for_scheduling_managing_and_facilitating_my_consultation">, for scheduling, managing, and facilitating my consultation with the doctor.</span></p>
 
-        <h3>How we protect your information</h3>
+        <h3 data-l10n="consentModal.how_we_protect_your_information">How we protect your information</h3>
         <ul>
-          <li>Your personal and health information will be <strong>kept secure and confidential</strong> using appropriate safeguards.</li>
-          <li>Your information will <strong>not be sold or shared for marketing or unrelated purposes</strong>.</li>
-          <li>Information may be shared only where necessary to facilitate the requested healthcare service, with my authorisation, or where required or permitted by applicable law.</li>
-          <li>Medical reports and health information will be handled only for legitimate healthcare and related service purposes.</li>
+          <li><span class="locale-fragment" data-l10n="consentModal.your_personal_and_health_information_will_be">Your personal and health information will be</span> <strong data-l10n="consentModal.kept_secure_and_confidential">kept secure and confidential</strong> <span class="locale-fragment" data-l10n="consentModal.using_appropriate_safeguards">using appropriate safeguards.</span></li>
+          <li><span class="locale-fragment" data-l10n="consentModal.your_information_will">Your information will</span> <strong data-l10n="consentModal.not_be_sold_or_shared_for_marketing_or_unrelated_purpose">not be sold or shared for marketing or unrelated purposes</strong>.</li>
+          <li data-l10n="consentModal.information_may_be_shared_only_where_necessary_to_facili">Information may be shared only where necessary to facilitate the requested healthcare service, with my authorisation, or where required or permitted by applicable law.</li>
+          <li data-l10n="consentModal.medical_reports_and_health_information_will_be_handled_o">Medical reports and health information will be handled only for legitimate healthcare and related service purposes.</li>
         </ul>
 
-        <h3>Your rights</h3>
-        <p>Subject to applicable law and necessary medical-record retention requirements, you may request <strong>access, correction, deletion, or withdrawal of consent</strong> regarding your personal information.</p>
+        <h3 data-l10n="consentModal.your_rights">Your rights</h3>
+        <p><span class="locale-fragment" data-l10n="consentModal.subject_to_applicable_law_and_necessary_medical_record_r">Subject to applicable law and necessary medical-record retention requirements, you may request</span> <strong data-l10n="consentModal.access_correction_deletion_or_withdrawal_of_consent">access, correction, deletion, or withdrawal of consent</strong> <span class="locale-fragment" data-l10n="consentModal.regarding_your_personal_information">regarding your personal information.</span></p>
 
-        <h3>Questions or Complaints</h3>
-        <p>For any privacy concern, complaint, or request relating to your personal data, you may contact:</p>
-        <p class="consent-contact"><strong>Compliance Officer &ndash; DigiDr.app</strong><br /><strong>Email:</strong> <a href="mailto:info@digidr.app">info@digidr.app</a></p>
+        <h3 data-l10n="consentModal.questions_or_complaints">Questions or Complaints</h3>
+        <p data-l10n="consentModal.for_any_privacy_concern_complaint_or_request_relating_to">For any privacy concern, complaint, or request relating to your personal data, you may contact:</p>
+        <p class="consent-contact"><strong data-l10n="consentModal.compliance_officer_digidr_app">Compliance Officer &ndash; DigiDr.app</strong><br /><strong data-l10n="consentModal.email">Email:</strong> <a href="mailto:info@digidr.app">info@digidr.app</a></p>
 
-        <p>By clicking on I Agree button, I confirm that I have <strong>read and understood this consent notice and agree to the processing of my information for the purposes stated above.</strong></p>
+        <p><span class="locale-fragment" data-l10n="consentModal.by_clicking_on_i_agree_button_i_confirm_that_i_have">By clicking on I Agree button, I confirm that I have</span> <strong data-l10n="consentModal.read_and_understood_this_consent_notice_and_agree_to_the">read and understood this consent notice and agree to the processing of my information for the purposes stated above.</strong></p>
 
-        <p class="consent-modal-links"><a href="/{{slug}}/privacy-policy">Privacy Policy</a> | <a href="/{{slug}}/terms-of-service">Terms &amp; Conditions</a></p>
+        <p class="consent-modal-links"><a href="/{{slug}}/privacy-policy" data-l10n="consentModal.privacy_policy">Privacy Policy</a> | <a href="/{{slug}}/terms-of-service" data-l10n="consentModal.terms_conditions">Terms &amp; Conditions</a></p>
       </div>
 
       <div class="consent-modal-footer" id="consentModalFooter">
-        <p class="consent-scroll-hint" id="consentScrollHint"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i> Please read the full notice to continue</p>
+        <p class="consent-scroll-hint" id="consentScrollHint"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i> <span class="locale-fragment" data-l10n="consentModal.please_read_the_full_notice_to_continue">Please read the full notice to continue</span></p>
         <button type="button" class="booking-submit-btn consent-agree-btn" id="consentAgreeBtn" disabled>
-          <span class="consent-agree-label" id="consentAgreeLabel">I Agree</span>
+          <span class="consent-agree-label" id="consentAgreeLabel" data-l10n="consentModal.i_agree">I Agree</span>
         </button>
       </div>
     </div>
@@ -809,76 +818,76 @@
       <div class="footer-brand-col">
         <a href="/{{slug}}" class="brand">
           <span class="avatar">
-            <img src="{{profile}}" alt="Dr. {{full_name}}" />
+            <img src="{{profile}}" alt="Dr. {{full_name}}" data-l10n-fact-alt="doctor_name" />
           </span>
           <span class="brand-text">
-            <span class="brand-name">Dr. {{full_name}}</span>
-            <span class="brand-role">{{speciality}}</span>
+            <span class="brand-name" data-l10n-fact="doctor_name">Dr. {{full_name}}</span>
+            <span class="brand-role" data-l10n-fact="speciality">{{speciality}}</span>
           </span>
         </a>
         <div class="footer-social-wrap">
-          <span class="footer-social-label">Follow me on:</span>
+          <span class="footer-social-label" data-l10n="footer.follow_me_on">Follow me on:</span>
           <div class="footer-social">
-            {{#hasFacebook}}<a href="{{facebook}}" aria-label="Facebook Profile" data-tooltip="Facebook Profile" data-ga-event="footer_social_link_click" data-ga-label="Facebook Profile" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook"></i></a>{{/hasFacebook}}
-            {{#noFacebook}}<span class="is-disabled" aria-label="Facebook not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0"><i class="fa-brands fa-facebook"></i></span>{{/noFacebook}}
+            {{#hasFacebook}}<a href="{{facebook}}" aria-label="Facebook Profile" data-tooltip="Facebook Profile" data-ga-event="footer_social_link_click" data-ga-label="Facebook Profile" target="_blank" rel="noopener noreferrer" data-l10n-aria-label="home.facebook_profile" data-l10n-data-tooltip="home.facebook_profile"><i class="fa-brands fa-facebook"></i></a>{{/hasFacebook}}
+            {{#noFacebook}}<span class="is-disabled" aria-label="Facebook not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0" data-l10n-aria-label="home.facebook_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-brands fa-facebook"></i></span>{{/noFacebook}}
 
-            {{#hasFacebookPage}}<a href="{{facebookpage}}" aria-label="Facebook Page" data-tooltip="Facebook Page" data-ga-event="footer_social_link_click" data-ga-label="Facebook Page" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f"></i></a>{{/hasFacebookPage}}
-            {{#noFacebookPage}}<span class="is-disabled" aria-label="Facebook page not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0"><i class="fa-brands fa-facebook-f"></i></span>{{/noFacebookPage}}
+            {{#hasFacebookPage}}<a href="{{facebookpage}}" aria-label="Facebook Page" data-tooltip="Facebook Page" data-ga-event="footer_social_link_click" data-ga-label="Facebook Page" target="_blank" rel="noopener noreferrer" data-l10n-aria-label="home.facebook_page" data-l10n-data-tooltip="home.facebook_page"><i class="fa-brands fa-facebook-f"></i></a>{{/hasFacebookPage}}
+            {{#noFacebookPage}}<span class="is-disabled" aria-label="Facebook page not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0" data-l10n-aria-label="home.facebook_page_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-brands fa-facebook-f"></i></span>{{/noFacebookPage}}
 
-            {{#hasInstagram}}<a href="{{instagram}}" aria-label="Instagram" data-tooltip="Instagram" data-ga-event="footer_social_link_click" data-ga-label="Instagram" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a>{{/hasInstagram}}
-            {{#noInstagram}}<span class="is-disabled" aria-label="Instagram not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0"><i class="fa-brands fa-instagram"></i></span>{{/noInstagram}}
+            {{#hasInstagram}}<a href="{{instagram}}" aria-label="Instagram" data-tooltip="Instagram" data-ga-event="footer_social_link_click" data-ga-label="Instagram" target="_blank" rel="noopener noreferrer" data-l10n-aria-label="home.instagram" data-l10n-data-tooltip="home.instagram"><i class="fa-brands fa-instagram"></i></a>{{/hasInstagram}}
+            {{#noInstagram}}<span class="is-disabled" aria-label="Instagram not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0" data-l10n-aria-label="home.instagram_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-brands fa-instagram"></i></span>{{/noInstagram}}
 
-            {{#hasTwitter}}<a href="{{twitter}}" aria-label="X" data-tooltip="X (Twitter)" data-ga-event="footer_social_link_click" data-ga-label="Twitter" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-x-twitter"></i></a>{{/hasTwitter}}
-            {{#noTwitter}}<span class="is-disabled" aria-label="X not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0"><i class="fa-brands fa-x-twitter"></i></span>{{/noTwitter}}
+            {{#hasTwitter}}<a href="{{twitter}}" aria-label="X" data-tooltip="X (Twitter)" data-ga-event="footer_social_link_click" data-ga-label="Twitter" target="_blank" rel="noopener noreferrer" data-l10n-aria-label="home.x" data-l10n-data-tooltip="home.x_twitter"><i class="fa-brands fa-x-twitter"></i></a>{{/hasTwitter}}
+            {{#noTwitter}}<span class="is-disabled" aria-label="X not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0" data-l10n-aria-label="home.x_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-brands fa-x-twitter"></i></span>{{/noTwitter}}
 
-            {{#hasLinkedin}}<a href="{{linkedin}}" aria-label="LinkedIn" data-tooltip="LinkedIn" data-ga-event="footer_social_link_click" data-ga-label="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin-in"></i></a>{{/hasLinkedin}}
-            {{#noLinkedin}}<span class="is-disabled" aria-label="LinkedIn not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0"><i class="fa-brands fa-linkedin-in"></i></span>{{/noLinkedin}}
+            {{#hasLinkedin}}<a href="{{linkedin}}" aria-label="LinkedIn" data-tooltip="LinkedIn" data-ga-event="footer_social_link_click" data-ga-label="LinkedIn" target="_blank" rel="noopener noreferrer" data-l10n-aria-label="home.linkedin" data-l10n-data-tooltip="home.linkedin"><i class="fa-brands fa-linkedin-in"></i></a>{{/hasLinkedin}}
+            {{#noLinkedin}}<span class="is-disabled" aria-label="LinkedIn not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0" data-l10n-aria-label="home.linkedin_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-brands fa-linkedin-in"></i></span>{{/noLinkedin}}
 
-            {{#hasWebsite}}<a href="{{website}}" aria-label="Website" data-tooltip="Website" data-ga-event="footer_social_link_click" data-ga-label="Website" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-globe"></i></a>{{/hasWebsite}}
-            {{#noWebsite}}<span class="is-disabled" aria-label="Website not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0"><i class="fa-solid fa-globe"></i></span>{{/noWebsite}}
+            {{#hasWebsite}}<a href="{{website}}" aria-label="Website" data-tooltip="Website" data-ga-event="footer_social_link_click" data-ga-label="Website" target="_blank" rel="noopener noreferrer" data-l10n-aria-label="home.website" data-l10n-data-tooltip="home.website"><i class="fa-solid fa-globe"></i></a>{{/hasWebsite}}
+            {{#noWebsite}}<span class="is-disabled" aria-label="Website not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0" data-l10n-aria-label="home.website_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-solid fa-globe"></i></span>{{/noWebsite}}
 
-            {{#hasWhatsapp}}<a href="https://wa.me/91{{whatsapp}}" aria-label="WhatsApp" data-tooltip="WhatsApp" data-ga-event="footer_social_link_click" data-ga-label="WhatsApp" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i></a>{{/hasWhatsapp}}
-            {{#noWhatsapp}}<span class="is-disabled" aria-label="WhatsApp not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0"><i class="fa-brands fa-whatsapp"></i></span>{{/noWhatsapp}}
+            {{#hasWhatsapp}}<a href="https://wa.me/91{{whatsapp}}" aria-label="WhatsApp" data-tooltip="WhatsApp" data-ga-event="footer_social_link_click" data-ga-label="WhatsApp" target="_blank" rel="noopener noreferrer" data-l10n-aria-label="header.whatsapp" data-l10n-data-tooltip="header.whatsapp"><i class="fa-brands fa-whatsapp"></i></a>{{/hasWhatsapp}}
+            {{#noWhatsapp}}<span class="is-disabled" aria-label="WhatsApp not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0" data-l10n-aria-label="header.whatsapp_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-brands fa-whatsapp"></i></span>{{/noWhatsapp}}
 
-            {{#hasYoutube}}<a href="{{youtube}}" aria-label="YouTube" data-tooltip="YouTube" data-ga-event="footer_social_link_click" data-ga-label="YouTube" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i></a>{{/hasYoutube}}
-            {{#noYoutube}}<span class="is-disabled" aria-label="YouTube not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0"><i class="fa-brands fa-youtube"></i></span>{{/noYoutube}}
+            {{#hasYoutube}}<a href="{{youtube}}" aria-label="YouTube" data-tooltip="YouTube" data-ga-event="footer_social_link_click" data-ga-label="YouTube" target="_blank" rel="noopener noreferrer" data-l10n-aria-label="home.youtube" data-l10n-data-tooltip="home.youtube"><i class="fa-brands fa-youtube"></i></a>{{/hasYoutube}}
+            {{#noYoutube}}<span class="is-disabled" aria-label="YouTube not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0" data-l10n-aria-label="home.youtube_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-brands fa-youtube"></i></span>{{/noYoutube}}
           </div>
         </div>
 
-        <div class="footer-visitor-badge" role="status" aria-label="No. of Visitors">
+        <div class="footer-visitor-badge" role="status" aria-label="No. of Visitors" data-l10n-aria-label="footer.no_of_visitors">
           <i class="fa-solid fa-users footer-visitor-badge-icon" aria-hidden="true"></i>
-          <span class="footer-visitor-badge-label">No. of Visitors:</span>
+          <span class="footer-visitor-badge-label" data-l10n="footer.no_of_visitors_815f19">No. of Visitors:</span>
           <span class="footer-visitor-badge-count" id="visitorCount">0</span>
         </div>
       </div>
 
       <div class="footer-right-col">
         <div class="footer-links-group">
-          <h4>Quick Links</h4>
+          <h4 data-l10n="footer.quick_links">Quick Links</h4>
           <nav class="footer-nav">
-            <a href="/{{slug}}/#about" data-ga-event="footer_nav_link_click" data-ga-label="About">About</a>
-            <a href="/{{slug}}/#services" data-ga-event="footer_nav_link_click" data-ga-label="Services">Services</a>
-            <a href="/{{slug}}/#contact-us" data-ga-event="footer_nav_link_click" data-ga-label="Contact">Contact</a>
-            <a href="/{{slug}}/#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery" data-profile-images hidden>Gallery</a>
-            <a href="/{{slug}}/#faq" data-ga-event="footer_nav_link_click" data-ga-label="FAQ" data-profile-faqs hidden>FAQ</a>
-            {{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}<a class="footer-research-unavailable" role="link" aria-disabled="true" title="No publications available">Research</a>
+            <a href="/{{slug}}/#about" data-ga-event="footer_nav_link_click" data-ga-label="About" data-l10n="footer.about">About</a>
+            <a href="/{{slug}}/#services" data-ga-event="footer_nav_link_click" data-ga-label="Services" data-l10n="header.services">Services</a>
+            <a href="/{{slug}}/#contact-us" data-ga-event="footer_nav_link_click" data-ga-label="Contact" data-l10n="header.contact">Contact</a>
+            <a href="/{{slug}}/#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery" data-profile-images hidden data-l10n="footer.gallery">Gallery</a>
+            <a href="/{{slug}}/#faq" data-ga-event="footer_nav_link_click" data-ga-label="FAQ" data-profile-faqs hidden data-l10n="footer.faq">FAQ</a>
+            {{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden data-l10n="header.research">Research</a>{{/hasresearchpaper}}<a class="footer-research-unavailable" role="link" aria-disabled="true" title="No publications available" data-l10n-title="footer.no_publications_available" data-l10n="header.research">Research</a>
             <!-- <a href="/{{slug}}/myth-busters" data-ga-event="footer_nav_link_click" data-ga-label="Myth Busters">Myth Busters</a> -->
           </nav>
         </div>
 
         <div class="footer-links-group">
-          <h4>Legal</h4>
+          <h4 data-l10n="footer.legal">Legal</h4>
           <nav class="footer-nav">
-            <a href="/{{slug}}/privacy-policy" data-ga-event="footer_nav_link_click" data-ga-label="Privacy Policy">Privacy Policy</a>
-            <a href="/{{slug}}/terms-of-service" data-ga-event="footer_nav_link_click" data-ga-label="Terms of Service">Terms of Service</a>
+            <a href="/{{slug}}/privacy-policy" data-ga-event="footer_nav_link_click" data-ga-label="Privacy Policy" data-l10n="consentModal.privacy_policy">Privacy Policy</a>
+            <a href="/{{slug}}/terms-of-service" data-ga-event="footer_nav_link_click" data-ga-label="Terms of Service" data-l10n="footer.terms_of_service">Terms of Service</a>
           </nav>
         </div>
       </div>
     </div>
 
     <div class="footer-bottom-row">
-      <p>&copy; 2026 Dr. {{full_name}}. All rights reserved.</p>
-      <p class="footer-disclaimer">Information, not advice. Content on this site is for general public awareness. It is not medical advice, does not create a doctor–patient relationship and does not replace a consultation.<br>In an emergency, call 112 or go to the nearest hospital.</p>
+      <p data-l10n="footer.2026_doctor_name_all_rights_reserved">&copy; 2026 Dr. {{full_name}}. All rights reserved.</p>
+      <p class="footer-disclaimer"><span class="locale-fragment" data-l10n="footer.information_not_advice_content_on_this_site_is_for_gener">Information, not advice. Content on this site is for general public awareness. It is not medical advice, does not create a doctor–patient relationship and does not replace a consultation.</span><br><span class="locale-fragment" data-l10n="footer.in_an_emergency_call_112_or_go_to_the_nearest_hospital">In an emergency, call 112 or go to the nearest hospital.</span></p>
     </div>
   </footer>
 
@@ -889,7 +898,7 @@
   <script src="{{path}}/script/chatbot.js?v=e6232c5d" defer></script>
   
 <script src="{{path}}/script/profile-share.js?v=dd3fe5d17b"></script>
-<script src="{{path}}/script/profile-qr.js?v=kyd-motion-9"></script>
+<script src="{{path}}/script/profile-qr.js?v=bc32498821f5"></script>
 <!-- Myth Busters invitation is disabled. -->
 <script defer src="{{path}}/script/header-fit.js"></script>
   <script defer src="{{path}}/script/publications-videos.js"></script>
@@ -911,5 +920,164 @@
             .catch(err => console.error("Visitor count error:", err));
     })();
 </script>
+<div hidden inert data-language-sources>
+<span data-l10n="about.deciding_on_the_next_step">Deciding on the next step</span>
+<span data-l10n="about.we_look_at_the_alternatives_together_including_observati">We look at the alternatives together, including observation, and discuss when another review would be helpful.</span>
+<span data-l10n="services.how_i_can_help">How I can help</span>
+<span data-l10n="services.explore_the_conditions_and_concerns_you_can_bring_to_a_c">Explore the conditions and concerns you can bring to a consultation.</span>
+<span data-l10n="home.function_comfort_and_appearance">Function, comfort and appearance</span>
+<span data-l10n="home.your_daily_activities_priorities_and_questions_help_shap">Your daily activities, priorities and questions help shape the discussion.</span>
+<span data-l10n="home.start_with_your_priorities">Start with your priorities</span>
+<span data-l10n="home.describe_the_tasks_symptoms_or_changes_you_would_most_li">Describe the tasks, symptoms or changes you would most like to address.</span>
+<span data-l10n="home.understand_the_choices">Understand the choices</span>
+<span data-l10n="home.compare_the_options_their_limitations_and_the_care_each">Compare the options, their limitations and the care each would involve.</span>
+<span data-l10n="home.plan_for_recovery">Plan for recovery</span>
+<span data-l10n="home.discuss_follow_up_support_at_home_and_returning_to_the_a">Discuss follow-up, support at home and returning to the activities that matter to you.</span>
+<span data-l10n="home.before_and_after_your_visit">Before and after your visit</span>
+<span data-l10n="home.four_steps_to_help_you_prepare_for_the_consultation_and">Four steps to help you prepare for the consultation and the decisions that follow.</span>
+<span data-l10n="home.book_your_visit">Book your visit</span>
+<span data-l10n="home.choose_a_clinic_or_online_appointment_and_share_what_you">Choose a clinic or online appointment and share what you would like to discuss.</span>
+<span data-l10n="home.discuss_your_priorities">Discuss your priorities</span>
+<span data-l10n="home.review_your_history_earlier_treatment_and_the_questions">Review your history, earlier treatment and the questions that matter most to you.</span>
+<span data-l10n="home.consider_the_options">Consider the options</span>
+<span data-l10n="home.discuss_possible_approaches_risks_and_recovery_including">Discuss possible approaches, risks and recovery, including the option of waiting.</span>
+<span data-l10n="home.arrange_follow_up">Arrange follow-up</span>
+<span data-l10n="home.agree_on_the_next_review_and_how_to_contact_the_practice">Agree on the next review and how to contact the practice if questions arise.</span>
+<span data-l10n="contact_us.use_the_practice_details_below_or_request_a_clinic_visit">Use the practice details below or request a clinic visit or online consultation.</span>
+<span data-l10n="gallery.a_look_around_the_clinic">A look around the clinic</span>
+<span data-l10n="gallery.consultation_spaces_operating_theatres_and_the_wider_cli">Consultation spaces, operating theatres and the wider clinical setting.</span>
+<span data-l10n="gallery.enlarge_practice_photograph">Enlarge practice photograph</span>
+<span data-l10n="gallery.gallery_image">Gallery image</span>
+<span data-l10n="home.practice_photograph">Practice photograph</span>
+<span data-l10n="home.enlarged_gallery_image">Enlarged gallery image</span>
+<span data-l10n="header.read_in">Read in:</span>
+<span data-l10n="header.website_language">Website language</span>
+<span data-l10n="header.translation_notice">Translation notice</span>
+<span data-l10n="header.know_your_doctor">Know Your Doctor</span>
+<span data-l10n="header.know_your_doctor_qr_code">Know Your Doctor - QR Code</span>
+<span data-l10n="header.your_professional_identity_for_every_touchpoint">Your Professional Identity for every touchpoint</span>
+<span data-l10n="header.view_qr_code">View QR code</span>
+<span data-l10n="header.loading_qr_code">Loading QR code…</span>
+<span data-l10n="header.qr_code_unavailable_close_this_window_and_use_share_prof">QR code unavailable. Close this window and use Share Profile instead.</span>
+<span data-l10n="header.square">Square</span>
+<span data-l10n="header.portrait">Portrait</span>
+<span data-l10n="header.story_status">Story / Status</span>
+<span data-l10n="header.pin">Pin</span>
+<span data-l10n="header.wide">Wide</span>
+<span data-l10n="header.download">Download</span>
+<span data-l10n="header.choose_a_format">Choose a format</span>
+<span data-l10n="header.qr_image_copied_paste_it_into_your_message">QR image copied. Paste it into your message.</span>
+<span data-l10n="header.sharing_is_unavailable_download_the_qr_code_and_attach_i">Sharing is unavailable. Download the QR code and attach it to your message.</span>
+<span data-l10n="header.couldn_t_save_the_complete_card_check_that_the_photo_is">Couldn’t save the complete card. Check that the photo is available and try again.</span>
+<span data-l10n="media.read_less">Read Less</span>
+<span data-l10n="media.view_less">View less</span>
+<span data-l10n="media.1_mode">1 mode</span>
+<span data-l10n="chatbot.assistant">Assistant</span>
+<span data-l10n="chatbot.assistant_chat_window">Assistant chat window</span>
+<span data-l10n="chatbot.close_chat">Close chat</span>
+<span data-l10n="chatbot.chat_messages">Chat messages</span>
+<span data-l10n="chatbot.type_your_message">Type your message…</span>
+<span data-l10n="chatbot.type_your_message_08d738">Type your message</span>
+<span data-l10n="chatbot.send_message">Send message</span>
+<span data-l10n="chatbot.informational_only_not_medical_advice">Informational only, not medical advice.</span>
+<span data-l10n="chatbot.consult_your_doctor">Consult your doctor.</span>
+<span data-l10n="chatbot.ask_doctor">Ask Doctor</span>
+<span data-l10n="chatbot.ask_doctor_1_new_message">Ask Doctor 1 new message</span>
+<span data-l10n="chatbot.1_new_message">1 new message</span>
+<span data-l10n="chatbot.today">Today</span>
+<span data-l10n="chatbot.the_assistant_is_currently_unavailable_please_contact_th">The assistant is currently unavailable. Please contact the practice to arrange a consultation.</span>
+<span data-l10n="chatbot.sorry_i_m_having_trouble_responding_right_now_please_cal">Sorry, I'm having trouble responding right now. Please call or visit our support page for immediate assistance.</span>
+<span data-l10n="booking.appointments_are_not_available_yet">Appointments are not available yet</span>
+<span data-l10n="booking.no_slots_available">No Slots Available</span>
+<span data-l10n="booking.please_enter_your_full_name">Please enter your full name.</span>
+<span data-l10n="booking.please_enter_your_email_address">Please enter your email address.</span>
+<span data-l10n="booking.please_enter_a_valid_email_address">Please enter a valid email address.</span>
+<span data-l10n="booking.please_enter_your_phone_number">Please enter your phone number.</span>
+<span data-l10n="booking.please_enter_a_valid_phone_number">Please enter a valid phone number.</span>
+<span data-l10n="booking.please_select_a_preferred_date">Please select a preferred date.</span>
+<span data-l10n="booking.date_cannot_be_in_the_past">Date cannot be in the past.</span>
+<span data-l10n="booking.please_select_a_time_slot">Please select a time slot.</span>
+<span data-l10n="booking.please_provide_a_brief_description_min_10_characters">Please provide a brief description (min 10 characters).</span>
+<span data-l10n="booking.please_provide_consent_to_proceed">Please provide consent to proceed.</span>
+<span data-l10n="booking.something_went_wrong_while_booking_your_appointment">Something went wrong while booking your appointment.</span>
+<span data-l10n="booking.something_went_wrong">Something went wrong.</span>
+<span data-l10n="booking.success">Success</span>
+<span data-l10n="booking.error">Error</span>
+<span data-l10n="booking.ok">OK</span>
+<span data-l10n="calendar.january">January</span>
+<span data-l10n="calendar.february">February</span>
+<span data-l10n="calendar.march">March</span>
+<span data-l10n="calendar.april">April</span>
+<span data-l10n="calendar.may">May</span>
+<span data-l10n="calendar.june">June</span>
+<span data-l10n="calendar.july">July</span>
+<span data-l10n="calendar.august">August</span>
+<span data-l10n="calendar.september">September</span>
+<span data-l10n="calendar.october">October</span>
+<span data-l10n="calendar.november">November</span>
+<span data-l10n="calendar.december">December</span>
+<span data-l10n="header.call_not_enabled">Call not enabled</span>
+<span data-l10n="header.whatsapp_not_enabled">WhatsApp not enabled</span>
+<span data-l10n="header.a_public_profile_link_is_not_configured_yet">A public profile link is not configured yet.</span>
+<span data-l10n="header.profile_link_copied">Profile link copied.</span>
+<span data-l10n="header.select_and_copy_the_profile_link">Select and copy the profile link.</span>
+<span data-l10n="home.online">Online</span>
+<span data-l10n="home.offline">Offline</span>
+<span data-l10n="home.na">NA</span>
+<span data-l10n="home.phone_number_na">Phone number: NA</span>
+<span data-l10n="home.email_na">Email: NA</span>
+<span data-l10n="home.registration_no">Registration No.</span>
+<span data-l10n="home.qr">QR</span>
+<span data-l10n="home.show_doctor_qr_code">Show doctor QR code</span>
+<span data-l10n="home.close_qr_code">Close QR code</span>
+<span data-l10n="home.share_qr_code">Share QR code</span>
+<span data-l10n="home.download_qr_code">Download QR code</span>
+<span data-l10n="home.back_to_qr_code">Back to QR code</span>
+<span data-l10n="home.doctor_profile_qr_code">Doctor profile QR code</span>
+<span data-l10n="home.kyd_qr_studio">KYD-QR Studio</span>
+<span data-l10n="media.watch_video">Watch video</span>
+<span data-l10n="media.play_video">Play video</span>
+<span data-l10n="media.youtube_video">YouTube video</span>
+<span data-l10n="media.view_this_post_from">View this post from</span>
+<span data-l10n="media.on_facebook">on Facebook</span>
+<span data-l10n="media.view_this_post_on_facebook">View this post on Facebook</span>
+<span data-l10n="gallery.previous_image">Previous image</span>
+<span data-l10n="gallery.next_image">Next image</span>
+<span data-l10n="gallery.open_gallery_image">Open gallery image</span>
+<span data-l10n="gallery.open_image">Open image:</span>
+<span data-l10n="gallery.enlarge">Enlarge:</span>
+<span data-l10n="booking.your_appointment_is_confirmed">Your appointment is confirmed.</span>
+<span data-l10n="booking.please_join_5_minutes_before_your_scheduled_time_check_y">Please join 5 minutes before your scheduled time. Check your email for details.</span>
+<span data-l10n="booking.your_online_consultation_has_been_booked_successfully">Your online consultation has been booked successfully.</span>
+<span data-l10n="booking.your_appointment_is_confirmed_4de05f">Your Appointment is Confirmed!</span>
+<span data-l10n="booking.appointment_location">Appointment Location:</span>
+<span data-l10n="booking.confirmation_details_have_been_sent_to_your_registered_e">Confirmation details have been sent to your registered email</span>
+<span data-l10n="booking.please_arrive_15_minutes_before_your_scheduled_appointme">Please arrive 15 minutes before your scheduled appointment to complete any necessary check-in.</span>
+<span data-l10n="booking.appointment_confirmation">Appointment confirmation</span>
+<span data-l10n="booking.change_phone_country">Change phone country.</span>
+<span data-l10n="booking.remove_report">Remove report</span>
+<span data-l10n="booking.compressing_image">Compressing image</span>
+<span data-l10n="booking.preview">Preview</span>
+<span data-l10n="booking.error_compressing_image_please_try_another_file">Error compressing image. Please try another file.</span>
+<span data-l10n="calendar.sun">Sun</span>
+<span data-l10n="calendar.mon">Mon</span>
+<span data-l10n="calendar.tue">Tue</span>
+<span data-l10n="calendar.wed">Wed</span>
+<span data-l10n="calendar.thu">Thu</span>
+<span data-l10n="calendar.fri">Fri</span>
+<span data-l10n="calendar.sat">Sat</span>
+<span data-l10n="calendar.am">AM</span>
+<span data-l10n="calendar.pm">PM</span>
+<span data-l10n="booking.compressing_image_07ce37">Compressing image...</span>
+<span data-l10n="booking.choose_a_jpeg_png_or_pdf_of_5_mb_or_less">Choose a JPEG, PNG or PDF of 5 MB or less.</span>
+<span data-l10n="booking.please_wait_for_the_report_preview_to_finish">Please wait for the report preview to finish.</span>
+<span data-l10n="chatbot.consult_your_doctor_6530f2">Consult your doctor</span>
+<span data-l10n="chatbot.open_assistant">Open Assistant</span>
+<span data-l10n="chatbot.hi_there_i_m_your_assistant_how_can_i_help_you_today">Hi there! 👋 I'm your Assistant. How can I help you today?</span>
+<span data-l10n="chatbot.thanks_for_your_message_our_team_will_get_back_to_you_sh">Thanks for your message! Our team will get back to you shortly. For immediate assistance, please call or visit our support page.</span>
+<span data-l10n="home.of">of</span>
+<span data-l10n="home.selected">selected</span>
+<span data-l10n="home.discuss_this_topic">Discuss this topic:</span>
+</div>
 </body>
 </html>

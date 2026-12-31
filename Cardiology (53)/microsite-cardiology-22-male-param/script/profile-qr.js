@@ -81,8 +81,8 @@
         <path pathLength="1" d="M2 15h29l5-6 6 11 6-18 6 24 6-15 4 4h30"/>
       </svg>
       <div class="qr-heading">
-        <h2 id="qr-title" data-l10n="home.qr_studio">KYD-QR Studio</h2>
-        <p id="qr-subtitle" data-l10n="home.qr_subtitle">Know Your Doctor - QR Code</p>
+        <h2 id="qr-title"><span data-l10n="home.qr_title" style="display:block;font:inherit;color:inherit">Know Your Doctor</span><span data-l10n="home.qr_code" style="display:block;font:inherit;color:inherit;margin-top:-.18em">QR Code</span></h2>
+        <p id="qr-subtitle" data-l10n="home.qr_studio">KYD-QR Studio</p>
       </div>
       <p id="qr-prompt" data-l10n="home.qr_prompt">Your Professional Identity for every touchpoint</p>
       <div class="qr-stage">
@@ -205,11 +205,16 @@
     function block(selector, font, lineHeight, maxWidth, color) {
       ctx.font = font;
       const lines = [];
-      for (const word of text(selector).split(/\s+/).filter(Boolean)) {
-        const last = lines.length - 1;
-        const next = lines[last] + ' ' + word;
-        if (last >= 0 && ctx.measureText(next).width <= maxWidth) lines[last] = next;
-        else lines.push(word);
+      if (selector === '#qr-title') {
+        // Keep the same two title lines on shared and downloaded cards.
+        dialog.querySelectorAll('#qr-title > span').forEach(line => lines.push(line.textContent.trim()));
+      } else {
+        for (const word of text(selector).split(/\s+/).filter(Boolean)) {
+          const last = lines.length - 1;
+          const next = lines[last] + ' ' + word;
+          if (last >= 0 && ctx.measureText(next).width <= maxWidth) lines[last] = next;
+          else lines.push(word);
+        }
       }
       return {
         height: lines.length * lineHeight,
@@ -228,7 +233,7 @@
     const center = wide ? 328 : width / 2;
     const portrait = wide ? 108 : compact ? 132 : 158;
     const offset = portrait + 28;
-    const title = block('#qr-title', '800 ' + (wide ? 62 : compact ? 72 : 82) + 'px ' + heading, wide ? 78 : compact ? 86 : 100, colWidth, ink);
+    const title = block('#qr-title', '800 ' + (wide ? 62 : compact ? 72 : 82) + 'px ' + heading, wide ? 62 : compact ? 72 : 82, colWidth, ink);
     const subtitle = block('#qr-subtitle', '700 ' + (wide ? 36 : compact ? 42 : 46) + 'px ' + heading, wide ? 48 : 58, colWidth, colors.brand);
     const prompt = block('#qr-prompt', '500 ' + (wide ? 33 : 37) + 'px ' + body, wide ? 43 : 50, wide ? 460 : colWidth, muted);
     const name = block('.qr-identity strong', '800 ' + (wide ? 40 : 53) + 'px ' + heading, wide ? 50 : 64, colWidth - offset, ink);

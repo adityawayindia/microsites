@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Dr. Manav Bose | General Medicine</title>
-<meta name="description" content="General Medicine consultations with Dr. Manav Bose. Explore the practice and book a clinic or online appointment.">
+<title data-l10n="metadata.doctor_name_general_medicine">Dr. Manav Bose | General Medicine</title>
+<meta name="description" content="General Medicine consultations with Dr. Manav Bose. Explore the practice and book a clinic or online appointment." data-l10n-content="metadata.general_medicine_consultations_with_doctor_name_explore">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://digidr.app/dr-manav-bose/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Dr. Manav Bose | General Medicine">
-<meta property="og:description" content="General Medicine consultations with Dr. Manav Bose.">
+<meta property="og:title" content="Dr. Manav Bose | General Medicine" data-l10n-content="metadata.doctor_name_general_medicine">
+<meta property="og:description" content="General Medicine consultations with Dr. Manav Bose." data-l10n-content="metadata.general_medicine_consultations_with_doctor_name">
 <meta property="og:url" content="https://digidr.app/dr-manav-bose/">
 <meta property="og:image" content="https://digidr.app/dr-manav-bose/assets/doctor.jpg" />
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Dr. Manav Bose | General Medicine">
-<meta name="twitter:description" content="General Medicine consultations with Dr. Manav Bose.">
+<meta name="twitter:title" content="Dr. Manav Bose | General Medicine" data-l10n-content="metadata.doctor_name_general_medicine">
+<meta name="twitter:description" content="General Medicine consultations with Dr. Manav Bose." data-l10n-content="metadata.general_medicine_consultations_with_doctor_name">
 <meta name="twitter:image" content="https://digidr.app/dr-manav-bose/assets/doctor.jpg" />
 <meta name="theme-color" content="#78600e">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -37,34 +37,45 @@
 <link rel="stylesheet" href="./styles/materials.css?v=fcdf1abe07">
 <link rel="stylesheet" href="./styles/hero.css?v=2b19245f18">
 <link rel="stylesheet" href="./styles/profile-qr.css?v=kyd-motion-8">
+<link rel="stylesheet" href="./styles/language-picker.css">
+<script defer src="./script/language-picker.js"></script>
+<script id="digidr-i18n-config" type="application/json">{"micrositeId":7800948,"manifestUrl":"./drafts/language_manifest.json","catalogBaseUrl":"./"}</script>
+<script defer src="./script/language.js"></script>
 </head>
 <body class="practice grove" data-micrositeid="" data-slug="">
-<a class="skip-link" href="#main-content">Skip to content</a>
+<div id="siteLanguageFacts" hidden data-doctor_name="Dr. Manav Bose" data-speciality="General Medicine"></div>
+
+<a class="skip-link" href="#main-content" data-l10n="home.skip_to_content">Skip to content</a>
 <header class="site-header">
+<div class="language-picker" hidden>
+  <select id="siteLanguage" aria-label="Website language"></select>
+  <span id="languageStatus" role="status" aria-live="polite"></span>
+</div>
+
 <div class="container navbar">
 <a href="index.html" class="brand">
 <span class="avatar">
 <img src="assets/doctor.jpg" alt="" width="46" height="46" />
 </span>
 <span class="brand-text">
-<span class="brand-name">Dr. Manav Bose</span>
-<span class="brand-role">General Medicine</span>
+<span class="brand-name" data-l10n-fact="doctor_name">Dr. Manav Bose</span>
+<span class="brand-role" data-l10n-fact="speciality">General Medicine</span>
 </span>
 </a>
-<nav class="nav-links" id="mainNav" aria-label="Main navigation">
-<a href="#services" data-ga-event="nav_link_click" data-ga-label="Services">Services</a>
-<a href="#contact-us" data-ga-event="nav_link_click" data-ga-label="Contact">Contact</a>
-<a href="#research-papers" data-paper-titles="Blood Pressure Intervention and Control in SPRINT Intensive vs Standard Blood Pressure Control and Cardiovascular Disease Outcomes in Adults Aged ≥75 Years " data-ga-event="nav_link_click" data-ga-label="Research" hidden>Research</a>
-<a href="myth-busters.html" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a>
+<nav class="nav-links" id="mainNav" aria-label="Main navigation" data-l10n-aria-label="header.main_navigation">
+<a href="#services" data-ga-event="nav_link_click" data-ga-label="Services" data-l10n="header.services">Services</a>
+<a href="#contact-us" data-ga-event="nav_link_click" data-ga-label="Contact" data-l10n="header.contact">Contact</a>
+<a href="#research-papers" data-paper-titles="Blood Pressure Intervention and Control in SPRINT Intensive vs Standard Blood Pressure Control and Cardiovascular Disease Outcomes in Adults Aged ≥75 Years " data-ga-event="nav_link_click" data-ga-label="Research" hidden data-l10n="header.research">Research</a>
+<a href="myth-busters.html" data-ga-event="nav_link_click" data-ga-label="Mythbuster" data-l10n="header.mythbuster">Mythbuster</a>
 <!-- <a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a> -->
-<a class="doc-login" href="https://web.digidr.app/" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
+<a class="doc-login" href="https://web.digidr.app/" data-ga-event="nav_link_click" data-ga-label="Dr Login" data-l10n="header.dr_login">Dr Login</a>
 </nav>
 <div class="nav-actions">
 <button class="cta-btn" type="button" id="openBookingBtn" data-ga-event="book_appointment_click" data-ga-label="Navbar">
-<span class="cta-text-desktop">Book Appointment</span>
-<span class="cta-text-mobile">Book Appointment</span>
+<span class="cta-text-desktop" data-l10n="header.book_appointment">Book Appointment</span>
+<span class="cta-text-mobile" data-l10n="header.book_appointment">Book Appointment</span>
 </button>
-<button class="menu-toggle" type="button" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mainNav">
+<button class="menu-toggle" type="button" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mainNav" data-l10n-aria-label="header.toggle_navigation_menu">
 <span>
 </span>
 <span>
@@ -75,29 +86,29 @@
 </div>
 </div>
 <div class="profile-side-rail" data-side-rail data-qrcode="./assets/qr-demo.png" data-with-whatsapp data-share-scope
-     role="group" aria-label="Profile quick actions">
+     role="group" aria-label="Profile quick actions" data-l10n-aria-label="header.profile_quick_actions">
   <button type="button" class="share-action" data-profile-share data-profile-url="https://digidr.app/dr-manav-bose/"
-          aria-label="Share profile" data-ga-event="profile_share_click">
+          aria-label="Share profile" data-ga-event="profile_share_click" data-l10n-aria-label="header.share_profile">
     <span class="share-glyphs" aria-hidden="true"><i class="fa-solid fa-share-nodes"></i><i class="fa-solid fa-clipboard-check"></i></span>
-    <span class="share-label">Share Profile</span>
-<span class="compact-label">Share</span>
+    <span class="share-label" data-l10n="header.share_profile_5f83e2">Share Profile</span>
+<span class="compact-label" data-l10n="header.share">Share</span>
   </button>
 <a class="share-action call-action" data-profile-call data-ga-label="Call practice"
-   aria-label="Call practice" data-ga-event="phone_number_click">
+   aria-label="Call practice" data-ga-event="phone_number_click" data-l10n-aria-label="header.call_practice">
   <i class="fa-solid fa-phone" aria-hidden="true">
 </i>
-  <span class="share-label" data-disabled-label="Not Enabled">Call Doctor</span>
-<span class="compact-label">Call</span>
+  <span class="share-label" data-disabled-label="Not Enabled" data-l10n="header.call_doctor">Call Doctor</span>
+<span class="compact-label" data-l10n="header.call">Call</span>
 </a>
 <span class="share-action whatsapp-share" role="link" tabindex="0" aria-disabled="true"
-      aria-label="WhatsApp not enabled">
+      aria-label="WhatsApp not enabled" data-l10n-aria-label="header.whatsapp_not_enabled">
   <i class="fa-brands fa-whatsapp" aria-hidden="true">
 </i>
-  <span class="share-label">Not Enabled</span>
-<span class="compact-label">WhatsApp</span>
+  <span class="share-label" data-l10n="header.not_enabled">Not Enabled</span>
+<span class="compact-label" data-l10n="header.whatsapp">WhatsApp</span>
 </span>
-  <label data-profile-copy hidden>Copy profile link
-    <input type="text" aria-label="Profile link" readonly>
+  <label data-profile-copy hidden><span class="locale-fragment" data-l10n="header.copy_profile_link">Copy profile link</span>
+    <input type="text" aria-label="Profile link" readonly data-l10n-aria-label="header.profile_link">
   </label>
   <span data-profile-share-status role="status" aria-live="polite"></span>
 </div>
@@ -113,14 +124,14 @@
   aria-label="Main Clinic Banner"
   data-banner-src="assets/cover.jpg"
   data-banner-src-mobile="assets/cover.jpg"
-  data-banner-alt="Practice announcement"
+  data-banner-alt="Practice announcement" data-l10n-aria-label="home.main_clinic_banner"
 >
   <div class="container digidr-banner-container single-image-banner-container">
     <div>
       <div class="digidr-banner-wrap single-image-banner-wrap">
         <picture>
           <source media="(max-width: 768px)" />
-          <img alt="Practice announcement" class="digidr-banner-img single-image-banner-img" id="digidrBannerImg" loading="eager" />
+          <img alt="Practice announcement" class="digidr-banner-img single-image-banner-img" id="digidrBannerImg" loading="eager" data-l10n-alt="home.practice_announcement" />
         </picture>
       </div>
     </div>
@@ -131,78 +142,78 @@
       <img class="specialty-backdrop" src="assets/hero-specialty.jpg" width="762" height="506" alt="" aria-hidden="true" decoding="async" fetchpriority="low" style="position:absolute;inset:0;z-index:-1;display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 50%;pointer-events:none;opacity:0.27;mask-image:linear-gradient(110deg,#000,rgba(0,0,0,.62) 48%,rgba(0,0,0,.9))"><div class="studio-grid">
 <div class="identity-masthead"><span class="hero-role">
 <i class="fa-solid fa-stethoscope" aria-hidden="true">
-</i> General Medicine</span><h1>Dr. Manav Bose</h1></div>
+</i> <span class="locale-fragment" data-l10n-fact="speciality">General Medicine</span></span><h1 data-l10n-fact="doctor_name">Dr. Manav Bose</h1></div>
 <div class="portrait-composition"><figure class="doctor-plate">
-<img src="assets/doctor.jpg" alt="Dr. Manav Bose" width="800" height="960" fetchpriority="high">
+<img src="assets/doctor.jpg" alt="Dr. Manav Bose" width="800" height="960" fetchpriority="high" data-l10n-fact-alt="doctor_name">
 </figure></div>
 <div class="profile-detail"><div class="profile-lines">
-<p class="hero-credentials" data-profile-qualification data-awards="MBBS" data-education="MD (General Medicine)"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span data-qualification-value>MBBS, MD (General Medicine)</span></p><p class="hero-reg"><i class="fa-solid fa-id-card" aria-hidden="true"></i> Medical Regd. No.: NA</p><!--  -->
+<p class="hero-credentials" data-profile-qualification data-awards="MBBS" data-education="MD (General Medicine)"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span data-qualification-value data-l10n="home.mbbs_md_general_medicine">MBBS, MD (General Medicine)</span></p><p class="hero-reg"><i class="fa-solid fa-id-card" aria-hidden="true"></i> <span class="locale-fragment" data-l10n="home.medical_regd_no_na">Medical Regd. No.: NA</span></p><!--  -->
 <p class="languages">
 <i class="fa-solid fa-language" aria-hidden="true">
-</i> Bengali, English</p>
+</i> <span class="locale-fragment" data-l10n="home.bengali_english">Bengali, English</span></p>
 </div><div class="hero-actions">
-<button type="button" class="cta-btn" data-ga-event="book_appointment_click" data-ga-label="Hero">Book Appointment</button>
+<button type="button" class="cta-btn" data-ga-event="book_appointment_click" data-ga-label="Hero" data-l10n="header.book_appointment">Book Appointment</button>
 </div></div>
 <div class="hero-stats">
 <div class="hero-stat-box">
 <i class="fa-solid fa-calendar-check" aria-hidden="true">
 </i>
 <strong data-counter data-practising-since>2008</strong>
-<span>Practising Since</span>
+<span data-l10n="home.practising_since">Practising Since</span>
 </div>
 <div class="hero-stat-box">
 <i class="fa-solid fa-language" aria-hidden="true">
 </i>
 <strong data-counter>2</strong>
-<span>Languages</span>
+<span data-l10n="home.languages">Languages</span>
 </div>
 <article class="hero-stat-box consultation-stat">
   <strong class="stat-card-num" data-consultation-count hidden data-profile-mode-count>2</strong>
-  <ul class="consultation-modes" data-consultation-modes aria-label="Available consultation modes">
+  <ul class="consultation-modes" data-consultation-modes aria-label="Available consultation modes" data-l10n-aria-label="home.available_consultation_modes">
     <li data-consultation-mode="online">
 <i class="fa-solid fa-video" aria-hidden="true">
 </i>
-<strong>Online</strong>
+<strong data-l10n="home.online">Online</strong>
 </li>
     <li data-consultation-mode="offline">
 <i class="fa-solid fa-house-medical" aria-hidden="true">
 </i>
-<strong>Offline</strong>
+<strong data-l10n="home.offline">Offline</strong>
 </li>
   </ul>
-  <strong class="stat-card-num consultation-modes-empty" data-consultation-empty hidden>Not Enabled</strong>
-  <span class="consultation-stat-label">Consultation Modes</span>
+  <strong class="stat-card-num consultation-modes-empty" data-consultation-empty hidden data-l10n="header.not_enabled">Not Enabled</strong>
+  <span class="consultation-stat-label" data-l10n="home.consultation_modes">Consultation Modes</span>
 </article>
 </div>
-<div class="social-links" aria-label="Social media links"><span class="social is-disabled" aria-label="Facebook Profile not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link">
+<div class="social-links" aria-label="Social media links" data-l10n-aria-label="home.social_media_links"><span class="social is-disabled" aria-label="Facebook Profile not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link" data-l10n-aria-label="home.facebook_profile_not_linked" data-l10n-data-tooltip="header.not_enabled">
 <i class="fa-brands fa-facebook" aria-hidden="true">
 </i>
 </span>
-<span class="social is-disabled" aria-label="Facebook Page not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link">
+<span class="social is-disabled" aria-label="Facebook Page not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link" data-l10n-aria-label="home.facebook_page_not_linked" data-l10n-data-tooltip="header.not_enabled">
 <i class="fa-brands fa-facebook-f" aria-hidden="true">
 </i>
 </span>
-<span class="social is-disabled" aria-label="Instagram not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link">
+<span class="social is-disabled" aria-label="Instagram not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link" data-l10n-aria-label="home.instagram_not_linked" data-l10n-data-tooltip="header.not_enabled">
 <i class="fa-brands fa-instagram" aria-hidden="true">
 </i>
 </span>
-<span class="social is-disabled" aria-label="X not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link">
+<span class="social is-disabled" aria-label="X not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link" data-l10n-aria-label="home.x_not_linked" data-l10n-data-tooltip="header.not_enabled">
 <i class="fa-brands fa-x-twitter" aria-hidden="true">
 </i>
 </span>
-<span class="social is-disabled" aria-label="LinkedIn not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link">
+<span class="social is-disabled" aria-label="LinkedIn not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link" data-l10n-aria-label="home.linkedin_not_linked" data-l10n-data-tooltip="header.not_enabled">
 <i class="fa-brands fa-linkedin-in" aria-hidden="true">
 </i>
 </span>
-<span class="social is-disabled" aria-label="Website not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link">
+<span class="social is-disabled" aria-label="Website not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link" data-l10n-aria-label="home.website_not_linked" data-l10n-data-tooltip="header.not_enabled">
 <i class="fa-solid fa-globe" aria-hidden="true">
 </i>
 </span>
-<span class="social is-disabled" aria-label="WhatsApp not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link">
+<span class="social is-disabled" aria-label="WhatsApp not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link" data-l10n-aria-label="home.whatsapp_not_linked" data-l10n-data-tooltip="header.not_enabled">
 <i class="fa-brands fa-whatsapp" aria-hidden="true">
 </i>
 </span>
-<span class="social is-disabled" aria-label="YouTube not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link">
+<span class="social is-disabled" aria-label="YouTube not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link" data-l10n-aria-label="home.youtube_not_linked" data-l10n-data-tooltip="header.not_enabled">
 <i class="fa-brands fa-youtube" aria-hidden="true">
 </i>
 </span></div>
@@ -211,20 +222,20 @@
 <section class="about-section" id="about">
 <div class="container about-layout">
 <figure class="practice-plate">
-<img src="assets/about.jpg" alt="Clinic stopwatch and symptom journal." width="900" height="650" loading="lazy">
+<img src="assets/about.jpg" alt="Clinic stopwatch and symptom journal." width="900" height="650" loading="lazy" data-l10n-alt="about.clinic_stopwatch_and_symptom_journal">
 </figure>
 <div class="about-content">
 <div class="about-intro">
-<span class="section-kicker">About the doctor</span>
-<h2 class="about-title">Put fatigue in context</h2>
-<p class="about-lede">Discuss when low energy started, how it affects daily life and what has already been assessed.</p>
+<span class="section-kicker" data-l10n="about.about_the_doctor">About the doctor</span>
+<h2 class="about-title" data-l10n="about.put_fatigue_in_context">Put fatigue in context</h2>
+<p class="about-lede" data-l10n="about.discuss_when_low_energy_started_how_it_affects_daily_lif">Discuss when low energy started, how it affects daily life and what has already been assessed.</p>
 </div>
 <div class="read-more-wrap">
 <div class="read-more-content">
-<p>Dr. Manav Bose is a general medicine physician at Sundial Medicine in Kolkata. Discuss when low energy started, how it affects daily life and what has already been assessed. Note the times you tend to feel most tired. Describe any changes in sleep or activity. Bring results or advice from earlier visits. At the end of the consultation, you can ask about the plan, follow-up and how to review any new results.</p>
+<p data-l10n="about.doctor_name_is_a_general_medicine_physician_at_sundial_m">Dr. Manav Bose is a general medicine physician at Sundial Medicine in Kolkata. Discuss when low energy started, how it affects daily life and what has already been assessed. Note the times you tend to feel most tired. Describe any changes in sleep or activity. Bring results or advice from earlier visits. At the end of the consultation, you can ask about the plan, follow-up and how to review any new results.</p>
 </div>
 <button class="read-more-btn" type="button" aria-expanded="false" data-ga-event="read_more_click">
-<span>Read More</span>
+<span data-l10n="about.read_more">Read More</span>
 <i class="fa-solid fa-chevron-down" aria-hidden="true">
 </i>
 </button>
@@ -236,10 +247,10 @@
 <div class="container">
 <div class="section-heading">
 <div>
-<span class="section-kicker">Consultations</span>
-<h2>General medicine consultations</h2>
+<span class="section-kicker" data-l10n="services.consultations">Consultations</span>
+<h2 data-l10n="services.general_medicine_consultations">General medicine consultations</h2>
 </div>
-<p>Find the area of care that best fits the question you want to bring.</p>
+<p data-l10n="services.find_the_area_of_care_that_best_fits_the_question_you_wa">Find the area of care that best fits the question you want to bring.</p>
 </div>
 <div class="services-grid"><article class="service-card">
 <span class="service-icon">
@@ -247,8 +258,8 @@
 </i>
 </span>
 <div>
-<h3>Patterns of tiredness</h3>
-<p>Discuss when low energy started, how it affects daily life and what has already been assessed.</p>
+<h3 data-l10n="services.patterns_of_tiredness">Patterns of tiredness</h3>
+<p data-l10n="about.discuss_when_low_energy_started_how_it_affects_daily_lif">Discuss when low energy started, how it affects daily life and what has already been assessed.</p>
 </div>
 </article><article class="service-card">
 <span class="service-icon">
@@ -256,8 +267,8 @@
 </i>
 </span>
 <div>
-<h3>Review of test results</h3>
-<p>Go through previous results alongside the reasons for testing.</p>
+<h3 data-l10n="services.review_of_test_results">Review of test results</h3>
+<p data-l10n="services.go_through_previous_results_alongside_the_reasons_for_te">Go through previous results alongside the reasons for testing.</p>
 </div>
 </article><article class="service-card">
 <span class="service-icon">
@@ -265,8 +276,8 @@
 </i>
 </span>
 <div>
-<h3>Care after discharge</h3>
-<p>Bring the discharge summary and discuss follow-up arrangements.</p>
+<h3 data-l10n="services.care_after_discharge">Care after discharge</h3>
+<p data-l10n="services.bring_the_discharge_summary_and_discuss_follow_up_arrang">Bring the discharge summary and discuss follow-up arrangements.</p>
 </div>
 </article><article class="service-card">
 <span class="service-icon">
@@ -274,8 +285,8 @@
 </i>
 </span>
 <div>
-<h3>New symptom assessment</h3>
-<p>Discuss a change in your health and the assessment it may need.</p>
+<h3 data-l10n="services.new_symptom_assessment">New symptom assessment</h3>
+<p data-l10n="services.discuss_a_change_in_your_health_and_the_assessment_it_ma">Discuss a change in your health and the assessment it may need.</p>
 </div>
 </article><article class="service-card">
 <span class="service-icon">
@@ -283,8 +294,8 @@
 </i>
 </span>
 <div>
-<h3>Preventive care</h3>
-<p>Review screening and vaccination questions with the physician.</p>
+<h3 data-l10n="services.preventive_care">Preventive care</h3>
+<p data-l10n="services.review_screening_and_vaccination_questions_with_the_phys">Review screening and vaccination questions with the physician.</p>
 </div>
 </article><article class="service-card">
 <span class="service-icon">
@@ -292,8 +303,8 @@
 </i>
 </span>
 <div>
-<h3>Diabetes follow-up</h3>
-<p>Bring glucose records and discuss your current care plan.</p>
+<h3 data-l10n="services.diabetes_follow_up">Diabetes follow-up</h3>
+<p data-l10n="services.bring_glucose_records_and_discuss_your_current_care_plan">Bring glucose records and discuss your current care plan.</p>
 </div>
 </article></div>
 </div>
@@ -303,20 +314,20 @@
     <div class="services-header social-media-header">
       <span class="services-kicker social-media-kicker">
         <i class="fa-solid fa-share-nodes" aria-hidden="true">
-</i> Latest Updates
+</i> <span class="locale-fragment" data-l10n="home.latest_updates">Latest Updates</span>
       </span>
-      <h2 class="services-title social-media-title">From My Social Media</h2>
-      <p class="services-subtitle social-media-subtitle">
+      <h2 class="services-title social-media-title" data-l10n="home.from_my_social_media">From My Social Media</h2>
+      <p class="services-subtitle social-media-subtitle" data-l10n="home.updates_and_information_from_the_practice">
         Updates and information from the practice.
       </p>
     </div>
 
     <div class="social-media-carousel-wrap">
-      <button type="button" class="social-carousel-btn social-carousel-prev" aria-label="Previous posts">
+      <button type="button" class="social-carousel-btn social-carousel-prev" aria-label="Previous posts" data-l10n-aria-label="home.previous_posts">
         <i class="fa-solid fa-chevron-left" aria-hidden="true">
 </i>
       </button>
-      <button type="button" class="social-carousel-btn social-carousel-next" aria-label="Next posts">
+      <button type="button" class="social-carousel-btn social-carousel-next" aria-label="Next posts" data-l10n-aria-label="home.next_posts">
         <i class="fa-solid fa-chevron-right" aria-hidden="true">
 </i>
       </button>
@@ -328,18 +339,18 @@
     </div>
   </div>
 </section>
-<section class="visit-guide" id="visit-notes" data-scene="0"><div class="container guide-layout"><div class="guide-heading"><span class="section-kicker">Consultation guide</span><h2>Record a pattern of fatigue</h2><p>Discuss when low energy started, how it affects daily life and what has already been assessed.</p></div>
- <div class="guide-object" aria-hidden="true"><svg viewBox="0 0 440 235" focusable="false"><defs><linearGradient id="enamel" x2=".8" y2="1"><stop stop-color="white"/><stop offset=".62" stop-color="var(--brand-light)"/><stop offset="1" stop-color="var(--border)"/></linearGradient><linearGradient id="edge" x2="1" y2="1"><stop stop-color="var(--brand)"/><stop offset=".53" stop-color="var(--brand-light)"/><stop offset="1" stop-color="var(--brand-dark)"/></linearGradient><filter id="shadow" x="-50%" y="-50%" width="200%" height="220%"><feGaussianBlur stdDeviation="5"/></filter></defs><g fill="none"><ellipse cx="220" cy="137" rx="178" ry="59" stroke="url(#edge)" stroke-width="9"/><ellipse cx="220" cy="137" rx="174" ry="55" stroke="white" stroke-width="2"/><ellipse cx="220" cy="135" rx="133" ry="38" stroke="var(--border)" stroke-width="2"/></g><g transform="translate(89 132) rotate(-6) scale(0.63)"><ellipse cy="53" rx="42" ry="8" fill="var(--brand-dark)" opacity=".24" filter="url(#shadow)"/><g class="instrument-part part-0"><g transform="translate(0 7)" fill="url(#edge)"><path d="M-47-31Q-47-43-36-46l67-5q15 0 17 13l4 71q0 11-10 14l-66 8q-17 0-19-14z"/></g><g fill="url(#enamel)" stroke="white" stroke-width="1.6"><path d="M-47-31Q-47-43-36-46l67-5q15 0 17 13l4 71q0 11-10 14l-66 8q-17 0-19-14z"/></g><g fill="none" stroke="var(--brand-dark)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle r="29"/><circle r="24"/><path d="M0-16V0l14 8M0-23v3m23 20h-3M0 23v-3m-23-20h3"/></g></g></g><g transform="translate(221 100) rotate(0) scale(1.25)"><ellipse cy="53" rx="42" ry="8" fill="var(--brand-dark)" opacity=".24" filter="url(#shadow)"/><g class="instrument-part part-1"><g transform="translate(0 7)" fill="url(#edge)"><path d="M-47-31Q-47-43-36-46l67-5q15 0 17 13l4 71q0 11-10 14l-66 8q-17 0-19-14z"/></g><g fill="url(#enamel)" stroke="white" stroke-width="1.6"><path d="M-47-31Q-47-43-36-46l67-5q15 0 17 13l4 71q0 11-10 14l-66 8q-17 0-19-14z"/></g><g fill="none" stroke="var(--brand-dark)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M-31-25q16-5 31 2 16-8 31-2v49q-16-5-31 2-15-6-31-2z"/><path d="M0-23v49m-23-36 16 2m-16 10 16 2m15-14 15-2M8 2l15-2"/></g></g></g><g transform="translate(351 126) rotate(6) scale(0.63)"><ellipse cy="53" rx="42" ry="8" fill="var(--brand-dark)" opacity=".24" filter="url(#shadow)"/><g class="instrument-part part-2"><g transform="translate(0 7)" fill="url(#edge)"><path d="M-47-31Q-47-43-36-46l67-5q15 0 17 13l4 71q0 11-10 14l-66 8q-17 0-19-14z"/></g><g fill="url(#enamel)" stroke="white" stroke-width="1.6"><path d="M-47-31Q-47-43-36-46l67-5q15 0 17 13l4 71q0 11-10 14l-66 8q-17 0-19-14z"/></g><g fill="none" stroke="var(--brand-dark)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="-29" y="-25" width="58" height="55" rx="6"/><path d="M-29-10h58m-43-20v12m28-12v12m-32 18h7m8 0h7m8 0h4m-34 10h7m8 0h7m8 0h4"/></g></g></g></svg></div><div class="guide-steps"><article class="guide-step"><h3><button type="button" data-guide-step="0" aria-pressed="true"><i class="fa-solid fa-shoe-prints" aria-hidden="true"></i>Daily pattern</button></h3><p>Note the times you tend to feel most tired.</p></article>
-<article class="guide-step"><h3><button type="button" data-guide-step="1" aria-pressed="false"><i class="fa-solid fa-clock" aria-hidden="true"></i>Effects on activity</button></h3><p>Describe any changes in sleep or activity.</p></article>
-<article class="guide-step"><h3><button type="button" data-guide-step="2" aria-pressed="false"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i>Earlier reviews</button></h3><p>Bring results or advice from earlier visits.</p></article></div></div></section>
+<section class="visit-guide" id="visit-notes" data-scene="0"><div class="container guide-layout"><div class="guide-heading"><span class="section-kicker" data-l10n="home.consultation_guide">Consultation guide</span><h2 data-l10n="home.record_a_pattern_of_fatigue">Record a pattern of fatigue</h2><p data-l10n="about.discuss_when_low_energy_started_how_it_affects_daily_lif">Discuss when low energy started, how it affects daily life and what has already been assessed.</p></div>
+ <div class="guide-object" aria-hidden="true"><svg viewBox="0 0 440 235" focusable="false"><defs><linearGradient id="enamel" x2=".8" y2="1"><stop stop-color="white"/><stop offset=".62" stop-color="var(--brand-light)"/><stop offset="1" stop-color="var(--border)"/></linearGradient><linearGradient id="edge" x2="1" y2="1"><stop stop-color="var(--brand)"/><stop offset=".53" stop-color="var(--brand-light)"/><stop offset="1" stop-color="var(--brand-dark)"/></linearGradient><filter id="shadow" x="-50%" y="-50%" width="200%" height="220%"><feGaussianBlur stdDeviation="5"/></filter></defs><g fill="none"><ellipse cx="220" cy="137" rx="178" ry="59" stroke="url(#edge)" stroke-width="9"/><ellipse cx="220" cy="137" rx="174" ry="55" stroke="white" stroke-width="2"/><ellipse cx="220" cy="135" rx="133" ry="38" stroke="var(--border)" stroke-width="2"/></g><g transform="translate(89 132) rotate(-6) scale(0.63)"><ellipse cy="53" rx="42" ry="8" fill="var(--brand-dark)" opacity=".24" filter="url(#shadow)"/><g class="instrument-part part-0"><g transform="translate(0 7)" fill="url(#edge)"><path d="M-47-31Q-47-43-36-46l67-5q15 0 17 13l4 71q0 11-10 14l-66 8q-17 0-19-14z"/></g><g fill="url(#enamel)" stroke="white" stroke-width="1.6"><path d="M-47-31Q-47-43-36-46l67-5q15 0 17 13l4 71q0 11-10 14l-66 8q-17 0-19-14z"/></g><g fill="none" stroke="var(--brand-dark)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle r="29"/><circle r="24"/><path d="M0-16V0l14 8M0-23v3m23 20h-3M0 23v-3m-23-20h3"/></g></g></g><g transform="translate(221 100) rotate(0) scale(1.25)"><ellipse cy="53" rx="42" ry="8" fill="var(--brand-dark)" opacity=".24" filter="url(#shadow)"/><g class="instrument-part part-1"><g transform="translate(0 7)" fill="url(#edge)"><path d="M-47-31Q-47-43-36-46l67-5q15 0 17 13l4 71q0 11-10 14l-66 8q-17 0-19-14z"/></g><g fill="url(#enamel)" stroke="white" stroke-width="1.6"><path d="M-47-31Q-47-43-36-46l67-5q15 0 17 13l4 71q0 11-10 14l-66 8q-17 0-19-14z"/></g><g fill="none" stroke="var(--brand-dark)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M-31-25q16-5 31 2 16-8 31-2v49q-16-5-31 2-15-6-31-2z"/><path d="M0-23v49m-23-36 16 2m-16 10 16 2m15-14 15-2M8 2l15-2"/></g></g></g><g transform="translate(351 126) rotate(6) scale(0.63)"><ellipse cy="53" rx="42" ry="8" fill="var(--brand-dark)" opacity=".24" filter="url(#shadow)"/><g class="instrument-part part-2"><g transform="translate(0 7)" fill="url(#edge)"><path d="M-47-31Q-47-43-36-46l67-5q15 0 17 13l4 71q0 11-10 14l-66 8q-17 0-19-14z"/></g><g fill="url(#enamel)" stroke="white" stroke-width="1.6"><path d="M-47-31Q-47-43-36-46l67-5q15 0 17 13l4 71q0 11-10 14l-66 8q-17 0-19-14z"/></g><g fill="none" stroke="var(--brand-dark)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="-29" y="-25" width="58" height="55" rx="6"/><path d="M-29-10h58m-43-20v12m28-12v12m-32 18h7m8 0h7m8 0h4m-34 10h7m8 0h7m8 0h4"/></g></g></g></svg></div><div class="guide-steps"><article class="guide-step"><h3><button type="button" data-guide-step="0" aria-pressed="true"><i class="fa-solid fa-shoe-prints" aria-hidden="true"></i><span class="locale-fragment" data-l10n="home.daily_pattern">Daily pattern</span></button></h3><p data-l10n="home.note_the_times_you_tend_to_feel_most_tired">Note the times you tend to feel most tired.</p></article>
+<article class="guide-step"><h3><button type="button" data-guide-step="1" aria-pressed="false"><i class="fa-solid fa-clock" aria-hidden="true"></i><span class="locale-fragment" data-l10n="home.effects_on_activity">Effects on activity</span></button></h3><p data-l10n="home.describe_any_changes_in_sleep_or_activity">Describe any changes in sleep or activity.</p></article>
+<article class="guide-step"><h3><button type="button" data-guide-step="2" aria-pressed="false"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i><span class="locale-fragment" data-l10n="home.earlier_reviews">Earlier reviews</span></button></h3><p data-l10n="home.bring_results_or_advice_from_earlier_visits">Bring results or advice from earlier visits.</p></article></div></div></section>
 <section class="contact-section" id="contact-us">
 <div class="container">
 <div class="section-heading">
 <div>
-<span class="section-kicker">Contact the practice</span>
-<h2>Visit the practice</h2>
+<span class="section-kicker" data-l10n="contact_us.contact_the_practice">Contact the practice</span>
+<h2 data-l10n="contact_us.visit_the_practice">Visit the practice</h2>
 </div>
-<p>Find the practice, get in touch or select an available appointment.</p>
+<p data-l10n="contact_us.find_the_practice_get_in_touch_or_select_an_available_ap">Find the practice, get in touch or select an available appointment.</p>
 </div>
 <div class="contact-card" data-contact-card>
 <div class="contact-item" data-contact-keep>
@@ -348,8 +359,8 @@
 </i>
 </span>
 <div>
-<h3>Clinic address</h3>
-<p data-practice-address data-clinic="Sundial Medicine" data-street="" data-district="Kolkata" data-city="Kolkata" data-state="West Bengal" data-pincode="700019"><strong>Sundial Medicine</strong><br><br>Kolkata, West Bengal – 700019</p>
+<h3 data-l10n="contact_us.clinic_address">Clinic address</h3>
+<p data-practice-address data-clinic="Sundial Medicine" data-street="" data-district="Kolkata" data-city="Kolkata" data-state="West Bengal" data-pincode="700019"><strong data-l10n="contact_us.sundial_medicine">Sundial Medicine</strong><br><br><span class="locale-fragment" data-l10n="contact_us.kolkata_west_bengal_700019">Kolkata, West Bengal – 700019</span></p>
 </div>
 </div>
 <div class="contact-item" data-contact-info>
@@ -358,9 +369,9 @@
 </i>
 </span>
 <div>
-<h3>Get in touch</h3>
-<p>Phone number: NA<br>Email: NA</p>
-<button class="cta-btn" type="button" data-ga-event="book_appointment_click" data-ga-label="Contact">Book Appointment</button>
+<h3 data-l10n="contact_us.get_in_touch">Get in touch</h3>
+<p><span class="locale-fragment" data-l10n="contact_us.phone_number_na">Phone number: NA</span><br><span class="locale-fragment" data-l10n="contact_us.email_na">Email: NA</span></p>
+<button class="cta-btn" type="button" data-ga-event="book_appointment_click" data-ga-label="Contact" data-l10n="header.book_appointment">Book Appointment</button>
 </div>
 </div>
 </div>
@@ -369,8 +380,8 @@
 <section class="research-section" id="research-papers" aria-labelledby="research-title" style="--research-bg-image: url('../assets/cover.jpg')" hidden>
   <div class="container">
     <div class="section-heading">
-      <span class="section-kicker">Publications</span>
-      <h2 id="research-title">Research &amp; Articles</h2>
+      <span class="section-kicker" data-l10n="research_papers.publications">Publications</span>
+      <h2 id="research-title" data-l10n="research_papers.research_articles">Research &amp; Articles</h2>
     </div>
     <ol class="research-list" role="list">
       <li class="research-item">
@@ -382,16 +393,16 @@
 <i class="fa-regular fa-calendar" aria-hidden="true">
 </i> <span data-paper-value>2022</span>
 </span>
-              <p class="research-journal"><strong>Journal:</strong> <span data-paper-value>Hypertension</span>
+              <p class="research-journal"><strong data-l10n="research_papers.journal">Journal:</strong> <span data-paper-value data-l10n="research_papers.hypertension">Hypertension</span>
 </p>
             </div>
-            <h3>Blood Pressure Intervention and Control in SPRINT</h3>
+            <h3 data-l10n="research_papers.blood_pressure_intervention_and_control_in_sprint">Blood Pressure Intervention and Control in SPRINT</h3>
             <div class="research-card-bottom">
-              <p class="research-coauthor"><strong>Co-author:</strong> <span data-paper-value></span>
+              <p class="research-coauthor"><strong data-l10n="research_papers.co_author">Co-author:</strong> <span data-paper-value></span>
 </p>
               <a class="research-link" href="https://pubmed.ncbi.nlm.nih.gov/35766041/" target="_blank" rel="noopener noreferrer"
                  aria-label="View Blood Pressure Intervention and Control in SPRINT (opens in a new tab)"
-                 data-ga-event="research_publication_click" data-ga-label="Blood Pressure Intervention and Control in SPRINT">View <i class="fa-solid fa-book-open" aria-hidden="true">
+                 data-ga-event="research_publication_click" data-ga-label="Blood Pressure Intervention and Control in SPRINT" data-l10n-aria-label="research_papers.view_blood_pressure_intervention_and_control_in_sprint_o"><span class="locale-fragment" data-l10n="research_papers.view">View</span> <i class="fa-solid fa-book-open" aria-hidden="true">
 </i>
 </a>
             </div>
@@ -407,16 +418,16 @@
 <i class="fa-regular fa-calendar" aria-hidden="true">
 </i> <span data-paper-value>2016</span>
 </span>
-              <p class="research-journal"><strong>Journal:</strong> <span data-paper-value>JAMA</span>
+              <p class="research-journal"><strong data-l10n="research_papers.journal">Journal:</strong> <span data-paper-value data-l10n="research_papers.jama">JAMA</span>
 </p>
             </div>
-            <h3>Intensive vs Standard Blood Pressure Control and Cardiovascular Disease Outcomes in Adults Aged ≥75 Years</h3>
+            <h3 data-l10n="research_papers.intensive_vs_standard_blood_pressure_control_and_cardiov">Intensive vs Standard Blood Pressure Control and Cardiovascular Disease Outcomes in Adults Aged ≥75 Years</h3>
             <div class="research-card-bottom">
-              <p class="research-coauthor"><strong>Co-author:</strong> <span data-paper-value></span>
+              <p class="research-coauthor"><strong data-l10n="research_papers.co_author">Co-author:</strong> <span data-paper-value></span>
 </p>
               <a class="research-link" href="https://pubmed.ncbi.nlm.nih.gov/27195814/" target="_blank" rel="noopener noreferrer"
                  aria-label="View Intensive vs Standard Blood Pressure Control and Cardiovascular Disease Outcomes in Adults Aged ≥75 Years (opens in a new tab)"
-                 data-ga-event="research_publication_click" data-ga-label="Intensive vs Standard Blood Pressure Control and Cardiovascular Disease Outcomes in Adults Aged ≥75 Years">View <i class="fa-solid fa-book-open" aria-hidden="true">
+                 data-ga-event="research_publication_click" data-ga-label="Intensive vs Standard Blood Pressure Control and Cardiovascular Disease Outcomes in Adults Aged ≥75 Years" data-l10n-aria-label="research_papers.view_intensive_vs_standard_blood_pressure_control_and_ca"><span class="locale-fragment" data-l10n="research_papers.view">View</span> <i class="fa-solid fa-book-open" aria-hidden="true">
 </i>
 </a>
             </div>
@@ -430,7 +441,7 @@
 <section class="heart-videos" id="heart-videos" aria-labelledby="heart-videos-title" hidden>
   <div class="container">
     <div class="video-heading">
-      <h2 id="heart-videos-title">Videos</h2>
+      <h2 id="heart-videos-title" data-l10n="home.videos">Videos</h2>
       
     </div>
     <ul class="video-list" id="heart-video-list" role="list">
@@ -452,13 +463,13 @@
           </a>
         </div>
         <div class="video-caption">
-          <small class="video-date">16 May 2012</small>
-          <h3>Balance exercise for older adults</h3>
-          <p class="video-description">Patient education · National Institute on Aging.</p>
+          <small class="video-date" data-l10n="home.16_may_2012">16 May 2012</small>
+          <h3 data-l10n="home.balance_exercise_for_older_adults">Balance exercise for older adults</h3>
+          <p class="video-description" data-l10n="home.patient_education_national_institute_on_aging">Patient education · National Institute on Aging.</p>
         </div>
       </li>
     </ul>
-    <button type="button" class="video-toggle" aria-controls="heart-video-list" aria-expanded="false" hidden>View more</button>
+    <button type="button" class="video-toggle" aria-controls="heart-video-list" aria-expanded="false" hidden data-l10n="home.view_more">View more</button>
   </div>
 </section>
 
@@ -466,17 +477,17 @@
 <div class="container">
 <div class="section-heading">
 <div>
-<span class="section-kicker">Practice gallery</span>
-<h2>Inside the practice</h2>
+<span class="section-kicker" data-l10n="gallery.practice_gallery">Practice gallery</span>
+<h2 data-l10n="gallery.inside_the_practice">Inside the practice</h2>
 </div>
-<p>A closer look at the instruments used in adult medical care.</p>
+<p data-l10n="gallery.a_closer_look_at_the_instruments_used_in_adult_medical_c">A closer look at the instruments used in adult medical care.</p>
 </div>
 <div class="gallery-grid"><figure class="gallery-item">
-<img data-gallery-src="assets/gallery-assessment.jpg" alt="general medicine practice gallery" tabindex="0" role="button" aria-label="Open gallery image" loading="lazy" width="1200" height="900" />
+<img data-gallery-src="assets/gallery-assessment.jpg" alt="general medicine practice gallery" tabindex="0" role="button" aria-label="Open gallery image" loading="lazy" width="1200" height="900" data-l10n-alt="gallery.general_medicine_practice_gallery" data-l10n-aria-label="gallery.open_gallery_image" />
 </figure><figure class="gallery-item">
-<img data-gallery-src="assets/gallery-detail.jpg" alt="general medicine practice gallery" tabindex="0" role="button" aria-label="Open gallery image" loading="lazy" width="1200" height="900" />
+<img data-gallery-src="assets/gallery-detail.jpg" alt="general medicine practice gallery" tabindex="0" role="button" aria-label="Open gallery image" loading="lazy" width="1200" height="900" data-l10n-alt="gallery.general_medicine_practice_gallery" data-l10n-aria-label="gallery.open_gallery_image" />
 </figure><figure class="gallery-item">
-<img data-gallery-src="assets/gallery-tools.jpg" alt="general medicine practice gallery" tabindex="0" role="button" aria-label="Open gallery image" loading="lazy" width="1200" height="900" />
+<img data-gallery-src="assets/gallery-tools.jpg" alt="general medicine practice gallery" tabindex="0" role="button" aria-label="Open gallery image" loading="lazy" width="1200" height="900" data-l10n-alt="gallery.general_medicine_practice_gallery" data-l10n-aria-label="gallery.open_gallery_image" />
 </figure></div>
 </div>
 </section>
@@ -485,91 +496,91 @@
   <section class="faq-section" id="faq" aria-labelledby="faq-title">
     <div class="container faq-layout">
       <div class="faq-header faq-heading">
-        <span class="section-kicker">Patient questions</span>
-        <h2 class="faq-title" id="faq-title">Frequently Asked Questions</h2><p>Questions about general medicine consultations and follow-up.</p>
+        <span class="section-kicker" data-l10n="faq.patient_questions">Patient questions</span>
+        <h2 class="faq-title" id="faq-title" data-l10n="faq.frequently_asked_questions">Frequently Asked Questions</h2><p data-l10n="faq.questions_about_general_medicine_consultations_and_follo">Questions about general medicine consultations and follow-up.</p>
       </div>
       <div class="faq-list">
         <article class="faq-item">
           <h3>
 <button type="button" class="faq-question">
-            <span>Are antibiotics needed for every cold or fever?</span>
+            <span data-l10n="faq.are_antibiotics_needed_for_every_cold_or_fever">Are antibiotics needed for every cold or fever?</span>
 <i class="fa-solid fa-chevron-down faq-icon" aria-hidden="true">
 </i>
           </button>
 </h3>
           <div class="faq-answer" role="region">
 <div class="faq-answer-inner">
-<p>No. Most colds and fevers are viral, and antibiotics do not help them. Taking them unnecessarily builds resistance that makes future infections harder to treat.</p>
+<p data-l10n="faq.no_most_colds_and_fevers_are_viral_and_antibiotics_do_no">No. Most colds and fevers are viral, and antibiotics do not help them. Taking them unnecessarily builds resistance that makes future infections harder to treat.</p>
 </div>
 </div>
         </article>
         <article class="faq-item">
           <h3>
 <button type="button" class="faq-question">
-            <span>What is fatty liver and can I reverse it?</span>
+            <span data-l10n="faq.what_is_fatty_liver_and_can_i_reverse_it">What is fatty liver and can I reverse it?</span>
 <i class="fa-solid fa-chevron-down faq-icon" aria-hidden="true">
 </i>
           </button>
 </h3>
           <div class="faq-answer" role="region">
 <div class="faq-answer-inner">
-<p>Fat builds up in the liver, often due to weight gain, diabetes or alcohol. Weight loss, exercise and cutting sugar and fried food can clear it in many people.</p>
+<p data-l10n="faq.fat_builds_up_in_the_liver_often_due_to_weight_gain_diab">Fat builds up in the liver, often due to weight gain, diabetes or alcohol. Weight loss, exercise and cutting sugar and fried food can clear it in many people.</p>
 </div>
 </div>
         </article>
         <article class="faq-item">
           <h3>
 <button type="button" class="faq-question">
-            <span>What does BMI tell me about my health?</span>
+            <span data-l10n="faq.what_does_bmi_tell_me_about_my_health">What does BMI tell me about my health?</span>
 <i class="fa-solid fa-chevron-down faq-icon" aria-hidden="true">
 </i>
           </button>
 </h3>
           <div class="faq-answer" role="region">
 <div class="faq-answer-inner">
-<p>BMI relates weight to height and helps flag overweight and underweight. For Indians, a BMI above 23 already raises risk, and waist size gives extra insight.</p>
+<p data-l10n="faq.bmi_relates_weight_to_height_and_helps_flag_overweight_a">BMI relates weight to height and helps flag overweight and underweight. For Indians, a BMI above 23 already raises risk, and waist size gives extra insight.</p>
 </div>
 </div>
         </article>
         <article class="faq-item">
           <h3>
 <button type="button" class="faq-question">
-            <span>How much sleep do adults really need?</span>
+            <span data-l10n="faq.how_much_sleep_do_adults_really_need">How much sleep do adults really need?</span>
 <i class="fa-solid fa-chevron-down faq-icon" aria-hidden="true">
 </i>
           </button>
 </h3>
           <div class="faq-answer" role="region">
 <div class="faq-answer-inner">
-<p>Most adults need 7 to 8 hours. Regular poor sleep raises the risk of diabetes, high blood pressure and low mood, so a fixed bedtime routine pays off.</p>
+<p data-l10n="faq.most_adults_need_7_to_8_hours_regular_poor_sleep_raises">Most adults need 7 to 8 hours. Regular poor sleep raises the risk of diabetes, high blood pressure and low mood, so a fixed bedtime routine pays off.</p>
 </div>
 </div>
         </article>
         <article class="faq-item">
           <h3>
 <button type="button" class="faq-question">
-            <span>How can I avoid food poisoning?</span>
+            <span data-l10n="faq.how_can_i_avoid_food_poisoning">How can I avoid food poisoning?</span>
 <i class="fa-solid fa-chevron-down faq-icon" aria-hidden="true">
 </i>
           </button>
 </h3>
           <div class="faq-answer" role="region">
 <div class="faq-answer-inner">
-<p>Eat freshly cooked food, store leftovers cold and wash fruits and vegetables well. Be careful with street food during monsoon and use clean water for ice.</p>
+<p data-l10n="faq.eat_freshly_cooked_food_store_leftovers_cold_and_wash_fr">Eat freshly cooked food, store leftovers cold and wash fruits and vegetables well. Be careful with street food during monsoon and use clean water for ice.</p>
 </div>
 </div>
         </article>
         <article class="faq-item">
           <h3>
 <button type="button" class="faq-question">
-            <span>How can I tell if my tiredness is something more serious?</span>
+            <span data-l10n="faq.how_can_i_tell_if_my_tiredness_is_something_more_serious">How can I tell if my tiredness is something more serious?</span>
 <i class="fa-solid fa-chevron-down faq-icon" aria-hidden="true">
 </i>
           </button>
 </h3>
           <div class="faq-answer" role="region">
 <div class="faq-answer-inner">
-<p>Tiredness that lasts weeks, comes with weight change, pallor, breathlessness or low mood needs checking. Common causes include anaemia, thyroid problems, vitamin deficiency and diabetes.</p>
+<p data-l10n="faq.tiredness_that_lasts_weeks_comes_with_weight_change_pall">Tiredness that lasts weeks, comes with weight change, pallor, breathlessness or low mood needs checking. Common causes include anaemia, thyroid problems, vitamin deficiency and diabetes.</p>
 </div>
 </div>
         </article>
@@ -578,43 +589,43 @@
   </section>
 </template>
 </main>
-<div class="gallery-lightbox" id="galleryLightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Practice gallery">
+<div class="gallery-lightbox" id="galleryLightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Practice gallery" data-l10n-aria-label="gallery.practice_gallery">
 <div class="gallery-lightbox-backdrop" id="galleryLightboxBackdrop">
 </div>
 <figure class="gallery-lightbox-content">
-<img alt="Enlarged practice gallery image" id="galleryLightboxImage" />
+<img alt="Enlarged practice gallery image" id="galleryLightboxImage" data-l10n-alt="home.enlarged_practice_gallery_image" />
 </figure>
-<button class="gallery-lightbox-close" id="galleryLightboxClose" aria-label="Close image">&times;</button>
+<button class="gallery-lightbox-close" id="galleryLightboxClose" aria-label="Close image" data-l10n-aria-label="home.close_image">&times;</button>
 </div>
-<div class="booking-modal" id="bookingModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Book an appointment">
+<div class="booking-modal" id="bookingModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Book an appointment" data-l10n-aria-label="bookingModal.book_an_appointment">
   <div class="booking-modal-backdrop" id="bookingModalBackdrop">
 </div>
   <div class="booking-modal-dialog" role="document">
     <div class="booking-modal-header">
-      <button class="booking-modal-close" id="bookingModalClose" aria-label="Close booking form">&times;</button>
+      <button class="booking-modal-close" id="bookingModalClose" aria-label="Close booking form" data-l10n-aria-label="bookingModal.close_booking_form">&times;</button>
 
-      <div class="booking-modal-tabs" role="tablist" aria-label="Appointment type">
-        <button type="button" class="booking-tab is-active" id="clinicVisitTab" role="tab" aria-selected="true" data-ga-event="clinic_visit_tab_click">Clinic Visit</button>
-        <button type="button" class="booking-tab" id="onlineConsultTab" role="tab" aria-selected="false" data-ga-event="online_consult_tab_click" aria-describedby="onlineConsultTip">Online Consultation<span class="booking-tab-info" id="onlineConsultInfo" aria-hidden="true">
+      <div class="booking-modal-tabs" role="tablist" aria-label="Appointment type" data-l10n-aria-label="bookingModal.appointment_type">
+        <button type="button" class="booking-tab is-active" id="clinicVisitTab" role="tab" aria-selected="true" data-ga-event="clinic_visit_tab_click" data-l10n="bookingModal.clinic_visit">Clinic Visit</button>
+        <button type="button" class="booking-tab" id="onlineConsultTab" role="tab" aria-selected="false" data-ga-event="online_consult_tab_click" aria-describedby="onlineConsultTip"><span class="locale-fragment" data-l10n="bookingModal.online_consultation">Online Consultation</span><span class="booking-tab-info" id="onlineConsultInfo" aria-hidden="true">
 <i class="fa-solid fa-circle-info">
 </i>
 </span>
 </button>
       </div>
-      <div class="booking-tab-tip" id="onlineConsultTip" role="tooltip" hidden>Online consultations are governed by the Telemedicine Practice Guidelines, 2020. They are not for emergencies, and the doctor may advise an in-person visit where an examination is needed.</div>
+      <div class="booking-tab-tip" id="onlineConsultTip" role="tooltip" hidden data-l10n="bookingModal.online_consultations_are_governed_by_the_telemedicine_pr">Online consultations are governed by the Telemedicine Practice Guidelines, 2020. They are not for emergencies, and the doctor may advise an in-person visit where an examination is needed.</div>
     </div>
 
     <form id="bookingForm" class="booking-form" novalidate data-userid="" data-address="" data-clinicname="Sundial Medicine" data-pincode="700019" data-state="West Bengal" data-district="Kolkata" data-city="Kolkata">
       <div class="booking-form-row">
         <div class="booking-field">
-          <label for="fullName">Full Name</label>
-          <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" autocomplete="name" required />
+          <label for="fullName" data-l10n="bookingModal.full_name">Full Name</label>
+          <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" autocomplete="name" required data-l10n-placeholder="bookingModal.enter_your_full_name" />
           <p class="booking-error" data-error-for="fullName">
 </p>
         </div>
         <div class="booking-field">
-          <label for="phone">Phone</label>
-          <input type="tel" id="phone" name="phone" placeholder="Enter mobile number" autocomplete="tel" required />
+          <label for="phone" data-l10n="bookingModal.phone">Phone</label>
+          <input type="tel" id="phone" name="phone" placeholder="Enter mobile number" autocomplete="tel" required data-l10n-placeholder="bookingModal.enter_mobile_number" />
           <p class="booking-error" data-error-for="phone">
 </p>
         </div>
@@ -622,41 +633,41 @@
 
       <div class="booking-form-row">
         <div class="booking-field">
-          <label for="email">Email</label>
+          <label for="email" data-l10n="bookingModal.email">Email</label>
           <input type="email" id="email" name="email" placeholder="your@email.com" autocomplete="email" required />
           <p class="booking-error" data-error-for="email">
 </p>
         </div>
         <div class="booking-field booking-field--date">
-          <label for="preferredDateText">Preferred Date</label>
+          <label for="preferredDateText" data-l10n="bookingModal.preferred_date">Preferred Date</label>
           <div class="booking-datepicker" id="preferredDateField">
             <div class="booking-input-with-icon">
-              <input type="text" id="preferredDateText" class="booking-date-display" placeholder="Select a date" readonly autocomplete="off" />
+              <input type="text" id="preferredDateText" class="booking-date-display" placeholder="Select a date" readonly autocomplete="off" data-l10n-placeholder="bookingModal.select_a_date" />
               <i class="fa-solid fa-calendar-days booking-date-icon" aria-hidden="true">
 </i>
             </div>
             <input type="hidden" id="preferredDate" name="preferredDate" />
             <div class="booking-calendar" id="preferredDateCalendar" hidden>
               <div class="booking-calendar-header">
-                <button type="button" class="booking-calendar-nav" data-cal-prev aria-label="Previous month">
+                <button type="button" class="booking-calendar-nav" data-cal-prev aria-label="Previous month" data-l10n-aria-label="bookingModal.previous_month">
 <i class="fa-solid fa-chevron-left">
 </i>
 </button>
                 <span class="booking-calendar-title" data-cal-title>
 </span>
-                <button type="button" class="booking-calendar-nav" data-cal-next aria-label="Next month">
+                <button type="button" class="booking-calendar-nav" data-cal-next aria-label="Next month" data-l10n-aria-label="bookingModal.next_month">
 <i class="fa-solid fa-chevron-right">
 </i>
 </button>
               </div>
               <div class="booking-calendar-weekdays">
-                <span>Su</span>
-<span>Mo</span>
-<span>Tu</span>
-<span>We</span>
-<span>Th</span>
-<span>Fr</span>
-<span>Sa</span>
+                <span data-l10n="bookingModal.su">Su</span>
+<span data-l10n="bookingModal.mo">Mo</span>
+<span data-l10n="bookingModal.tu">Tu</span>
+<span data-l10n="bookingModal.we">We</span>
+<span data-l10n="bookingModal.th">Th</span>
+<span data-l10n="bookingModal.fr">Fr</span>
+<span data-l10n="bookingModal.sa">Sa</span>
               </div>
               <div class="booking-calendar-grid" data-cal-grid>
 </div>
@@ -669,10 +680,10 @@
 
       <div class="booking-form-row">
         <div class="booking-field">
-          <label for="preferredTime">Preferred Time</label>
+          <label for="preferredTime" data-l10n="bookingModal.preferred_time">Preferred Time</label>
           <div class="booking-select-wrap">
             <select id="preferredTime" name="preferredTime" required>
-              <option value="">Select Time Slot</option>
+              <option value="" data-l10n="bookingModal.select_time_slot">Select Time Slot</option>
             </select>
             <i class="fa-solid fa-chevron-down booking-select-icon" aria-hidden="true">
 </i>
@@ -683,7 +694,7 @@
       </div>
 
       <div class="booking-field">
-        <label for="reason">Reason For Visit</label>
+        <label for="reason" data-l10n="bookingModal.reason_for_visit">Reason For Visit</label>
         <textarea id="reason" name="reason" rows="3" placeholder="Please describe your symptoms or reason for consultation..." required>
 </textarea>
         <p class="booking-error" data-error-for="reason">
@@ -691,11 +702,11 @@
       </div>
 
       <div class="booking-field booking-field--file">
-        <label for="report">Upload Report</label>
+        <label for="report" data-l10n="bookingModal.upload_report">Upload Report</label>
         <div class="booking-upload-row">
-          <label role="button" tabindex="0" class="booking-upload-btn" for="report" data-ga-event="upload_report_click">Upload</label>
+          <label role="button" tabindex="0" class="booking-upload-btn" for="report" data-ga-event="upload_report_click" data-l10n="bookingModal.upload">Upload</label>
           <input type="file" id="report" name="report" accept=".jpg,.jpeg,.png,.pdf" />
-          <span class="booking-upload-help">PDF, JPG or PNG · maximum 5 MB</span>
+          <span class="booking-upload-help" data-l10n="bookingModal.pdf_jpg_or_png_maximum_5_mb">PDF, JPG or PNG · maximum 5 MB</span>
         </div>
         <div class="booking-file-preview" id="filePreview">
 </div>
@@ -705,17 +716,17 @@
 
       <div class="booking-field booking-consent-field">
         <input type="checkbox" id="consentCheckbox" name="consentCheckbox" required />
-        <label for="consentCheckbox">I agree to the Privacy Policy and consent to Dr. Manav Bose and DigiDr using my details to provide my consultation. I can withdraw consent or request data deletion at info@digidr.app.</label>
+        <label for="consentCheckbox" data-l10n="bookingModal.i_agree_to_the_privacy_policy_and_consent_to_doctor_name">I agree to the Privacy Policy and consent to Dr. Manav Bose and DigiDr using my details to provide my consultation. I can withdraw consent or request data deletion at info@digidr.app.</label>
       </div>
       <p class="booking-error" data-error-for="consentCheckbox">
 </p>
 
-      <button type="submit" id="submitBtn" class="booking-submit-btn" disabled>Book Appointment</button>
+      <button type="submit" id="submitBtn" class="booking-submit-btn" disabled data-l10n="header.book_appointment">Book Appointment</button>
 
       <div class="booking-loader" id="bookingLoader" aria-hidden="true">
         <div class="loader-spinner">
 </div>
-        <p>Booking your appointment...</p>
+        <p data-l10n="bookingModal.booking_your_appointment">Booking your appointment...</p>
       </div>
     </form>
   </div>
@@ -727,46 +738,46 @@
 </div>
   <div class="booking-modal-dialog consent-modal-dialog" role="document">
     <div class="booking-modal-header consent-modal-header">
-      <button class="booking-modal-close" id="consentModalClose" aria-label="Close consent notice">&times;</button>
-      <h2 class="consent-modal-title" id="consentModalTitle">Patient Consent &amp; Data Privacy</h2>
+      <button class="booking-modal-close" id="consentModalClose" aria-label="Close consent notice" data-l10n-aria-label="consentModal.close_consent_notice">&times;</button>
+      <h2 class="consent-modal-title" id="consentModalTitle" data-l10n="consentModal.patient_consent_data_privacy">Patient Consent &amp; Data Privacy</h2>
     </div>
 
     <div class="consent-modal-body">
-      <p>By submitting this form, I consent to <strong>digidr.app</strong> collecting and processing the personal and health information provided by me, including my <strong>name, phone number, email address, appointment details, symptoms/reason for consultation, and uploaded medical reports</strong>, for scheduling, managing, and facilitating my consultation with the doctor.</p>
+      <p><span class="locale-fragment" data-l10n="consentModal.by_submitting_this_form_i_consent_to">By submitting this form, I consent to</span> <strong data-l10n="consentModal.digidr_app">digidr.app</strong> <span class="locale-fragment" data-l10n="consentModal.collecting_and_processing_the_personal_and_health_inform">collecting and processing the personal and health information provided by me, including my</span> <strong data-l10n="consentModal.name_phone_number_email_address_appointment_details_symp">name, phone number, email address, appointment details, symptoms/reason for consultation, and uploaded medical reports</strong><span class="locale-fragment" data-l10n="consentModal.for_scheduling_managing_and_facilitating_my_consultation">, for scheduling, managing, and facilitating my consultation with the doctor.</span></p>
 
-      <h3>How we protect your information</h3>
+      <h3 data-l10n="consentModal.how_we_protect_your_information">How we protect your information</h3>
       <ul>
-        <li>Your personal and health information will be <strong>kept secure and confidential</strong> using appropriate safeguards.</li>
-        <li>Your information will <strong>not be sold or shared for marketing or unrelated purposes</strong>.</li>
-        <li>Information may be shared only where necessary to facilitate the requested healthcare service, with my authorisation, or where required or permitted by applicable law.</li>
-        <li>Medical reports and health information will be handled only for legitimate healthcare and related service purposes.</li>
+        <li><span class="locale-fragment" data-l10n="consentModal.your_personal_and_health_information_will_be">Your personal and health information will be</span> <strong data-l10n="consentModal.kept_secure_and_confidential">kept secure and confidential</strong> <span class="locale-fragment" data-l10n="consentModal.using_appropriate_safeguards">using appropriate safeguards.</span></li>
+        <li><span class="locale-fragment" data-l10n="consentModal.your_information_will">Your information will</span> <strong data-l10n="consentModal.not_be_sold_or_shared_for_marketing_or_unrelated_purpose">not be sold or shared for marketing or unrelated purposes</strong>.</li>
+        <li data-l10n="consentModal.information_may_be_shared_only_where_necessary_to_facili">Information may be shared only where necessary to facilitate the requested healthcare service, with my authorisation, or where required or permitted by applicable law.</li>
+        <li data-l10n="consentModal.medical_reports_and_health_information_will_be_handled_o">Medical reports and health information will be handled only for legitimate healthcare and related service purposes.</li>
       </ul>
 
-      <h3>Your rights</h3>
-      <p>Subject to applicable law and necessary medical-record retention requirements, you may request <strong>access, correction, deletion, or withdrawal of consent</strong> regarding your personal information.</p>
+      <h3 data-l10n="consentModal.your_rights">Your rights</h3>
+      <p><span class="locale-fragment" data-l10n="consentModal.subject_to_applicable_law_and_necessary_medical_record_r">Subject to applicable law and necessary medical-record retention requirements, you may request</span> <strong data-l10n="consentModal.access_correction_deletion_or_withdrawal_of_consent">access, correction, deletion, or withdrawal of consent</strong> <span class="locale-fragment" data-l10n="consentModal.regarding_your_personal_information">regarding your personal information.</span></p>
 
-      <h3>Questions or Complaints</h3>
-      <p>For any privacy concern, complaint, or request relating to your personal data, you may contact:</p>
+      <h3 data-l10n="consentModal.questions_or_complaints">Questions or Complaints</h3>
+      <p data-l10n="consentModal.for_any_privacy_concern_complaint_or_request_relating_to">For any privacy concern, complaint, or request relating to your personal data, you may contact:</p>
       <p class="consent-contact">
-<strong>Compliance Officer &ndash; DigiDr.app</strong>
+<strong data-l10n="consentModal.compliance_officer_digidr_app">Compliance Officer &ndash; DigiDr.app</strong>
 <br />
-<strong>Email:</strong> <a href="mailto:info@digidr.app">info@digidr.app</a>
+<strong data-l10n="consentModal.email">Email:</strong> <a href="mailto:info@digidr.app">info@digidr.app</a>
 </p>
 
-      <p>By clicking on I Agree button, I confirm that I have <strong>read and understood this consent notice and agree to the processing of my information for the purposes stated above.</strong>
+      <p><span class="locale-fragment" data-l10n="consentModal.by_clicking_on_i_agree_button_i_confirm_that_i_have">By clicking on I Agree button, I confirm that I have</span> <strong data-l10n="consentModal.read_and_understood_this_consent_notice_and_agree_to_the">read and understood this consent notice and agree to the processing of my information for the purposes stated above.</strong>
 </p>
 
       <p class="consent-modal-links">
-<a href="privacy-policy.html">Privacy Policy</a> | <a href="terms-of-service.html">Terms &amp; Conditions</a>
+<a href="privacy-policy.html" data-l10n="consentModal.privacy_policy">Privacy Policy</a> | <a href="terms-of-service.html" data-l10n="consentModal.terms_conditions">Terms &amp; Conditions</a>
 </p>
     </div>
 
     <div class="consent-modal-footer" id="consentModalFooter">
       <p class="consent-scroll-hint" id="consentScrollHint">
 <i class="fa-solid fa-arrow-down" aria-hidden="true">
-</i> Please read the full notice to continue</p>
+</i> <span class="locale-fragment" data-l10n="consentModal.please_read_the_full_notice_to_continue">Please read the full notice to continue</span></p>
       <button type="button" class="booking-submit-btn consent-agree-btn" id="consentAgreeBtn" disabled>
-        <span class="consent-agree-label" id="consentAgreeLabel">I Agree</span>
+        <span class="consent-agree-label" id="consentAgreeLabel" data-l10n="consentModal.i_agree">I Agree</span>
       </button>
     </div>
   </div>
@@ -776,45 +787,45 @@
     <div class="footer-brand-col">
       <a href="index.html" class="brand">
         <span class="avatar">
-          <img src="assets/doctor.jpg" alt="Dr. Manav Bose" />
+          <img src="assets/doctor.jpg" alt="Dr. Manav Bose" data-l10n-fact-alt="doctor_name" />
         </span>
         <span class="brand-text">
-          <span class="brand-name">Dr. Manav Bose</span>
-          <span class="brand-role">General Medicine</span>
+          <span class="brand-name" data-l10n-fact="doctor_name">Dr. Manav Bose</span>
+          <span class="brand-role" data-l10n-fact="speciality">General Medicine</span>
         </span>
       </a>
-      <p class="footer-tagline">General Medicine appointments and follow-up care.</p>
+      <p class="footer-tagline" data-l10n="footer.general_medicine_appointments_and_follow_up_care">General Medicine appointments and follow-up care.</p>
       <div class="footer-social-wrap">
-        <span class="footer-social-label">Follow me on:</span>
-        <div class="footer-social"><span class="footer-social-item is-disabled" aria-label="Facebook Profile not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link">
+        <span class="footer-social-label" data-l10n="footer.follow_me_on">Follow me on:</span>
+        <div class="footer-social"><span class="footer-social-item is-disabled" aria-label="Facebook Profile not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link" data-l10n-aria-label="home.facebook_profile_not_linked" data-l10n-data-tooltip="header.not_enabled">
 <i class="fa-brands fa-facebook" aria-hidden="true">
 </i>
 </span>
-<span class="footer-social-item is-disabled" aria-label="Facebook Page not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link">
+<span class="footer-social-item is-disabled" aria-label="Facebook Page not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link" data-l10n-aria-label="home.facebook_page_not_linked" data-l10n-data-tooltip="header.not_enabled">
 <i class="fa-brands fa-facebook-f" aria-hidden="true">
 </i>
 </span>
-<span class="footer-social-item is-disabled" aria-label="Instagram not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link">
+<span class="footer-social-item is-disabled" aria-label="Instagram not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link" data-l10n-aria-label="home.instagram_not_linked" data-l10n-data-tooltip="header.not_enabled">
 <i class="fa-brands fa-instagram" aria-hidden="true">
 </i>
 </span>
-<span class="footer-social-item is-disabled" aria-label="X not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link">
+<span class="footer-social-item is-disabled" aria-label="X not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link" data-l10n-aria-label="home.x_not_linked" data-l10n-data-tooltip="header.not_enabled">
 <i class="fa-brands fa-x-twitter" aria-hidden="true">
 </i>
 </span>
-<span class="footer-social-item is-disabled" aria-label="LinkedIn not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link">
+<span class="footer-social-item is-disabled" aria-label="LinkedIn not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link" data-l10n-aria-label="home.linkedin_not_linked" data-l10n-data-tooltip="header.not_enabled">
 <i class="fa-brands fa-linkedin-in" aria-hidden="true">
 </i>
 </span>
-<span class="footer-social-item is-disabled" aria-label="Website not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link">
+<span class="footer-social-item is-disabled" aria-label="Website not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link" data-l10n-aria-label="home.website_not_linked" data-l10n-data-tooltip="header.not_enabled">
 <i class="fa-solid fa-globe" aria-hidden="true">
 </i>
 </span>
-<span class="footer-social-item is-disabled" aria-label="WhatsApp not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link">
+<span class="footer-social-item is-disabled" aria-label="WhatsApp not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link" data-l10n-aria-label="home.whatsapp_not_linked" data-l10n-data-tooltip="header.not_enabled">
 <i class="fa-brands fa-whatsapp" aria-hidden="true">
 </i>
 </span>
-<span class="footer-social-item is-disabled" aria-label="YouTube not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link">
+<span class="footer-social-item is-disabled" aria-label="YouTube not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link" data-l10n-aria-label="home.youtube_not_linked" data-l10n-data-tooltip="header.not_enabled">
 <i class="fa-brands fa-youtube" aria-hidden="true">
 </i>
 </span></div>
@@ -823,42 +834,42 @@
 
     <div class="footer-right-col">
       <div class="footer-links-group">
-        <h4 aria-level="2">Quick Links</h4>
-        <nav class="footer-nav" aria-label="Quick links">
-          <a href="index.html#about" data-ga-event="footer_nav_link_click" data-ga-label="About">About</a>
-          <a href="index.html#services" data-ga-event="footer_nav_link_click" data-ga-label="Services">Services</a>
-          <a href="index.html#contact-us" data-ga-event="footer_nav_link_click" data-ga-label="Contact">Contact</a>
-          <a href="index.html#research-papers" data-paper-titles="Selected publications" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>
-          <a href="index.html#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery" hidden data-gallery-images="assets/gallery-assessment.jpg&#10;assets/gallery-detail.jpg&#10;assets/gallery-tools.jpg&#10;">Gallery</a>
-        <a data-doctor-faq-link data-faq-pairs="Are antibiotics needed for every cold or fever?|No. Most colds and fevers are viral, and antibiotics do not help them. Taking them unnecessarily builds resistance that makes future infections harder to treat.&#10;What is fatty liver and can I reverse it?|Fat builds up in the liver, often due to weight gain, diabetes or alcohol. Weight loss, exercise and cutting sugar and fried food can clear it in many people.&#10;What does BMI tell me about my health?|BMI relates weight to height and helps flag overweight and underweight. For Indians, a BMI above 23 already raises risk, and waist size gives extra insight.&#10;How much sleep do adults really need?|Most adults need 7 to 8 hours. Regular poor sleep raises the risk of diabetes, high blood pressure and low mood, so a fixed bedtime routine pays off.&#10;How can I avoid food poisoning?|Eat freshly cooked food, store leftovers cold and wash fruits and vegetables well. Be careful with street food during monsoon and use clean water for ice.&#10;How can I tell if my tiredness is something more serious?|Tiredness that lasts weeks, comes with weight change, pallor, breathlessness or low mood needs checking. Common causes include anaemia, thyroid problems, vitamin deficiency and diabetes.&#10;" href="index.html#faq" data-ga-event="footer_nav_link_click" data-ga-label="FAQ">FAQ</a>
-          <a href="myth-busters.html" data-ga-event="footer_nav_link_click" data-ga-label="Myth Busters">Myth Busters</a>
+        <h4 aria-level="2" data-l10n="footer.quick_links">Quick Links</h4>
+        <nav class="footer-nav" aria-label="Quick links" data-l10n-aria-label="footer.quick_links_4b4e15">
+          <a href="index.html#about" data-ga-event="footer_nav_link_click" data-ga-label="About" data-l10n="footer.about">About</a>
+          <a href="index.html#services" data-ga-event="footer_nav_link_click" data-ga-label="Services" data-l10n="header.services">Services</a>
+          <a href="index.html#contact-us" data-ga-event="footer_nav_link_click" data-ga-label="Contact" data-l10n="header.contact">Contact</a>
+          <a href="index.html#research-papers" data-paper-titles="Selected publications" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden data-l10n="header.research">Research</a>
+          <a href="index.html#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery" hidden data-gallery-images="assets/gallery-assessment.jpg&#10;assets/gallery-detail.jpg&#10;assets/gallery-tools.jpg&#10;" data-l10n="footer.gallery">Gallery</a>
+        <a data-doctor-faq-link data-faq-pairs="Are antibiotics needed for every cold or fever?|No. Most colds and fevers are viral, and antibiotics do not help them. Taking them unnecessarily builds resistance that makes future infections harder to treat.&#10;What is fatty liver and can I reverse it?|Fat builds up in the liver, often due to weight gain, diabetes or alcohol. Weight loss, exercise and cutting sugar and fried food can clear it in many people.&#10;What does BMI tell me about my health?|BMI relates weight to height and helps flag overweight and underweight. For Indians, a BMI above 23 already raises risk, and waist size gives extra insight.&#10;How much sleep do adults really need?|Most adults need 7 to 8 hours. Regular poor sleep raises the risk of diabetes, high blood pressure and low mood, so a fixed bedtime routine pays off.&#10;How can I avoid food poisoning?|Eat freshly cooked food, store leftovers cold and wash fruits and vegetables well. Be careful with street food during monsoon and use clean water for ice.&#10;How can I tell if my tiredness is something more serious?|Tiredness that lasts weeks, comes with weight change, pallor, breathlessness or low mood needs checking. Common causes include anaemia, thyroid problems, vitamin deficiency and diabetes.&#10;" href="index.html#faq" data-ga-event="footer_nav_link_click" data-ga-label="FAQ" data-l10n="footer.faq">FAQ</a>
+          <a href="myth-busters.html" data-ga-event="footer_nav_link_click" data-ga-label="Myth Busters" data-l10n="footer.myth_busters">Myth Busters</a>
         </nav>
       </div>
 
       <div class="footer-links-group">
-        <h4 aria-level="2">Legal</h4>
-        <nav class="footer-nav" aria-label="Legal">
-          <a href="privacy-policy.html" data-ga-event="footer_nav_link_click" data-ga-label="Privacy Policy">Privacy Policy</a>
-          <a href="terms-of-service.html" data-ga-event="footer_nav_link_click" data-ga-label="Terms of Service">Terms of Service</a>
+        <h4 aria-level="2" data-l10n="footer.legal">Legal</h4>
+        <nav class="footer-nav" aria-label="Legal" data-l10n-aria-label="footer.legal">
+          <a href="privacy-policy.html" data-ga-event="footer_nav_link_click" data-ga-label="Privacy Policy" data-l10n="consentModal.privacy_policy">Privacy Policy</a>
+          <a href="terms-of-service.html" data-ga-event="footer_nav_link_click" data-ga-label="Terms of Service" data-l10n="footer.terms_of_service">Terms of Service</a>
         </nav>
       </div>
 
       <div class="footer-visitor-badge" role="status">
         <i class="fa-solid fa-users footer-visitor-badge-icon" aria-hidden="true">
 </i>
-        <span class="footer-visitor-badge-label">No. of Visitor:</span>
+        <span class="footer-visitor-badge-label" data-l10n="footer.no_of_visitor">No. of Visitor:</span>
         <strong class="footer-visitor-badge-count" id="visitorCount">0</strong>
       </div>
     </div>
   </div>
 
   <div class="footer-bottom-row">
-    <p>&copy; 2026 Dr. Manav Bose. <span class="footer-rights">All rights reserved.</span>
+    <p><span class="locale-fragment" data-l10n="footer.2026_doctor_name">&copy; 2026 Dr. Manav Bose.</span> <span class="footer-rights" data-l10n="footer.all_rights_reserved">All rights reserved.</span>
 </p>
   </div>
-  <p class="footer-disclaimer">Information, not advice. Content on this site is for general public awareness. It is not medical advice, does not create a doctor–patient relationship and does not replace a consultation.<br>In an emergency, call 112 or go to the nearest hospital.</p>
+  <p class="footer-disclaimer"><span class="locale-fragment" data-l10n="footer.information_not_advice_content_on_this_site_is_for_gener">Information, not advice. Content on this site is for general public awareness. It is not medical advice, does not create a doctor–patient relationship and does not replace a consultation.</span><br><span class="locale-fragment" data-l10n="footer.in_an_emergency_call_112_or_go_to_the_nearest_hospital">In an emergency, call 112 or go to the nearest hospital.</span></p>
 </footer>
-<aside class="myths-peek" aria-label="General Medicine Myth Busters" hidden>
+<aside class="myths-peek" aria-label="General Medicine Myth Busters" hidden data-l10n-aria-label="home.general_medicine_myth_busters">
   <div class="myths-peek-head">
     <svg class="myths-peek-art" viewBox="0 0 52 46" aria-hidden="true" focusable="false">
       <rect x="6" y="7" width="27" height="34" rx="5" transform="rotate(-14 20 24)" fill="var(--brand-light)" stroke="currentColor"/>
@@ -869,15 +880,15 @@
       </g>
       <path d="m45 2 .9 2.8L49 6l-3.1 1.1L45 10l-1-2.9L41 6l3-1.2Z" fill="var(--accent)"/>
     </svg>
-    <strong>Myth or fact?</strong>
-    <button class="myths-peek-close" type="button" aria-label="Dismiss Myth Busters invitation">
+    <strong data-l10n="home.myth_or_fact">Myth or fact?</strong>
+    <button class="myths-peek-close" type="button" aria-label="Dismiss Myth Busters invitation" data-l10n-aria-label="home.dismiss_myth_busters_invitation">
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8"/></svg>
     </button>
   </div>
-  <p class="myths-peek-question">Are herbal products always safe?</p>
+  <p class="myths-peek-question" data-l10n="home.are_herbal_products_always_safe">Are herbal products always safe?</p>
   <a class="myths-peek-link" href="myth-busters.html" data-ga-event="myth_busters_card_click" data-ga-label="Floating invitation">
-    <span class="myths-peek-title"><span class="myths-peek-verb">Explore </span>Myth Busters</span>
-    <span class="myths-peek-action">See the facts</span>
+    <span class="myths-peek-title"><span class="myths-peek-verb" data-l10n="home.explore">Explore </span><span class="locale-fragment" data-l10n="footer.myth_busters">Myth Busters</span></span>
+    <span class="myths-peek-action" data-l10n="home.see_the_facts">See the facts</span>
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="var(--brand-light)"/><path d="M7.5 12h9m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </a>
 </aside>
@@ -912,7 +923,7 @@
 </script>
 <script src="./script/profile-share.js?v=dd3fe5d17b">
 </script>
-<script src="./script/profile-qr.js?v=kyd-motion-9"></script>
+<script src="./script/profile-qr.js?v=3cfb413aad94"></script>
 <script defer src="./script/header-fit.js"></script>
 <script defer src="./script/visit-guide.js"></script>
 </body>

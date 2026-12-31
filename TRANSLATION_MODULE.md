@@ -4,6 +4,8 @@
 
 **Required on every microsite.** Translate the [doctor’s name and specialty](#required-doctor-name-and-specialty) and [all public Myth Busters content](#required-myth-busters-coverage) in every enabled website language. Apply this to new integrations and updates in both the source and rendered `-param` site. Verify the actual content using [§7](#7-release-and-verify) before reporting completion.
 
+**Required before sign-off.** Follow the [coverage audit](#coverage-audit) and [independent second pass](#independent-second-pass) on each practice, including the standalone source and the rendered `-param` version. Inventory every existing page and interactive state. Keep the original design, English copy, templates and private data intact. Report missing pages, placeholders, untested languages and untranslated strings explicitly. Work locally unless publication for that practice is explicitly authorized.
+
 Based on the [Dhara Sharma profile](https://digidr.app/dhara-sharma/), [live runtime](https://digidr.app/dhara-sharma/script/language.js), [picker](https://storage.googleapis.com/digidr/microsites/dhara-sharma/script/language-picker.js) and [schema v2 manifest](https://digidr.app/dhara-sharma/drafts/language_manifest.json) inspected on 29 December 2026. The reference URLs are for inspection only. Each target site uses its own asset paths, identity and catalogs.
 
 [Run the example](#1-run-the-example) · [Choose the integration](#2-choose-the-integration) · [Add the picker](#3-add-the-picker) · [Bind content](#4-bind-content) · [Connect dynamic UI](#5-connect-dynamic-ui) · [Prepare translations](#6-prepare-translations) · [Release and verify](#7-release-and-verify) · [Troubleshooting](#8-troubleshooting) · [Source files](#9-source-files)
@@ -41,7 +43,7 @@ For automated tests, run `node smoke.cjs` for Chromium and `node smoke.cjs --web
 
 **For another developer or coding agent**, give them this file and the target folder with this brief.
 
-> Apply the DigiDr translation module to the target practice’s preview and parameterized templates. Inspect the rendered site for backend injection first. Preserve its design, language eligibility, data order, conditions, navigation, interactions, analytics and legal content. Bind every dropdown state and the glow to the practice’s own theme as described in §3. Use its public English copy and reviewed translations. Verify the doctor’s name, specialty and every public Myth Busters card in each enabled language. Check all four pages in both directions, report unverified strings and provide the release diff. Leave publication to a separately authorized release.
+> Apply the DigiDr translation module to the target practice’s preview and parameterized templates. Inspect the rendered site for backend injection first. Preserve its design, language eligibility, data order, conditions, navigation, interactions, analytics and legal content. Bind every dropdown state and the glow to the practice’s own theme as described in §3. Use its public English copy and reviewed translations. Verify the doctor’s name, specialty and every public Myth Busters card in each enabled language. Check all existing pages in both directions, repeat the audit on the saved files, report unverified strings and provide the scoped diff. Leave publication to a separately authorized release.
 
 ## 2. Choose the integration
 
@@ -62,7 +64,16 @@ For automated tests, run `node smoke.cjs` for Chromium and `node smoke.cjs --web
 
 On a managed site, keep those additions under backend control. Never paste the example ID, the reference doctor’s ID, or a second runtime into the template. Without the config, the picker removes itself and the English page remains usable. An English fallback object alone does not prove that multilingual publishing is enabled. Check the target record and rendered response. The guide covers the observable browser and publishing contract. It does not implement DigiDr’s private worker, eligibility settings, or a provider account.
 
-For a standalone preview, follow `example.html`. Supply valid JSON, a numeric ID matching the body and manifest, and a trailing slash on `catalogBaseUrl`. Use root-relative paths if the four routes resolve to different directories. Serve over HTTPS or localhost with browser access to the exact catalog bytes.
+For a standalone preview, follow `example.html`. Supply valid JSON, a numeric translation ID matching the manifest, and a trailing slash on `catalogBaseUrl`. Use root-relative paths if the four routes resolve to different directories. Serve over HTTPS or localhost with browser access to the exact catalog bytes.
+
+### Inventory and scope
+
+1. Record both folder paths, status, page list and existing runtime ownership before editing. For unassigned work, exclude the whole pair if either sibling is assigned or live. Group siblings within the same parent after accounting for status suffixes. Check production aliases and root-level copies as well as folder suffixes. Exclude shared libraries, tests, artifacts and sample widget folders. Resolve ambiguous matches before editing. Keep separate physical copies distinct by full path. Never use a folder number as a backend ID.
+2. Classify each Myth Busters route as interactive, placeholder, redirect or absent. Preserve existing navigation and redirects during translation maintenance. Test a redirect normally, then suppress it only in a disposable browser fixture to check the underlying page. Record missing pages and missing counterparts. Never fabricate a source, doctor, deck or hidden navigation link to complete the inventory. For scoped maintenance, “all four pages” means every existing route among Home, Myth Busters, Privacy and Terms. New sites require all four.
+3. For standalone previews without reviewed targets, assign a unique local numeric ID in the config and manifest. Keep only English in `site.json` and rebuild. Use the actual public name and specialty. Preserve existing booking, analytics and profile identifiers, including empty fields. In a managed template, retain the original variables and leave config, runtime and language publication to DigiDr.
+4. Verify every route’s resolved picker, runtime, catalog and widget URLs, including nested routes and pages with `<base href>`. Map the correct slug and asset root in the local renderer. Keep the template’s production routes intact. Ignore commented-out markup when inserting hooks. Assert one facts block, one hidden picker and one select per page. Check for a single runtime in the rendered response.
+
+The starter build requires a `myths` catalog by default. Only for an existing preview with **no Myth Busters page** set `"hasMythBusters": false` in `site.json`. The builder rejects this exception when `myth-busters.html` exists. On a placeholder or redirect, include its real heading or other existing public copy in `myths`. A check for one group cannot establish full card coverage.
 
 ## 3. Add the picker
 
@@ -101,22 +112,49 @@ Only list languages actually using Google translation in `data-google-locales`, 
 - **Tablet and desktop (above 640px).** Show a single button with the current language. Open the language dropdown when the button is activated. Keep the top language bar hidden, including when the navigation uses a hamburger menu.
 - Match the dropdown’s outer width to the button and align their right edges. Let longer options expand the menu up to 166px, then wrap the text without clipping the checkmark or introducing horizontal scrolling. If the button itself exceeds 166px, keep the menu as wide as the button.
 - **Shared button style (Option A).** Preserve the pill shape, transparent border, chevron, 44px minimum height, 15px side padding, 10px gap and visible keyboard focus ring. Apply the [adaptive dropdown colours](#adaptive-dropdown-colours) on every microsite. Keep the mobile bar behaviour unchanged.
-- Use the same picker on all four pages. In dropdown mode, place it before `.site-header .nav-actions` or `.legal-article .blog-detail-back-link`. Adapt these selectors to the target layout. Preserve keyboard controls, focus return, reduced motion and sticky header behavior. Verify long names and a hidden booking button.
+- Use the same picker on all four pages. In dropdown mode, place it immediately before the booking trigger or the legal Back-to-Home link. Use the [header checks](#header-variants) for other layouts. Preserve keyboard controls, focus return, reduced motion and sticky header behavior. Verify long names and a hidden booking button.
 - Match `--brand-dark`, `--brand-light`, `--font-body` and `--type-scale` to the practice. Check contrast and script coverage with its CDN fonts. The optional `language-picker-compact.css` contains Dhara’s footer clearance and very narrow Hindi QR/share treatment. Use it only with those matching components. The core stylesheet expects a footer with readable inherited text.
+
+### Mobile verification banner
+
+When a visible verification banner and the site header share one sticky wrapper, keep the mobile language bar directly below the banner. A negative header offset can move the bar by its full height between pointer press and release. The tap then lands on the banner. The core CSS resets that offset for the Rays Medical structure at widths up to 640px. Adapt the wrapper, adjacent strip and visibility selectors to the actual markup. Keep normal scroll behavior when the banner is hidden or absent. Preserve the verification action, form, status and keyboard order.
+
+For headers that calculate their own compact breakpoint, include the visible picker width and the desktop 12px gap in the required width **once**. Recalculate on picker visibility, label or font changes. If the picker already sits inside the measured action group, measure that group as a whole. In a `display: contents` layout check visual order as well as DOM order.
 
 ### Desktop booking gap
 
 **Keep exactly 12 CSS px between the translate button and Book Appointment** wherever both appear in a full desktop header. Apply this to new and updated integrations on Home and Myth Busters in the source and rendered `-param` site. Place the picker immediately before the booking action on the same row. Measure the horizontal distance between their border boxes, excluding shadows and the animated glow.
 
-- Use the practice’s own full-navigation breakpoint. The example switches to desktop above 1200px. Adapt both header media queries together. The 640px mobile language bar threshold is independent. Preserve tablet and phone spacing and the legal Back-to-Home header.
-- The starter places the picker before `.nav-actions`. Match the action wrapper and booking selector to the site in the picker script and stylesheet. For sibling controls, let navigation or an auto margin absorb spare space before the picker. A navbar using `space-between` can otherwise add extra space to its declared gap. Check for margins, wrapper padding or another control between the two buttons.
-- If both buttons already share an action group, set its desktop `column-gap` to `12px` and keep the two actions adjacent. Preserve their existing click handlers, availability and keyboard order. When either control is absent or hidden, leave no empty slot or spacer. If the booking wrapper also holds a compact menu toggle, account for its desktop visibility when adapting the empty-wrapper selector. Keep the toggle available in the compact layout.
+- Use the practice’s own full-navigation breakpoint. The example switches to desktop above 1200px. Adapt the header media query to the target breakpoint. The 640px mobile language bar threshold is independent. Preserve tablet and phone spacing and the legal Back-to-Home header.
+- The starter finds `#openBookingBtn` first, then the action wrapper. Match the actual booking selector and wrapper on each page. For sibling controls, let navigation or an auto margin absorb spare space before the picker. A navbar using `space-between` can otherwise add extra space to its declared gap. Check for margins, wrapper padding or another control between the two buttons.
+- If both buttons already share an action group, set its desktop `column-gap` to `12px` and keep the two actions adjacent. Preserve their existing click handlers, availability and keyboard order. When either control is absent or hidden, leave no empty slot or spacer. If the booking wrapper also holds a compact menu toggle, account for its desktop visibility when adapting the action group. Keep the toggle available in the compact layout.
+
+### Header variants
+
+Inspect Home and Myth Busters **independently** in source and rendered templates. They can use different header prefixes even within one site. Match the actual header, navbar, brand, action group and menu toggle. The starter accepts a semantic `header`, standard classes and prefixed variants such as `alt-header`, `peds2-navbar` and `peds5-nav-actions`. Extend selectors for nonstandard shells. Leave the mobile origin before the navbar and the legal Back link inside its article.
+
+| Header structure | What to check with translation enabled |
+|---|---|
+| Action group | Place the picker next to the actual booking trigger. Turn a stacking block into a horizontal row only when needed. Check that the open menu clears any clipping ancestor. Preserve the compact menu order and tablet gap. |
+| Direct siblings or `display: contents` | Match the booking button’s computed order and let spare space fall before the picker. Keep the desktop gap at 12px. Recheck order after resizing and after the header changes mode. |
+| Three-column grid with booking fixed in column 3 | Use the starter’s optional `data-read-grid` on the navbar only for this layout. At the actual full-navigation breakpoint, reserve adjacent columns 3 and 4 on row 1 for translation and booking. Keep the original grid when either is hidden. Match any explicit site grid placement in the override. |
+| Measured navigation | If `header-fit.js` adds individual widths, add the visible dropdown width plus one 12px gap when booking is present. Observe the picker with `ResizeObserver` and use the existing layout scheduler. Count neither a mobile bar nor an already measured group a second time. |
+
+For a header that measures individual actions, adapt the following inside its existing update function. Retain its other gaps, margins and original width calculation.
+
+~~~js
+const dropdown = bar.querySelector('.read-dropdown:not([hidden])');
+const width = dropdown?.getBoundingClientRect().width || 0;
+const required = originalRequired + (width ? width + (hasBooking ? 12 : 0) : 0);
+~~~
+
+Observe the persistent picker wrapper once during setup, before it becomes visible. For example, use `const picker = document.getElementById('siteLanguage')?.closest('.language-picker')` and `if (picker) new ResizeObserver(schedule).observe(picker)`. Recheck long names and the compact transition in both directions. Where a script sets `nav-fit-wide` and `nav-fit-compact`, apply the desktop rule to the wide state and preserve the compact spacing. A fixed media query alone cannot follow these transitions.
 
 ### Adaptive dropdown colours
 
 **Required for every new or updated integration.** On Home, Myth Busters, Privacy Policy and Terms of Service, use the same colour mapping in the source and rendered `-param` pages. In `styles/language-picker.css`, bind `--read-bg` to the practice’s dark brand colour and `--read-surface` to its light menu surface. The starter uses `--brand-dark` and `--surface`. Check that both resolve on the picker itself after it moves into the header or legal article.
 
-Some practices define `--brand-dark` only inside a particular section. In that case, map the practice’s actual site-wide tokens on the picker. For example, Dr. Raj uses `--read-bg:var(--iv-deep)` and `--read-surface:var(--white)`. Keep these mappings local to the component. Never copy a practice’s colours or change global theme values to style the picker.
+Some practices define `--brand-dark` only inside a particular section. In that case, map the practice’s actual site-wide tokens on the picker. For example, Dr. Raj uses `--read-bg:var(--iv-deep)` and `--read-surface:var(--white)`. Other sites may use `--primary-dark`, `--navy-dark`, `--coral-dark` or `--mint-dark`. Check their contrast before choosing. Keep these mappings local to the component. Never copy a practice’s colours or change global theme values to style the picker.
 
 | Element | How to derive its colour |
 |---|---|
@@ -154,6 +192,8 @@ Both views share the same keyframes. The **A** bubble moves left after 500ms and
 Use the current doctor’s rendered English name (including the displayed title) and specialty in `#siteLanguageFacts` on all four pages. Bind each occurrence in the header, hero, footer, secondary pages and dialogs. Keep icons outside the bound text leaf. Bind matching titles, accessible labels and image descriptions where present. For longer phrases, translate the whole phrase with `{{doctor_name}}` and `{{speciality}}` placeholders in the external catalogs.
 
 Require `display_facts.doctor_name` and `display_facts.speciality` in the English doctor catalog and each target doctor catalog. Use a reviewed local spelling or transliteration for the name and an accurate translation of the specialty. Preserve identity, credentials and registration numbers. Never substitute another doctor’s values. The runtime checks an exact fact binding before ordinary text lookup, so a translated `profile.full_name` alone can still leave the header in English.
+
+When the hero splits a name across styled nodes, keep one complete name in the facts and preserve the emphasis on return to English. The starter handles a two-part heading matching the original full name with a final accent span. Adapt this only to a matching structure. Check the final DOM after the site's own scripts run. Bind each genuinely different phrase separately. A short specialty in the header and a longer specialty in the footer or legal pages each need their own correct translation. Preserve both English originals. The picker's exact-source fallback can help older catalogs, but both display facts remain required for verification.
 
 | Source | Hook and behavior |
 |---|---|
@@ -227,11 +267,65 @@ document.addEventListener('site-language-change', () => {
 | Read More, media and lists | Keep the truncation recalculation hook idempotent. Translate the current toggle label, gallery controls, FAQ, publication and video text without altering their order or links. Check newly added nodes after switching. |
 | Myth Busters | Translate the page, home invitation and full interactive widget. Follow the required coverage below. |
 
+### Public text inventory
+
+Build an inventory from the final rendered English pages, including conditional branches that are normally hidden. Keep one row per occurrence with the page, state, selector, text node or attribute, exact source, catalog key, expected target and observed result. Recheck after scripts rewrite the markup. Keep titles split by line breaks, conditional subtitles and fallback fragments as separate leaves when they remain separate in the DOM.
+
+| Area | Include in every integration |
+|---|---|
+| Profile and contact | Name, specialty, qualifications, registration label, languages, practising year label, counts, Online and Offline modes, disabled Call and WhatsApp actions, tooltips and missing phone, email and address fallbacks. Preserve identifiers, numbers and destinations. |
+| About and optional sections | Supply populated and empty examples for About, service titles and descriptions, process steps, specialty controls, FAQ questions and answers, publications including journal and co-author labels, gallery, video titles and descriptions. Inspect content after a template is mounted or expanded. |
+| Video and gallery | Check the complete generated play label including the current title, numbered image descriptions, enlarge/open labels, lightbox title, previous, next, close and fallback controls. Preserve embed URLs and analytics. Verify new media after a locale switch. |
+| Booking, consent and legal pages | Include the compact booking label, accessible name, reason placeholder, calendar month and navigation, availability errors, upload removal, validation, confirmation, consent, legal registration prefix, disclaimers and links. Preserve entered values, dates, years, files, IDs and the approved legal meaning. |
+| Chat, Share and QR | Include launcher and unread states, log label, controls, fixed greeting, footer, disabled states, copy feedback, QR layout names, loading, failure, download and share actions. Mark a fixed greeting with `data-l10n-welcome` at creation. Never classify a message as public from its text alone. |
+| Generated attributes | Inspect `aria-label`, `aria-roledescription`, `alt`, `title`, `placeholder`, `data-tooltip` and supported metadata after interaction. For attributes outside the runtime's list, localize them in the component. Verify provider-owned controls separately. |
+
+### Exporting dynamic labels
+
+Check the current extractor with the rendered practice. Put a fixed label under a stable key even if its only visible copy is inside a condition that may be absent. Export dynamic public values through the existing template loops. When a label only exists in JavaScript, supply its exact English source to the publisher. Where the extractor supports inert source blocks, a managed page can use this pattern. Merge into an existing block, place it outside visible layout and keep only strings that the practice actually uses.
+
+~~~html
+<div hidden inert data-language-sources>
+  <span data-l10n="shared.not_enabled">Not Enabled</span>
+  <span data-l10n="booking.clear_report">Remove report</span>
+  <span data-l10n="privacy.registration">Registration No.</span>
+  <span data-l10n="home.watch">Watch video</span>
+  {{#doctoryoutube}}<span data-l10n-source>{{youtubelinkname}}</span>{{/doctoryoutube}}
+</div>
+~~~
+
+Confirm that the exported English catalog contains those entries. If the extractor skips hidden markup, supply the entries through the catalog workflow. In standalone previews use the JSON catalogs and regenerate the manifest. Keep sample data, test markers, code fragments, editorial notes, tracking values, private submissions and upload names out of all source lists.
+
+The picker includes adapters for split booking text, fixed chat labels, calendar titles, registration prefixes and generated media labels. Match selectors to the target. Translate the complete phrase when possible. For number-dependent labels preserve the counts and use the target language's word order. Retain the original text for restoration and refresh on both language changes and component re-renders. Keep the controls usable if a translation is unavailable.
+
+### Generated practice controls
+
+- For a practice guide, bind each topic, the instruction and the accessible name, including the topic title. Export the full `Discuss this topic: …` label and each reachable `N of M selected` string for the actual section. Refresh on selection, language change and page restoration. Keep the same inputs, checked state, focus and event handlers.
+- Mark a fixed greeting **only in its creation branch**. For example, pass an explicit flag from the `addMessage(WELCOME_MSG, 'bot', true)` call and set `data-l10n-welcome` on that bubble before inserting it. Export the practice’s own fixed greeting. A sender, message position or text match cannot identify public copy. Never mark user text, replies or history. Keep a personalised confirmation’s name separate from its fixed salutation.
+- Inspect every generator used by this practice. Include profile sharing and clipboard feedback, Call and WhatsApp fallbacks, the configured assistant name and chat-window label, publication and social embeds, gallery numbering, banner controls, weekdays and AM/PM, upload compression and retry errors, and online and in-person appointment confirmations. Keep the service response and personal details outside fixed copy.
+- Check generated QR format and feedback keys against the actual Share and QR scripts, including `home.show_qr`, `home.close_qr`, `home.share` and `home.qr_*` where used. Preserve the QR destination and exported filenames. Scan script-created labels after the controls mount and again after state changes.
+
 ### Required Myth Busters coverage
 
 1. Inventory **every public card** from the target specialty’s actual widget source, including cards outside the initially selected or randomized subset. Include questions, answers, verdicts, explanations, takeaways, safety warnings, captions, controls, dialogs, accessible labels and announcements. Preserve source links, votes, ordering and interaction behavior. Exclude user submissions, typed text, saved personal questions and private records from extraction and translation.
 2. Export the exact English strings through the site’s translation workflow. For JavaScript-only copy, generate marked English leaves in an inert hidden source block if the managed extractor reads them, or supply them directly to the publisher. Use a `myths` group in standalone catalogs. Verify the published English and translated pairs against the full inventory. The normal page scan cannot discover content inside a shadow root.
 3. For an open shadow root, mark the existing host with `data-i18n-myths` and load `script/myths-language.js` unless the widget handles translation internally. For a closed shadow root, localize inside the component. Handle initial render, newly generated cards, answer reveals, language changes and restoration to English. Adapt the exclusions to the widget’s actual private fields.
+4. Check the normal rotating deck **and** every card in the underlying inventory. Use a deterministic local fixture to expose the complete deck without changing the site's selection code. Match by card ID and inspect the actual fields used by the specialty, such as `question`, `myth` or `mythClaim`. Test the normal count and full count separately. Generate exact labels for both sizes from the actual inventory. Never assume every practice has four visible cards or eleven total.
+5. Exercise both faces of every card, including the category, teaser, quotation marks, animated wordmark, scene captions, safety text before and after reveal, verdict, title, explanation, expanded analysis, takeaway, source labels and accessible announcements. Check the home invitation and its dismiss control. Keep all external links, voting state, ordering and animation intact. Translate the animated BUSTERS word as a unit and retain its letter slots on restoration.
+6. Check previous, next, last-to-first, browse, sort, topic jumps, Top, Mine, add, saved, about, replay, pause and reduced-motion controls. Include the actual dynamic count labels, rank, unranked and upvoted states, success and failure feedback, placeholders, privacy notices and dialog instructions. Exercise local preview, connecting, connected and error states with synthetic data. Where supported, cover community review, private inbox, replies and follow-up controls. Inventory the submission and inbox notices independently, even when their wording is similar.
+7. Translate only public controls and approved content. Inspect saved questions stored in headings, paragraphs, textareas and attributes. Exclude private context, thread bodies, drafts and replies. A textarea's fixed placeholder and accessible name may translate while its value stays untouched. Update the adapter's ignore selectors for every actual variant. Test a synthetic saved question and private reply whose text exactly matches a public translation key.
+
+The embedded adapter handles open roots available at custom-element definition, observes new descendants and restores source text and attributes. It handles numeric labels, quotation marks, vote ranks and the seven-slot wordmark. For hosts inserted later, attach the adapter at mount. Supply exact catalog entries for generated announcements, including combined safety sentences. Verify the target locale's grammar. Use a complete localized phrase in the component where a simple fragment substitution gives the wrong word order.
+
+### Generated widget text and phone layout
+
+Export the **final sentence** after interpolation and concatenation. Check the actual catalog keys against the following cases.
+
+- Resolve the widget imported by the current page. Check `CATALOGUE` or `MYTHS`, the `SCENE_COPY` question and answer fields, scene label maps and any separate source lists. Stop the coverage check on an unrecognized structure, an empty interactive inventory or missing or duplicate IDs. Record the full ID set before comparing rendered cards.
+- Generate browse titles such as `N myths. Pick your surprise.` for the rotating selection and the complete inventory. Include count-dependent titles, replay and scene captions, the compiled question with any pre-reveal safety title and warning, and the verdict with the fact title. Include uppercase verdicts, `Myth busted. …`, `Replaying the … scene.`, source link text, `Read the source: …` and the separately displayed publisher where present.
+- Include the full voting explanation in About for every branch. Widgets use both “Preview votes” and “Preview counts”. The connected variant may append a browser-identifier caveat. Keep the caveat and distinguish the two privacy notices. Translate a dated review label while preserving its exact date suffix.
+- Include each public scene’s SVG `title`, `desc` and accessible name, including labels generated from separate scene maps. Preserve IDs, `aria-labelledby`, decorative graphics, private ancestors and the seven animated letter slots.
+- On phones, measure the translated wordmark after rendering, language switches, font readiness and resizing. Fit only overflowing translated text to the available width. Preserve the animation and restore the original inline size when returning to English or crossing 641px. Test narrow translated text as well as long strings. If the layout still fails at a readable size, adjust the translated layout and retest. Never clip the wordmark or conceal overflow at the page level.
 
 ### What changed for reuse
 
@@ -282,6 +376,30 @@ Review [the translation helper workflow](Testing/Google%20NMT/README.md) before 
 
 **Completion requires evidence for each enabled language.** Record the doctor’s displayed name and specialty and the number of fully translated public cards out of the total for this specialty. A working picker or a `ready` manifest alone cannot establish coverage. If a required entry is missing, stale or unverified, keep the English fallback safe, report the affected language and content as pending, and recheck after the publisher refreshes the catalogs. Leave DigiDr’s language settings unchanged.
 
+### Coverage audit
+
+Run these checks locally, one practice at a time. Record results separately for the source preview and rendered doctor template. Keep the language settings and public site unchanged during local verification.
+
+1. **Inventory the pages.** Check Home, Myth Busters, Privacy and Terms, plus any other public route. Record an absent page, an existing placeholder and an interactive deck separately. Preserve existing page availability during a translation-only update.
+2. **Use representative fixtures.** Exercise populated, empty, disabled and alternate branches. Include real controls with synthetic public records in all optional-section loops. Test a split name, distinct footer specialty, disabled contact actions, an open answer, long labels and late content. Block real submissions, messages, votes and tracking writes.
+3. **Find skipped strings.** In an isolated copy, derive the test catalog strictly from exported English keys and marked public values. Wrap each translated test value in a distinctive marker while retaining placeholders. Regenerate local hashes. Scan text and accessible attributes in the document and open shadow roots after each interaction. Compare compound labels part by part. Investigate every unmarked public phrase and record deliberate exceptions such as identifiers, source names, dates, provider attribution and third-party content. Never add a missing string to the test catalog merely because the browser displayed it. Correct the source binding and repeat the export.
+4. **Check behavior and privacy.** Exercise every [dynamic area](#public-text-inventory) and [widget state](#required-myth-busters-coverage) in both directions. Reload and navigate between pages. Check that English returns exactly, private test values are unchanged and no markers remain. Compare the original markup, click targets, URLs, analytics, booking values and widget behavior. Re-run after resolving each omission.
+5. **Inspect the layout.** Visually review desktop, tablet and phone screenshots per practice. Cross 641px and 640px in both directions. At 320px, 360px and 640px, verify fresh loads and taps after scrolling with the verification strip visible and hidden. Measure that the bar starts at or below the visible strip's bottom edge. Press and release on the same option and confirm a single language change. Check for overlap, clipping and horizontal overflow.
+6. **Report the evidence.** List practice, variant, page, locale, catalog version, name, specialty, tested and total card counts, dialogs, residual English, justified exclusions, privacy results and screenshots. Separate a local marker pass from a review of actual translated wording. For each enabled language compare the real catalog and rendered output with reviewed translations. Mark any absent, stale, fallback-only or unreviewed wording pending. Keep temporary catalogs, marker strings and sample identities outside managed templates and release assets.
+
+### Independent second pass
+
+Work through one pair at a time. Verify the staged files and record each result before advancing. For a batch, repeat the checks for **every** entry after the last implementation. For a single site, repeat them after the final edit. This supplements the repository’s per-pair verification gate. A translation-only audit covers only its expressly scoped checks.
+
+- Reopen the actual saved files in a fresh browser context. Compare hashes against the reviewed versions. For existing files, remove translation additions in a temporary copy and compare with the original, including conditions, loops, links, metadata, redirects and analytics. Inspect any intended script adaptations separately.
+- Use populated and sparse records across both passes. Verify every existing source and rendered template page, desktop and phone switching, 640px and 641px transitions, and the full interactive deck again. Include 320px, 360px, 390px, 768px and 1440px. Check both legal pages independently. Do not submit bookings, votes or messages.
+- Save screenshots and measurements by page, variant, state, width and pass. For overflow, compare original English, updated English, isolated marker or reviewed translation, then restored English at the same width. Fix translation regressions, rerun both passes on affected files and keep separate notes for unrelated baseline issues. Never infer a visual review from a screenshot count.
+- Record tested file hashes, catalog identity, per-card IDs and totals, actual observations, fixes and retest results. Distinguish automated checks, manual screenshot review and real wording review. Report redirects, placeholders, absent pages, missing counterparts and pending coverage explicitly. Keep all reports, browser overrides and QA catalogs outside deliverable site folders.
+
+### Authorized release
+
+The release steps below apply only after explicit authorization for the target site. Local-only work ends with the local checks and a report of what remains unverified.
+
 1. Save fresh production originals, object versions and cache metadata for **the target slug**. Compare with the workspace. The live Dhara templates had localization hooks missing from the working copy. Merge narrowly to avoid losing a newer feature.
 2. Review the changed templates, CSS and JS. Publish only the relevant site-owned assets and pages under the target’s `{{path}}`. Keep the shared runtime under DigiDr control. Exclude example HTML, Node tools, generated preview manifests, test files, credentials and other practices’ data. Use version preconditions when replacing production objects. Change asset query versions when needed.
 3. On an independently managed static deployment, publish matching catalogs before the fresh manifest. Preserve UTF-8 bytes. On DigiDr, confirm the target service generated and serves the correct manifest. In both cases verify through the real page origin and a warm reload.
@@ -306,7 +424,7 @@ Review [the translation helper workflow](Testing/Google%20NMT/README.md) before 
 | Privacy and behavior | Use synthetic test data. Check typed input, saved myths, booking values, contact and QR destinations, chat history and analytics values before and after a switch. Avoid submitting a real appointment or message. |
 | Network | Verify the target ID and URLs, ready hashes, actual CDN font responses, conditional attribution and absence of browser translation-provider requests. Test missing config, wrong ID, bad catalog, blocked storage and English-only mode. |
 
-The included `smoke.cjs` tests a local fixture. It checks first-frame visibility, delayed and unavailable language lists, the 12px desktop booking gap, adaptive dropdown colours, the shared icon, animation timing, reduced motion, switching and restoration, keyboard controls, responsive behavior, mock messages, protected fields, widget text and credit loading. It cannot certify a practice’s translated clinical content or production booking flow.
+The included `smoke.cjs` tests a local fixture. It covers prefixed headers, flex and grid actions, topic selection, a marked chat greeting, public and private SVG labels, dated review text and phone wordmark resizing. It also exercises the stacked verification banner, late dialog content, split wordmark, generated media and registration labels, vote ranks, saved questions, private context, replies and textarea placeholders. It checks first-frame visibility, delayed and unavailable language lists, the 12px desktop booking gap, adaptive dropdown colours, the shared icon, animation timing, reduced motion, switching and restoration, keyboard controls, responsive behavior, mock messages, protected fields, widget text and credit loading. It cannot certify a practice’s translated clinical content or production booking flow.
 
 ## 8. Troubleshooting
 
@@ -320,6 +438,9 @@ The included `smoke.cjs` tests a local fixture. It checks first-frame visibility
 | Text only visible when selected | Check the computed color of nested spans in every locale. Global span rules can override the hero’s light text. |
 | Name or specialty stays English | Check the exact English title, punctuation, `#siteLanguageFacts`, leaf bindings and both catalogs’ `display_facts`. Check that the rendered page and catalogs use the same doctor and current version. |
 | Only the Myth Busters page shell translates | Check the full widget inventory against the published catalogs, then verify shadow-root attachment, punctuation and newly rendered nodes. Test beyond the first random card. |
+| A tap misses a language after scrolling | Measure the strip and bar positions at press and release. Check the [mobile verification banner rule](#mobile-verification-banner) against the actual wrapper and visible state. |
+| Cards translate but browse or inbox text stays English | Compare generated counts, punctuation, branch-specific instructions, vote ranks, modal labels and both privacy notices with the exported catalog. Reopen the dialogs after switching. |
+| A private question changes with the language | Check the actual saved question element and thread selectors. Restore exclusions before release and retest using a synthetic value matching a translated word. |
 | Chat stays English | Bind only fixed system messages. Keep normal chat history excluded. |
 | Failed switch after upload | Inspect `#languageStatus`, console and catalog requests. Check HTTP 404/409, a stale manifest, byte changes, wrong slug, mixed IDs, CORS or unavailable Web Crypto. |
 
@@ -465,7 +586,11 @@ for (const code of ['en', ...Object.keys(site.languages).filter(k=>k!=='en')]) {
   const doctorHash = read('content/doctor.'+code+'.json','doctor');
   for (const key of ['doctor_name','speciality'])
     assert(current['doctor.display_facts.'+key],code+' missing display_facts.'+key);
-  assert(Object.keys(current).some(key=>key.startsWith('ui.myths.')),code+' missing public Myth Busters catalog');
+  if (site.hasMythBusters === false) {
+    assert(!fs.existsSync('myth-busters.html'), 'A Myth Busters page exists. Include its public catalog.');
+  } else {
+    assert(Object.keys(current).some(key=>key.startsWith('ui.myths.')),code+' missing public Myth Busters catalog');
+  }
   const version = sha(uiHash+':'+doctorHash);
   if (code==='en') { english=current; sourceHash=version; }
   else {
@@ -576,6 +701,48 @@ const base='http://127.0.0.1:4178/';
       await p.close();
       console.log('Icon motion passed',width);
     }
+    // Exercise alternate header layouts, a practice guide and chat privacy.
+    for (const layout of ['contents','grid']) {
+      const p=await browser.newPage({viewport:{width:1440,height:830},reducedMotion:'reduce'});
+      p.setDefaultTimeout(5000);
+      await p.route(base,async route=>{
+        const res=await route.fetch();
+        let html=(await res.text()).replaceAll('site-header','alt-header').replaceAll('navbar','alt-navbar')
+          .replace('<main>', '<main><section><label class="guide-picker"><input type="checkbox" aria-label="Discuss this topic: Services">Services</label>'+
+            '<div class="guide-summary"><output>0 of 1 selected</output></div></section>'+
+            '<div id="chatbotMessages"><span data-l10n-welcome>Ask Doctor</span><p>Ask Doctor</p></div>');
+        if(layout==='contents') html=html.replace('class="nav-actions"','class="alt-nav-actions" style="display:contents"')
+          .replace('id="openBookingBtn"','id="openBookingBtn" style="order:3"');
+        else html=html.replace('class="alt-navbar"','class="alt-navbar" data-read-grid style="display:grid"')
+          .replace('<div class="nav-actions">','<nav></nav>').replace('</a></div>','</a>')
+          .replace('</style>','#openBookingBtn {grid-column:3}</style>');
+        await route.fulfill({response:res,body:html});
+      });
+      await p.goto(base);
+      const topic=p.locator('.guide-picker input');
+      await p.locator('.read-toggle').waitFor();
+      for (const code of ['hi','en']) {
+        await p.locator('.read-toggle').click();
+        await p.locator('[data-locale="'+code+'"]').click();
+        await p.waitForFunction(c=>document.documentElement.lang===c,code);
+        const hi=code==='hi';
+        const button=await p.locator('.read-toggle').boundingBox();
+        const book=await p.locator('#openBookingBtn').boundingBox();
+        assert.equal(book.x-button.x-button.width,12,layout);
+        assert(Math.abs(book.y-button.y)<4,layout);
+        assert.equal(await topic.getAttribute('aria-label'),hi?'इस विषय पर चर्चा करें: सेवाएँ':'Discuss this topic: Services');
+        if(hi) {
+          assert.equal(await p.locator('output').textContent(),'1 में से 0 चुने गए');
+          await topic.check();
+        }
+        assert(await topic.isChecked());
+        assert.equal(await p.locator('output').textContent(),hi?'1 में से 1 चुना गया':'1 of 1 selected');
+        assert.equal(await p.locator('[data-l10n-welcome]').textContent(),hi?'डॉक्टर से पूछें':'Ask Doctor');
+        assert.equal(await p.locator('#chatbotMessages p').textContent(),'Ask Doctor');
+      }
+      await p.close();
+    }
+
     for (const width of [375,640,641,768,1024,1200,1201,1440]) {
       const p=await browser.newPage({viewport:{width,height:830},reducedMotion:'reduce'});
       const errors=[];
@@ -610,7 +777,10 @@ const base='http://127.0.0.1:4178/';
       await checkBookingGap();
       if(width>1200){
         await booking.evaluate(el=>el.hidden=true);
-        assert.equal(await p.locator('.nav-actions').isVisible(),false);
+        assert.equal(await booking.isVisible(),false);
+        assert(await p.locator('.read-toggle').isVisible());
+        assert.equal((await p.locator('.nav-actions').boundingBox()).width,
+          (await p.locator('.read-toggle').boundingBox()).width);
         await booking.evaluate(el=>el.hidden=false);
         await checkBookingGap();
       }
@@ -680,7 +850,7 @@ const base='http://127.0.0.1:4178/';
       }
       await p.evaluate(()=>{
         const e=document.createElement('div');
-        e.innerHTML='<input value="Services"><span translate="no">Services</span><div id="chatbotMessages">Services</div><a href="#fixed">Services</a>';
+        e.innerHTML='<input value="Services"><span translate="no">Services</span><div id="chatbotMessages" aria-label="Chat messages">Services</div><a class="video-poster" aria-label="Watch video — Services"></a><i class="gallery-item" aria-label="Practice photograph 2 of 4"></i><div data-legal-credentials>Registration No. 12345</div><a href="#fixed">Services</a>';
         e.id='probe';document.body.append(e);
       });
       await lang('hi');
@@ -699,6 +869,68 @@ const base='http://127.0.0.1:4178/';
       const widget=p.locator('demo-myths');
       assert.equal(await widget.locator('.question').textContent(),'क्या चाँद अपनी रोशनी खुद पैदा करता है?');
       assert.equal(await widget.locator('button').textContent(),'उत्तर देखें');
+      // Exercise labels that are composed at runtime and a panel created after switching.
+      await p.evaluate(()=>{
+        const r=document.querySelector('demo-myths').shadowRoot;
+        const box=document.createElement('section');
+        box.id='late-panel';
+        box.innerHTML='<div role="dialog" aria-label="Browse myths"><h3>Show all 4</h3>'+
+          '<div class="saved-item"><h3>Services</h3><p>Services</p><small>Saved on this device</small></div>'+
+          '<div class="thread-message"><p>Services</p></div><div class="mine-private-context"><p>Services</p></div>'+
+          '<textarea placeholder="Your question">Services</textarea></div>'+
+          '<svg class="scene" role="img" width="1" height="1" aria-label="The Moon"><title>The Moon</title><desc>Services</desc></svg>'+
+          '<div data-private><svg role="img" width="1" height="1"><title>Services</title></svg></div>'+
+          '<div class="review">Dentist review recorded · 2026</div>'+
+          '<div class="rank">Preview rank — · 2 upvotes</div>'+
+          '<span class="busters">'+[...'BUSTERS'].map(c=>'<span>'+c+'</span>').join('')+'</span>';
+        r.append(box);
+        r.querySelector('.question').setAttribute('aria-label','Answer to myth 2 of 4: The Moon');
+      });
+      const panel=widget.locator('#late-panel');
+      const verifyPanel=async hi=>{
+        const pair=(en,translated)=>hi?translated:en;
+        assert.equal(await panel.locator('[role=dialog]').getAttribute('aria-label'),pair('Browse myths','मिथक देखें'));
+        assert.equal(await panel.locator('[role=dialog] > h3').textContent(),pair('Show all 4','सभी 4 देखें'));
+        assert.equal(await panel.locator('small').textContent(),pair('Saved on this device','इस डिवाइस पर सहेजा गया'));
+        assert.equal(await panel.locator('textarea').getAttribute('placeholder'),pair('Your question','आपका सवाल'));
+        assert.equal(await panel.locator('textarea').inputValue(),'Services');
+        for (const sel of ['.saved-item h3','.saved-item p','.thread-message p','.mine-private-context p'])
+          assert.equal(await panel.locator(sel).textContent(),'Services');
+        assert.equal(await panel.locator('.rank').textContent(),pair('Preview rank — · 2 upvotes','पूर्वावलोकन रैंक — · 2 वोट'));
+        assert.equal(await panel.locator('.busters').textContent(),pair('BUSTERS','भंजक'));
+        assert.equal(await panel.locator('.scene').getAttribute('aria-label'),pair('The Moon','चंद्रमा'));
+        assert.equal(await panel.locator('.scene title').textContent(),pair('The Moon','चंद्रमा'));
+        assert.equal(await panel.locator('.scene desc').textContent(),pair('Services','सेवाएँ'));
+        assert.equal(await panel.locator('[data-private] title').textContent(),'Services');
+        assert.equal(await panel.locator('.review').textContent(),pair('Dentist review recorded · 2026','दंत चिकित्सक की समीक्षा दर्ज हुई · 2026'));
+        assert.equal(await widget.locator('.question').getAttribute('aria-label'),pair('Answer to myth 2 of 4: The Moon','मिथक का उत्तर 2 / 4: चंद्रमा'));
+        assert.equal(await p.locator('#chatbotMessages').getAttribute('aria-label'),pair('Chat messages','चैट संदेश'));
+        assert.equal(await p.locator('.video-poster').getAttribute('aria-label'),pair('Watch video — Services','वीडियो देखें — सेवाएँ'));
+        assert.equal(await p.locator('.gallery-item').getAttribute('aria-label'),pair('Practice photograph 2 of 4','क्लिनिक का चित्र 2 / 4'));
+        assert.equal(await p.locator('[data-legal-credentials]').textContent(),pair('Registration No. 12345','पंजीकरण संख्या 12345'));
+      };
+      await verifyPanel(true);
+      if(width===375){
+        await widget.evaluate(el=>{
+          const logo=document.createElement('span');
+          logo.className='wordmark';
+          logo.style.cssText='position:fixed;left:calc(100vw - 130px);top:0;width:5em;white-space:nowrap;font-size:40px;pointer-events:none';
+          logo.textContent='Services';
+          el.shadowRoot.append(logo);
+        });
+        await p.waitForFunction(()=>{
+          const logo=document.querySelector('demo-myths').shadowRoot.querySelector('.wordmark');
+          return parseFloat(logo.style.fontSize)<40 && logo.getBoundingClientRect().right<=innerWidth-14;
+        });
+      }
+      await lang('en');
+      if(width===375){
+        await p.waitForFunction(()=>document.querySelector('demo-myths').shadowRoot.querySelector('.wordmark').style.fontSize==='40px');
+        await widget.locator('.wordmark').evaluate(el=>el.remove());
+      }
+      await verifyPanel(false);
+      await lang('hi');
+      await verifyPanel(true);
       await widget.locator('button').click();
       assert.equal(await widget.locator('.answer').textContent(),'नहीं। यह सूर्य की रोशनी को परावर्तित करता है।');
       await lang('en');
@@ -709,7 +941,7 @@ const base='http://127.0.0.1:4178/';
       assert.equal(await p.locator('#probe input').inputValue(),'Services');
       assert.equal(await p.locator('#probe span').textContent(),'Services');
       assert.equal(await p.locator('#chatbotMessages').textContent(),'Services');
-      assert.equal(await p.locator('#probe a').getAttribute('href'),'#fixed');
+      assert.equal(await p.locator('#probe a[href]').getAttribute('href'),'#fixed');
       assert.equal(await p.locator('.read-in-credit img').evaluate(e=>e.decode().then(()=>e.naturalWidth>0)),true);
       await p.locator('#demo').click();
       assert.equal(await p.locator('#output').textContent(),'कृपया तारीख चुनें।');
@@ -732,6 +964,46 @@ const base='http://127.0.0.1:4178/';
       assert.deepEqual(errors,[]);
       await p.close();
       console.log('Passed',width);
+    }
+    // Two stacked header rows must not trade places between pointerdown and click.
+    {
+      const p=await browser.newPage({viewport:{width:641,height:830},reducedMotion:'reduce'});
+      p.setDefaultTimeout(5000);
+      await p.goto(base);
+      await p.locator('.read-toggle').waitFor();
+      await p.evaluate(()=>{
+        const h=document.querySelector('.site-header');
+        const wrapper=document.createElement('div');
+        wrapper.className='rays-topbar';
+        wrapper.style.cssText='position:sticky;top:0;z-index:5';
+        h.before(wrapper);
+        wrapper.innerHTML='<div class="rays-top-strip" style="height:80px">Verification</div>';
+        wrapper.append(h);
+        h.style.position='relative';
+        document.querySelector('main').style.minHeight='1800px';
+      });
+      for(const width of [640,360,320]){
+        await p.setViewportSize({width,height:830});
+        await p.locator('.read-in-label').waitFor();
+        await p.evaluate(async()=>{
+          document.activeElement?.blur();
+          window.scrollTo(0,0);
+          // Allow the scroll listener to record the new origin before scrolling down again.
+          await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done())));
+        });
+        await p.waitForFunction(()=>!document.querySelector('.read-away'));
+        await p.evaluate(()=>window.scrollTo(0,350));
+        await p.waitForFunction(()=>document.querySelector('.read-away'));
+        const strip=await p.locator('.rays-top-strip').boundingBox();
+        const bar=await p.locator('.read-in-bar').boundingBox();
+        assert(bar.y>=strip.y+strip.height-1);
+        for(const code of ['hi','en']){
+          await p.locator('[data-locale="'+code+'"]').click();
+          await p.waitForFunction(c=>document.documentElement.lang===c,code);
+        }
+      }
+      await p.close();
+      console.log('Stacked mobile header passed');
     }
     for(const mode of ['ready','english-only','disabled','pending','failed']) {
       const p=await browser.newPage({viewport:{width:1024,height:830}});
@@ -820,12 +1092,23 @@ const base='http://127.0.0.1:4178/';
     "translation_notice": "Translation notice"
   },
   "home": {
+    "topic": "Discuss this topic: Services",
+    "none_selected": "0 of 1 selected",
+    "all_selected": "1 of 1 selected",
     "qualification": "Qualification:",
-    "languages_2": "Languages:"
+    "languages_2": "Languages:",
+    "watch": "Watch video",
+    "play": "Play video",
+    "gallery_photo": "Practice photograph",
+    "enlarge_photo": "Enlarge practice photograph",
+    "open_image": "Open image:",
+    "enlarge": "Enlarge:"
   },
   "booking": {
     "select_date": "Select date",
-    "choose_date": "Choose a date."
+    "choose_date": "Choose a date.",
+    "reason": "Please describe your symptoms or reason for consultation...",
+    "clear_report": "Remove report"
   },
   "footer": {
     "demo": "Translation preview"
@@ -834,7 +1117,22 @@ const base='http://127.0.0.1:4178/';
     "question": "Does the Moon make its own light?",
     "reveal": "Reveal answer",
     "answer": "No. It reflects sunlight.",
-    "explore": "Explore again"
+    "explore": "Explore again",
+    "myth": "Myth",
+    "answer_to": "Answer to myth",
+    "topic": "The Moon",
+    "position": "of",
+    "preview_rank": "Preview rank",
+    "vote_rank": "Vote rank",
+    "upvote_count": "upvotes",
+    "single_vote": "upvote",
+    "saved": "Saved on this device",
+    "browse": "Browse myths",
+    "show_four": "Show all 4",
+    "claim_prompt": "Your question",
+    "review": "Dentist review recorded",
+    "wordmark": "BUSTERS",
+    "slide": "slide"
   },
   "shared": {
     "regd_no": "Regd No:",
@@ -874,7 +1172,8 @@ const base='http://127.0.0.1:4178/';
     "send_message": "Send message",
     "bot": "bot",
     "chat_messages": "Chat messages",
-    "type_your_message_hint": "Type your message…"
+    "type_your_message_hint": "Type your message…",
+    "welcome": "Hi there! 👋 I'm your Assistant. How can I help you today?"
   },
   "qr": {
     "show_doctor_qr_code": "Show doctor QR code",
@@ -896,6 +1195,23 @@ const base='http://127.0.0.1:4178/';
     "story_status": "Story / Status",
     "pin": "Pin",
     "wide": "Wide"
+  },
+  "privacy": {
+    "registration": "Registration No."
+  },
+  "calendar": {
+    "1": "January",
+    "2": "February",
+    "3": "March",
+    "4": "April",
+    "5": "May",
+    "6": "June",
+    "7": "July",
+    "8": "August",
+    "9": "September",
+    "10": "October",
+    "11": "November",
+    "12": "December"
   }
 }
 ~~~
@@ -916,12 +1232,23 @@ const base='http://127.0.0.1:4178/';
     "translation_notice": "अनुवाद संबंधी सूचना"
   },
   "home": {
+    "topic": "इस विषय पर चर्चा करें: सेवाएँ",
+    "none_selected": "1 में से 0 चुने गए",
+    "all_selected": "1 में से 1 चुना गया",
     "qualification": "योग्यता:",
-    "languages_2": "भाषाएँ:"
+    "languages_2": "भाषाएँ:",
+    "watch": "वीडियो देखें",
+    "play": "वीडियो चलाएँ",
+    "gallery_photo": "क्लिनिक का चित्र",
+    "enlarge_photo": "क्लिनिक का चित्र बड़ा करें",
+    "open_image": "चित्र खोलें:",
+    "enlarge": "बड़ा करें:"
   },
   "booking": {
     "select_date": "तारीख चुनें",
-    "choose_date": "कृपया तारीख चुनें।"
+    "choose_date": "कृपया तारीख चुनें।",
+    "reason": "अपने लक्षण या परामर्श का कारण बताएँ...",
+    "clear_report": "रिपोर्ट हटाएँ"
   },
   "footer": {
     "demo": "अनुवाद का पूर्वावलोकन"
@@ -930,7 +1257,22 @@ const base='http://127.0.0.1:4178/';
     "question": "क्या चाँद अपनी रोशनी खुद पैदा करता है?",
     "reveal": "उत्तर देखें",
     "answer": "नहीं। यह सूर्य की रोशनी को परावर्तित करता है।",
-    "explore": "फिर से देखें"
+    "explore": "फिर से देखें",
+    "myth": "मिथक",
+    "answer_to": "मिथक का उत्तर",
+    "topic": "चंद्रमा",
+    "position": "/",
+    "preview_rank": "पूर्वावलोकन रैंक",
+    "vote_rank": "वोट रैंक",
+    "upvote_count": "वोट",
+    "single_vote": "वोट",
+    "saved": "इस डिवाइस पर सहेजा गया",
+    "browse": "मिथक देखें",
+    "show_four": "सभी 4 देखें",
+    "claim_prompt": "आपका सवाल",
+    "review": "दंत चिकित्सक की समीक्षा दर्ज हुई",
+    "wordmark": "भंजक",
+    "slide": "स्लाइड"
   },
   "shared": {
     "regd_no": "पंजीकरण संख्या:",
@@ -970,7 +1312,8 @@ const base='http://127.0.0.1:4178/';
     "send_message": "संदेश भेजें",
     "bot": "सहायक",
     "chat_messages": "चैट संदेश",
-    "type_your_message_hint": "अपना संदेश लिखें…"
+    "type_your_message_hint": "अपना संदेश लिखें…",
+    "welcome": "नमस्ते! 👋 मैं आपका सहायक हूँ। आज मैं आपकी क्या मदद कर सकता हूँ?"
   },
   "qr": {
     "show_doctor_qr_code": "डॉक्टर का क्यूआर कोड दिखाएँ",
@@ -992,6 +1335,23 @@ const base='http://127.0.0.1:4178/';
     "story_status": "स्टोरी / स्टेटस",
     "pin": "पिन",
     "wide": "चौड़ा"
+  },
+  "privacy": {
+    "registration": "पंजीकरण संख्या"
+  },
+  "calendar": {
+    "1": "जनवरी",
+    "2": "फ़रवरी",
+    "3": "मार्च",
+    "4": "अप्रैल",
+    "5": "मई",
+    "6": "जून",
+    "7": "जुलाई",
+    "8": "अगस्त",
+    "9": "सितंबर",
+    "10": "अक्टूबर",
+    "11": "नवंबर",
+    "12": "दिसंबर"
   }
 }
 ~~~
@@ -1054,9 +1414,15 @@ const base='http://127.0.0.1:4178/';
     host.remove();
     return;
   }
-  const header = host.closest('.site-header');
+  const header = host.closest('header,.site-header');
+  const navbar = header?.querySelector('.navbar,[class$="-navbar"],[class*="-navbar "]');
+  const actions = header?.querySelector('.nav-actions,.navbar-actions,[class$="-nav-actions"],[class*="-nav-actions "]');
+  const appointment = header?.querySelector('#openBookingBtn');
   const sticky = header || host;
-  const scope = document.body.dataset.micrositeid || document.body.dataset.slug;
+  let previewId;
+  try { previewId = JSON.parse(document.getElementById('digidr-i18n-config').textContent).micrositeId; }
+  catch { /* Leave configuration validation to the runtime. */ }
+  const scope = previewId || document.body.dataset.micrositeid || document.body.dataset.slug || location.pathname;
   const sessionKey = 'digidr:language-intro:' + scope;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const status = document.getElementById('languageStatus');
@@ -1095,9 +1461,75 @@ const base='http://127.0.0.1:4178/';
   let buttons = [], signature = '', selected = '', animation = 0, started = false;
   let last = window.scrollY, distance = 0;
 
+  // English has a separate verb so the phone header can shorten the CTA.
+  // Other languages must use the same complete phrase as the accessible label.
+  const booking = header?.querySelector('#openBookingBtn .booking-label');
+  if (booking?.textContent.trim() === 'Book Appointment') {
+    const original = [...booking.childNodes];
+    booking.setAttribute('translate','no');
+    function syncBooking() {
+      const phrase = booking.parentElement.getAttribute('aria-label');
+      if (phrase && phrase !== 'Book Appointment') booking.textContent = phrase;
+      else if (booking.firstChild !== original[0]) booking.replaceChildren(...original);
+    }
+    document.addEventListener('site-language-change',syncBooking);
+    syncBooking();
+  }
+
+  // Some managed catalogs publish the doctor's exact text without a display_facts group.
+  // Keep explicit display spellings when present and never replace a changed profile.
+  const facts = document.getElementById('siteLanguageFacts')?.dataset;
+  function syncProfile() {
+    const api = window.micrositeLanguage;
+    if (!api?.setMessage || document.documentElement.lang === 'en') return;
+    for (const el of document.querySelectorAll('[data-l10n-fact="doctor_name"],[data-l10n-fact="speciality"]')) {
+      const source = facts?.[el.dataset.l10nFact];
+      if (!source || el.childElementCount || el.textContent !== source || api.message('profile',source) === source) continue;
+      api.setMessage(el,'profile',source);
+      // On the next switch let the runtime check the current display facts first.
+      delete el.dataset.messageGroup;
+      delete el.dataset.messageSource;
+    }
+  }
+  document.addEventListener('site-language-change',syncProfile);
+  syncProfile();
+
+  // A single translated name can span two differently styled pieces in this hero.
+  // Follow the verified header fact, retaining the practice's emphasis on return to English.
+  const heading = document.querySelector('h1');
+  const fullName = document.querySelector('.brand-name[data-l10n-fact="doctor_name"]');
+  if (heading && fullName && facts?.doctor_name && heading.textContent.trim() === facts.doctor_name.trim()) {
+    const syncHeading = () => {
+      const accent = heading.querySelector(':scope > span:last-child');
+      if (!accent || heading.childNodes.length !== 2) return;
+      const first = heading.firstChild;
+      const name = fullName.textContent.trim();
+      if (!name || name === heading.textContent.trim()) return;
+      const split = accent.classList.contains('hero-v2-title-accent') ? name.indexOf(' ') : name.lastIndexOf(' ');
+      first.textContent = split < 0 ? '' : name.slice(0,split + 1);
+      accent.textContent = name.slice(split + 1);
+    };
+    document.addEventListener('site-language-change',syncHeading);
+    document.addEventListener('DOMContentLoaded',syncHeading,{once:true});
+  }
+
   const mobile = matchMedia('(max-width: 640px)');
   let iconIntroPending = !mobile.matches;
-  const anchor = header?.querySelector('.nav-actions') || document.querySelector('.legal-article .blog-detail-back-link');
+  const anchor = appointment || actions || document.querySelector('.legal-article .blog-detail-back-link');
+  function alignActions() {
+    if (!appointment || mobile.matches || !host.classList.contains('read-dropdown')) return;
+    const group = appointment.parentElement;
+    // Read the site's layout before applying any local block-to-row adjustment.
+    group.removeAttribute('data-read-row');
+    const display = getComputedStyle(group).display;
+    group.toggleAttribute('data-read-contents',display === 'contents');
+    if (group === actions && display === 'block') group.dataset.readRow = '';
+    host.style.order = getComputedStyle(appointment).order;
+  }
+  if (appointment) {
+    window.addEventListener('resize',alignActions,{passive:true});
+    if (navbar) new MutationObserver(alignActions).observe(navbar,{attributes:true,attributeFilter:['class']});
+  }
   const origin = document.createComment('mobile language picker');
   host.before(origin);
   const trigger = document.createElement('button');
@@ -1126,10 +1558,14 @@ const base='http://127.0.0.1:4178/';
     host.classList.toggle('read-dropdown',dropdown);
     if (dropdown) {
       if (anchor) anchor.before(host);
-      else (header?.querySelector('.navbar') || document.querySelector('.legal-article'))?.prepend(host);
+      else (navbar || document.querySelector('.legal-article'))?.prepend(host);
+      alignActions();
       bar.prepend(trigger);
     } else {
       trigger.remove();
+      host.style.removeProperty('order');
+      actions?.removeAttribute('data-read-row');
+      appointment?.parentElement?.removeAttribute('data-read-contents');
       origin.after(host);
       requestAnimationFrame(()=>{fit(); reveal(buttons.find(b=>b.lang===picker.value))});
     }
@@ -1243,6 +1679,7 @@ const base='http://127.0.0.1:4178/';
       if (!bar.isConnected) host.prepend(bar);
       host.hidden = false;
       sticky.classList.add('read-active');
+      alignActions();
       if (iconIntroPending) {
         iconIntroPending = false;
         if (trigger.isConnected && !motion.matches && !document.hidden) {
@@ -1359,6 +1796,131 @@ const base='http://127.0.0.1:4178/';
   document.fonts.ready.then(fit);
   sync();
 })();
+
+// Only the site's fixed welcome text may be translated inside chat history.
+document.addEventListener('DOMContentLoaded', () => {
+  if (!document.getElementById('digidr-i18n-config')) return;
+  const messages = document.getElementById('chatbotMessages');
+  if (messages) {
+    const observer = new MutationObserver(bindGreeting);
+    function bindGreeting() {
+      const bubble = messages.querySelector('[data-l10n-welcome]');
+      if (!bubble) return;
+      observer.disconnect();
+      // Only the fixed greeting creation branch sets this attribute.
+      const source = bubble.dataset.messageSource || bubble.textContent;
+      if (source) window.micrositeLanguage?.setMessage?.(bubble, 'chatbot', source);
+    }
+    observer.observe(messages, {childList:true});
+    bindGreeting();
+  }
+
+  // Translate only the log label. Leave messages and form values alone.
+  function refreshPublicLabels() {
+    const api = window.micrositeLanguage;
+    if (!api?.message) return;
+    const log = document.getElementById('chatbotMessages');
+    if (log?.getAttribute('aria-label') === 'Chat messages' || log?.hasAttribute('data-l10n-log-label')) {
+      log.setAttribute('data-l10n-log-label','');
+      log.setAttribute('aria-label',api.message('chatbot','Chat messages'));
+    }
+    const credentials = document.querySelector('[data-legal-credentials]');
+    if (credentials && !credentials.childElementCount) {
+      const label = 'Registration No.';
+      const text = credentials.textContent;
+      if (!credentials.hasAttribute('data-registration-label') && text.includes(label)) {
+        credentials.dataset.registrationLabel = label;
+      }
+      const previous = credentials.dataset.registrationLabel;
+      if (previous && text.includes(previous)) {
+        const next = api.message('privacy',label);
+        if (next && next !== previous) {
+          credentials.textContent = text.replace(previous,() => next);
+          credentials.dataset.registrationLabel = next;
+        }
+      }
+    }
+  }
+  document.addEventListener('site-language-change', refreshPublicLabels);
+  window.addEventListener('load', refreshPublicLabels, {once:true});
+  refreshPublicLabels();
+
+  // Restore the generated media labels exactly, keeping video links and analytics intact.
+  const mediaLabels = new WeakMap();
+  function refreshMediaLabels() {
+    const api = window.micrositeLanguage;
+    if (!api?.message) return;
+    const translate = value => api.message('home',value);
+    for (const item of document.querySelectorAll('.video-poster, .gallery-item, .gallery-item img')) {
+      const attr = item.matches('img') ? 'alt' : 'aria-label';
+      const current = item.getAttribute(attr);
+      if (!current) continue;
+      const state = mediaLabels.get(item);
+      const source = state && state.output === current ? state.source : current;
+      const photo = /^(Enlarge practice photograph|Practice photograph) (\d+) of (\d+)$/.exec(source);
+      const image = /^(Open image:|Enlarge:) (.+)$/.exec(source);
+      const video = item.matches('.video-poster') && source.match(/^(.+?) — (.+)$/);
+      if (!photo && !image && !video) continue;
+      let output = translate(source);
+      if (output === source && document.documentElement.lang !== 'en') {
+        if (photo) output = translate(photo[1])+' '+photo[2]+' '+translate('of')+' '+photo[3];
+        if (image) output = translate(image[1])+' '+translate(image[2]);
+        if (video) output = translate(video[1])+' — '+translate(video[2]);
+      }
+      mediaLabels.set(item,{source,output});
+      if (current !== output) item.setAttribute(attr,output);
+    }
+  }
+  document.addEventListener('site-language-change',refreshMediaLabels);
+  window.addEventListener('load',refreshMediaLabels,{once:true});
+  refreshMediaLabels();
+
+  // Preserve practice-guide checkboxes and localize only their public labels.
+  const topics = [...document.querySelectorAll('.guide-picker input[type="checkbox"]')].map(input => {
+    const name = input.getAttribute('aria-label') || '';
+    return {input, name, subject:name.replace(/^Discuss this topic:\s*/, '')};
+  });
+  if (topics.length) {
+    function refreshGuide() {
+      const api = window.micrositeLanguage;
+      if (!api?.message) return;
+      const tr = text => api.message('home',text);
+      for (const {input,name,subject} of topics) {
+        if (name === subject) continue;
+        const full = tr(name);
+        input.setAttribute('aria-label',full !== name || document.documentElement.lang === 'en'
+          ? full : tr('Discuss this topic:')+' '+tr(subject));
+      }
+      for (const output of document.querySelectorAll('.guide-summary output')) {
+        const boxes = topics.filter(({input})=>output.closest('section')?.contains(input));
+        if (!boxes.length) continue;
+        const n = boxes.filter(({input})=>input.checked).length;
+        const source = n+' of '+boxes.length+' selected';
+        const full = tr(source);
+        const value = full !== source ? full : n+' '+tr('of')+' '+boxes.length+' '+tr('selected');
+        if (output.textContent !== value) output.textContent = value;
+      }
+    }
+    for (const {input} of topics) input.addEventListener('change',refreshGuide);
+    document.addEventListener('site-language-change',refreshGuide);
+    window.addEventListener('pageshow',refreshGuide);
+    refreshGuide();
+  }
+
+  // Keep the booking date value and the numeric year unchanged.
+  const title = document.querySelector('[data-cal-title]');
+  if (!title) return;
+  let source, rendered;
+  function translateMonth() {
+    if (title.textContent !== rendered) source = title.textContent;
+    rendered = source.replace(/^([A-Za-z]+)(\s+\d{4})$/, (_,month,year) =>
+      (window.micrositeLanguage?.message?.('calendar',month) || month) + year);
+    if (title.textContent !== rendered) title.textContent = rendered;
+  }
+  new MutationObserver(translateMonth).observe(title,{childList:true,characterData:true,subtree:true});
+  document.addEventListener('site-language-change',translateMonth);
+  translateMonth();
+}, {once:true});
 ~~~
 
 </details>
@@ -1373,7 +1935,7 @@ const base='http://127.0.0.1:4178/';
 body span.locale-fragment {color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit}
 .language-picker {
   /* Map these to the practice’s site-wide tokens on every page. */
-  --read-bg:var(--brand-dark);
+  --read-bg:var(--brand-dark,var(--primary-dark,var(--navy-dark,var(--coral-dark,var(--mint-dark,var(--brand,var(--text)))))));
   --read-surface:var(--surface,white);
   --read-text:var(--type-scale,.855);
   background:var(--read-bg);
@@ -1415,9 +1977,13 @@ body > .language-picker.read-active {position:sticky;z-index:500}
 .read-in-credit {display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 12px;background:white;padding:6px 10px;margin-block:10px}
 .read-in-credit img {width:176px;max-width:100%;height:auto}
 .read-in-credit a {display:inline-flex;align-items:center;min-height:44px;color:#164a92;text-decoration:underline}
-.site-header.read-active :is(.brand,.brand-text) {min-width:0}
-.site-header.read-active .brand-name {display:block;max-width:none;overflow:visible;white-space:normal;overflow-wrap:anywhere;line-clamp:none;-webkit-line-clamp:unset;text-overflow:clip}
-@media(max-width:640px){.read-in-bar{justify-content:flex-start}}
+:is(header,.site-header).read-active :is(.brand,.brand-text) {min-width:0}
+:is(header,.site-header).read-active .brand-name {display:block;max-width:none;overflow:visible;white-space:normal;overflow-wrap:anywhere;line-clamp:none;-webkit-line-clamp:unset;text-overflow:clip}
+@media(max-width:640px){
+  .read-in-bar{justify-content:flex-start}
+  /* Keep the picker below a visible verification strip in the same sticky wrapper. */
+  .rays-topbar > .rays-top-strip:not([hidden]) ~ .site-header.read-active.read-away {top:auto}
+}
 @media(max-width:330px){.read-in-bar{padding-inline:16px;gap:6px}}
 @media(prefers-reduced-motion:no-preference){
   .read-in-intro {animation:read-enter .5s ease-out}
@@ -1435,17 +2001,31 @@ body > .language-picker.read-active {position:sticky;z-index:500}
   position:relative;flex:none;z-index:5;background:transparent;color:var(--read-bg);
 }
 .legal-article > .read-dropdown {float:right}
-@media(max-width:1200px){.navbar > .read-dropdown{order:2}}
-/* Match both navbar queries to the site's compact header breakpoint. */
+/* Match the desktop query to this site's full navigation breakpoint. */
+[data-read-row]:has(> .read-dropdown:not([hidden])) {display:flex;align-items:center;flex-wrap:nowrap;column-gap:10px}
+:is(header,.site-header).read-active :is(.nav-actions,.navbar-actions,[class$="-nav-actions"],[class*="-nav-actions "]):has(> .read-dropdown:not([hidden])) {overflow:visible}
+:where(header,.site-header).read-active .read-dropdown {align-self:center;flex:none}
+:where(header,.site-header).read-active .read-dropdown .read-toggle {white-space:nowrap;box-sizing:border-box}
 @media (min-width:1201px) {
-  .site-header.read-active .navbar:has(> .read-dropdown + .nav-actions > .cta-btn:not([hidden])) {
+  :is(header,.site-header).read-active :has(> .read-dropdown:not([hidden]) + #openBookingBtn:not([hidden])),
+  :is(header,.site-header).read-active :has(> [data-read-contents] > .read-dropdown:not([hidden]) + #openBookingBtn:not([hidden])) {
     column-gap:12px;
   }
-  .site-header.read-active .navbar > .read-dropdown:has(+ .nav-actions > .cta-btn:not([hidden])) {
+  :is(header,.site-header).read-active .read-dropdown:not([hidden]):has(+ #openBookingBtn:not([hidden])) {
     margin-inline-start:auto;
   }
-  .site-header.read-active .read-dropdown + .nav-actions:not(:has(> :not([hidden]))) {
-    display:none;
+  :is(header,.site-header).read-active .read-dropdown:not([hidden]) + #openBookingBtn:not([hidden]) {
+    margin-inline-start:0;
+  }
+  /* Opt in only for brand / links / booking grids with three original columns. */
+  header.read-active [data-read-grid]:has(> .read-dropdown:not([hidden]) + #openBookingBtn:not([hidden])) {
+    grid-template-columns:minmax(0,1fr) auto auto auto;
+  }
+  header.read-active [data-read-grid] > .read-dropdown:not([hidden]):has(+ #openBookingBtn:not([hidden])) {
+    grid-column:3;grid-row:1;
+  }
+  header.read-active [data-read-grid] > .read-dropdown:not([hidden]) + #openBookingBtn:not([hidden]) {
+    grid-column:4;grid-row:1;
   }
 }
 .read-dropdown .read-in-bar {padding:0;min-height:0;display:block}
@@ -1636,9 +2216,34 @@ body > .language-picker.read-active {position:sticky;z-index:500}
 ~~~js
 // Required for open-shadow Myth Busters widgets without built-in translation. Check private selectors first.
 (() => {
-  const ignore = 'style,script,svg,canvas,input,textarea,code,pre,[contenteditable],.saved-item,[data-i18n-ignore],[translate="no"],.notranslate';
-  const attributes = ['aria-label','title','alt','placeholder','data-tooltip'];
+  const ignore = 'style,script,canvas,input,code,pre,[contenteditable],.saved-item h3,.saved-item > p:not(.mine-explanation):not(.form-note),.thread-message p,.mine-private-context p,.busters > span,.saved-item [data-claim],.saved-question,[data-private],[data-i18n-ignore],[translate="no"],.notranslate';
+  const attributes = ['aria-label','aria-roledescription','title','alt','placeholder','data-tooltip'];
   const original = new WeakMap();
+  function translated(key) {
+    const lookup = value => window.micrositeLanguage?.message?.('myths',value) ?? value;
+    const direct = lookup(key);
+    if (direct !== key) return direct;
+    // The widget adds counts, titles and punctuation after rendering a card.
+    const card = key.match(/^(Answer to myth|Myth) (\d+)(?: of (\d+))?([:.]) (.+)$/u);
+    if (card) {
+      const count = card[3] ? ' ' + lookup('of') + ' ' + card[3] : '';
+      return lookup(card[1]) + ' ' + card[2] + count + card[4] + ' ' + lookup(card[5]);
+    }
+    const vote = key.match(/^(?:(Preview rank|Vote rank) )?([#\d—,]+ · [\d,—]+) (upvotes?)$/u);
+    if (vote) return (vote[1] ? lookup(vote[1]) + ' ' : '') + vote[2] + ' ' + lookup(vote[3]);
+    const review = 'Dentist review recorded';
+    if (key.startsWith(review+' · ')) return lookup(review) + key.slice(review.length);
+    const community = key.match(/^(Remove upvote|Upvote topic)( · [\d,]+)$/u);
+    if (community) return lookup(community[1]) + community[2];
+    const topic = key.match(/^(\d+ · )(.+)$/);
+    if (topic) return topic[1] + lookup(topic[2]);
+    const quoted = key.match(/^“(.+)”$/);
+    if (quoted) return '“' + lookup(quoted[1]) + '”';
+    const rank = key.match(/^(Preview rank|Vote rank)( .+)$/);
+    if (rank) return lookup(rank[1]) + rank[2];
+    return key;
+  }
+
   function apply(node,attr) {
     const current=attr ? node.getAttribute(attr) : node.data;
     if (!current) return;
@@ -1647,7 +2252,7 @@ body > .language-picker.read-active {position:sticky;z-index:500}
     const old=states.get(attr);
     const source=old && current===old.output ? old.source : current;
     const key=source.trim();
-    const value=window.micrositeLanguage?.message?.('myths',key) ?? key;
+    const value=translated(key);
     const output=key && value!==key ? source.replace(key,()=>value) : source;
     states.set(attr,{source,output});
     if(current!==output) {
@@ -1658,8 +2263,28 @@ body > .language-picker.read-active {position:sticky;z-index:500}
   function visit(node) {
     const el=node.nodeType===3 ? node.parentElement : node;
     if(el?.closest?.(ignore)) return;
+    const svg = el?.closest?.('svg');
+    if (svg && (svg.getAttribute('role') !== 'img' || svg.closest('[aria-hidden="true"]') ||
+        !(el === svg || el.matches('svg > title,svg > desc')))) return;
+    if(node.nodeType===3 && el?.closest('textarea')) return;
     if(node.nodeType===3) apply(node,'');
     else if(node.nodeType===1) for(const attr of attributes) apply(node,attr);
+  }
+  // Preserve the separate animated letters, including when restoring English.
+  const boundWords = new WeakSet();
+  function wordmark(root) {
+    const slots = [...root.querySelectorAll('.busters > span')];
+    if (slots.length !== 7) return;
+    if (!boundWords.has(slots[0]) && slots.map(s=>s.textContent).join('') !== 'BUSTERS') return;
+    boundWords.add(slots[0]);
+    const word = translated('BUSTERS');
+    const parts = typeof Intl.Segmenter === 'function'
+      ? Array.from(new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(word), item => item.segment)
+      : Array.from(word);
+    slots.forEach((slot,i) => {
+      const value = i === slots.length-1 ? parts.slice(i).join('') : parts[i] || '';
+      if (slot.textContent !== value) slot.textContent = value;
+    });
   }
   function scan(root) {
     visit(root);
@@ -1670,15 +2295,54 @@ body > .language-picker.read-active {position:sticky;z-index:500}
     customElements.whenDefined(host.localName).then(()=>{
       const root=host.shadowRoot;
       if (!root) return;
+      // Keep long translations within a phone viewport without changing the English logo.
+      let frame;
+      const originalSizes = new WeakMap();
+      function fitWordmark() {
+        const logo = root.querySelector('.wordmark');
+        if (!logo) return;
+        if (!originalSizes.has(logo)) originalSizes.set(logo, logo.style.fontSize);
+        logo.style.fontSize = originalSizes.get(logo);
+        if (document.documentElement.lang === 'en' || innerWidth > 640) return;
+        for (let i=0; i<3; ++i) {
+          const box = logo.getBoundingClientRect();
+          const available = innerWidth - box.left - 14;
+          if (available <= 0 || box.width <= available) break;
+          const size = parseFloat(getComputedStyle(logo).fontSize);
+          logo.style.fontSize = Math.max(16, Math.floor(size * available / box.width)) + 'px';
+        }
+      }
+      function scheduleFit() {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(fitWordmark);
+      }
+      document.addEventListener('site-language-change', scheduleFit);
+      window.addEventListener('resize', scheduleFit, {passive:true});
+      document.fonts?.ready.then(scheduleFit);
+      document.fonts?.addEventListener('loadingdone', scheduleFit);
+      let previousWidth;
+      new ResizeObserver(([entry]) => {
+        if (previousWidth === entry.contentRect.width) return;
+        previousWidth = entry.contentRect.width;
+        scheduleFit();
+      }).observe(host);
+
       const observer=new MutationObserver(records=>{
         for (const r of records) {
           if(r.type==='childList') {
-            for (const n of r.addedNodes) if (n.isConnected) scan(n);
+            for (const n of r.addedNodes) if (n.isConnected) {
+              scan(n);
+              if (n.nodeType===1 && (n.matches('.busters,.wordmark') || n.querySelector('.busters,.wordmark'))) {
+                wordmark(root);
+                scheduleFit();
+              }
+            }
           } else visit(r.target);
         }
       });
       observer.observe(root,{subtree:true,childList:true,attributes:true,attributeFilter:attributes,characterData:true});
-      document.addEventListener('site-language-change',()=>scan(root));
+      document.addEventListener('site-language-change',()=>{wordmark(root);scan(root)});
+      wordmark(root);
       scan(root);
     });
   }

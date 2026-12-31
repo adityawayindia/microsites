@@ -27,8 +27,8 @@
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ophthalmology Myth Busters | Dr. {{full_name}}</title>
-  <meta name="description" content="Dr. {{full_name}}, {{speciality}}. Explore consultations, prepare for a visit and request a clinic or online consultation." />
+  <title data-l10n="metadata.ophthalmology_myth_busters_doctor_name">Ophthalmology Myth Busters | Dr. {{full_name}}</title>
+  <meta name="description" content="Dr. {{full_name}}, {{speciality}}. Explore consultations, prepare for a visit and request a clinic or online consultation." data-l10n-source-content />
   <link rel="icon" href="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/favicon.svg" type="image/svg+xml" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://digidr.app/{{slug}}/myth-busters" />
@@ -36,8 +36,8 @@
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://digidr.app/{{slug}}/myth-busters" />
-  <meta property="og:title" content="Dr. {{full_name}} | {{speciality}}" />
-  <meta property="og:description" content="Dr. {{full_name}}, {{speciality}}." />
+  <meta property="og:title" content="Dr. {{full_name}} | {{speciality}}" data-l10n-source-content />
+  <meta property="og:description" content="Dr. {{full_name}}, {{speciality}}." data-l10n-source-content />
   <meta property="og:image" content="{{ogimage}}" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:alt" content="Dr. {{full_name}}, {{speciality}}" />
@@ -45,8 +45,8 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Dr. {{full_name}} | {{speciality}}" />
-  <meta name="twitter:description" content="Dr. {{full_name}}, {{speciality}}." />
+  <meta name="twitter:title" content="Dr. {{full_name}} | {{speciality}}" data-l10n-source-content />
+  <meta name="twitter:description" content="Dr. {{full_name}}, {{speciality}}." data-l10n-source-content />
   <meta name="twitter:image" content="{{ogimage}}" />
 
 
@@ -93,43 +93,53 @@
 <link rel="stylesheet" href="{{path}}/styles/profile-myths.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Lora:wght@500;600;700&amp;display=swap">
 <link rel="stylesheet" href="{{path}}/styles/ophthalmology-edition.css?v=5ec7f096c4">
 <link rel="stylesheet" href="{{path}}/styles/profile-qr.css?v=kyd-motion-8">
+<link rel="stylesheet" href="{{path}}/styles/language-picker.css">
+<script defer src="{{path}}/script/language-picker.js"></script>
+<script defer src="{{path}}/script/myths-language.js"></script>
 </head>
 <body data-micrositeid="{{micrositeId}}" data-slug="{{slug}}">
+<div id="siteLanguageFacts" hidden data-doctor_name="Dr. {{full_name}}" data-speciality="{{speciality}}" data-doctor_url="https://digidr.app/{{slug}}/" data-effective_date="{{date}}" data-registration_number="{{mci}}"></div>
+
 
   <!-- ====== HEADER ====== -->
-  <a class="skip-link" href="#main-content">Skip to content</a>
+  <a class="skip-link" href="#main-content" data-l10n="home.skip_to_content">Skip to content</a>
   <header class="site-header">
+<div class="language-picker" hidden>
+  <select id="siteLanguage" aria-label="Website language"></select>
+  <span id="languageStatus" role="status" aria-live="polite"></span>
+</div>
+
     <div class="container navbar">
-      <a href="/{{slug}}/#home" class="brand" aria-label="Dr. {{full_name}}">
+      <a href="/{{slug}}/#home" class="brand" aria-label="Dr. {{full_name}}" data-l10n-fact-aria-label="doctor_name">
         <span class="avatar">
-          <img src="{{profile}}" alt="Dr. {{full_name}}" />
+          <img src="{{profile}}" alt="Dr. {{full_name}}" data-l10n-fact-alt="doctor_name" />
         </span>
         <span class="brand-text">
-          <span class="brand-name" title="Dr. {{full_name}}">Dr. {{full_name}}</span>
-          <span class="brand-role">{{speciality}}</span>
+          <span class="brand-name" title="Dr. {{full_name}}" data-l10n-fact-title="doctor_name" data-l10n-fact="doctor_name">Dr. {{full_name}}</span>
+          <span class="brand-role" data-l10n-fact="speciality">{{speciality}}</span>
         </span>
       </a>
 
-      <nav class="nav-links" id="mainNav" aria-label="Main Navigation">
-        <a href="/{{slug}}/#services" data-ga-event="nav_link_click" data-ga-label="Services">Services</a>
-        <a href="/{{slug}}/#contact-us" data-ga-event="nav_link_click" data-ga-label="Contact">Contact</a>
-        {{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}" data-ga-event="nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}<span class="nav-research-unavailable" role="link" aria-disabled="true">Research</span>
-        <a href="/{{slug}}/myth-busters" aria-current="page" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a>
+      <nav class="nav-links" id="mainNav" aria-label="Main Navigation" data-l10n-aria-label="header.main_navigation">
+        <a href="/{{slug}}/#services" data-ga-event="nav_link_click" data-ga-label="Services" data-l10n="header.services">Services</a>
+        <a href="/{{slug}}/#contact-us" data-ga-event="nav_link_click" data-ga-label="Contact" data-l10n="header.contact">Contact</a>
+        {{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}" data-ga-event="nav_link_click" data-ga-label="Research" hidden data-l10n="header.research">Research</a>{{/hasresearchpaper}}<span class="nav-research-unavailable" role="link" aria-disabled="true" data-l10n="header.research">Research</span>
+        <a href="/{{slug}}/myth-busters" aria-current="page" data-ga-event="nav_link_click" data-ga-label="Mythbuster" data-l10n="header.mythbuster">Mythbuster</a>
         <!-- <a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a> -->
-        <a href="https://web.digidr.app/" class="doc-login" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
+        <a href="https://web.digidr.app/" class="doc-login" data-ga-event="nav_link_click" data-ga-label="Dr Login" data-l10n="header.dr_login">Dr Login</a>
       </nav>
 
       <div class="nav-actions">
-        <a href="#" class="cta-btn" id="openBookingBtn" aria-label="Book Appointment" data-ga-event="book_appointment_click" data-ga-label="Navbar"><span class="booking-label">Book Appointment</span>
+        <a href="#" class="cta-btn" id="openBookingBtn" aria-label="Book Appointment" data-ga-event="book_appointment_click" data-ga-label="Navbar" data-l10n-aria-label="header.book_appointment"><span class="booking-label" data-l10n="header.book_appointment">Book Appointment</span>
         </a>
 
-        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mainNav">
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mainNav" data-l10n-aria-label="header.toggle_navigation_menu">
           <span></span><span></span><span></span>
         </button>
       </div>
     </div>
-<div class="profile-side-rail" data-side-rail data-qrcode="{{qrcode}}" data-with-whatsapp data-share-scope role="group" aria-label="Profile quick actions">
- <button type="button" class="share-action" data-profile-share data-profile-url="https://digidr.app/{{slug}}" aria-label="Share profile" data-ga-event="profile_share_click">
+<div class="profile-side-rail" data-side-rail data-qrcode="{{qrcode}}" data-with-whatsapp data-share-scope role="group" aria-label="Profile quick actions" data-l10n-aria-label="header.profile_quick_actions">
+ <button type="button" class="share-action" data-profile-share data-profile-url="https://digidr.app/{{slug}}" aria-label="Share profile" data-ga-event="profile_share_click" data-l10n-aria-label="header.share_profile">
    <i class="fa-solid fa-share-nodes" aria-hidden="true">
      <svg class="share-copy-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
        <path d="M6 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2"/>
@@ -137,17 +147,17 @@
        <path d="m10.5 14.5 2.5 2.5 5-5.5"/>
      </svg>
    </i>
-   <span class="share-label"><span class="share-default">Share Profile</span><span class="share-default compact-label">Share</span></span>
+   <span class="share-label"><span class="share-default" data-l10n="header.share_profile_5f83e2">Share Profile</span><span class="share-default compact-label" data-l10n="header.share">Share</span></span>
  </button>
- <a class="share-action call-action" data-profile-call data-call-code="{{code}}" data-call-phone="{{phone}}" aria-label="Call practice" data-ga-event="phone_number_click" data-ga-label="Call practice"><i class="fa-solid fa-phone" aria-hidden="true"></i><span class="share-label"><span data-disabled-label="Not Enabled">Call Doctor</span><span class="compact-label">Call</span></span></a>
- {{#hasWhatsapp}}<a class="share-action whatsapp-share" data-profile-whatsapp href="https://wa.me/91{{whatsapp}}" target="_blank" rel="noopener noreferrer" aria-label="Message the practice on WhatsApp" data-ga-event="whatsapp_contact_click"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span class="share-label"><span data-disabled-label="Not Enabled">WhatsApp</span><span class="compact-label">WhatsApp</span></span></a>{{/hasWhatsapp}}
- {{#noWhatsapp}}<span class="share-action whatsapp-share is-disabled" aria-disabled="true" aria-label="WhatsApp not linked" role="link" tabindex="0"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span class="share-label"><span>Not Enabled</span><span class="compact-label">WhatsApp</span></span></span>{{/noWhatsapp}}
- <label data-profile-copy hidden>Copy profile link<input type="text" readonly aria-label="Profile link" spellcheck="false"></label><span data-profile-share-status role="status" aria-live="polite"></span>
+ <a class="share-action call-action" data-profile-call data-call-code="{{code}}" data-call-phone="{{phone}}" aria-label="Call practice" data-ga-event="phone_number_click" data-ga-label="Call practice" data-l10n-aria-label="header.call_practice"><i class="fa-solid fa-phone" aria-hidden="true"></i><span class="share-label"><span data-disabled-label="Not Enabled" data-l10n="header.call_doctor">Call Doctor</span><span class="compact-label" data-l10n="header.call">Call</span></span></a>
+ {{#hasWhatsapp}}<a class="share-action whatsapp-share" data-profile-whatsapp href="https://wa.me/91{{whatsapp}}" target="_blank" rel="noopener noreferrer" aria-label="Message the practice on WhatsApp" data-ga-event="whatsapp_contact_click" data-l10n-aria-label="header.message_the_practice_on_whatsapp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span class="share-label"><span data-disabled-label="Not Enabled" data-l10n="header.whatsapp">WhatsApp</span><span class="compact-label" data-l10n="header.whatsapp">WhatsApp</span></span></a>{{/hasWhatsapp}}
+ {{#noWhatsapp}}<span class="share-action whatsapp-share is-disabled" aria-disabled="true" aria-label="WhatsApp not linked" role="link" tabindex="0" data-l10n-aria-label="header.whatsapp_not_linked"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span class="share-label"><span data-l10n="header.not_enabled">Not Enabled</span><span class="compact-label" data-l10n="header.whatsapp">WhatsApp</span></span></span>{{/noWhatsapp}}
+ <label data-profile-copy hidden><span class="locale-fragment" data-l10n="header.copy_profile_link">Copy profile link</span><input type="text" readonly aria-label="Profile link" spellcheck="false" data-l10n-aria-label="header.profile_link"></label><span data-profile-share-status role="status" aria-live="polite"></span>
 </div>
 </header>
 
   <!-- Hero -->
-  <main id="main-content" class="myths-page"><div class="container"><div class="myths-tools"><a class="myths-back" href="/{{slug}}/">← Back to profile</a></div><digidr-ophthalmology-myths storage-key="{{slug}}" data-clarity-mask="true"></digidr-ophthalmology-myths><noscript>Enable JavaScript to explore the illustrated myths and their evidence.</noscript></div></main><template id="profile-shortcut-records">
+  <main id="main-content" class="myths-page"><div class="container"><div class="myths-tools"><a class="myths-back" href="/{{slug}}/" data-l10n="myths.back_to_profile">← Back to profile</a></div><digidr-ophthalmology-myths storage-key="{{slug}}" data-clarity-mask="true" data-i18n-myths></digidr-ophthalmology-myths><noscript>Enable JavaScript to explore the illustrated myths and their evidence.</noscript></div></main><template id="profile-shortcut-records">
   {{#images}}<i data-image="{{image}}"></i>{{/images}}
   {{#hasdoctorfaq}}{{#doctorfaq}}<i data-question="{{faqquestion}}" data-answer="{{faqanswer}}"></i>{{/doctorfaq}}{{/hasdoctorfaq}}
 </template>
@@ -155,51 +165,51 @@
     <div class="booking-modal-backdrop" id="bookingModalBackdrop"></div>
     <div class="booking-modal-dialog" role="document">
       <div class="booking-modal-header">
-        <button class="booking-modal-close" id="bookingModalClose" aria-label="Close booking form">&times;</button>
+        <button class="booking-modal-close" id="bookingModalClose" aria-label="Close booking form" data-l10n-aria-label="bookingModal.close_booking_form">&times;</button>
 
-        <div class="booking-modal-tabs" role="tablist" aria-label="Appointment type">
-          <button type="button" class="booking-tab is-active" id="clinicVisitTab" role="tab" aria-selected="true" data-ga-event="clinic_visit_tab_click">Clinic Visit</button>
-          <button type="button" class="booking-tab" id="onlineConsultTab" role="tab" aria-selected="false" aria-describedby="onlineConsultTip" data-ga-event="online_consult_tab_click">Online Consultation<span class="booking-tab-info" id="onlineConsultInfo" aria-hidden="true"><i class="fa-solid fa-circle-info"></i></span></button>
+        <div class="booking-modal-tabs" role="tablist" aria-label="Appointment type" data-l10n-aria-label="bookingModal.appointment_type">
+          <button type="button" class="booking-tab is-active" id="clinicVisitTab" role="tab" aria-selected="true" data-ga-event="clinic_visit_tab_click" data-l10n="bookingModal.clinic_visit">Clinic Visit</button>
+          <button type="button" class="booking-tab" id="onlineConsultTab" role="tab" aria-selected="false" aria-describedby="onlineConsultTip" data-ga-event="online_consult_tab_click"><span class="locale-fragment" data-l10n="bookingModal.online_consultation">Online Consultation</span><span class="booking-tab-info" id="onlineConsultInfo" aria-hidden="true"><i class="fa-solid fa-circle-info"></i></span></button>
         </div>
-        <div class="booking-tab-tip" id="onlineConsultTip" role="tooltip" hidden>Online consultations are governed by the Telemedicine Practice Guidelines, 2020. They are not for emergencies, and the doctor may advise an in-person visit where an examination is needed.</div>
+        <div class="booking-tab-tip" id="onlineConsultTip" role="tooltip" hidden data-l10n="bookingModal.online_consultations_are_governed_by_the_telemedicine_pr">Online consultations are governed by the Telemedicine Practice Guidelines, 2020. They are not for emergencies, and the doctor may advise an in-person visit where an examination is needed.</div>
       </div>
 
       <form id="bookingForm" class="booking-form" novalidate data-userid="{{userid}}" data-address="{{address}}" data-clinicname="{{clinicname}}" data-pincode="{{pincode}}" data-state="{{state}}" data-district="{{district}}" data-city="{{city}}">
         <div class="booking-form-row">
           <div class="booking-field">
-            <label for="fullName">Full Name</label>
-            <input type="text" id="fullName" name="fullName" placeholder="Enter Your Full Name" required />
+            <label for="fullName" data-l10n="bookingModal.full_name">Full Name</label>
+            <input type="text" id="fullName" name="fullName" placeholder="Enter Your Full Name" required data-l10n-placeholder="bookingModal.enter_your_full_name" />
             <p class="booking-error" data-error-for="fullName"></p>
           </div>
           <div class="booking-field">
-            <label for="phone">Phone</label>
-            <input type="tel" id="phone" name="phone" placeholder="Enter mobile number" autocomplete="tel" required />
+            <label for="phone" data-l10n="bookingModal.phone">Phone</label>
+            <input type="tel" id="phone" name="phone" placeholder="Enter mobile number" autocomplete="tel" required data-l10n-placeholder="bookingModal.enter_mobile_number" />
             <p class="booking-error" data-error-for="phone"></p>
           </div>
         </div>
 
         <div class="booking-form-row">
           <div class="booking-field">
-            <label for="email">Email</label>
+            <label for="email" data-l10n="bookingModal.email">Email</label>
             <input type="email" id="email" name="email" placeholder="your@email.com" required />
             <p class="booking-error" data-error-for="email"></p>
           </div>
           <div class="booking-field booking-field--date">
-            <label for="preferredDateText">Preferred Date</label>
+            <label for="preferredDateText" data-l10n="bookingModal.preferred_date">Preferred Date</label>
             <div class="booking-datepicker" id="preferredDateField">
               <div class="booking-input-with-icon">
-                <input type="text" id="preferredDateText" class="booking-date-display" placeholder="Select a date" readonly autocomplete="off" />
+                <input type="text" id="preferredDateText" class="booking-date-display" placeholder="Select a date" readonly autocomplete="off" data-l10n-placeholder="bookingModal.select_a_date" />
                 <i class="fa-solid fa-calendar-days booking-date-icon" aria-hidden="true"></i>
               </div>
               <input type="hidden" id="preferredDate" name="preferredDate" />
               <div class="booking-calendar" id="preferredDateCalendar" hidden>
                 <div class="booking-calendar-header">
-                  <button type="button" class="booking-calendar-nav" data-cal-prev aria-label="Previous month"><i class="fa-solid fa-chevron-left"></i></button>
+                  <button type="button" class="booking-calendar-nav" data-cal-prev aria-label="Previous month" data-l10n-aria-label="bookingModal.previous_month"><i class="fa-solid fa-chevron-left"></i></button>
                   <span class="booking-calendar-title" data-cal-title></span>
-                  <button type="button" class="booking-calendar-nav" data-cal-next aria-label="Next month"><i class="fa-solid fa-chevron-right"></i></button>
+                  <button type="button" class="booking-calendar-nav" data-cal-next aria-label="Next month" data-l10n-aria-label="bookingModal.next_month"><i class="fa-solid fa-chevron-right"></i></button>
                 </div>
                 <div class="booking-calendar-weekdays">
-                  <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+                  <span data-l10n="bookingModal.su">Su</span><span data-l10n="bookingModal.mo">Mo</span><span data-l10n="bookingModal.tu">Tu</span><span data-l10n="bookingModal.we">We</span><span data-l10n="bookingModal.th">Th</span><span data-l10n="bookingModal.fr">Fr</span><span data-l10n="bookingModal.sa">Sa</span>
                 </div>
                 <div class="booking-calendar-grid" data-cal-grid></div>
               </div>
@@ -210,10 +220,10 @@
 
         <div class="booking-form-row">
           <div class="booking-field">
-            <label for="preferredTime">Preferred Time</label>
+            <label for="preferredTime" data-l10n="bookingModal.preferred_time">Preferred Time</label>
             <div class="booking-select-wrap">
               <select id="preferredTime" name="preferredTime" required>
-                <option value="">Select Time Slot</option>
+                <option value="" data-l10n="bookingModal.select_time_slot">Select Time Slot</option>
               </select>
               <i class="fa-solid fa-chevron-down booking-select-icon" aria-hidden="true"></i>
             </div>
@@ -222,17 +232,17 @@
         </div>
 
         <div class="booking-field">
-          <label for="reason">Reason For Visit</label>
+          <label for="reason" data-l10n="bookingModal.reason_for_visit">Reason For Visit</label>
           <textarea id="reason" name="reason" rows="3" placeholder="Please describe your symptoms or reason for consultation..." required></textarea>
           <p class="booking-error" data-error-for="reason"></p>
         </div>
 
         <div class="booking-field booking-field--file">
-          <label for="report">Upload Report</label>
+          <label for="report" data-l10n="bookingModal.upload_report">Upload Report</label>
           <div class="booking-upload-row">
-            <label class="booking-upload-btn" role="button" tabindex="0" for="report" data-ga-event="upload_report_click">Upload</label>
+            <label class="booking-upload-btn" role="button" tabindex="0" for="report" data-ga-event="upload_report_click" data-l10n="bookingModal.upload">Upload</label>
             <input type="file" id="report" name="report" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf" />
-            <span class="booking-upload-help">JPEG, PNG or PDF, up to 5 MB</span>
+            <span class="booking-upload-help" data-l10n="bookingModal.jpeg_png_or_pdf_up_to_5_mb">JPEG, PNG or PDF, up to 5 MB</span>
           </div>
           <div id="filePreview" class="file-preview" style="display: none;"></div>
           <p class="booking-error" data-error-for="report"></p>
@@ -240,15 +250,15 @@
 
         <div class="booking-field booking-consent-field">
           <input type="checkbox" id="consentCheckbox" name="consentCheckbox" required />
-          <label for="consentCheckbox">I agree to the Privacy Policy and consent to Dr. {{full_name}} and DigiDr using my details to provide my consultation. I can withdraw consent or request data deletion at info@digidr.app.</label>
+          <label for="consentCheckbox" data-l10n="bookingModal.i_agree_to_the_privacy_policy_and_consent_to_doctor_name">I agree to the Privacy Policy and consent to Dr. {{full_name}} and DigiDr using my details to provide my consultation. I can withdraw consent or request data deletion at info@digidr.app.</label>
           <p class="booking-error" data-error-for="consentCheckbox"></p>
         </div>
 
-        <button type="submit" id="submitBtn" class="booking-submit-btn" disabled>Book Appointment</button>
+        <button type="submit" id="submitBtn" class="booking-submit-btn" disabled data-l10n="header.book_appointment">Book Appointment</button>
 
         <div class="booking-loader" id="bookingLoader" aria-hidden="true">
           <div class="loader-spinner"></div>
-          <p>Booking your appointment...</p>
+          <p data-l10n="bookingModal.booking_your_appointment">Booking your appointment...</p>
         </div>
       </form>
     </div>
@@ -259,37 +269,37 @@
     <div class="booking-modal-backdrop" id="consentModalBackdrop"></div>
     <div class="booking-modal-dialog consent-modal-dialog" role="document">
       <div class="booking-modal-header consent-modal-header">
-        <button class="booking-modal-close" id="consentModalClose" aria-label="Close consent notice">&times;</button>
-        <h2 class="consent-modal-title" id="consentModalTitle">Patient Consent &amp; Data Privacy</h2>
+        <button class="booking-modal-close" id="consentModalClose" aria-label="Close consent notice" data-l10n-aria-label="consentModal.close_consent_notice">&times;</button>
+        <h2 class="consent-modal-title" id="consentModalTitle" data-l10n="consentModal.patient_consent_data_privacy">Patient Consent &amp; Data Privacy</h2>
       </div>
 
       <div class="consent-modal-body">
-        <p>By submitting this form, I consent to <strong>digidr.app</strong> collecting and processing the personal and health information provided by me, including my <strong>name, phone number, email address, appointment details, symptoms/reason for consultation, and uploaded medical reports</strong>, for scheduling, managing, and facilitating my consultation with the doctor.</p>
+        <p><span class="locale-fragment" data-l10n="consentModal.by_submitting_this_form_i_consent_to">By submitting this form, I consent to</span> <strong data-l10n="consentModal.digidr_app">digidr.app</strong> <span class="locale-fragment" data-l10n="consentModal.collecting_and_processing_the_personal_and_health_inform">collecting and processing the personal and health information provided by me, including my</span> <strong data-l10n="consentModal.name_phone_number_email_address_appointment_details_symp">name, phone number, email address, appointment details, symptoms/reason for consultation, and uploaded medical reports</strong><span class="locale-fragment" data-l10n="consentModal.for_scheduling_managing_and_facilitating_my_consultation">, for scheduling, managing, and facilitating my consultation with the doctor.</span></p>
 
-        <h3>How we protect your information</h3>
+        <h3 data-l10n="consentModal.how_we_protect_your_information">How we protect your information</h3>
         <ul>
-          <li>Your personal and health information will be <strong>kept secure and confidential</strong> using appropriate safeguards.</li>
-          <li>Your information will <strong>not be sold or shared for marketing or unrelated purposes</strong>.</li>
-          <li>Information may be shared only where necessary to facilitate the requested healthcare service, with my authorisation, or where required or permitted by applicable law.</li>
-          <li>Medical reports and health information will be handled only for legitimate healthcare and related service purposes.</li>
+          <li><span class="locale-fragment" data-l10n="consentModal.your_personal_and_health_information_will_be">Your personal and health information will be</span> <strong data-l10n="consentModal.kept_secure_and_confidential">kept secure and confidential</strong> <span class="locale-fragment" data-l10n="consentModal.using_appropriate_safeguards">using appropriate safeguards.</span></li>
+          <li><span class="locale-fragment" data-l10n="consentModal.your_information_will">Your information will</span> <strong data-l10n="consentModal.not_be_sold_or_shared_for_marketing_or_unrelated_purpose">not be sold or shared for marketing or unrelated purposes</strong>.</li>
+          <li data-l10n="consentModal.information_may_be_shared_only_where_necessary_to_facili">Information may be shared only where necessary to facilitate the requested healthcare service, with my authorisation, or where required or permitted by applicable law.</li>
+          <li data-l10n="consentModal.medical_reports_and_health_information_will_be_handled_o">Medical reports and health information will be handled only for legitimate healthcare and related service purposes.</li>
         </ul>
 
-        <h3>Your rights</h3>
-        <p>Subject to applicable law and necessary medical-record retention requirements, you may request <strong>access, correction, deletion, or withdrawal of consent</strong> regarding your personal information.</p>
+        <h3 data-l10n="consentModal.your_rights">Your rights</h3>
+        <p><span class="locale-fragment" data-l10n="consentModal.subject_to_applicable_law_and_necessary_medical_record_r">Subject to applicable law and necessary medical-record retention requirements, you may request</span> <strong data-l10n="consentModal.access_correction_deletion_or_withdrawal_of_consent">access, correction, deletion, or withdrawal of consent</strong> <span class="locale-fragment" data-l10n="consentModal.regarding_your_personal_information">regarding your personal information.</span></p>
 
-        <h3>Questions or Complaints</h3>
-        <p>For any privacy concern, complaint, or request relating to your personal data, you may contact:</p>
-        <p class="consent-contact"><strong>Compliance Officer &ndash; DigiDr.app</strong><br /><strong>Email:</strong> <a href="mailto:info@digidr.app">info@digidr.app</a></p>
+        <h3 data-l10n="consentModal.questions_or_complaints">Questions or Complaints</h3>
+        <p data-l10n="consentModal.for_any_privacy_concern_complaint_or_request_relating_to">For any privacy concern, complaint, or request relating to your personal data, you may contact:</p>
+        <p class="consent-contact"><strong data-l10n="consentModal.compliance_officer_digidr_app">Compliance Officer &ndash; DigiDr.app</strong><br /><strong data-l10n="consentModal.email">Email:</strong> <a href="mailto:info@digidr.app">info@digidr.app</a></p>
 
-        <p>By clicking on I Agree button, I confirm that I have <strong>read and understood this consent notice and agree to the processing of my information for the purposes stated above.</strong></p>
+        <p><span class="locale-fragment" data-l10n="consentModal.by_clicking_on_i_agree_button_i_confirm_that_i_have">By clicking on I Agree button, I confirm that I have</span> <strong data-l10n="consentModal.read_and_understood_this_consent_notice_and_agree_to_the">read and understood this consent notice and agree to the processing of my information for the purposes stated above.</strong></p>
 
-        <p class="consent-modal-links"><a href="/{{slug}}/privacy-policy">Privacy Policy</a> | <a href="/{{slug}}/terms-of-service">Terms &amp; Conditions</a></p>
+        <p class="consent-modal-links"><a href="/{{slug}}/privacy-policy" data-l10n="consentModal.privacy_policy">Privacy Policy</a> | <a href="/{{slug}}/terms-of-service" data-l10n="consentModal.terms_conditions">Terms &amp; Conditions</a></p>
       </div>
 
       <div class="consent-modal-footer" id="consentModalFooter">
-        <p class="consent-scroll-hint" id="consentScrollHint"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i> Please read the full notice to continue</p>
+        <p class="consent-scroll-hint" id="consentScrollHint"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i> <span class="locale-fragment" data-l10n="consentModal.please_read_the_full_notice_to_continue">Please read the full notice to continue</span></p>
         <button type="button" class="booking-submit-btn consent-agree-btn" id="consentAgreeBtn" disabled>
-          <span class="consent-agree-label" id="consentAgreeLabel">I Agree</span>
+          <span class="consent-agree-label" id="consentAgreeLabel" data-l10n="consentModal.i_agree">I Agree</span>
         </button>
       </div>
     </div>
@@ -302,76 +312,76 @@
       <div class="footer-brand-col">
         <a href="/{{slug}}" class="brand">
           <span class="avatar">
-            <img src="{{profile}}" alt="Dr. {{full_name}}" />
+            <img src="{{profile}}" alt="Dr. {{full_name}}" data-l10n-fact-alt="doctor_name" />
           </span>
           <span class="brand-text">
-            <span class="brand-name">Dr. {{full_name}}</span>
-            <span class="brand-role">{{speciality}}</span>
+            <span class="brand-name" data-l10n-fact="doctor_name">Dr. {{full_name}}</span>
+            <span class="brand-role" data-l10n-fact="speciality">{{speciality}}</span>
           </span>
         </a>
         <div class="footer-social-wrap">
-          <span class="footer-social-label">Follow me on:</span>
+          <span class="footer-social-label" data-l10n="footer.follow_me_on">Follow me on:</span>
           <div class="footer-social">
-            {{#hasFacebook}}<a href="{{facebook}}" aria-label="Facebook Profile" data-tooltip="Facebook Profile" data-ga-event="footer_social_link_click" data-ga-label="Facebook Profile" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook"></i></a>{{/hasFacebook}}
-            {{#noFacebook}}<span class="is-disabled" aria-label="Facebook not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0"><i class="fa-brands fa-facebook"></i></span>{{/noFacebook}}
+            {{#hasFacebook}}<a href="{{facebook}}" aria-label="Facebook Profile" data-tooltip="Facebook Profile" data-ga-event="footer_social_link_click" data-ga-label="Facebook Profile" target="_blank" rel="noopener noreferrer" data-l10n-aria-label="home.facebook_profile" data-l10n-data-tooltip="home.facebook_profile"><i class="fa-brands fa-facebook"></i></a>{{/hasFacebook}}
+            {{#noFacebook}}<span class="is-disabled" aria-label="Facebook not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0" data-l10n-aria-label="home.facebook_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-brands fa-facebook"></i></span>{{/noFacebook}}
 
-            {{#hasFacebookPage}}<a href="{{facebookpage}}" aria-label="Facebook Page" data-tooltip="Facebook Page" data-ga-event="footer_social_link_click" data-ga-label="Facebook Page" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f"></i></a>{{/hasFacebookPage}}
-            {{#noFacebookPage}}<span class="is-disabled" aria-label="Facebook page not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0"><i class="fa-brands fa-facebook-f"></i></span>{{/noFacebookPage}}
+            {{#hasFacebookPage}}<a href="{{facebookpage}}" aria-label="Facebook Page" data-tooltip="Facebook Page" data-ga-event="footer_social_link_click" data-ga-label="Facebook Page" target="_blank" rel="noopener noreferrer" data-l10n-aria-label="home.facebook_page" data-l10n-data-tooltip="home.facebook_page"><i class="fa-brands fa-facebook-f"></i></a>{{/hasFacebookPage}}
+            {{#noFacebookPage}}<span class="is-disabled" aria-label="Facebook page not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0" data-l10n-aria-label="home.facebook_page_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-brands fa-facebook-f"></i></span>{{/noFacebookPage}}
 
-            {{#hasInstagram}}<a href="{{instagram}}" aria-label="Instagram" data-tooltip="Instagram" data-ga-event="footer_social_link_click" data-ga-label="Instagram" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a>{{/hasInstagram}}
-            {{#noInstagram}}<span class="is-disabled" aria-label="Instagram not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0"><i class="fa-brands fa-instagram"></i></span>{{/noInstagram}}
+            {{#hasInstagram}}<a href="{{instagram}}" aria-label="Instagram" data-tooltip="Instagram" data-ga-event="footer_social_link_click" data-ga-label="Instagram" target="_blank" rel="noopener noreferrer" data-l10n-aria-label="home.instagram" data-l10n-data-tooltip="home.instagram"><i class="fa-brands fa-instagram"></i></a>{{/hasInstagram}}
+            {{#noInstagram}}<span class="is-disabled" aria-label="Instagram not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0" data-l10n-aria-label="home.instagram_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-brands fa-instagram"></i></span>{{/noInstagram}}
 
-            {{#hasTwitter}}<a href="{{twitter}}" aria-label="X" data-tooltip="X (Twitter)" data-ga-event="footer_social_link_click" data-ga-label="Twitter" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-x-twitter"></i></a>{{/hasTwitter}}
-            {{#noTwitter}}<span class="is-disabled" aria-label="X not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0"><i class="fa-brands fa-x-twitter"></i></span>{{/noTwitter}}
+            {{#hasTwitter}}<a href="{{twitter}}" aria-label="X" data-tooltip="X (Twitter)" data-ga-event="footer_social_link_click" data-ga-label="Twitter" target="_blank" rel="noopener noreferrer" data-l10n-aria-label="home.x" data-l10n-data-tooltip="home.x_twitter"><i class="fa-brands fa-x-twitter"></i></a>{{/hasTwitter}}
+            {{#noTwitter}}<span class="is-disabled" aria-label="X not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0" data-l10n-aria-label="home.x_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-brands fa-x-twitter"></i></span>{{/noTwitter}}
 
-            {{#hasLinkedin}}<a href="{{linkedin}}" aria-label="LinkedIn" data-tooltip="LinkedIn" data-ga-event="footer_social_link_click" data-ga-label="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin-in"></i></a>{{/hasLinkedin}}
-            {{#noLinkedin}}<span class="is-disabled" aria-label="LinkedIn not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0"><i class="fa-brands fa-linkedin-in"></i></span>{{/noLinkedin}}
+            {{#hasLinkedin}}<a href="{{linkedin}}" aria-label="LinkedIn" data-tooltip="LinkedIn" data-ga-event="footer_social_link_click" data-ga-label="LinkedIn" target="_blank" rel="noopener noreferrer" data-l10n-aria-label="home.linkedin" data-l10n-data-tooltip="home.linkedin"><i class="fa-brands fa-linkedin-in"></i></a>{{/hasLinkedin}}
+            {{#noLinkedin}}<span class="is-disabled" aria-label="LinkedIn not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0" data-l10n-aria-label="home.linkedin_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-brands fa-linkedin-in"></i></span>{{/noLinkedin}}
 
-            {{#hasWebsite}}<a href="{{website}}" aria-label="Website" data-tooltip="Website" data-ga-event="footer_social_link_click" data-ga-label="Website" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-globe"></i></a>{{/hasWebsite}}
-            {{#noWebsite}}<span class="is-disabled" aria-label="Website not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0"><i class="fa-solid fa-globe"></i></span>{{/noWebsite}}
+            {{#hasWebsite}}<a href="{{website}}" aria-label="Website" data-tooltip="Website" data-ga-event="footer_social_link_click" data-ga-label="Website" target="_blank" rel="noopener noreferrer" data-l10n-aria-label="home.website" data-l10n-data-tooltip="home.website"><i class="fa-solid fa-globe"></i></a>{{/hasWebsite}}
+            {{#noWebsite}}<span class="is-disabled" aria-label="Website not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0" data-l10n-aria-label="home.website_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-solid fa-globe"></i></span>{{/noWebsite}}
 
-            {{#hasWhatsapp}}<a href="https://wa.me/91{{whatsapp}}" aria-label="WhatsApp" data-tooltip="WhatsApp" data-ga-event="footer_social_link_click" data-ga-label="WhatsApp" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i></a>{{/hasWhatsapp}}
-            {{#noWhatsapp}}<span class="is-disabled" aria-label="WhatsApp not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0"><i class="fa-brands fa-whatsapp"></i></span>{{/noWhatsapp}}
+            {{#hasWhatsapp}}<a href="https://wa.me/91{{whatsapp}}" aria-label="WhatsApp" data-tooltip="WhatsApp" data-ga-event="footer_social_link_click" data-ga-label="WhatsApp" target="_blank" rel="noopener noreferrer" data-l10n-aria-label="header.whatsapp" data-l10n-data-tooltip="header.whatsapp"><i class="fa-brands fa-whatsapp"></i></a>{{/hasWhatsapp}}
+            {{#noWhatsapp}}<span class="is-disabled" aria-label="WhatsApp not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0" data-l10n-aria-label="header.whatsapp_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-brands fa-whatsapp"></i></span>{{/noWhatsapp}}
 
-            {{#hasYoutube}}<a href="{{youtube}}" aria-label="YouTube" data-tooltip="YouTube" data-ga-event="footer_social_link_click" data-ga-label="YouTube" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i></a>{{/hasYoutube}}
-            {{#noYoutube}}<span class="is-disabled" aria-label="YouTube not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0"><i class="fa-brands fa-youtube"></i></span>{{/noYoutube}}
+            {{#hasYoutube}}<a href="{{youtube}}" aria-label="YouTube" data-tooltip="YouTube" data-ga-event="footer_social_link_click" data-ga-label="YouTube" target="_blank" rel="noopener noreferrer" data-l10n-aria-label="home.youtube" data-l10n-data-tooltip="home.youtube"><i class="fa-brands fa-youtube"></i></a>{{/hasYoutube}}
+            {{#noYoutube}}<span class="is-disabled" aria-label="YouTube not linked" data-tooltip="Not Enabled" aria-disabled="true" role="link" tabindex="0" data-l10n-aria-label="home.youtube_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-brands fa-youtube"></i></span>{{/noYoutube}}
           </div>
         </div>
 
-        <div class="footer-visitor-badge" role="status" aria-label="No. of Visitors">
+        <div class="footer-visitor-badge" role="status" aria-label="No. of Visitors" data-l10n-aria-label="footer.no_of_visitors">
           <i class="fa-solid fa-users footer-visitor-badge-icon" aria-hidden="true"></i>
-          <span class="footer-visitor-badge-label">No. of Visitors:</span>
+          <span class="footer-visitor-badge-label" data-l10n="footer.no_of_visitors_815f19">No. of Visitors:</span>
           <span class="footer-visitor-badge-count" id="visitorCount">0</span>
         </div>
       </div>
 
       <div class="footer-right-col">
         <div class="footer-links-group">
-          <h4>Quick Links</h4>
+          <h4 data-l10n="footer.quick_links">Quick Links</h4>
           <nav class="footer-nav">
-            <a href="/{{slug}}/#about" data-ga-event="footer_nav_link_click" data-ga-label="About">About</a>
-            <a href="/{{slug}}/#services" data-ga-event="footer_nav_link_click" data-ga-label="Services">Services</a>
-            <a href="/{{slug}}/#contact-us" data-ga-event="footer_nav_link_click" data-ga-label="Contact">Contact</a>
-            <a href="/{{slug}}/#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery" data-profile-images hidden>Gallery</a>
-            <a href="/{{slug}}/#faq" data-ga-event="footer_nav_link_click" data-ga-label="FAQ" data-profile-faqs hidden>FAQ</a>
-            {{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}<a class="footer-research-unavailable" role="link" aria-disabled="true" title="No publications available">Research</a>
-            <a href="/{{slug}}/myth-busters" data-ga-event="footer_nav_link_click" data-ga-label="Myth Busters">Myth Busters</a>
+            <a href="/{{slug}}/#about" data-ga-event="footer_nav_link_click" data-ga-label="About" data-l10n="footer.about">About</a>
+            <a href="/{{slug}}/#services" data-ga-event="footer_nav_link_click" data-ga-label="Services" data-l10n="header.services">Services</a>
+            <a href="/{{slug}}/#contact-us" data-ga-event="footer_nav_link_click" data-ga-label="Contact" data-l10n="header.contact">Contact</a>
+            <a href="/{{slug}}/#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery" data-profile-images hidden data-l10n="footer.gallery">Gallery</a>
+            <a href="/{{slug}}/#faq" data-ga-event="footer_nav_link_click" data-ga-label="FAQ" data-profile-faqs hidden data-l10n="footer.faq">FAQ</a>
+            {{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden data-l10n="header.research">Research</a>{{/hasresearchpaper}}<a class="footer-research-unavailable" role="link" aria-disabled="true" title="No publications available" data-l10n-title="footer.no_publications_available" data-l10n="header.research">Research</a>
+            <a href="/{{slug}}/myth-busters" data-ga-event="footer_nav_link_click" data-ga-label="Myth Busters" data-l10n="footer.myth_busters">Myth Busters</a>
           </nav>
         </div>
 
         <div class="footer-links-group">
-          <h4>Legal</h4>
+          <h4 data-l10n="footer.legal">Legal</h4>
           <nav class="footer-nav">
-            <a href="/{{slug}}/privacy-policy" data-ga-event="footer_nav_link_click" data-ga-label="Privacy Policy">Privacy Policy</a>
-            <a href="/{{slug}}/terms-of-service" data-ga-event="footer_nav_link_click" data-ga-label="Terms of Service">Terms of Service</a>
+            <a href="/{{slug}}/privacy-policy" data-ga-event="footer_nav_link_click" data-ga-label="Privacy Policy" data-l10n="consentModal.privacy_policy">Privacy Policy</a>
+            <a href="/{{slug}}/terms-of-service" data-ga-event="footer_nav_link_click" data-ga-label="Terms of Service" data-l10n="footer.terms_of_service">Terms of Service</a>
           </nav>
         </div>
       </div>
     </div>
 
     <div class="footer-bottom-row">
-      <p>&copy; 2026 Dr. {{full_name}}. All rights reserved.</p>
-      <p class="footer-disclaimer">Information, not advice. Content on this site is for general public awareness. It is not medical advice, does not create a doctor–patient relationship and does not replace a consultation.<br>In an emergency, call 112 or go to the nearest hospital.</p>
+      <p data-l10n="footer.2026_doctor_name_all_rights_reserved">&copy; 2026 Dr. {{full_name}}. All rights reserved.</p>
+      <p class="footer-disclaimer"><span class="locale-fragment" data-l10n="footer.information_not_advice_content_on_this_site_is_for_gener">Information, not advice. Content on this site is for general public awareness. It is not medical advice, does not create a doctor–patient relationship and does not replace a consultation.</span><br><span class="locale-fragment" data-l10n="footer.in_an_emergency_call_112_or_go_to_the_nearest_hospital">In an emergency, call 112 or go to the nearest hospital.</span></p>
     </div>
   </footer>
 
@@ -383,10 +393,399 @@
   <script src="{{path}}/script/chatbot.js?v=practice-1" defer></script>
 
 <script src="{{path}}/script/profile-share.js?v=dd3fe5d17b"></script>
-<script src="{{path}}/script/profile-qr.js?v=kyd-motion-9"></script>
+<script src="{{path}}/script/profile-qr.js?v=bc32498821f5"></script>
 <script defer src="{{path}}/script/myths-events.js"></script>
 <script defer src="{{path}}/script/header-fit.js"></script>
   <script defer src="{{path}}/script/publications-videos.js"></script>
 <script defer src="{{path}}/script/practice-motion.js"></script>
-<script defer src="{{path}}/script/specialty-myths.js"></script></body>
+<script defer src="{{path}}/script/specialty-myths.js"></script><div hidden inert data-language-sources>
+<span data-l10n="header.read_in">Read in:</span>
+<span data-l10n="header.website_language">Website language</span>
+<span data-l10n="header.translation_notice">Translation notice</span>
+<span data-l10n="header.know_your_doctor">Know Your Doctor</span>
+<span data-l10n="header.know_your_doctor_qr_code">Know Your Doctor - QR Code</span>
+<span data-l10n="header.your_professional_identity_for_every_touchpoint">Your Professional Identity for every touchpoint</span>
+<span data-l10n="header.view_qr_code">View QR code</span>
+<span data-l10n="header.loading_qr_code">Loading QR code…</span>
+<span data-l10n="header.qr_code_unavailable_close_this_window_and_use_share_prof">QR code unavailable. Close this window and use Share Profile instead.</span>
+<span data-l10n="header.square">Square</span>
+<span data-l10n="header.portrait">Portrait</span>
+<span data-l10n="header.story_status">Story / Status</span>
+<span data-l10n="header.pin">Pin</span>
+<span data-l10n="header.wide">Wide</span>
+<span data-l10n="header.download">Download</span>
+<span data-l10n="header.choose_a_format">Choose a format</span>
+<span data-l10n="header.qr_image_copied_paste_it_into_your_message">QR image copied. Paste it into your message.</span>
+<span data-l10n="header.sharing_is_unavailable_download_the_qr_code_and_attach_i">Sharing is unavailable. Download the QR code and attach it to your message.</span>
+<span data-l10n="header.couldn_t_save_the_complete_card_check_that_the_photo_is">Couldn’t save the complete card. Check that the photo is available and try again.</span>
+<span data-l10n="chatbot.assistant">Assistant</span>
+<span data-l10n="chatbot.assistant_chat_window">Assistant chat window</span>
+<span data-l10n="chatbot.close_chat">Close chat</span>
+<span data-l10n="chatbot.chat_messages">Chat messages</span>
+<span data-l10n="chatbot.type_your_message">Type your message…</span>
+<span data-l10n="chatbot.type_your_message_08d738">Type your message</span>
+<span data-l10n="chatbot.send_message">Send message</span>
+<span data-l10n="chatbot.informational_only_not_medical_advice">Informational only, not medical advice.</span>
+<span data-l10n="chatbot.consult_your_doctor">Consult your doctor.</span>
+<span data-l10n="chatbot.ask_doctor">Ask Doctor</span>
+<span data-l10n="chatbot.ask_doctor_1_new_message">Ask Doctor 1 new message</span>
+<span data-l10n="chatbot.1_new_message">1 new message</span>
+<span data-l10n="chatbot.today">Today</span>
+<span data-l10n="chatbot.the_assistant_is_currently_unavailable_please_contact_th">The assistant is currently unavailable. Please contact the practice to arrange a consultation.</span>
+<span data-l10n="chatbot.sorry_i_m_having_trouble_responding_right_now_please_cal">Sorry, I'm having trouble responding right now. Please call or visit our support page for immediate assistance.</span>
+<span data-l10n="booking.appointments_are_not_available_yet">Appointments are not available yet</span>
+<span data-l10n="booking.no_slots_available">No Slots Available</span>
+<span data-l10n="booking.please_enter_your_full_name">Please enter your full name.</span>
+<span data-l10n="booking.please_enter_your_email_address">Please enter your email address.</span>
+<span data-l10n="booking.please_enter_a_valid_email_address">Please enter a valid email address.</span>
+<span data-l10n="booking.please_enter_your_phone_number">Please enter your phone number.</span>
+<span data-l10n="booking.please_enter_a_valid_phone_number">Please enter a valid phone number.</span>
+<span data-l10n="booking.please_select_a_preferred_date">Please select a preferred date.</span>
+<span data-l10n="booking.date_cannot_be_in_the_past">Date cannot be in the past.</span>
+<span data-l10n="booking.please_select_a_time_slot">Please select a time slot.</span>
+<span data-l10n="booking.please_provide_a_brief_description_min_10_characters">Please provide a brief description (min 10 characters).</span>
+<span data-l10n="booking.please_provide_consent_to_proceed">Please provide consent to proceed.</span>
+<span data-l10n="booking.something_went_wrong_while_booking_your_appointment">Something went wrong while booking your appointment.</span>
+<span data-l10n="booking.something_went_wrong">Something went wrong.</span>
+<span data-l10n="booking.success">Success</span>
+<span data-l10n="booking.error">Error</span>
+<span data-l10n="booking.ok">OK</span>
+<span data-l10n="calendar.january">January</span>
+<span data-l10n="calendar.february">February</span>
+<span data-l10n="calendar.march">March</span>
+<span data-l10n="calendar.april">April</span>
+<span data-l10n="calendar.may">May</span>
+<span data-l10n="calendar.june">June</span>
+<span data-l10n="calendar.july">July</span>
+<span data-l10n="calendar.august">August</span>
+<span data-l10n="calendar.september">September</span>
+<span data-l10n="calendar.october">October</span>
+<span data-l10n="calendar.november">November</span>
+<span data-l10n="calendar.december">December</span>
+<span data-l10n="header.call_not_enabled">Call not enabled</span>
+<span data-l10n="header.whatsapp_not_enabled">WhatsApp not enabled</span>
+<span data-l10n="header.a_public_profile_link_is_not_configured_yet">A public profile link is not configured yet.</span>
+<span data-l10n="header.profile_link_copied">Profile link copied.</span>
+<span data-l10n="header.select_and_copy_the_profile_link">Select and copy the profile link.</span>
+<span data-l10n="booking.your_appointment_is_confirmed">Your appointment is confirmed.</span>
+<span data-l10n="booking.please_join_5_minutes_before_your_scheduled_time_check_y">Please join 5 minutes before your scheduled time. Check your email for details.</span>
+<span data-l10n="booking.your_online_consultation_has_been_booked_successfully">Your online consultation has been booked successfully.</span>
+<span data-l10n="booking.your_appointment_is_confirmed_4de05f">Your Appointment is Confirmed!</span>
+<span data-l10n="booking.appointment_location">Appointment Location:</span>
+<span data-l10n="booking.confirmation_details_have_been_sent_to_your_registered_e">Confirmation details have been sent to your registered email</span>
+<span data-l10n="booking.please_arrive_15_minutes_before_your_scheduled_appointme">Please arrive 15 minutes before your scheduled appointment to complete any necessary check-in.</span>
+<span data-l10n="booking.appointment_confirmation">Appointment confirmation</span>
+<span data-l10n="booking.change_phone_country">Change phone country.</span>
+<span data-l10n="booking.remove_report">Remove report</span>
+<span data-l10n="booking.compressing_image">Compressing image</span>
+<span data-l10n="booking.preview">Preview</span>
+<span data-l10n="booking.error_compressing_image_please_try_another_file">Error compressing image. Please try another file.</span>
+<span data-l10n="calendar.sun">Sun</span>
+<span data-l10n="calendar.mon">Mon</span>
+<span data-l10n="calendar.tue">Tue</span>
+<span data-l10n="calendar.wed">Wed</span>
+<span data-l10n="calendar.thu">Thu</span>
+<span data-l10n="calendar.fri">Fri</span>
+<span data-l10n="calendar.sat">Sat</span>
+<span data-l10n="calendar.am">AM</span>
+<span data-l10n="calendar.pm">PM</span>
+<span data-l10n="booking.compressing_image_07ce37">Compressing image...</span>
+<span data-l10n="booking.choose_a_jpeg_png_or_pdf_of_5_mb_or_less">Choose a JPEG, PNG or PDF of 5 MB or less.</span>
+<span data-l10n="booking.please_wait_for_the_report_preview_to_finish">Please wait for the report preview to finish.</span>
+<span data-l10n="chatbot.open_assistant">Open Assistant</span>
+<span data-l10n="chatbot.hi_there_i_m_your_assistant_how_can_i_help_you_today">Hi there! 👋 I'm your Assistant. How can I help you today?</span>
+<span data-l10n="chatbot.thanks_for_your_message_our_team_will_get_back_to_you_sh">Thanks for your message! Our team will get back to you shortly. For immediate assistance, please call or visit our support page.</span>
+<span data-l10n="myths.of">of</span>
+<span data-l10n="myths.glasses_vision">Glasses &amp; vision</span>
+<span data-l10n="myths.wearing_glasses_makes_my_eyes_weaker">Wearing glasses makes my eyes weaker.</span>
+<span data-l10n="myths.clearer_vision_can_make_the_old_blur_feel_more_noticeabl">Clearer vision can make the old blur feel more noticeable.</span>
+<span data-l10n="myths.glasses_correct_focus_they_do_not_weaken_your_eyes">Glasses correct focus. They do not weaken your eyes.</span>
+<span data-l10n="myths.glasses_help_light_focus_correctly_so_you_can_see_more_c">Glasses help light focus correctly so you can see more clearly. They do not make your eyes weaker or create harmful dependence. After getting used to sharp vision, the blur without glasses may feel more noticeable. A prescription can also change naturally over time, whether or not you wear glasses.</span>
+<span data-l10n="myths.wear_your_prescribed_glasses_as_advised_if_your_vision_c">Wear your prescribed glasses as advised. If your vision changes, have the prescription and your eye health checked.</span>
+<span data-l10n="myths.a_clearer_view_the_same_eyes">A clearer view. The same eyes.</span>
+<span data-l10n="myths.an_eye_chart_and_gently_tilting_spectacles_bring_the_ide">An eye chart and gently tilting spectacles bring the idea of focus into view.</span>
+<span data-l10n="myths.johns_hopkins_medicine_glasses_and_eye_health">Johns Hopkins Medicine · Glasses and eye health</span>
+<span data-l10n="myths.read_the_source_johns_hopkins_medicine_glasses_and_eye_h">Read the source: Johns Hopkins Medicine · Glasses and eye health</span>
+<span data-l10n="myths.aapos_glasses_for_children">AAPOS · Glasses for children</span>
+<span data-l10n="myths.read_the_source_aapos_glasses_for_children">Read the source: AAPOS · Glasses for children</span>
+<span data-l10n="myths.myth_busted_glasses_correct_focus_they_do_not_weaken_you">Myth busted. Glasses correct focus. They do not weaken your eyes.</span>
+<span data-l10n="myths.screens_blue_light">Screens &amp; blue light</span>
+<span data-l10n="myths.blue_light_from_my_phone_is_permanently_damaging_my_reti">Blue light from my phone is permanently damaging my retina.</span>
+<span data-l10n="myths.a_tired_eye_and_a_damaged_retina_are_different_things">A tired eye and a damaged retina are different things.</span>
+<span data-l10n="myths.screen_strain_does_not_prove_retinal_damage">Screen strain does not prove retinal damage.</span>
+<span data-l10n="myths.ordinary_digital_screens_have_not_been_shown_to_cause_re">Ordinary digital screens have not been shown to cause retinal damage from their blue light. Long sessions can still bring dry eyes, headaches or temporary blur, partly because we blink less. Those symptoms deserve attention, but they do not establish blue light injury. Taking regular breaks and blinking can help with comfort.</span>
+<span data-l10n="myths.take_regular_screen_breaks_blink_often_and_seek_an_eye_a">Take regular screen breaks, blink often and seek an eye assessment if discomfort or blurred vision persists.</span>
+<span data-l10n="myths.a_screen_break_brings_a_fresh_blink">A screen break brings a fresh blink.</span>
+<span data-l10n="myths.a_computer_screen_and_a_gently_blinking_eye_set_the_scen">A computer screen and a gently blinking eye set the scene for screen comfort.</span>
+<span data-l10n="myths.american_academy_of_ophthalmology_digital_devices_and_yo">American Academy of Ophthalmology · Digital devices and your eyes</span>
+<span data-l10n="myths.read_the_source_american_academy_of_ophthalmology_digita">Read the source: American Academy of Ophthalmology · Digital devices and your eyes</span>
+<span data-l10n="myths.myth_busted_screen_strain_does_not_prove_retinal_damage">Myth busted. Screen strain does not prove retinal damage.</span>
+<span data-l10n="myths.eye_exercises">Eye exercises</span>
+<span data-l10n="myths.eye_exercises_can_erase_my_spectacle_prescription">Eye exercises can erase my spectacle prescription.</span>
+<span data-l10n="myths.eye_training_cannot_promise_a_prescription_reset">Eye training cannot promise a prescription reset.</span>
+<span data-l10n="myths.exercises_do_not_reverse_ordinary_refractive_errors">Exercises do not reverse ordinary refractive errors.</span>
+<span data-l10n="myths.eye_exercises_do_not_remove_the_need_for_glasses_caused">Eye exercises do not remove the need for glasses caused by ordinary nearsightedness, farsightedness or astigmatism. Those focusing errors are not simply weak muscles to train away. Some clinician prescribed exercises can help a specific coordination problem called convergence insufficiency. That is a different purpose from permanently eliminating a spectacle prescription.</span>
+<span data-l10n="myths.ask_what_condition_an_exercise_is_intended_to_treat_and">Ask what condition an exercise is intended to treat, and continue prescribed vision correction unless your clinician advises otherwise.</span>
+<span data-l10n="myths.movement_is_not_a_prescription_eraser">Movement is not a prescription eraser.</span>
+<span data-l10n="myths.an_eye_follows_a_dotted_movement_path_while_the_glasses">An eye follows a dotted movement path while the glasses remain in place.</span>
+<span data-l10n="myths.american_academy_of_ophthalmology_common_eye_and_vision">American Academy of Ophthalmology · Common eye and vision myths</span>
+<span data-l10n="myths.read_the_source_american_academy_of_ophthalmology_common">Read the source: American Academy of Ophthalmology · Common eye and vision myths</span>
+<span data-l10n="myths.myth_busted_exercises_do_not_reverse_ordinary_refractive">Myth busted. Exercises do not reverse ordinary refractive errors.</span>
+<span data-l10n="myths.glaucoma">Glaucoma</span>
+<span data-l10n="myths.glaucoma_would_warn_me_before_it_damaged_my_sight">Glaucoma would warn me before it damaged my sight.</span>
+<span data-l10n="myths.some_eye_damage_develops_without_an_obvious_alarm">Some eye damage develops without an obvious alarm.</span>
+<span data-l10n="myths.glaucoma_can_damage_sight_quietly">Glaucoma can damage sight quietly.</span>
+<span data-l10n="myths.common_forms_of_glaucoma_often_have_no_noticeable_sympto">Common forms of glaucoma often have no noticeable symptoms at first. Damage to the optic nerve can develop slowly, and changes at the edges of vision can be easy to miss. An eye examination can find problems before you notice them. Treatment can protect remaining vision, but it cannot restore sight already lost to glaucoma.</span>
+<span data-l10n="myths.ask_your_eye_doctor_how_often_you_need_glaucoma_checks_e">Ask your eye doctor how often you need glaucoma checks, especially if the condition runs in your family.</span>
+<span data-l10n="myths.sudden_severe_eye_pain_with_blurred_vision_redness_or_na">Sudden severe eye pain with blurred vision, redness or nausea needs urgent medical assessment now.</span>
+<span data-l10n="myths.the_edges_can_change_quietly">The edges can change quietly.</span>
+<span data-l10n="myths.a_visual_field_grid_and_an_examination_gauge_look_beyond">A visual field grid and an examination gauge look beyond everyday sight.</span>
+<span data-l10n="myths.national_eye_institute_glaucoma">National Eye Institute · Glaucoma</span>
+<span data-l10n="myths.read_the_source_national_eye_institute_glaucoma">Read the source: National Eye Institute · Glaucoma</span>
+<span data-l10n="myths.myth_busted_glaucoma_can_damage_sight_quietly">Myth busted. Glaucoma can damage sight quietly.</span>
+<span data-l10n="myths.cataracts">Cataracts</span>
+<span data-l10n="myths.eye_drops_can_dissolve_cataracts_and_save_me_from_surger">Eye drops can dissolve cataracts and save me from surgery.</span>
+<span data-l10n="myths.a_cloudy_natural_lens_needs_an_evidence_based_solution">A cloudy natural lens needs an evidence based solution.</span>
+<span data-l10n="myths.surgery_is_the_established_way_to_remove_a_cataract">Surgery is the established way to remove a cataract.</span>
+<span data-l10n="myths.a_cataract_is_clouding_inside_the_eye_s_natural_lens_eye">A cataract is clouding inside the eye’s natural lens. Eye drops have not been established as a way to dissolve it. Brighter lighting or updated glasses may help in the early stages, and surgery is not always needed immediately. When treatment is appropriate, surgery replaces the cloudy lens with an artificial one.</span>
+<span data-l10n="myths.discuss_how_cataracts_affect_everyday_activities_and_whe">Discuss how cataracts affect everyday activities and when surgery makes sense. Do not rely on a claimed cataract dissolving product.</span>
+<span data-l10n="myths.the_cloud_is_inside_the_lens">The cloud is inside the lens.</span>
+<span data-l10n="myths.the_cloudy_lens_sits_inside_the_eye_separate_from_the_dr">The cloudy lens sits inside the eye, separate from the drop bottle.</span>
+<span data-l10n="myths.national_eye_institute_cataracts">National Eye Institute · Cataracts</span>
+<span data-l10n="myths.read_the_source_national_eye_institute_cataracts">Read the source: National Eye Institute · Cataracts</span>
+<span data-l10n="myths.myth_busted_surgery_is_the_established_way_to_remove_a_c">Myth busted. Surgery is the established way to remove a cataract.</span>
+<span data-l10n="myths.diabetes_the_eyes">Diabetes &amp; the eyes</span>
+<span data-l10n="myths.i_see_perfectly_so_diabetes_cannot_be_damaging_my_eyes">I see perfectly, so diabetes cannot be damaging my eyes.</span>
+<span data-l10n="myths.sharp_vision_does_not_reveal_every_change_in_the_retina">Sharp vision does not reveal every change in the retina.</span>
+<span data-l10n="myths.diabetic_eye_damage_can_begin_before_vision_changes">Diabetic eye damage can begin before vision changes.</span>
+<span data-l10n="myths.diabetes_can_damage_small_blood_vessels_in_the_retina_be">Diabetes can damage small blood vessels in the retina before you notice blurred vision. Early diabetic retinopathy often has no symptoms, so judging eye health only by how well you see can miss it. Regular retinal examinations help detect changes. Managing blood glucose, blood pressure and cholesterol also matters for protecting your sight.</span>
+<span data-l10n="myths.keep_your_recommended_diabetic_eye_screening_appointment">Keep your recommended diabetic eye screening appointments, even when vision seems normal. Ask your clinician about your screening interval.</span>
+<span data-l10n="myths.a_closer_look_reaches_the_retina">A closer look reaches the retina.</span>
+<span data-l10n="myths.retinal_blood_vessels_and_a_glucose_meter_connect_diabet">Retinal blood vessels and a glucose meter connect diabetes with eye care.</span>
+<span data-l10n="myths.national_eye_institute_diabetic_retinopathy">National Eye Institute · Diabetic retinopathy</span>
+<span data-l10n="myths.read_the_source_national_eye_institute_diabetic_retinopa">Read the source: National Eye Institute · Diabetic retinopathy</span>
+<span data-l10n="myths.myth_busted_diabetic_eye_damage_can_begin_before_vision">Myth busted. Diabetic eye damage can begin before vision changes.</span>
+<span data-l10n="myths.contact_lenses">Contact lenses</span>
+<span data-l10n="myths.if_my_contact_lenses_feel_fine_sleeping_in_them_is_safe">If my contact lenses feel fine, sleeping in them is safe.</span>
+<span data-l10n="myths.comfort_is_not_an_overnight_safety_check">Comfort is not an overnight safety check.</span>
+<span data-l10n="myths.sleeping_in_lenses_raises_the_risk_of_eye_infection">Sleeping in lenses raises the risk of eye infection.</span>
+<span data-l10n="myths.sleeping_or_napping_in_contact_lenses_increases_the_risk">Sleeping or napping in contact lenses increases the risk of serious eye infection, even if they feel comfortable. Risk also exists with lenses prescribed for overnight wear. Follow the wearing schedule your eye care professional gives you; do not assume a comfortable lens is safe to leave in while you sleep.</span>
+<span data-l10n="myths.remove_lenses_before_sleep_unless_your_eye_care_professi">Remove lenses before sleep unless your eye care professional specifically directs otherwise, and follow their lens care instructions.</span>
+<span data-l10n="myths.if_your_eyes_become_red_painful_or_uncomfortable_while_w">If your eyes become red, painful or uncomfortable while wearing contacts, remove the lenses and contact an eye care professional promptly.</span>
+<span data-l10n="myths.bedtime_is_a_lens_care_moment">Bedtime is a lens care moment.</span>
+<span data-l10n="myths.a_floating_lens_its_storage_case_and_a_rocking_moon_set">A floating lens, its storage case and a rocking moon set the scene.</span>
+<span data-l10n="myths.cdc_preventing_contact_lens_infections">CDC · Preventing contact lens infections</span>
+<span data-l10n="myths.read_the_source_cdc_preventing_contact_lens_infections">Read the source: CDC · Preventing contact lens infections</span>
+<span data-l10n="myths.cdc_mmwr_infections_associated_with_sleeping_in_lenses">CDC MMWR · Infections associated with sleeping in lenses</span>
+<span data-l10n="myths.read_the_source_cdc_mmwr_infections_associated_with_slee">Read the source: CDC MMWR · Infections associated with sleeping in lenses</span>
+<span data-l10n="myths.myth_busted_sleeping_in_lenses_raises_the_risk_of_eye_in">Myth busted. Sleeping in lenses raises the risk of eye infection.</span>
+<span data-l10n="myths.flashes_floaters">Flashes &amp; floaters</span>
+<span data-l10n="myths.new_flashes_and_floaters_are_just_ageing_they_can_wait">New flashes and floaters are just ageing. They can wait.</span>
+<span data-l10n="myths.a_sudden_change_deserves_a_prompt_look_inside_the_eye">A sudden change deserves a prompt look inside the eye.</span>
+<span data-l10n="myths.new_flashes_or_a_sudden_shower_of_floaters_need_urgent_a">New flashes or a sudden shower of floaters need urgent assessment.</span>
+<span data-l10n="myths.many_longstanding_floaters_are_harmless_a_sudden_increas">Many longstanding floaters are harmless. A sudden increase, new flashes, or a shadow like a curtain across vision can instead signal a retinal tear or detachment. You cannot reliably tell the difference at home. Prompt examination and treatment, when needed, can help protect sight because a detached retina can cause permanent vision loss.</span>
+<span data-l10n="myths.for_new_flashes_a_sudden_increase_in_floaters_or_a_curta">For new flashes, a sudden increase in floaters, or a curtain or shadow in vision, contact an eye doctor or emergency department immediately.</span>
+<span data-l10n="myths.new_flashes_a_sudden_increase_in_floaters_or_a_curtain_o">New flashes, a sudden increase in floaters, or a curtain or shadow over vision: seek an eye doctor or emergency department immediately.</span>
+<span data-l10n="myths.a_sudden_change_needs_attention">A sudden change needs attention.</span>
+<span data-l10n="myths.slowly_drifting_marks_and_a_still_light_symbol_represent">Slowly drifting marks and a still light symbol represent visual changes that need attention.</span>
+<span data-l10n="myths.national_eye_institute_retinal_detachment">National Eye Institute · Retinal detachment</span>
+<span data-l10n="myths.read_the_source_national_eye_institute_retinal_detachmen">Read the source: National Eye Institute · Retinal detachment</span>
+<span data-l10n="myths.myth_busted_new_flashes_or_a_sudden_shower_of_floaters_n">Myth busted. New flashes or a sudden shower of floaters need urgent assessment.</span>
+<span data-l10n="myths.eye_drop_safety">Eye drop safety</span>
+<span data-l10n="myths.leftover_steroid_eye_drops_are_a_quick_fix_for_any_red_e">Leftover steroid eye drops are a quick fix for any red eye.</span>
+<span data-l10n="myths.the_same_redness_can_have_very_different_causes">The same redness can have very different causes.</span>
+<span data-l10n="myths.the_wrong_steroid_drops_can_make_an_eye_problem_worse">The wrong steroid drops can make an eye problem worse.</span>
+<span data-l10n="myths.steroid_eye_drops_can_be_valuable_for_certain_diagnosed">Steroid eye drops can be valuable for certain diagnosed conditions, but they are not a universal redness remedy. They can hide or worsen some infections and, with prolonged use, raise eye pressure or contribute to cataracts. Using an old prescription for a new problem skips the examination and monitoring that make treatment safer.</span>
+<span data-l10n="myths.do_not_restart_leftover_steroid_drops_for_a_new_red_eye">Do not restart leftover steroid drops for a new red eye. If you are already prescribed them, discuss concerns or changes with the prescriber.</span>
+<span data-l10n="myths.use_steroid_eye_drops_only_as_prescribed_for_your_curren">Use steroid eye drops only as prescribed for your current condition. Do not change an existing treatment without speaking to the prescriber.</span>
+<span data-l10n="myths.the_right_drops_need_the_right_diagnosis">The right drops need the right diagnosis.</span>
+<span data-l10n="myths.a_drop_bottle_sits_beside_an_eye_and_a_prescription_shee">A drop bottle sits beside an eye and a prescription sheet.</span>
+<span data-l10n="myths.dailymed_prednisolone_ophthalmic_prescribing_information">DailyMed · Prednisolone ophthalmic prescribing information</span>
+<span data-l10n="myths.read_the_source_dailymed_prednisolone_ophthalmic_prescri">Read the source: DailyMed · Prednisolone ophthalmic prescribing information</span>
+<span data-l10n="myths.nhs_dexamethasone_eye_drops">NHS · Dexamethasone eye drops</span>
+<span data-l10n="myths.read_the_source_nhs_dexamethasone_eye_drops">Read the source: NHS · Dexamethasone eye drops</span>
+<span data-l10n="myths.myth_busted_the_wrong_steroid_drops_can_make_an_eye_prob">Myth busted. The wrong steroid drops can make an eye problem worse.</span>
+<span data-l10n="myths.lasik_expectations">LASIK expectations</span>
+<span data-l10n="myths.lasik_means_i_will_never_need_glasses_again">LASIK means I will never need glasses again.</span>
+<span data-l10n="myths.a_successful_procedure_does_not_stop_the_eyes_from_agein">A successful procedure does not stop the eyes from ageing.</span>
+<span data-l10n="myths.lasik_cannot_guarantee_lifelong_freedom_from_glasses">LASIK cannot guarantee lifelong freedom from glasses.</span>
+<span data-l10n="myths.lasik_can_reduce_dependence_on_glasses_but_some_people_s">LASIK can reduce dependence on glasses, but some people still need them afterward. It also does not stop the natural ageing of the lens that makes close focusing harder, known as presbyopia. Reading glasses may be needed as you get older, and other vision changes can still occur. Suitability and expectations need an individual assessment.</span>
+<span data-l10n="myths.discuss_likely_distance_and_reading_vision_possible_side">Discuss likely distance and reading vision, possible side effects and the chance of still needing glasses before deciding on surgery.</span>
+<span data-l10n="myths.a_clear_result_realistic_expectations">A clear result. Realistic expectations.</span>
+<span data-l10n="myths.a_treatment_beam_points_toward_a_simplified_cornea_above">A treatment beam points toward a simplified cornea above an open reading book.</span>
+<span data-l10n="myths.fda_lasik_risks_and_limitations">FDA · LASIK risks and limitations</span>
+<span data-l10n="myths.read_the_source_fda_lasik_risks_and_limitations">Read the source: FDA · LASIK risks and limitations</span>
+<span data-l10n="myths.american_academy_of_ophthalmology_presbyopia">American Academy of Ophthalmology · Presbyopia</span>
+<span data-l10n="myths.read_the_source_american_academy_of_ophthalmology_presby">Read the source: American Academy of Ophthalmology · Presbyopia</span>
+<span data-l10n="myths.myth_busted_lasik_cannot_guarantee_lifelong_freedom_from">Myth busted. LASIK cannot guarantee lifelong freedom from glasses.</span>
+<span data-l10n="myths.children_s_vision">Children’s vision</span>
+<span data-l10n="myths.children_naturally_grow_out_of_a_lazy_eye">Children naturally grow out of a lazy eye.</span>
+<span data-l10n="myths.growing_up_is_not_a_treatment_plan_for_developing_vision">Growing up is not a treatment plan for developing vision.</span>
+<span data-l10n="myths.amblyopia_needs_timely_assessment_and_treatment">Amblyopia needs timely assessment and treatment.</span>
+<span data-l10n="myths.amblyopia_develops_when_the_brain_does_not_learn_to_see">Amblyopia develops when the brain does not learn to see clearly through one or both eyes during childhood. A child may not complain, and the eyes can look normal. Waiting for it to disappear can leave lasting vision problems. Treatment generally works better when started early and may involve glasses, patching or other prescribed approaches.</span>
+<span data-l10n="myths.keep_childhood_vision_screening_appointments_and_seek_an">Keep childhood vision screening appointments and seek an eye assessment if there is a concern. Use patches or drops only as prescribed.</span>
+<span data-l10n="myths.a_child_may_not_notice_or_report_reduced_vision_amblyopi">A child may not notice or report reduced vision. Amblyopia needs an eye assessment and a clinician guided treatment plan.</span>
+<span data-l10n="myths.growing_vision_needs_an_early_look">Growing vision needs an early look.</span>
+<span data-l10n="myths.two_eye_symbols_sit_above_small_spectacle_frames_beside">Two eye symbols sit above small spectacle frames beside an eye chart.</span>
+<span data-l10n="myths.aapos_amblyopia">AAPOS · Amblyopia</span>
+<span data-l10n="myths.read_the_source_aapos_amblyopia">Read the source: AAPOS · Amblyopia</span>
+<span data-l10n="myths.myth_busted_amblyopia_needs_timely_assessment_and_treatm">Myth busted. Amblyopia needs timely assessment and treatment.</span>
+<span data-l10n="myths.glasses_help_focus_light">Glasses help focus light</span>
+<span data-l10n="myths.an_eye_spectacle_lenses_and_an_eye_chart_the_answer_adds">An eye, spectacle lenses, and an eye chart. The answer adds a clear focus target; glasses are optical aids.</span>
+<span data-l10n="myths.screens_blinking_and_comfortable_breaks">Screens, blinking, and comfortable breaks</span>
+<span data-l10n="myths.a_blue_computer_screen_and_a_gently_blinking_eye_with_a">A blue computer screen and a gently blinking eye, with a pause symbol after the reveal. This is an illustration of screen comfort, not retinal damage.</span>
+<span data-l10n="myths.eye_exercises_and_prescription_lenses">Eye exercises and prescription lenses</span>
+<span data-l10n="myths.an_eye_follows_a_gentle_dashed_route_above_spectacles_a">An eye follows a gentle dashed route above spectacles. A clinical eye chart appears with the answer; exercise does not erase a refractive prescription.</span>
+<span data-l10n="myths.an_eye_examination_can_find_silent_disease">An eye examination can find silent disease</span>
+<span data-l10n="myths.an_eye_sits_beside_an_examination_gauge_and_a_visual_fie">An eye sits beside an examination gauge and a visual-field grid. The illustration emphasizes testing, not a self-diagnosis or restoration of lost sight.</span>
+<span data-l10n="myths.a_cloudy_lens_needs_the_right_assessment">A cloudy lens needs the right assessment</span>
+<span data-l10n="myths.a_simplified_cloudy_lens_inside_an_eye_is_paired_with_a">A simplified cloudy lens inside an eye is paired with a drop bottle. The answer adds a surgical-care instrument and clinical check; the lens never magically clears.</span>
+<span data-l10n="myths.clear_vision_does_not_reveal_every_retinal_change">Clear vision does not reveal every retinal change</span>
+<span data-l10n="myths.retinal_blood_vessels_are_visible_inside_a_simplified_ey">Retinal blood vessels are visible inside a simplified eye beside a glucose meter. The answer adds a clinical examination checklist.</span>
+<span data-l10n="myths.comfort_is_not_an_overnight_safety_check_46ac65">Comfort is not an overnight safety check</span>
+<span data-l10n="myths.a_contact_lens_floats_above_its_storage_case_beneath_a_m">A contact lens floats above its storage case beneath a moon. The revealed scene adds a caution symbol; overnight wear can increase infection risk.</span>
+<span data-l10n="myths.new_flashes_and_floaters_deserve_prompt_attention">New flashes and floaters deserve prompt attention</span>
+<span data-l10n="myths.a_simplified_retinal_edge_several_floating_specks_and_a">A simplified retinal edge, several floating specks, and a static light symbol. A clinical urgency symbol appears on reveal; nothing in this scene flashes.</span>
+<span data-l10n="myths.eye_medicines_need_the_right_diagnosis">Eye medicines need the right diagnosis</span>
+<span data-l10n="myths.a_prescription_marked_eye_drop_bottle_stands_beside_an_e">A prescription-marked eye-drop bottle stands beside an eye and a prescription sheet. The answer highlights clinical review instead of reusing leftover medicine.</span>
+<span data-l10n="myths.corneal_correction_and_future_vision_needs">Corneal correction and future vision needs</span>
+<span data-l10n="myths.a_simplified_eye_with_a_corneal_treatment_beam_sits_abov">A simplified eye with a corneal treatment beam sits above a reading book. Spectacles remain in the answer illustration because future glasses may still be needed.</span>
+<span data-l10n="myths.childhood_vision_develops_with_timely_care">Childhood vision develops with timely care</span>
+<span data-l10n="myths.a_pair_of_eyes_child_sized_spectacle_frames_and_an_eye_c">A pair of eyes, child-sized spectacle frames, and an eye chart. One illustrated treatment patch appears after the answer; treatment must be individualized by a clinician.</span>
+<span data-l10n="myths.an_eye_curious_to_discover">An eye, curious to discover</span>
+<span data-l10n="myths.digidr_ophthalmology_myth_busters">DigiDr Ophthalmology Myth Busters</span>
+<span data-l10n="myths.replay_the_myth_busters_celebration">Replay the Myth Busters celebration</span>
+<span data-l10n="myths.replay_the_celebration">Replay the celebration</span>
+<span data-l10n="myths.explore_eye_health_myths">Explore eye health myths</span>
+<span data-l10n="myths.myth_collections">Myth collections</span>
+<span data-l10n="myths.slide">slide</span>
+<span data-l10n="myths.myth_1_of_11">Myth 1 of 11</span>
+<span data-l10n="myths.choose_a_myth">Choose a myth</span>
+<span data-l10n="myths.an_upvote_means_worth_exploring_not_that_the_myth_is_tru">An upvote means worth exploring, not that the myth is true</span>
+<span data-l10n="myths.discover_the_answer">Discover the answer</span>
+<span data-l10n="myths.close_dialog">Close dialog</span>
+<span data-l10n="myths.all_11_eye_myths">All 11 eye myths</span>
+<span data-l10n="myths.discovered">Discovered</span>
+<span data-l10n="myths.i_ve_heard_that_wearing_glasses_makes_eyes_weaker">I’ve heard that wearing glasses makes eyes weaker.</span>
+<span data-l10n="myths.saved_myth">Saved myth</span>
+<span data-l10n="myths.the_ophthalmology_edition">The ophthalmology edition</span>
+<span data-l10n="myths.by_digidr">By DigiDr</span>
+<span data-l10n="myths.myth">MYTH</span>
+<span data-l10n="myths.11_eye_myths">11 eye myths.</span>
+<span data-l10n="myths.see_things">See things</span>
+<span data-l10n="myths.differently">differently.</span>
+<span data-l10n="myths.things_you_ve_heard">Things you’ve heard.</span>
+<span data-l10n="myths.facts_worth_seeing_clearly">Facts worth seeing clearly.</span>
+<span data-l10n="myths.pick_a_myth_reveal_the_answer">Pick a myth. Reveal the answer.</span>
+<span data-l10n="myths.keep_the_curiosity_going">Keep the curiosity going</span>
+<span data-l10n="myths.heard_another_eye_myth">Heard another eye myth?</span>
+<span data-l10n="myths.save_something_you_ve_heard_for_a_better_conversation_wi">Save something you’ve heard for a better conversation with your eye doctor.</span>
+<span data-l10n="myths.add_your_myth">Add your myth</span>
+<span data-l10n="myths.top">Top</span>
+<span data-l10n="myths.mine">Mine</span>
+<span data-l10n="myths.show_all_11">Show all 11</span>
+<span data-l10n="myths.previous">Previous</span>
+<span data-l10n="myths.next_myth">Next myth</span>
+<span data-l10n="myths.choose_any_card_take_your_time">Choose any card. Take your time.</span>
+<span data-l10n="myths.general_eye_health_education_content_awaits_clinician_re">General eye health education. Content awaits clinician review.</span>
+<span data-l10n="myths.about_these_myths">About these myths</span>
+<span data-l10n="myths.interactive_preview_votes_and_saved_myths_stay_on_this_d">Interactive preview · Votes and saved myths stay on this device.</span>
+<span data-l10n="myths.card">CARD</span>
+<span data-l10n="myths.the_myth">THE MYTH</span>
+<span data-l10n="myths.11_myths">11 myths</span>
+<span data-l10n="myths.a_fresh_perspective">A FRESH PERSPECTIVE</span>
+<span data-l10n="myths.one_tap_to_see_what_the_evidence_says">One tap to see what the evidence says.</span>
+<span data-l10n="myths.reveal_the_answer">Reveal the answer</span>
+<span data-l10n="myths.a_short_explanation_sources_included">A short explanation. Sources included.</span>
+<span data-l10n="myths.myth_busted">MYTH BUSTED</span>
+<span data-l10n="myths.your_next_step">Your next step</span>
+<span data-l10n="myths.read_the_evidence">Read the evidence</span>
+<span data-l10n="myths.hide_answer">Hide answer</span>
+<span data-l10n="myths.your_myths_your_next_conversation">Your myths. Your next conversation.</span>
+<span data-l10n="myths.saved_on_this_device_copy_a_myth_to_discuss_with_your_ey">Saved on this device. Copy a myth to discuss with your eye doctor.</span>
+<span data-l10n="myths.copy_myth">Copy myth</span>
+<span data-l10n="myths.delete_local_copy">Delete local copy</span>
+<span data-l10n="myths.add_another_myth">Add another myth</span>
+<span data-l10n="myths.the_myth_i_heard">The myth I heard</span>
+<span data-l10n="myths.keep_it_general_leave_out_personal_health_details">Keep it general. Leave out personal health details.</span>
+<span data-l10n="myths.save_it_for">Save it for</span>
+<span data-l10n="myths.my_eye_doctor">My eye doctor</span>
+<span data-l10n="myths.a_conversation_at_my_next_visit">A conversation at my next visit.</span>
+<span data-l10n="myths.a_future_myth_card">A future myth card</span>
+<span data-l10n="myths.a_topic_to_consider_after_review">A topic to consider after review.</span>
+<span data-l10n="myths.cancel">Cancel</span>
+<span data-l10n="myths.view_in_mine">View in Mine</span>
+<span data-l10n="myths.selected_for_patient_relevance">Selected for patient relevance.</span>
+<span data-l10n="myths.these_11_myths_are_an_editorial_selection_not_a_populari">These 11 myths are an editorial selection, not a popularity ranking or a patient survey. Card numbers show their position in the collection.</span>
+<span data-l10n="myths.evidence_you_can_open">Evidence you can open.</span>
+<span data-l10n="myths.each_answer_links_to_an_eye_health_authority_or_primary">Each answer links to an eye health authority or primary source. This is a patient education draft for clinician review, not a diagnosis or personal treatment plan.</span>
+<span data-l10n="myths.a_vote_means_worth_exploring">A vote means worth exploring.</span>
+<span data-l10n="myths.it_does_not_mean_that_the_myth_is_true">It does not mean that the myth is true.</span>
+<span data-l10n="myths.your_saved_myths">Your saved myths.</span>
+<span data-l10n="myths.busters">BUSTERS</span>
+<span data-l10n="myths.motion_is_paused">Motion is paused.</span>
+<span data-l10n="myths.vote_rank">Vote rank</span>
+<span data-l10n="myths.upvote">Upvote</span>
+<span data-l10n="myths.upvoted">Upvoted</span>
+<span data-l10n="myths.act_promptly">Act promptly</span>
+<span data-l10n="myths.care_note">Care note</span>
+<span data-l10n="myths.a_closer_look_at_the_facts">A closer look at the facts.</span>
+<span data-l10n="myths.back_to_first">Back to first</span>
+<span data-l10n="myths.explore_again">Explore again</span>
+<span data-l10n="myths.a_clearer_picture">A clearer picture</span>
+<span data-l10n="myths.discovered_explore_again">Discovered · explore again</span>
+<span data-l10n="myths.tap_to_discover">Tap to discover</span>
+<span data-l10n="myths.answer_to_myth">Answer to myth</span>
+<span data-l10n="myths.myth_a4e7cd">Myth</span>
+<span data-l10n="myths.future_topic">Future topic</span>
+<span data-l10n="myths.for_my_eye_doctor">For my eye doctor</span>
+<span data-l10n="myths.submitted_for_review_local_copy">Submitted for review · Local copy</span>
+<span data-l10n="myths.saved_locally_not_sent">Saved locally · Not sent</span>
+<span data-l10n="myths.resume_motion">Resume motion</span>
+<span data-l10n="myths.pause_motion">Pause motion</span>
+<span data-l10n="myths.reduced_motion_on">Reduced motion on</span>
+<span data-l10n="myths.the_vote_service_returned_an_invalid_result">The vote service returned an invalid result.</span>
+<span data-l10n="myths.vote_kept_for_this_visit_device_storage_is_unavailable">Vote kept for this visit. Device storage is unavailable.</span>
+<span data-l10n="myths.upvoted_as_worth_exploring">Upvoted as worth exploring.</span>
+<span data-l10n="myths.upvote_removed">Upvote removed.</span>
+<span data-l10n="myths.the_vote_could_not_be_saved_please_try_again">The vote could not be saved. Please try again.</span>
+<span data-l10n="myths.11_myths_pick_your_surprise">11 myths. Pick your surprise.</span>
+<span data-l10n="myths.an_editorial_selection_start_anywhere">An editorial selection. Start anywhere.</span>
+<span data-l10n="myths.save_a_claim_you_would_like_to_understand_better">Save a claim you would like to understand better.</span>
+<span data-l10n="myths.your_submission_starts_private_a_future_topic_may_be_rev">Your submission starts private. A future topic may be reviewed for publication without personal details. This is not an urgent care service.</span>
+<span data-l10n="myths.saved_on_this_device_only_nothing_is_sent_to_a_doctor_or">Saved on this device only. Nothing is sent to a doctor or published. You can copy your myth to discuss at your next visit.</span>
+<span data-l10n="myths.submit_my_myth">Submit my myth</span>
+<span data-l10n="myths.save_my_myth">Save my myth</span>
+<span data-l10n="myths.use_10_to_240_characters_to_describe_the_myth">Use 10 to 240 characters to describe the myth.</span>
+<span data-l10n="myths.the_submission_service_did_not_confirm_your_myth_please">The submission service did not confirm your myth. Please try again.</span>
+<span data-l10n="myths.your_myth_is_submitted">Your myth is submitted.</span>
+<span data-l10n="myths.your_myth_is_saved">Your myth is saved.</span>
+<span data-l10n="myths.saved_for_this_visit">Saved for this visit.</span>
+<span data-l10n="myths.your_myth_is_in_the_private_review_queue_it_is_not_publi">Your myth is in the private review queue. It is not published automatically.</span>
+<span data-l10n="myths.you_ll_find_it_in_mine_copy_it_whenever_you_re_ready_to">You’ll find it in Mine. Copy it whenever you’re ready to discuss it with your eye doctor. Nothing has been sent or published.</span>
+<span data-l10n="myths.device_storage_is_unavailable_copy_your_myth_before_clos">Device storage is unavailable. Copy your myth before closing this page. Nothing has been sent or published.</span>
+<span data-l10n="myths.your_myth_was_submitted_for_private_review">Your myth was submitted for private review.</span>
+<span data-l10n="myths.your_myth_is_saved_in_mine">Your myth is saved in Mine.</span>
+<span data-l10n="myths.your_myth_is_saved_for_this_visit_only">Your myth is saved for this visit only.</span>
+<span data-l10n="myths.your_myth_could_not_be_saved_please_try_again">Your myth could not be saved. Please try again.</span>
+<span data-l10n="myths.myth_copied">Myth copied.</span>
+<span data-l10n="myths.copy_your_myth">Copy your myth</span>
+<span data-l10n="myths.select_the_text_below_and_copy_it">Select the text below and copy it.</span>
+<span data-l10n="myths.local_copy_deleted">Local copy deleted.</span>
+<span data-l10n="myths.removed_for_this_visit_device_storage_is_unavailable">Removed for this visit. Device storage is unavailable.</span>
+<span data-l10n="myths.a_clearer_view_of_the_facts">A clearer view of the facts.</span>
+<span data-l10n="myths.counts_come_from_the_connected_service">Counts come from the connected service.</span>
+<span data-l10n="myths.preview_votes_begin_at_zero_and_reflect_only_your_choice">Preview votes begin at zero and reflect only your choices on this device. No community totals are invented.</span>
+<span data-l10n="myths.the_connected_clinic_service_handles_submissions_accordi">The connected clinic service handles submissions according to its privacy policy. Deleting a local copy does not delete a submitted server record.</span>
+<span data-l10n="myths.this_preview_has_no_account_analytics_or_server_submissi">This preview has no account, analytics or server submission. Votes and saved myths use this browser’s storage. Anyone using the same browser can see them.</span>
+<span data-l10n="myths.invalid_state_response">Invalid state response.</span>
+<span data-l10n="myths.invalid_vote_total">Invalid vote total.</span>
+<span data-l10n="myths.connected_voting_new_myth_submissions_enter_private_revi">Connected voting · New myth submissions enter private review before publication.</span>
+<span data-l10n="myths.upvote_de95f1">upvote</span>
+<span data-l10n="myths.upvote_this_topic_as_worth_exploring">Upvote this topic as worth exploring</span>
+<span data-l10n="myths.remove_upvote_from_this_topic_as_worth_exploring">Remove upvote from this topic as worth exploring</span>
+<span data-l10n="myths.it_does_not_mean_that_the_myth_is_true_counts_come_from">It does not mean that the myth is true. Counts come from the connected service.</span>
+<span data-l10n="myths.it_does_not_mean_that_the_myth_is_true_preview_votes_beg">It does not mean that the myth is true. Preview votes begin at zero and reflect only your choices on this device. No community totals are invented.</span>
+</div>
+</body>
 </html>
