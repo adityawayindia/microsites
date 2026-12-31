@@ -1,0 +1,55 @@
+--- ujjawal-mittal
+
++++ cloud
+
+@@ -40 +40 @@
+
+-  <meta property="og:image" content="{{ogimage}}" />
++  <meta property="og:image" content="https://storage.googleapis.com/digidr/microsites/ujjawal-mittal/assets/Ujjawal.png" />
+@@ -49 +49 @@
+
+-  <meta name="twitter:image" content="{{ogimage}}" />
++  <meta name="twitter:image" content="https://storage.googleapis.com/digidr/microsites/ujjawal-mittal/assets/Ujjawal.png" />
+@@ -89 +89 @@
+
+-<link rel="stylesheet" href="{{path}}/styles/profile-qr.css?v=kyd-motion-8">
++  <link rel="stylesheet" href="{{path}}/styles/publications-videos.css">
+@@ -106,0 +107 @@
+
++        
+@@ -109,3 +110,3 @@
+
+-{{#hasresearchpaper}}<a href="#research-papers" data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}" hidden data-ga-event="nav_link_click" data-ga-label="Research">Research</a>{{/hasresearchpaper}}
+-
+-
++        {{#hasresearchpaper}}<a href="#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}
++        
++        
+@@ -113 +114,2 @@
+
+-<a class="doc-login" href="https://web.digidr.app/" target="_blank" rel="noopener noreferrer" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
++<!-- <a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a> -->
++        <a class="doc-login" href="https://web.digidr.app/" target="_blank" rel="noopener noreferrer" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
+@@ -127 +129 @@
+
+-<div class="profile-side-rail" data-side-rail data-qrcode="{{qrcode}}" data-with-whatsapp data-share-scope role="group" aria-label="Profile quick actions">
++<div class="profile-side-rail" data-side-rail data-with-whatsapp data-share-scope role="group" aria-label="Profile quick actions">
+@@ -606 +608 @@
+
+-      {{#hasyoutubechannel}}<a class="video-channel-link" href="{{youtubechannelurl}}" target="_blank" rel="noopener noreferrer"><img src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/youtube-play.svg" alt="" width="22" height="15">Visit YT Channel</a>{{/hasyoutubechannel}}
++      {{#hasyoutubechannel}}<a class="video-channel-link" data-ga-event="youtube_channel_click" href="{{youtubechannelurl}}" target="_blank" rel="noopener noreferrer"><img src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/youtube-play.svg" alt="" width="22" height="15">Visit YT Channel</a>{{/hasyoutubechannel}}
+@@ -906,2 +908,2 @@
+
+-{{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}" hidden data-ga-event="footer_nav_link_click" data-ga-label="Research">Research</a>{{/hasresearchpaper}}<a class="footer-research-unavailable" role="link" aria-disabled="true" title="No publications available">Research</a>
+-            <a href="#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery" data-profile-images="">Gallery</a>
++        {{#hasresearchpaper}}<a href="#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}<a class="footer-research-unavailable" role="link" aria-disabled="true" title="No publications available">Research</a>
++            <a href="#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery" data-profile-images="{{#images}}{{image}}&#10;{{/images}}">Gallery</a>
+@@ -936,0 +939 @@
+
++  <script src="{{path}}/script/publications-videos.js"></script>
+@@ -958 +960,0 @@
+
+-<script src="{{path}}/script/profile-qr.js?v=bc32498821f5"></script>
+@@ -982,0 +985 @@
+
++  

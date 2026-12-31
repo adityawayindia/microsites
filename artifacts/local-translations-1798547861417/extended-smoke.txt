@@ -1,0 +1,37 @@
+      // Exercise labels that are composed at runtime and a panel created after switching.
+      await p.evaluate(()=>{
+        const r=document.querySelector('demo-myths').shadowRoot;
+        const box=document.createElement('section');
+        box.id='late-panel';
+        box.innerHTML='<div role="dialog" aria-label="Browse myths"><h3>Show all 4</h3>'+
+          '<div class="saved-item"><h3>Services</h3><p>Services</p><small>Saved on this device</small></div>'+
+          '<div class="thread-message"><p>Services</p></div><div class="mine-private-context"><p>Services</p></div>'+
+          '<textarea placeholder="Your question">Services</textarea></div>'+
+          '<div class="rank">Preview rank — · 2 upvotes</div>'+
+          '<span class="busters">'+[...'BUSTERS'].map(c=>'<span>'+c+'</span>').join('')+'</span>';
+        r.append(box);
+        r.querySelector('.question').setAttribute('aria-label','Answer to myth 2 of 4: The Moon');
+      });
+      const panel=widget.locator('#late-panel');
+      const verifyPanel=async hi=>{
+        const pair=(en,translated)=>hi?translated:en;
+        assert.equal(await panel.locator('[role=dialog]').getAttribute('aria-label'),pair('Browse myths','मिथक देखें'));
+        assert.equal(await panel.locator('[role=dialog] > h3').textContent(),pair('Show all 4','सभी 4 देखें'));
+        assert.equal(await panel.locator('small').textContent(),pair('Saved on this device','इस डिवाइस पर सहेजा गया'));
+        assert.equal(await panel.locator('textarea').getAttribute('placeholder'),pair('Your question','आपका सवाल'));
+        assert.equal(await panel.locator('textarea').inputValue(),'Services');
+        for (const sel of ['.saved-item h3','.saved-item p','.thread-message p','.mine-private-context p'])
+          assert.equal(await panel.locator(sel).textContent(),'Services');
+        assert.equal(await panel.locator('.rank').textContent(),pair('Preview rank — · 2 upvotes','पूर्वावलोकन रैंक — · 2 वोट'));
+        assert.equal(await panel.locator('.busters').textContent(),pair('BUSTERS','भंजक'));
+        assert.equal(await widget.locator('.question').getAttribute('aria-label'),pair('Answer to myth 2 of 4: The Moon','मिथक का उत्तर 2 में से 4: चंद्रमा'));
+        assert.equal(await p.locator('#chatbotMessages').getAttribute('aria-label'),pair('Chat messages','चैट संदेश'));
+        assert.equal(await p.locator('.video-poster').getAttribute('aria-label'),pair('Watch video — Services','वीडियो देखें — सेवाएँ'));
+        assert.equal(await p.locator('.gallery-item').getAttribute('aria-label'),pair('Practice photograph 2 of 4','क्लिनिक का चित्र 2 में से 4'));
+        assert.equal(await p.locator('[data-legal-credentials]').textContent(),pair('Registration No. 12345','पंजीकरण संख्या 12345'));
+      };
+      await verifyPanel(true);
+      await lang('en');
+      await verifyPanel(false);
+      await lang('hi');
+      await verifyPanel(true);

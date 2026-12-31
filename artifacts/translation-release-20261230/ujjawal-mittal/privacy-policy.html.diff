@@ -1,0 +1,23 @@
+--- ujjawal-mittal
+
++++ cloud
+
+@@ -42 +42 @@
+
+-  <meta property="og:image" content="{{ogimage}}" />
++  <meta property="og:image" content="https://storage.googleapis.com/digidr/microsites/ujjawal-mittal/assets/Ujjawal.png" />
+@@ -49 +49 @@
+
+-  <meta name="twitter:image" content="{{ogimage}}" />
++  <meta name="twitter:image" content="https://storage.googleapis.com/digidr/microsites/ujjawal-mittal/assets/Ujjawal.png" />
+@@ -68,0 +69 @@
+
++  <link rel="stylesheet" href="{{path}}/styles/publications-videos.css">
+@@ -265 +266 @@
+
+-{{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}" hidden data-ga-event="footer_nav_link_click" data-ga-label="Research">Research</a>{{/hasresearchpaper}}<a class="footer-research-unavailable" role="link" aria-disabled="true" title="No publications available">Research</a>
++        {{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}<a class="footer-research-unavailable" role="link" aria-disabled="true" title="No publications available">Research</a>
+@@ -312,0 +314,2 @@
+
++<template id="publication-shortcut-records">{{#hasresearchpaper}}{{#researchpaper}}<span>{{title}}</span>{{/researchpaper}}{{/hasresearchpaper}}</template>
++  <script src="{{path}}/script/publications-videos.js"></script>

@@ -1,0 +1,86 @@
+--- siddharth-kataruka
+
++++ cloud
+
+@@ -59 +59 @@
+
+-  <link rel="stylesheet" href="{{path}}/styles/style.css?v=0fae825967" />
++  <link rel="stylesheet" href="{{path}}/styles/style.css?v=a025f24e40" />
+@@ -95 +95 @@
+
+-<link rel="stylesheet" href="{{path}}/styles/profile-qr.css?v=kyd-motion-8">
++<link rel="stylesheet" href="{{path}}/styles/profile-qr.css?v=5d42f0f4cc57">
+@@ -163,25 +163,30 @@
+
+-{{#has_banner}}
+-<div
+-  class="digidr-banner-module single-image-banner-section"
+-  id="digidrBannerModule"
+-  data-banner-active="true"
+-  data-banner-start="{{banner_start}}"
+-  data-banner-end="{{banner_end}}"
+-  aria-label="Main Clinic Banner"
+-  data-banner-src="{{banner_src}}"
+-  data-banner-src-mobile="{{banner_src_mobile}}"
+-  data-banner-alt="{{banner_alt}}"
+-  data-banner-href="#"
+->
+-  <div class="container digidr-banner-container single-image-banner-container">
+-    <a href="#" class="digidr-banner-link" id="digidrBannerLink" aria-label="Clinic Promo Banner">
+-      <div class="digidr-banner-wrap single-image-banner-wrap">
+-        <picture>
+-          <source media="(max-width: 768px)" srcset="{{banner_src_mobile}}" />
+-          <img src="{{banner_src}}" alt="{{banner_alt}}" class="digidr-banner-img single-image-banner-img" id="digidrBannerImg" loading="eager" />
+-        </picture>
+-      </div>
+-    </a>
+-  </div>
+-</div>
+-{{/has_banner}}
++    {{#has_banner}}
++    <div
++      class="digidr-banner-module single-image-banner-section"
++      id="digidrBannerModule"
++      data-banner-active="true"
++      data-banner-start="{{banner_start}}"
++      data-banner-end="{{banner_end}}"
++      aria-label="Main Clinic Banner"
++      data-banner-src="{{banner_src}}"
++      data-banner-src-mobile="{{banner_src_mobile}}"
++      data-banner-alt="{{banner_alt}}"
++    >
++      <div class="container digidr-banner-container single-image-banner-container">
++        <div>
++          <div class="digidr-banner-wrap single-image-banner-wrap">
++            <picture>
++              <source media="(max-width: 768px)" srcset="{{banner_src_mobile}}" />
++              <img
++                src="{{banner_src}}"
++                alt="{{banner_alt}}"
++                class="digidr-banner-img single-image-banner-img"
++                id="digidrBannerImg"
++                loading="eager"
++              />
++            </picture>
++          </div>
++        </div>
++      </div>
++    </div>
++    {{/has_banner}}
+@@ -190,2 +195 @@
+
+-    <div class="hero-stage" style="position:relative;isolation:isolate;">
+-      <img class="specialty-backdrop" src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/hero-specialty.webp" width="1536" height="864" alt="" aria-hidden="true" decoding="async" fetchpriority="low" style="position:absolute;inset:0;z-index:-1;display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 50%;pointer-events:none;opacity:0.24;mask-image:linear-gradient(250deg,#000,rgba(0,0,0,.62) 48%,rgba(0,0,0,.9))">
++    <div class="hero-stage">
+@@ -557 +561 @@
+
+-<section class="research-section" id="research-papers" aria-labelledby="research-title" style="--research-bg-image: url('https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/research-backdrop.webp')" hidden>
++<section class="research-section" id="research-papers" aria-labelledby="research-title" hidden>
+@@ -892 +896 @@
+
+-            {{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}<a class="footer-research-unavailable" role="link" aria-disabled="true" title="No publications available">Research</a>
++            {{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}
+@@ -917 +921 @@
+
+-  <script src="{{path}}/script/index.js?v=6c36d533ff"></script>
++  <script src="{{path}}/script/index.js?v=practice-1"></script>

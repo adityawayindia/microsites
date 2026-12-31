@@ -1,0 +1,47 @@
+--- ujjawal-mittal
+
++++ cloud
+
+@@ -40 +40 @@
+
+-  <meta property="og:image" content="{{ogimage}}" />
++  <meta property="og:image" content="https://storage.googleapis.com/digidr/microsites/ujjawal-mittal/assets/Ujjawal.png" />
+@@ -49 +49 @@
+
+-  <meta name="twitter:image" content="{{ogimage}}" />
++  <meta name="twitter:image" content="https://storage.googleapis.com/digidr/microsites/ujjawal-mittal/assets/Ujjawal.png" />
+@@ -89 +89 @@
+
+-<link rel="stylesheet" href="{{path}}/styles/profile-qr.css?v=kyd-motion-8">
++  <link rel="stylesheet" href="{{path}}/styles/publications-videos.css">
+@@ -106,0 +107 @@
+
++        
+@@ -109,3 +110,3 @@
+
+-{{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}" hidden data-ga-event="nav_link_click" data-ga-label="Research">Research</a>{{/hasresearchpaper}}
+-
+-
++        {{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}
++        
++        
+@@ -113 +114,2 @@
+
+-<a class="doc-login" href="https://web.digidr.app/" target="_blank" rel="noopener noreferrer" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
++<!-- <a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a> -->
++        <a class="doc-login" href="https://web.digidr.app/" target="_blank" rel="noopener noreferrer" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
+@@ -127 +129 @@
+
+-<div class="profile-side-rail" data-side-rail data-qrcode="{{qrcode}}" data-with-whatsapp data-share-scope role="group" aria-label="Profile quick actions">
++<div class="profile-side-rail" data-side-rail data-with-whatsapp data-share-scope role="group" aria-label="Profile quick actions">
+@@ -389 +391 @@
+
+-{{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}" hidden data-ga-event="footer_nav_link_click" data-ga-label="Research">Research</a>{{/hasresearchpaper}}<a class="footer-research-unavailable" role="link" aria-disabled="true" title="No publications available">Research</a>
++        {{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}<a class="footer-research-unavailable" role="link" aria-disabled="true" title="No publications available">Research</a>
+@@ -441 +442,0 @@
+
+-<script src="{{path}}/script/profile-qr.js?v=bc32498821f5"></script>
+@@ -443,0 +445,2 @@
+
++<template id="publication-shortcut-records">{{#hasresearchpaper}}{{#researchpaper}}<span>{{title}}</span>{{/researchpaper}}{{/hasresearchpaper}}</template>
++  <script src="{{path}}/script/publications-videos.js"></script>

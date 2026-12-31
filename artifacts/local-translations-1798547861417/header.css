@@ -1,0 +1,20 @@
+/* The booking action and picker share one desktop gap. */
+.site-header.read-active .navbar :is(.nav-actions,.navbar-actions):has(> .read-dropdown) {
+  overflow:visible;
+}
+.site-header.read-active .navbar :is(.nav-actions,.navbar-actions):has(> .read-dropdown + .cta-btn:not([hidden])) {
+  column-gap:12px;
+}
+.site-header.read-active .navbar .read-dropdown + .cta-btn {margin-inline-start:0}
+.site-header.read-active .navbar:has(> .read-dropdown + .cta-btn:not([hidden])) {column-gap:12px}
+.site-header.read-active .navbar > .read-dropdown {margin-inline-start:auto}
+.site-header.read-active .read-dropdown {align-self:center;flex:none}
+.site-header .read-dropdown .read-toggle {white-space:nowrap}
+@media (min-width:641px) and (max-width:1024px) {
+  .site-header.read-active .navbar :is(.nav-actions,.navbar-actions):has(> .read-dropdown + .cta-btn) {column-gap:10px}
+  .site-header.read-active .navbar > .read-dropdown {order:1}
+}
+@media (max-width:640px) {
+  .site-header.read-active .read-in-bar {width:100%}
+}
+

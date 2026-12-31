@@ -1,0 +1,50 @@
+--- srusti-samantaray
+
++++ cloud
+
+@@ -37 +37 @@
+
+-<link rel="stylesheet" href="{{path}}/styles/profile-qr.css?v=kyd-motion-8">
++<link rel="stylesheet" href="{{path}}/styles/profile-qr.css?v=5d42f0f4cc57">
+@@ -128,0 +129 @@
+
++  data-banner-href="/{{slug}}/#contact-us"
+@@ -131 +132 @@
+
+-    <div>
++    <a href="/{{slug}}/#contact-us" class="digidr-banner-link" id="digidrBannerLink" aria-label="Clinic Promo Banner">
+@@ -138 +139 @@
+
+-    </div>
++    </a>
+@@ -145 +146 @@
+
+-<p class="hero-credentials"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> <span data-profile-awards="{{awards}}" data-profile-education="{{education}}">{{awards}}, {{education}}</span></p><p class="hero-reg">
++<p class="hero-credentials" data-profile-qualification data-awards="{{awards}}" data-education="{{education}}"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span data-qualification-value>{{awards}}, {{education}}</span></p>{{#hasmic}}<p class="hero-reg" data-profile-registration data-registration="{{mci}}">
+@@ -147 +148 @@
+
+-</i> Medical Regd. No.: <span data-profile-mci>{{#hasmic}}{{mci}}{{/hasmic}}</span></p><!-- {{#hasFellowship}} -->
++</i> Medical Regd. No.: {{mci}}</p>{{/hasmic}}<!-- {{#hasFellowship}} -->
+@@ -173 +174 @@
+
+-  <strong class="stat-card-num" data-consultation-count data-profile-mode-count>{{consultation_modes_count}}</strong>
++  <strong class="stat-card-num" data-counter data-consultation-count>{{consultation_modes_count}}</strong>
+@@ -376 +377 @@
+
+-<p data-profile-clinic="{{clinicname}}" data-street="{{address}}" data-district="{{district}}" data-city="{{city}}" data-state="{{state}}" data-pincode="{{pincode}}"><strong>{{clinicname}}</strong><br><span data-address-street>{{address}}</span><br><span data-address-locality>{{district}}, {{state}} – {{pincode}}</span></p>
++<p data-practice-address data-clinic="{{clinicname}}" data-street="{{address}}" data-district="{{district}}" data-city="{{city}}" data-state="{{state}}" data-pincode="{{pincode}}"><strong>{{clinicname}}</strong><br>{{address}}<br>{{district}}, {{state}} – {{pincode}}</p>
+@@ -387 +388 @@
+
+-<a href="tel:+{{code}}{{phone}}" data-contact-phone data-ga-event="phone_number_click" data-local-phone="{{phone}}">+{{code}}-{{phone}}</a>
++<a href="tel:+{{code}}{{phone}}" data-contact-phone data-ga-event="phone_number_click">+{{code}}-{{phone}}</a>
+@@ -797,3 +798,2 @@
+
+-{{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}" hidden data-ga-event="footer_nav_link_click" data-ga-label="Research">Research</a>{{/hasresearchpaper}}<a class="footer-research-unavailable" role="link" aria-disabled="true" title="No publications available">Research</a>
+-          <a href="/{{slug}}/#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery" hidden data-gallery-images="" data-profile-images="">Gallery</a>
+-        {{#hasdoctorfaq}}<a data-doctor-faq-link data-faq-pairs="" href="/{{slug}}/#faq" data-ga-event="footer_nav_link_click" data-ga-label="FAQ" data-profile-faqs="">FAQ</a>{{/hasdoctorfaq}}
++          <a href="/{{slug}}/#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery" hidden data-gallery-images="">Gallery</a>
++        {{#hasdoctorfaq}}<a data-doctor-faq-link data-faq-pairs="" href="/{{slug}}/#faq" data-ga-event="footer_nav_link_click" data-ga-label="FAQ">FAQ</a>{{/hasdoctorfaq}}
+@@ -879 +879 @@
+
+-<script src="{{path}}/script/profile-share.js?v=dd3fe5d17b">
++<script src="{{path}}/script/profile-share.js?v=2e616946">

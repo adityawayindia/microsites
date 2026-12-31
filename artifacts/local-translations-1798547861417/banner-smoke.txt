@@ -1,0 +1,40 @@
+    // Two stacked header rows must not trade places between pointerdown and click.
+    {
+      const p=await browser.newPage({viewport:{width:641,height:830},reducedMotion:'reduce'});
+      p.setDefaultTimeout(5000);
+      await p.goto(base);
+      await p.locator('.read-toggle').waitFor();
+      await p.evaluate(()=>{
+        const h=document.querySelector('.site-header');
+        const wrapper=document.createElement('div');
+        wrapper.className='rays-topbar';
+        wrapper.style.cssText='position:sticky;top:0;z-index:5';
+        h.before(wrapper);
+        wrapper.innerHTML='<div class="rays-top-strip" style="height:80px">Verification</div>';
+        wrapper.append(h);
+        h.style.position='relative';
+        document.querySelector('main').style.minHeight='1800px';
+      });
+      for(const width of [640,360,320]){
+        await p.setViewportSize({width,height:830});
+        await p.locator('.read-in-label').waitFor();
+        await p.evaluate(async()=>{
+          document.activeElement?.blur();
+          window.scrollTo(0,0);
+          // Allow the scroll listener to record the new origin before scrolling down again.
+          await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done())));
+        });
+        await p.waitForFunction(()=>!document.querySelector('.read-away'));
+        await p.evaluate(()=>window.scrollTo(0,350));
+        await p.waitForFunction(()=>document.querySelector('.read-away'));
+        const strip=await p.locator('.rays-top-strip').boundingBox();
+        const bar=await p.locator('.read-in-bar').boundingBox();
+        assert(bar.y>=strip.y+strip.height-1);
+        for(const code of ['hi','en']){
+          await p.locator('[data-locale="'+code+'"]').click();
+          await p.waitForFunction(c=>document.documentElement.lang===c,code);
+        }
+      }
+      await p.close();
+      console.log('Stacked mobile header passed');
+    }

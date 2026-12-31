@@ -1,0 +1,168 @@
+/* The injected runtime populates the select. No space is reserved without translations. */
+.language-picker[hidden], .language-picker #siteLanguage, .language-picker:not(:has(.read-in-bar)) {display:none!important}
+body span.locale-fragment {color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit}
+.language-picker {
+  /* Map these to the practice’s site-wide tokens on every page. */
+  --read-bg:var(--button-hover);
+  --read-surface:var(--surface,var(--white,white));
+  --read-text:var(--type-scale,.855);
+  background:var(--read-bg);
+  color:#fff;
+  font:600 calc(18px * var(--read-text))/1.4 var(--font-body,Inter,sans-serif);
+  direction:ltr;
+}
+body > .language-picker.read-active {position:sticky;z-index:500}
+.read-active {top:0;transition:top .54s cubic-bezier(.22,.86,.21,1)}
+.read-active.read-away {top:calc(-1 * var(--read-height));transition-duration:.38s}
+.read-in-bar,.read-in-label,.read-in-options {display:flex;align-items:center}
+.read-in-bar {justify-content:center;padding:0 20px;gap:13px;min-height:46px}
+.read-in-label {flex:none;gap:7px;font-size:calc(16px * var(--read-text));white-space:nowrap}
+.language-picker .read-in-label > span, .language-picker #languageStatus {color:inherit;font:inherit}
+.read-in-label svg {width:22px;height:22px;overflow:visible}
+:is(.read-in-label,.read-toggle) svg g {transform-box:fill-box;transform-origin:center}
+.read-toggle svg {overflow:visible}
+.read-in-label::after {content:'';height:16px;width:1px;background:#ffffff52;margin-inline-start:5px}
+.read-in-options {
+  position:relative;min-width:0;gap:5px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
+  overscroll-behavior-x:contain;user-select:none;
+  mask-image:linear-gradient(90deg,transparent,#000 var(--fade-start,0px),#000 calc(100% - var(--fade-end,0px)),transparent);
+}
+.read-in-options::-webkit-scrollbar {display:none}
+.read-in-options button {
+  flex:none;min-width:44px;min-height:46px;white-space:nowrap;border:none;background:none;
+  color:#ffffffd1;padding:0 10px;font:inherit;font-weight:500;cursor:pointer;transition:color .24s;
+}
+.read-in-options button[aria-pressed=true] {font-weight:700;color:white}
+.read-in-options button:hover {color:white}
+.read-in-options button:disabled {cursor:default;text-decoration:underline dotted;text-underline-offset:4px}
+.read-in-options button:focus-visible {outline:2px solid white;outline-offset:-4px;border-radius:9px}
+.read-in-line {
+  position:absolute;bottom:0;left:0;height:3px;overflow:hidden;pointer-events:none;
+  background:var(--brand-light,color-mix(in srgb,var(--read-bg) 12%,var(--read-surface)));border-radius:3px 3px 0 0;
+  transition:transform .36s cubic-bezier(.22,.86,.21,1),width .36s ease;
+}
+#languageStatus:not(:empty) {display:block;padding:4px 18px 9px;text-align:center;color:#fff;font-size:calc(16px * var(--read-text))}
+.read-in-credit {display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 12px;background:white;padding:6px 10px;margin-block:10px}
+.read-in-credit img {width:176px;max-width:100%;height:auto}
+.read-in-credit a {display:inline-flex;align-items:center;min-height:44px;color:#164a92;text-decoration:underline}
+.site-header.read-active :is(.brand,.brand-text) {min-width:0}
+.site-header.read-active .brand-name {display:block;max-width:none;overflow:visible;white-space:normal;overflow-wrap:anywhere;line-clamp:none;-webkit-line-clamp:unset;text-overflow:clip}
+@media(max-width:640px){.read-in-bar{justify-content:flex-start}}
+@media(max-width:330px){.read-in-bar{padding-inline:16px;gap:6px}}
+@media(prefers-reduced-motion:no-preference){
+  .read-in-intro {animation:read-enter .5s ease-out}
+  :is(.read-in-intro,.read-icon-intro) g:first-child {animation:read-left 1s .5s ease-in-out}
+  :is(.read-in-intro,.read-icon-intro) g:last-child {animation:read-right .94s .56s ease-in-out}
+  .read-in-intro .read-in-line::after {content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent,#fff,transparent);animation:read-light .7s 2.8s ease-in-out both}
+}
+@keyframes read-enter {from{transform:translateY(-7px);opacity:.35}}
+@keyframes read-left {42%{transform:translate(-2px,-1px) rotate(-12deg) scale(1.12);filter:drop-shadow(0 0 4px #ffffff66)}}
+@keyframes read-right {42%{transform:translate(2px,1px) rotate(12deg) scale(1.12)}}
+@keyframes read-light {from{transform:translateX(-105%)}to{transform:translateX(105%)}}
+@media(prefers-reduced-motion:reduce){.read-active,.read-in-line,.read-in-options button {transition:none!important}}
+
+.language-picker.read-dropdown {
+  position:relative;flex:none;z-index:5;background:transparent;color:var(--read-bg);
+}
+.legal-article > .read-dropdown {float:right}
+/* The booking action and picker share one desktop gap. */
+.site-header.read-active .navbar :is(.nav-actions,.navbar-actions):has(> .read-dropdown) {
+  overflow:visible;
+}
+.site-header.read-active .navbar :is(.nav-actions,.navbar-actions):has(> .read-dropdown + .cta-btn:not([hidden])) {
+  column-gap:12px;
+}
+.site-header.read-active .navbar .read-dropdown + .cta-btn {margin-inline-start:0}
+.site-header.read-active .navbar:has(> .read-dropdown + .cta-btn:not([hidden])) {column-gap:12px}
+.site-header.read-active .navbar > .read-dropdown {margin-inline-start:auto}
+.site-header.read-active .read-dropdown {align-self:center;flex:none}
+.site-header .read-dropdown .read-toggle {white-space:nowrap}
+@media (min-width:641px) and (max-width:1024px) {
+  .site-header.read-active .navbar :is(.nav-actions,.navbar-actions):has(> .read-dropdown + .cta-btn) {column-gap:10px}
+  .site-header.read-active .navbar > .read-dropdown {order:1}
+}
+@media (max-width:640px) {
+  .site-header.read-active .read-in-bar {width:100%}
+}
+
+
+.read-dropdown .read-in-bar {padding:0;min-height:0;display:block}
+.read-dropdown :is(.read-in-label,.read-in-line) {display:none}
+.read-dropdown .read-toggle {
+  position:relative;
+  display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;
+  padding:0 15px;border:1px solid transparent;border-radius:999px;color:inherit;
+  font:inherit;cursor:pointer;background:color-mix(in srgb,var(--read-bg) 11%,var(--read-surface));transition:background .2s;
+}
+.read-toggle span {font:inherit;color:inherit}
+.read-dropdown .read-toggle::after {
+  color:inherit;margin-inline-start:1px;
+  content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.6px 1.6px 0;
+  transform:translateY(-2px) rotate(45deg);transition:transform .2s;
+}
+.read-toggle[aria-expanded=true]::after {transform:translateY(2px) rotate(225deg)}
+.read-dropdown .read-toggle:is(:hover,[aria-expanded=true]) {background:color-mix(in srgb,var(--read-bg) 17%,var(--read-surface))}
+.read-dropdown .read-toggle:focus-visible {outline:2px solid var(--read-bg);outline-offset:2px}
+/* The border completes its own pass even when input stops the icon animation. */
+@media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  @supports (mask-image:radial-gradient(black,transparent)) {
+    .read-dropdown .read-toggle.read-glow-intro::before {
+      content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;
+      border:1.5px solid var(--read-bg);
+      box-shadow:0 0 6px color-mix(in srgb,var(--read-bg) 40%,transparent),inset 0 0 5px color-mix(in srgb,var(--read-bg) 32%,transparent);
+      mask:radial-gradient(closest-side,#000 8%,transparent 100%) no-repeat;
+      mask-size:104px 104px;mask-clip:no-clip;
+      opacity:0;animation:read-border-glow 2.4s linear .2s;
+    }
+  }
+}
+/* Follow the straight edges and rounded ends with a 52px-radius light. */
+@keyframes read-border-glow {
+  0%,100% {mask-position:50% -52px;opacity:0}
+  10%,90% {opacity:.85}
+  14% {mask-position:calc(100% + 30px) -52px}
+  20% {mask-position:calc(100% + 46px) -46px}
+  25% {mask-position:calc(100% + 52px) 50%}
+  30% {mask-position:calc(100% + 46px) calc(100% + 46px)}
+  36% {mask-position:calc(100% + 30px) calc(100% + 52px)}
+  64% {mask-position:-30px calc(100% + 52px)}
+  70% {mask-position:-46px calc(100% + 46px)}
+  75% {mask-position:-52px 50%}
+  80% {mask-position:-46px -46px}
+  86% {mask-position:-30px -52px}
+}
+.read-dropdown .read-in-options,.read-dropdown #languageStatus:not(:empty) {
+  position:absolute;top:calc(100% + 7px);right:0;min-width:100%;width:max-content;
+  padding:5px;border:1px solid color-mix(in srgb,var(--read-bg) 22%,transparent);border-radius:16px;background:var(--read-surface);
+  box-shadow:0 9px 26px color-mix(in srgb,var(--read-bg) 15%,transparent);color:inherit;
+}
+.read-dropdown .read-in-options {
+  box-sizing:border-box;max-width:166px;max-height:50vh;overflow:auto;mask-image:none;
+  display:none;flex-direction:column;align-items:stretch;gap:2px;
+}
+.read-toggle[aria-expanded=true] ~ .read-in-options {display:flex}
+.read-dropdown:has([aria-expanded=true]) #languageStatus {display:none}
+.read-dropdown .read-in-options button {
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  white-space:normal;overflow-wrap:anywhere;text-align:start;
+  padding:0 13px;min-height:44px;border-radius:11px;color:inherit;font-weight:600;
+}
+.read-dropdown button:focus-visible {outline:2px solid currentColor;outline-offset:-3px}
+.read-dropdown .read-in-options button:hover {background:color-mix(in srgb,currentColor 6%,var(--read-surface))}
+.read-dropdown button[aria-pressed=true] {background:color-mix(in srgb,currentColor 12%,var(--read-surface))}
+.read-dropdown button[aria-pressed=true]::after {
+  content:"";flex:none;width:6px;height:11px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px);
+}
+@media(prefers-reduced-motion:no-preference){
+  .read-dropdown .read-in-options {animation:read-enter .18s ease-out}
+}
+@media(prefers-reduced-motion:reduce){.read-dropdown .read-toggle,.read-dropdown .read-toggle::after{transition:none}}
+
+
+.site-footer .read-in-credit {
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  width:fit-content;max-width:100%;margin:8px auto 0;padding:0 8px;
+  background:transparent;
+}
+.site-footer .read-in-credit a {min-height:44px;color:inherit;font-size:calc(16px * var(--type-scale,.855));font-weight:500}
+.site-footer .read-in-credit img {width:144px;background:white;border-radius:4px;padding:4px}

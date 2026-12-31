@@ -1,0 +1,130 @@
+--- haraprasad-mohanty
+
++++ cloud
+
+@@ -5 +5 @@
+
+-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer"><link rel="stylesheet" href="{{path}}/styles/banner-module.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/css/intlTelInput.css"><link rel="stylesheet" href="{{path}}/styles/style.css?v=eff13aeb9f"><link rel="stylesheet" href="{{path}}/styles/chatbot.css?v=2735d5dd0a" id="chatbot-css">
++<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer"><link rel="stylesheet" href="{{path}}/styles/banner-module.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/css/intlTelInput.css"><link rel="stylesheet" href="{{path}}/styles/style.css?v=a313b29cca"><link rel="stylesheet" href="{{path}}/styles/chatbot.css?v=2735d5dd0a" id="chatbot-css">
+@@ -29,2 +29 @@
+
+-  <link rel="stylesheet" href="{{path}}/styles/publications-videos.css">
+-<link rel="stylesheet" href="{{path}}/styles/profile-qr.css?v=kyd-motion-8">
++<link rel="stylesheet" href="{{path}}/styles/profile-qr.css?v=5d42f0f4cc57">
+@@ -45,0 +45 @@
+
++      
+@@ -48 +48,2 @@
+
+-        {{#hasresearchpaper}}<a href="#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}
++      
++      
+@@ -50,2 +51 @@
+
+-    <!-- <a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a> -->
+-        <a class="doc-login" href="https://web.digidr.app/" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
++    <a class="doc-login" href="https://web.digidr.app/" data-ga-event="nav_link_click" data-ga-label="Dr Login">Dr Login</a>
+@@ -84 +84 @@
+
+-
++    
+@@ -86 +86 @@
+
+-{{#has_banner}}
++  {{#has_banner}}
+@@ -97 +97 @@
+
+-  data-banner-href="#"
++  data-banner-href="/{{slug}}/#contact-us"
+@@ -111,3 +111,2 @@
+
+-  <div class="practice-hero-body" style="position:relative;isolation:isolate;">
+-      <img class="specialty-backdrop" src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/hero-specialty.jpg" width="1200" height="900" alt="" aria-hidden="true" decoding="async" fetchpriority="low" style="position:absolute;inset:0;z-index:-1;display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 50%;pointer-events:none;opacity:0.24;mask-image:linear-gradient(110deg,#000,rgba(0,0,0,.62) 48%,rgba(0,0,0,.9))">
+-
++  <div class="practice-hero-body">
++    <div class="practice-scene" aria-hidden="true"><img src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/practice-scene.webp" alt="" fetchpriority="high"></div>
+@@ -166,72 +164,0 @@
+
+-
+-{{#hasresearchpaper}}
+-<section class="research-section" id="research-papers" aria-labelledby="research-title" style="--research-bg-image: url('https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/research-backdrop.webp')" hidden>
+-  <div class="container">
+-    <div class="section-heading">
+-      <span class="section-kicker">Publications</span>
+-      <h2 id="research-title">Research &amp; Articles</h2>
+-    </div>
+-    <ol class="research-list" role="list">
+-      {{#researchpaper}}
+-      <li class="research-item">
+-        <article class="research-card">
+-          <div class="research-marker" aria-hidden="true"><i class="fa-solid fa-book-open"></i></div>
+-          <div class="research-content">
+-            <div class="research-meta">
+-              <span class="research-year"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <span data-paper-value>{{year}}</span></span>
+-              <p class="research-journal"><strong>Journal:</strong> <span data-paper-value>{{journal}}</span></p>
+-            </div>
+-            <h3>{{title}}</h3>
+-            <div class="research-card-bottom">
+-              <p class="research-coauthor"><strong>Co-author:</strong> <span data-paper-value>{{coauthor}}</span></p>
+-              <a class="research-link" href="{{link}}" target="_blank" rel="noopener noreferrer"
+-                 aria-label="View {{title}} (opens in a new tab)"
+-                 data-ga-event="research_publication_click" data-ga-label="{{title}}">View <i class="fa-solid fa-book-open" aria-hidden="true"></i></a>
+-            </div>
+-          </div>
+-        </article>
+-      </li>
+-      {{/researchpaper}}
+-    </ol>
+-  </div>
+-</section>
+-{{/hasresearchpaper}}
+-
+-{{#hasdoctoryoutube}}
+-<section class="heart-videos" id="heart-videos" aria-labelledby="heart-videos-title" hidden>
+-  <div class="container">
+-    <div class="video-heading">
+-      <h2 id="heart-videos-title">Videos</h2>
+-      {{#hasyoutubechannel}}<a class="video-channel-link" data-ga-event="youtube_channel_click" href="{{youtubechannelurl}}" target="_blank" rel="noopener noreferrer"><img src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/youtube-play.svg" alt="" width="22" height="15">Visit YT Channel</a>{{/hasyoutubechannel}}
+-    </div>
+-    <ul class="video-list" id="heart-video-list" role="list">
+-      {{#doctoryoutube}}
+-      <li class="video-widget" data-video-id="{{youtubevideoid}}">
+-        <div class="video-screen">
+-          <template class="video-embed">
+-            <iframe src="{{youtubeembedurl}}"
+-                    title="{{youtubetitle}}"
+-                    loading="lazy"
+-                    style="width:100%; aspect-ratio:16/9; border:0;"
+-                    referrerpolicy="strict-origin-when-cross-origin"
+-                    allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share"
+-                    allowfullscreen></iframe>
+-          </template>
+-          <a class="video-poster" href="{{youtubelink}}" target="_blank" rel="noopener noreferrer" data-play-label="{{youtubelinkname}}" data-ga-event="youtube_video_click">
+-            <img class="video-thumbnail" data-src="{{youtubethumbnail}}" alt="" width="320" height="180" loading="lazy">
+-            <img class="video-logo" src="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/youtube-play.svg" alt="" width="160" height="110">
+-          </a>
+-        </div>
+-        <div class="video-caption">
+-          <small class="video-date">{{youtubepublisheddate}}</small>
+-          <h3>{{youtubetitle}}</h3>
+-          <p class="video-description">{{youtubedescription}}</p>
+-        </div>
+-      </li>
+-      {{/doctoryoutube}}
+-    </ul>
+-    <button type="button" class="video-toggle" aria-controls="heart-video-list" aria-expanded="false" hidden>View more</button>
+-  </div>
+-</section>
+-{{/hasdoctoryoutube}}
+-
+@@ -432 +358,0 @@
+
+-        {{#hasresearchpaper}}<a href="#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden>Research</a>{{/hasresearchpaper}}<a class="footer-research-unavailable" role="link" aria-disabled="true" title="No publications available">Research</a>
+@@ -461,2 +387 @@
+
+-<script src="{{path}}/script/banner-module.js"></script><script src="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/js/intlTelInput.min.js"></script><script src="{{path}}/script/analytics.js"></script><script src="{{path}}/script/publications-videos.js"></script>
+-  <script src="{{path}}/script/index.js?v=9fe55dd5a6"></script>
++<script src="{{path}}/script/banner-module.js"></script><script src="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/js/intlTelInput.min.js"></script><script src="{{path}}/script/analytics.js"></script><script src="{{path}}/script/index.js?v=59dc6e7250"></script>
+@@ -506 +430,0 @@
+
+-  

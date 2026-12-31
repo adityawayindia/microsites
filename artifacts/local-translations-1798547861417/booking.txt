@@ -1,0 +1,33 @@
+  // English has a separate verb so the phone header can shorten the CTA.
+  // Other languages must use the same complete phrase as the accessible label.
+  const booking = header?.querySelector('#openBookingBtn .booking-label');
+  if (booking?.textContent.trim() === 'Book Appointment') {
+    const original = [...booking.childNodes];
+    booking.setAttribute('translate','no');
+    function syncBooking() {
+      const phrase = booking.parentElement.getAttribute('aria-label');
+      if (phrase && phrase !== 'Book Appointment') booking.textContent = phrase;
+      else if (booking.firstChild !== original[0]) booking.replaceChildren(...original);
+    }
+    document.addEventListener('site-language-change',syncBooking);
+    syncBooking();
+  }
+
+  // Some managed catalogs publish the doctor's exact text without a display_facts group.
+  // Keep explicit display spellings when present and never replace a changed profile.
+  const facts = document.getElementById('siteLanguageFacts')?.dataset;
+  function syncProfile() {
+    const api = window.micrositeLanguage;
+    if (!api?.setMessage || document.documentElement.lang === 'en') return;
+    for (const el of document.querySelectorAll('[data-l10n-fact="doctor_name"],[data-l10n-fact="speciality"]')) {
+      const source = facts?.[el.dataset.l10nFact];
+      if (!source || el.childElementCount || el.textContent !== source || api.message('profile',source) === source) continue;
+      api.setMessage(el,'profile',source);
+      // On the next switch let the runtime check the current display facts first.
+      delete el.dataset.messageGroup;
+      delete el.dataset.messageSource;
+    }
+  }
+  document.addEventListener('site-language-change',syncProfile);
+  syncProfile();
+

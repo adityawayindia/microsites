@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0"><title data-l10n-source>{{speciality}} Myth Busters | Dr. {{full_name}}</title>
+<meta name="description" content="Explore illustrated myths about {{speciality}} with Dr. {{full_name}} and read the evidence behind each answer." data-l10n-source-content>
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://digidr.app/{{slug}}/myth-busters">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{speciality}} Myth Busters | Dr. {{full_name}}" data-l10n-source-content>
+<meta property="og:description" content="Explore illustrated myths about {{speciality}} with Dr. {{full_name}} and read the evidence behind each answer." data-l10n-source-content>
+<meta property="og:url" content="https://digidr.app/{{slug}}/myth-busters">
+<meta property="og:image" content="{{ogimage}}" />
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{speciality}} Myth Busters | Dr. {{full_name}}" data-l10n-source-content>
+<meta name="twitter:description" content="Explore illustrated myths about {{speciality}} with Dr. {{full_name}} and read the evidence behind each answer." data-l10n-source-content>
+<meta name="twitter:image" content="{{ogimage}}" />
+<meta name="theme-color" content="#503c30">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/css/intlTelInput.css">
+<link rel="stylesheet" href="{{path}}/styles/banner-module.css?v=7d8e84b22e">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link rel="stylesheet" href="{{path}}/styles/style.css?v=34c7f4286c">
+<link rel="stylesheet" href="{{path}}/styles/chatbot.css?v=8c91854f1a" id="chatbot-css">
+<!-- GA4 measurement ID placeholder retained as requested. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id={{googleanalyticsid}}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','{{googleanalyticsid}}');</script>
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","ymqvcvdc4v");if(typeof clarity==='function'){clarity('set','microsite','{{slug}}');clarity('set','specialty','endocrinology-diabetology');}</script>
+<script type="application/ld+json" data-physician-profile data-local-code="{{code}}" data-local-phone="{{phone}}" data-email="{{email}}">{"@context":"https://schema.org","@type":"Physician","name":"Dr. {{full_name}}","image":"{{profile}}","url":"https://digidr.app/{{slug}}/","medicalSpecialty":"Endocrinology and Diabetology","telephone":"+{{code}}-{{phone}}","email":"{{email}}","address":{"@type":"PostalAddress","streetAddress":"{{address}}","addressLocality":"{{city}}","addressRegion":"{{state}}","postalCode":"{{pincode}}","addressCountry":"IN"} }</script>
+<link rel="stylesheet" href="{{path}}/styles/profile-myths.css?v=039e2bcce4">
+<link rel="stylesheet" href="{{path}}/styles/publications-videos.css?v=bc7e838602">
+
+<link rel="icon" href="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Fraunces:wght@500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="{{path}}/styles/navigation.css?v=960768f492">
+<link rel="stylesheet" href="{{path}}/styles/type-scale.css?v=b6c35db24c">
+<link rel="stylesheet" href="{{path}}/styles/profile-qr.css?v=kyd-motion-8">
+<link rel="stylesheet" href="{{path}}/styles/language-picker.css">
+<script defer src="{{path}}/script/language-picker.js"></script>
+<script defer src="{{path}}/script/myths-language.js"></script>
+</head>
+<body class="endocrinology-diabetology-26" data-micrositeid="{{micrositeId}}" data-slug="{{slug}}">
+<div id="siteLanguageFacts" hidden data-doctor_name="Dr. {{full_name}}" data-speciality="{{speciality}}" data-doctor_url="https://digidr.app/{{slug}}/" data-effective_date="{{date}}" data-registration_number="{{mci}}"></div>
+<a class="skip-link" href="#main-content" data-l10n="home.skip_to_content">Skip to content</a>
+<header class="site-header">
+<div class="language-picker" hidden>
+  <select id="siteLanguage" aria-label="Website language"></select>
+  <span id="languageStatus" role="status" aria-live="polite"></span>
+</div>
+
+<div class="container navbar"><a href="/{{slug}}" class="brand"><span class="avatar">
+<img src="{{profile}}" alt="" width="46" height="46" /></span><span class="brand-text"><span class="brand-name" data-l10n-fact="doctor_name">Dr. {{full_name}}</span><span class="brand-role" data-l10n-fact="speciality">{{speciality}}</span></span></a>
+<nav class="nav-links" id="mainNav" aria-label="Main navigation" data-l10n-aria-label="header.main_navigation"><a href="/{{slug}}/#services" data-ga-event="nav_link_click" data-ga-label="Services" data-l10n="header.services">Services</a><a href="/{{slug}}/#contact-us" data-ga-event="nav_link_click" data-ga-label="Contact" data-l10n="header.contact">Contact</a>
+        {{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="nav_link_click" data-ga-label="Research" hidden data-l10n="header.research">Research</a>{{/hasresearchpaper}}
+<a aria-current="page" href="/{{slug}}/myth-busters" data-ga-event="nav_link_click" data-ga-label="Mythbuster" data-l10n="header.mythbuster">Mythbuster</a>
+<!-- <a href="#" data-ga-event="nav_link_click" data-ga-label="Blog">Blog</a> -->
+        <a class="doc-login" href="https://web.digidr.app/" data-ga-event="nav_link_click" data-ga-label="Dr Login" data-l10n="header.dr_login">Dr Login</a>
+</nav>
+<div class="nav-actions">
+<button class="cta-btn" type="button" id="openBookingBtn" data-ga-event="book_appointment_click" data-ga-label="Navbar"><span class="cta-text-desktop" data-l10n="header.book_appointment">Book Appointment</span><span class="cta-text-mobile" data-l10n="header.book_appointment">Book Appointment</span></button>
+<button class="menu-toggle" type="button" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mainNav" data-l10n-aria-label="header.toggle_navigation_menu"><span></span><span></span><span></span></button></div></div>
+
+<div class="profile-side-rail" data-side-rail data-qrcode="{{qrcode}}" data-with-whatsapp data-share-scope role="group" aria-label="Profile quick actions" data-l10n-aria-label="header.profile_quick_actions">
+ <button type="button" class="share-action" data-profile-share data-profile-url="https://digidr.app/{{slug}}" aria-label="Share profile" data-ga-event="profile_share_click" data-l10n-aria-label="header.share_profile">
+   <i class="fa-solid fa-share-nodes" aria-hidden="true">
+     <svg class="share-copy-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+       <path d="M6 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2"/>
+       <rect x="7" y="7" width="15" height="15" rx="3"/>
+       <path d="m10.5 14.5 2.5 2.5 5-5.5"/>
+     </svg>
+   </i>
+   <span class="share-label"><span class="share-default" data-l10n="header.share_profile_5f83e2">Share Profile</span><span class="share-default compact-label" data-l10n="header.share">Share</span></span>
+ </button>
+ <a class="share-action call-action" data-profile-call data-call-code="{{code}}" data-call-phone="{{phone}}" aria-label="Call practice at +{{code}}-{{phone}}" data-ga-event="phone_number_click" data-ga-label="Call practice" data-l10n-source-aria-label><i class="fa-solid fa-phone" aria-hidden="true"></i><span class="share-label"><span data-disabled-label="Not Enabled" data-l10n="header.call_doctor">Call Doctor</span><span class="compact-label" data-l10n="header.call">Call</span></span></a>
+ {{#hasWhatsapp}}<a class="share-action whatsapp-share" data-profile-whatsapp href="https://wa.me/91{{whatsapp}}" target="_blank" rel="noopener noreferrer" aria-label="Message the practice on WhatsApp" data-ga-event="whatsapp_contact_click" data-l10n-aria-label="header.message_the_practice_on_whatsapp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span class="share-label"><span data-disabled-label="Not Enabled" data-l10n="header.whatsapp">WhatsApp</span><span class="compact-label" data-l10n="header.whatsapp">WhatsApp</span></span></a>{{/hasWhatsapp}}
+ {{#noWhatsapp}}<span class="share-action whatsapp-share is-disabled" role="link" aria-disabled="true" aria-label="WhatsApp not linked" tabindex="0" data-l10n-aria-label="header.whatsapp_not_linked"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span class="share-label"><span data-l10n="header.not_enabled">Not Enabled</span><span class="compact-label" data-l10n="header.whatsapp">WhatsApp</span></span></span>{{/noWhatsapp}}
+ <label data-profile-copy hidden><span class="locale-fragment" data-l10n="header.copy_profile_link">Copy profile link</span><input type="text" readonly aria-label="Profile link" spellcheck="false" data-l10n-aria-label="header.profile_link"></label><span data-profile-share-status role="status" aria-live="polite"></span>
+</div>
+</header>
+<main id="main-content" class="myths-page">
+<div class="container"><div class="myths-tools"><a class="myths-back" href="/{{slug}}/" data-ga-event="nav_link_click" data-ga-label="Back to profile" data-l10n="myths.back_to_profile">← Back to profile</a></div>
+<digidr-diabetology-myths storage-key="{{slug}}" data-clarity-mask="true" data-i18n-myths></digidr-diabetology-myths>
+<noscript>Enable JavaScript to explore the illustrated myths and their evidence.</noscript></div>
+
+
+
+
+
+
+
+
+</main>
+<div class="booking-modal" id="bookingModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Book an appointment" data-l10n-aria-label="bookingModal.book_an_appointment">
+  <div class="booking-modal-backdrop" id="bookingModalBackdrop"></div>
+  <div class="booking-modal-dialog" role="document">
+    <div class="booking-modal-header">
+      <button class="booking-modal-close" id="bookingModalClose" aria-label="Close booking form" data-l10n-aria-label="bookingModal.close_booking_form">&times;</button>
+
+      <div class="booking-modal-tabs" role="tablist" aria-label="Appointment type" data-l10n-aria-label="bookingModal.appointment_type">
+        <button type="button" class="booking-tab is-active" id="clinicVisitTab" role="tab" aria-selected="true" data-ga-event="clinic_visit_tab_click" data-l10n="bookingModal.clinic_visit">Clinic Visit</button>
+        <button type="button" class="booking-tab" id="onlineConsultTab" role="tab" aria-selected="false" data-ga-event="online_consult_tab_click" aria-describedby="onlineConsultTip"><span class="locale-fragment" data-l10n="bookingModal.online_consultation">Online Consultation</span><span class="booking-tab-info" id="onlineConsultInfo" aria-hidden="true"><i class="fa-solid fa-circle-info"></i></span></button>
+      </div>
+      <div class="booking-tab-tip" id="onlineConsultTip" role="tooltip" hidden data-l10n="bookingModal.online_consultations_are_governed_by_the_telemedicine_pr">Online consultations are governed by the Telemedicine Practice Guidelines, 2020. They are not for emergencies, and the doctor may advise an in-person visit where an examination is needed.</div>
+    </div>
+
+    <form id="bookingForm" class="booking-form" novalidate data-userid="{{userid}}" data-address="{{address}}" data-clinicname="{{clinicname}}" data-pincode="{{pincode}}" data-state="{{state}}" data-district="{{district}}" data-city="{{city}}">
+      <div class="booking-form-row">
+        <div class="booking-field">
+          <label for="fullName" data-l10n="bookingModal.full_name">Full Name</label>
+          <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" autocomplete="name" required data-l10n-placeholder="bookingModal.enter_your_full_name" />
+          <p class="booking-error" data-error-for="fullName"></p>
+        </div>
+        <div class="booking-field">
+          <label for="phone" data-l10n="bookingModal.phone">Phone</label>
+          <input type="tel" id="phone" name="phone" placeholder="Enter mobile number" autocomplete="tel" required data-l10n-placeholder="bookingModal.enter_mobile_number" />
+          <p class="booking-error" data-error-for="phone"></p>
+        </div>
+      </div>
+
+      <div class="booking-form-row">
+        <div class="booking-field">
+          <label for="email" data-l10n="bookingModal.email">Email</label>
+          <input type="email" id="email" name="email" placeholder="your@email.com" autocomplete="email" required />
+          <p class="booking-error" data-error-for="email"></p>
+        </div>
+        <div class="booking-field booking-field--date">
+          <label for="preferredDateText" data-l10n="bookingModal.preferred_date">Preferred Date</label>
+          <div class="booking-datepicker" id="preferredDateField">
+            <div class="booking-input-with-icon">
+              <input type="text" id="preferredDateText" class="booking-date-display" placeholder="Select a date" readonly autocomplete="off" data-l10n-placeholder="bookingModal.select_a_date" />
+              <i class="fa-solid fa-calendar-days booking-date-icon" aria-hidden="true"></i>
+            </div>
+            <input type="hidden" id="preferredDate" name="preferredDate" />
+            <div class="booking-calendar" id="preferredDateCalendar" hidden>
+              <div class="booking-calendar-header">
+                <button type="button" class="booking-calendar-nav" data-cal-prev aria-label="Previous month" data-l10n-aria-label="bookingModal.previous_month"><i class="fa-solid fa-chevron-left"></i></button>
+                <span class="booking-calendar-title" data-cal-title></span>
+                <button type="button" class="booking-calendar-nav" data-cal-next aria-label="Next month" data-l10n-aria-label="bookingModal.next_month"><i class="fa-solid fa-chevron-right"></i></button>
+              </div>
+              <div class="booking-calendar-weekdays">
+                <span data-l10n="bookingModal.su">Su</span><span data-l10n="bookingModal.mo">Mo</span><span data-l10n="bookingModal.tu">Tu</span><span data-l10n="bookingModal.we">We</span><span data-l10n="bookingModal.th">Th</span><span data-l10n="bookingModal.fr">Fr</span><span data-l10n="bookingModal.sa">Sa</span>
+              </div>
+              <div class="booking-calendar-grid" data-cal-grid></div>
+            </div>
+          </div>
+          <p class="booking-error" data-error-for="preferredDate"></p>
+        </div>
+      </div>
+
+      <div class="booking-form-row">
+        <div class="booking-field">
+          <label for="preferredTime" data-l10n="bookingModal.preferred_time">Preferred Time</label>
+          <div class="booking-select-wrap">
+            <select id="preferredTime" name="preferredTime" required>
+              <option value="" data-l10n="bookingModal.select_time_slot">Select Time Slot</option>
+            </select>
+            <i class="fa-solid fa-chevron-down booking-select-icon" aria-hidden="true"></i>
+          </div>
+          <p class="booking-error" data-error-for="preferredTime"></p>
+        </div>
+      </div>
+
+      <div class="booking-field">
+        <label for="reason" data-l10n="bookingModal.reason_for_visit">Reason For Visit</label>
+        <textarea id="reason" name="reason" rows="3" placeholder="Please describe your symptoms or reason for consultation..." required></textarea>
+        <p class="booking-error" data-error-for="reason"></p>
+      </div>
+
+      <div class="booking-field booking-field--file">
+        <label for="report" data-l10n="bookingModal.upload_report">Upload Report</label>
+        <div class="booking-upload-row">
+          <label role="button" tabindex="0" class="booking-upload-btn" for="report" data-ga-event="upload_report_click" data-l10n="bookingModal.upload">Upload</label>
+          <input type="file" id="report" name="report" accept=".jpg,.jpeg,.png,.pdf" />
+          <span class="booking-upload-help" data-l10n="bookingModal.pdf_jpg_or_png_maximum_5_mb">PDF, JPG or PNG · maximum 5 MB</span>
+        </div>
+        <div class="booking-file-preview" id="filePreview"></div>
+        <p class="booking-error" data-error-for="report"></p>
+      </div>
+
+      <div class="booking-field booking-consent-field">
+        <input type="checkbox" id="consentCheckbox" name="consentCheckbox" required />
+        <label for="consentCheckbox" data-l10n="bookingModal.i_agree_to_the_privacy_policy_and_consent_to_doctor_name">I agree to the Privacy Policy and consent to Dr. {{full_name}} and DigiDr using my details to provide my consultation. I can withdraw consent or request data deletion at info@digidr.app.</label>
+      </div>
+      <p class="booking-error" data-error-for="consentCheckbox"></p>
+
+      <button type="submit" id="submitBtn" class="booking-submit-btn" disabled data-l10n="header.book_appointment">Book Appointment</button>
+
+      <div class="booking-loader" id="bookingLoader" aria-hidden="true">
+        <div class="loader-spinner"></div>
+        <p data-l10n="bookingModal.booking_your_appointment">Booking your appointment...</p>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Patient Consent & Data Privacy panel (§37) -->
+<div class="booking-modal consent-modal" id="consentModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="consentModalTitle">
+  <div class="booking-modal-backdrop" id="consentModalBackdrop"></div>
+  <div class="booking-modal-dialog consent-modal-dialog" role="document">
+    <div class="booking-modal-header consent-modal-header">
+      <button class="booking-modal-close" id="consentModalClose" aria-label="Close consent notice" data-l10n-aria-label="consentModal.close_consent_notice">&times;</button>
+      <h2 class="consent-modal-title" id="consentModalTitle" data-l10n="consentModal.patient_consent_data_privacy">Patient Consent &amp; Data Privacy</h2>
+    </div>
+
+    <div class="consent-modal-body">
+      <p><span class="locale-fragment" data-l10n="consentModal.by_submitting_this_form_i_consent_to">By submitting this form, I consent to</span> <strong data-l10n="consentModal.digidr_app">digidr.app</strong> <span class="locale-fragment" data-l10n="consentModal.collecting_and_processing_the_personal_and_health_inform">collecting and processing the personal and health information provided by me, including my</span> <strong data-l10n="consentModal.name_phone_number_email_address_appointment_details_symp">name, phone number, email address, appointment details, symptoms/reason for consultation, and uploaded medical reports</strong><span class="locale-fragment" data-l10n="consentModal.for_scheduling_managing_and_facilitating_my_consultation">, for scheduling, managing, and facilitating my consultation with the doctor.</span></p>
+
+      <h3 data-l10n="consentModal.how_we_protect_your_information">How we protect your information</h3>
+      <ul>
+        <li><span class="locale-fragment" data-l10n="consentModal.your_personal_and_health_information_will_be">Your personal and health information will be</span> <strong data-l10n="consentModal.kept_secure_and_confidential">kept secure and confidential</strong> <span class="locale-fragment" data-l10n="consentModal.using_appropriate_safeguards">using appropriate safeguards.</span></li>
+        <li><span class="locale-fragment" data-l10n="consentModal.your_information_will">Your information will</span> <strong data-l10n="consentModal.not_be_sold_or_shared_for_marketing_or_unrelated_purpose">not be sold or shared for marketing or unrelated purposes</strong>.</li>
+        <li data-l10n="consentModal.information_may_be_shared_only_where_necessary_to_facili">Information may be shared only where necessary to facilitate the requested healthcare service, with my authorisation, or where required or permitted by applicable law.</li>
+        <li data-l10n="consentModal.medical_reports_and_health_information_will_be_handled_o">Medical reports and health information will be handled only for legitimate healthcare and related service purposes.</li>
+      </ul>
+
+      <h3 data-l10n="consentModal.your_rights">Your rights</h3>
+      <p><span class="locale-fragment" data-l10n="consentModal.subject_to_applicable_law_and_necessary_medical_record_r">Subject to applicable law and necessary medical-record retention requirements, you may request</span> <strong data-l10n="consentModal.access_correction_deletion_or_withdrawal_of_consent">access, correction, deletion, or withdrawal of consent</strong> <span class="locale-fragment" data-l10n="consentModal.regarding_your_personal_information">regarding your personal information.</span></p>
+
+      <h3 data-l10n="consentModal.questions_or_complaints">Questions or Complaints</h3>
+      <p data-l10n="consentModal.for_any_privacy_concern_complaint_or_request_relating_to">For any privacy concern, complaint, or request relating to your personal data, you may contact:</p>
+      <p class="consent-contact"><strong data-l10n="consentModal.compliance_officer_digidr_app">Compliance Officer &ndash; DigiDr.app</strong><br /><strong data-l10n="consentModal.email">Email:</strong> <a href="mailto:info@digidr.app">info@digidr.app</a></p>
+
+      <p><span class="locale-fragment" data-l10n="consentModal.by_clicking_on_i_agree_button_i_confirm_that_i_have">By clicking on I Agree button, I confirm that I have</span> <strong data-l10n="consentModal.read_and_understood_this_consent_notice_and_agree_to_the">read and understood this consent notice and agree to the processing of my information for the purposes stated above.</strong></p>
+
+      <p class="consent-modal-links"><a href="/{{slug}}/privacy-policy" data-l10n="consentModal.privacy_policy">Privacy Policy</a> | <a href="/{{slug}}/terms-of-service" data-l10n="consentModal.terms_conditions">Terms &amp; Conditions</a></p>
+    </div>
+
+    <div class="consent-modal-footer" id="consentModalFooter">
+      <p class="consent-scroll-hint" id="consentScrollHint"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i> <span class="locale-fragment" data-l10n="consentModal.please_read_the_full_notice_to_continue">Please read the full notice to continue</span></p>
+      <button type="button" class="booking-submit-btn consent-agree-btn" id="consentAgreeBtn" disabled>
+        <span class="consent-agree-label" id="consentAgreeLabel" data-l10n="consentModal.i_agree">I Agree</span>
+      </button>
+    </div>
+  </div>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand-col">
+      <a href="/{{slug}}" class="brand">
+        <span class="avatar">
+<img src="{{profile}}" alt="" />
+        </span>
+        <span class="brand-text">
+          <span class="brand-name" data-l10n-fact="doctor_name">Dr. {{full_name}}</span>
+          <span class="brand-role" data-l10n-fact="speciality">{{speciality}}</span>
+        </span>
+      </a>
+      <p class="footer-tagline" data-l10n-source>{{speciality}} consultations in clinic and online.</p>
+      <div class="footer-social-wrap">
+        <span class="footer-social-label" data-l10n="footer.follow_me_on">Follow me on:</span>
+        <div class="footer-social">{{#hasFacebook}}<a href="{{facebook}}" class="footer-social-item" aria-label="Facebook Profile" data-tooltip="Facebook Profile" target="_blank" rel="noopener noreferrer" data-ga-event="footer_social_link_click" data-ga-label="Facebook Profile" data-l10n-aria-label="home.facebook_profile" data-l10n-data-tooltip="home.facebook_profile"><i class="fa-brands fa-facebook" aria-hidden="true"></i></a>{{/hasFacebook}}{{#noFacebook}}<span class="footer-social-item is-disabled" aria-label="Facebook Profile not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link" data-l10n-aria-label="home.facebook_profile_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-brands fa-facebook" aria-hidden="true"></i></span>{{/noFacebook}}
+{{#hasFacebookPage}}<a href="{{facebookpage}}" class="footer-social-item" aria-label="Facebook Page" data-tooltip="Facebook Page" target="_blank" rel="noopener noreferrer" data-ga-event="footer_social_link_click" data-ga-label="Facebook Page" data-l10n-aria-label="home.facebook_page" data-l10n-data-tooltip="home.facebook_page"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>{{/hasFacebookPage}}{{#noFacebookPage}}<span class="footer-social-item is-disabled" aria-label="Facebook Page not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link" data-l10n-aria-label="home.facebook_page_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></span>{{/noFacebookPage}}
+{{#hasInstagram}}<a href="{{instagram}}" class="footer-social-item" aria-label="Instagram" data-tooltip="Instagram" target="_blank" rel="noopener noreferrer" data-ga-event="footer_social_link_click" data-ga-label="Instagram" data-l10n-aria-label="home.instagram" data-l10n-data-tooltip="home.instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>{{/hasInstagram}}{{#noInstagram}}<span class="footer-social-item is-disabled" aria-label="Instagram not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link" data-l10n-aria-label="home.instagram_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-brands fa-instagram" aria-hidden="true"></i></span>{{/noInstagram}}
+{{#hasTwitter}}<a href="{{twitter}}" class="footer-social-item" aria-label="X" data-tooltip="X" target="_blank" rel="noopener noreferrer" data-ga-event="footer_social_link_click" data-ga-label="X" data-l10n-aria-label="home.x" data-l10n-data-tooltip="home.x"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>{{/hasTwitter}}{{#noTwitter}}<span class="footer-social-item is-disabled" aria-label="X not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link" data-l10n-aria-label="home.x_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></span>{{/noTwitter}}
+{{#hasLinkedin}}<a href="{{linkedin}}" class="footer-social-item" aria-label="LinkedIn" data-tooltip="LinkedIn" target="_blank" rel="noopener noreferrer" data-ga-event="footer_social_link_click" data-ga-label="LinkedIn" data-l10n-aria-label="home.linkedin" data-l10n-data-tooltip="home.linkedin"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>{{/hasLinkedin}}{{#noLinkedin}}<span class="footer-social-item is-disabled" aria-label="LinkedIn not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link" data-l10n-aria-label="home.linkedin_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></span>{{/noLinkedin}}
+{{#hasWebsite}}<a href="{{website}}" class="footer-social-item" aria-label="Website" data-tooltip="Website" target="_blank" rel="noopener noreferrer" data-ga-event="footer_social_link_click" data-ga-label="Website" data-l10n-aria-label="home.website" data-l10n-data-tooltip="home.website"><i class="fa-solid fa-globe" aria-hidden="true"></i></a>{{/hasWebsite}}{{#noWebsite}}<span class="footer-social-item is-disabled" aria-label="Website not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link" data-l10n-aria-label="home.website_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-solid fa-globe" aria-hidden="true"></i></span>{{/noWebsite}}
+{{#hasWhatsapp}}<a href="https://wa.me/91{{whatsapp}}" class="footer-social-item" aria-label="WhatsApp" data-tooltip="WhatsApp" target="_blank" rel="noopener noreferrer" data-ga-event="footer_social_link_click" data-ga-label="WhatsApp" data-l10n-aria-label="header.whatsapp" data-l10n-data-tooltip="header.whatsapp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>{{/hasWhatsapp}}{{#noWhatsapp}}<span class="footer-social-item is-disabled" aria-label="WhatsApp not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link" data-l10n-aria-label="header.whatsapp_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></span>{{/noWhatsapp}}
+{{#hasYoutube}}<a href="{{youtube}}" class="footer-social-item" aria-label="YouTube" data-tooltip="YouTube" target="_blank" rel="noopener noreferrer" data-ga-event="footer_social_link_click" data-ga-label="YouTube" data-l10n-aria-label="home.youtube" data-l10n-data-tooltip="home.youtube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>{{/hasYoutube}}{{#noYoutube}}<span class="footer-social-item is-disabled" aria-label="YouTube not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link" data-l10n-aria-label="home.youtube_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-brands fa-youtube" aria-hidden="true"></i></span>{{/noYoutube}}</div>
+      </div>
+    </div>
+
+    <div class="footer-right-col">
+      <div class="footer-links-group">
+        <h4 aria-level="2" data-l10n="footer.quick_links">Quick Links</h4>
+        <nav class="footer-nav" aria-label="Quick links" data-l10n-aria-label="footer.quick_links_4b4e15">
+          <a href="/{{slug}}/#about" data-ga-event="footer_nav_link_click" data-ga-label="About" data-l10n="footer.about">About</a>
+          <a href="/{{slug}}/#services" data-ga-event="footer_nav_link_click" data-ga-label="Services" data-l10n="header.services">Services</a>
+          <a href="/{{slug}}/#contact-us" data-ga-event="footer_nav_link_click" data-ga-label="Contact" data-l10n="header.contact">Contact</a>
+        {{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-publication-shortcut data-paper-titles="available" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden data-l10n="header.research">Research</a>{{/hasresearchpaper}}<a class="footer-research-unavailable" role="link" aria-disabled="true" title="No publications available" data-l10n-title="footer.no_publications_available" data-l10n="header.research">Research</a>
+          <a href="/{{slug}}/#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery" data-profile-images="{{#images}}{{image}}&#10;{{/images}}" hidden data-l10n="gallery.gallery">Gallery</a>
+        <a href="/{{slug}}/#faq" data-ga-event="footer_nav_link_click" data-ga-label="FAQ" data-profile-faqs="{{#hasdoctorfaq}}{{#doctorfaq}}{{faqquestion}}|{{faqanswer}}&#10;{{/doctorfaq}}{{/hasdoctorfaq}}" hidden data-l10n="footer.faq">FAQ</a>
+<a href="/{{slug}}/myth-busters" data-ga-event="footer_nav_link_click" data-ga-label="Myth Busters" data-l10n="footer.myth_busters">Myth Busters</a>
+</nav>
+      </div>
+
+      <div class="footer-links-group">
+        <h4 aria-level="2" data-l10n="footer.legal">Legal</h4>
+        <nav class="footer-nav" aria-label="Legal" data-l10n-aria-label="footer.legal">
+          <a href="/{{slug}}/privacy-policy" data-ga-event="footer_nav_link_click" data-ga-label="Privacy Policy" data-l10n="consentModal.privacy_policy">Privacy Policy</a>
+          <a href="/{{slug}}/terms-of-service" data-ga-event="footer_nav_link_click" data-ga-label="Terms of Service" data-l10n="footer.terms_of_service">Terms of Service</a>
+        </nav>
+      </div>
+
+      <div class="footer-visitor-badge" role="status">
+        <i class="fa-solid fa-users footer-visitor-badge-icon" aria-hidden="true"></i>
+        <span class="footer-visitor-badge-label" data-l10n="footer.no_of_visitor">No. of Visitor:</span>
+        <strong class="footer-visitor-badge-count" id="visitorCount">0</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom-row">
+    <p><span class="locale-fragment" data-l10n="footer.2026_doctor_name">&copy; 2026 Dr. {{full_name}}.</span> <span class="footer-rights" data-l10n="footer.all_rights_reserved">All rights reserved.</span></p>
+  </div>
+  <p class="footer-disclaimer"><span class="locale-fragment" data-l10n="footer.information_not_advice_content_on_this_site_is_for_gener">Information, not advice. Content on this site is for general public awareness. It is not medical advice, does not create a doctor–patient relationship and does not replace a consultation.</span><br><span class="locale-fragment" data-l10n="footer.in_an_emergency_call_112_or_go_to_the_nearest_hospital">In an emergency, call 112 or go to the nearest hospital.</span></p>
+</footer>
+<div id="chatbot-mount"></div>
+
+
+
+
+
+
+
+
+
+<template id="publication-shortcut-records">{{#hasresearchpaper}}{{#researchpaper}}<span data-l10n-source>{{title}}</span>{{/researchpaper}}{{/hasresearchpaper}}</template>
+<script src="{{path}}/script/banner-module.js?v=639c6315c4"></script>
+<script src="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/js/intlTelInput.min.js"></script>
+<script src="{{path}}/script/analytics.js?v=b81cbefeec"></script>
+<script src="{{path}}/script/index.js?v=d54dc9cabf"></script>
+<script src="{{path}}/script/profile-share.js?v=dd3fe5d17b"></script>
+<script src="{{path}}/script/profile-qr.js?v=kyd-motion-9"></script>
+<script defer src="{{path}}/script/chatbot.js?v=e6232c5d05"></script>
+<script defer src="{{path}}/script/myths-events.js?v=1233e4b4a7"></script>
+<script defer src="{{path}}/script/specialty-myths.js?v=1a399917ab"></script>
+<script src="{{path}}/script/publications-videos.js?v=4b12441986"></script>
+<script defer src="{{path}}/script/header-fit.js?v=31653f651d"></script>
+<script>
+    (function () {
+        const micrositeId = document.body.dataset.micrositeid;
+        const el = document.getElementById("visitorCount");
+        if (!micrositeId || !el) return;
+
+        fetch(`https://digidrapi.digidr.app/api/Microsite/${micrositeId}/visit`, {
+            method: "POST"
+        })
+            .then(res => res.ok ? res.json() : Promise.reject(res.status))
+            .then(data => {
+                el.textContent = data.visitorCount.toLocaleString();
+            })
+            .catch(err => console.error("Visitor count error:", err));
+    })();
+</script>
+<div hidden inert data-language-sources>
+<span data-l10n="myths.insulin_treatment">INSULIN &amp; TREATMENT</span>
+<span data-l10n="myths.insulin_means_the_last_stage">Insulin means the last stage?</span>
+<span data-l10n="home.if_i_need_insulin_now_is_my_diabetes_in_its_last_stage">If I need insulin now, is my diabetes in its ‘last stage’?</span>
+<span data-l10n="myths.a_change_in_treatment_can_feel_like_a_verdict_is_it">A change in treatment can feel like a verdict. Is it?</span>
+<span data-l10n="myths.myth">Myth</span>
+<span data-l10n="myths.myth_b2625b">MYTH</span>
+<span data-l10n="myths.insulin_is_treatment_it_isn_t_failure">Insulin is treatment. It isn't failure.</span>
+<span data-l10n="myths.in_type_1_diabetes_insulin_is_essential_and_usually_life">In type 1 diabetes, insulin is essential and usually lifelong because the body cannot make enough of it. In type 2 diabetes, insulin may be needed as insulin production changes over time, or temporarily in some situations. Starting it does not mean you failed or that diabetes has reached a ‘last stage’. The right treatment depends on your individual needs.</span>
+<span data-l10n="myths.ask_what_insulin_is_being_recommended_for_how_to_use_it">Ask what insulin is being recommended for, how to use it safely, and when your plan will be reviewed. Follow your agreed treatment plan.</span>
+<span data-l10n="myths.ada_insulin_myths">ADA · Insulin myths</span>
+<span data-l10n="myths.read_the_source_ada_insulin_myths">Read the source: ADA · Insulin myths</span>
+<span data-l10n="myths.niddk_diabetes_treatment">NIDDK · Diabetes treatment</span>
+<span data-l10n="myths.read_the_source_niddk_diabetes_treatment">Read the source: NIDDK · Diabetes treatment</span>
+<span data-l10n="myths.evidence_checked_awaiting_diabetologist_review">Evidence checked; awaiting diabetologist review</span>
+<span data-l10n="myths.needing_insulin_means_diabetes_has_reached_its_last_stag">Needing insulin means diabetes has reached its last stage or I have failed.</span>
+<span data-l10n="myths.treatment_needs_depend_on_the_type_of_diabetes_how_much">Treatment needs depend on the type of diabetes, how much insulin the body makes and the current health situation. In type 2 diabetes these needs can change over time. Needing more support is a reason to review the care plan, not a measure of willpower.</span>
+<span data-l10n="myths.control_remission">CONTROL &amp; REMISSION</span>
+<span data-l10n="myths.normal_numbers_diabetes_gone">Normal numbers. Diabetes gone?</span>
+<span data-l10n="myths.my_hba1c_is_normal_on_tablets_can_i_stop_them_because_i">My HbA1c is normal on tablets. Can I stop them because I'm cured?</span>
+<span data-l10n="myths.a_great_result_tells_an_important_story_but_not_necessar">A great result tells an important story—but not necessarily that one.</span>
+<span data-l10n="myths.good_control_and_remission_are_different">Good control and remission are different.</span>
+<span data-l10n="myths.normal_hba1c_while_taking_medicine_often_means_treatment">Normal HbA1c while taking medicine often means treatment is working; it does not prove a cure. In type 2 diabetes, remission usually means HbA1c below 6.5% for at least three months without glucose-lowering medicine, assessed by your care team. Remission still needs follow-up because glucose can rise again. Do not stop prescribed medicine on your own.</span>
+<span data-l10n="myths.celebrate_the_improvement_and_ask_your_clinician_what_it">Celebrate the improvement and ask your clinician what it means for your plan. Do not change or stop prescribed medicines on your own.</span>
+<span data-l10n="myths.ada_remission_criteria">ADA · Remission criteria</span>
+<span data-l10n="myths.read_the_source_ada_remission_criteria">Read the source: ADA · Remission criteria</span>
+<span data-l10n="myths.diabetes_uk_type_2_remission">Diabetes UK · Type 2 remission</span>
+<span data-l10n="myths.read_the_source_diabetes_uk_type_2_remission">Read the source: Diabetes UK · Type 2 remission</span>
+<span data-l10n="myths.a_normal_hba1c_while_taking_medicine_proves_diabetes_is">A normal HbA1c while taking medicine proves diabetes is cured.</span>
+<span data-l10n="myths.an_hba1c_result_reflects_glucose_over_the_previous_few_m">An HbA1c result reflects glucose over the previous few months. The care team interprets it alongside treatment and other health information. Remission is a specific term for type 2 diabetes; ongoing monitoring is still needed because glucose can rise again. Do not stop treatment simply to test for remission.</span>
+<span data-l10n="myths.gur_honey_sugar">GUR, HONEY &amp; SUGAR</span>
+<span data-l10n="myths.gur_instead_of_sugar_problem_solved">Gur instead of sugar. Problem solved?</span>
+<span data-l10n="myths.i_switched_sugar_to_gur_and_honey_they_won_t_raise_my_gl">I switched sugar to gur and honey. They won't raise my glucose, right?</span>
+<span data-l10n="myths.a_natural_label_can_hide_a_familiar_ingredient">A ‘natural’ label can hide a familiar ingredient.</span>
+<span data-l10n="myths.natural_sugar_still_counts_as_sugar">Natural sugar still counts as sugar.</span>
+<span data-l10n="myths.jaggery_gur_honey_and_brown_sugar_still_contain_sugars_t">Jaggery (gur), honey and brown sugar still contain sugars that can raise blood glucose. ICMR–NIN includes jaggery and honey in its definition of added sugars. Swapping the name, colour or source does not make them glucose-free. The amount you use and your overall eating pattern matter more than a ‘natural’ label.</span>
+<span data-l10n="myths.count_these_sweeteners_when_discussing_your_food_plan_co">Count these sweeteners when discussing your food plan. Compare total carbohydrate and added sugar on labels, and agree realistic portions with your dietitian.</span>
+<span data-l10n="myths.icmr_nin_added_sugars_pdf">ICMR–NIN · Added sugars (PDF)</span>
+<span data-l10n="myths.read_the_source_icmr_nin_added_sugars_pdf">Read the source: ICMR–NIN · Added sugars (PDF)</span>
+<span data-l10n="myths.diabetes_uk_sweeteners">Diabetes UK · Sweeteners</span>
+<span data-l10n="myths.read_the_source_diabetes_uk_sweeteners">Read the source: Diabetes UK · Sweeteners</span>
+<span data-l10n="myths.natural_sweeteners_such_as_gur_and_honey_do_not_raise_bl">Natural sweeteners such as gur and honey do not raise blood glucose.</span>
+<span data-l10n="myths.the_question_is_not_whether_these_sweeteners_come_from_a">The question is not whether these sweeteners come from a plant or look less processed. They still add carbohydrate. Small differences between products do not turn any of them into a free pass. A sustainable food plan considers the quantity and the rest of the meal.</span>
+<span data-l10n="myths.home_remedies">HOME REMEDIES</span>
+<span data-l10n="myths.can_karela_replace_my_prescription">Can karela replace my prescription?</span>
+<span data-l10n="myths.if_i_drink_karela_juice_or_take_cinnamon_every_day_can_i">If I drink karela juice or take cinnamon every day, can I replace my diabetes tablets?</span>
+<span data-l10n="myths.a_kitchen_remedy_and_a_proven_treatment_are_different_cl">A kitchen remedy and a proven treatment are different claims.</span>
+<span data-l10n="myths.food_isn_t_a_proven_replacement_for_treatment">Food isn't a proven replacement for treatment.</span>
+<span data-l10n="myths.research_has_not_established_bitter_gourd_karela_cinnamo">Research has not established bitter gourd (karela), cinnamon or other herbal supplements as replacements for effective diabetes treatment. Some small studies suggest possible effects, but results are inconsistent and products vary. Supplements can also interact with medicines or cause side effects. Using a food in a meal is different from taking a concentrated product as treatment.</span>
+<span data-l10n="myths.tell_your_diabetes_team_about_any_herbs_powders_or_suppl">Tell your diabetes team about any herbs, powders or supplements you use. Keep taking prescribed treatment unless your clinician changes the plan.</span>
+<span data-l10n="myths.nih_diabetes_supplements">NIH · Diabetes supplements</span>
+<span data-l10n="myths.read_the_source_nih_diabetes_supplements">Read the source: NIH · Diabetes supplements</span>
+<span data-l10n="myths.nih_cinnamon">NIH · Cinnamon</span>
+<span data-l10n="myths.read_the_source_nih_cinnamon">Read the source: NIH · Cinnamon</span>
+<span data-l10n="myths.karela_juice_or_cinnamon_can_reliably_replace_prescribed">Karela juice or cinnamon can reliably replace prescribed diabetes treatment.</span>
+<span data-l10n="myths.a_study_showing_a_possible_effect_is_not_the_same_as_evi">A study showing a possible effect is not the same as evidence that a product can safely replace treatment. Supplement strength and ingredients can vary. Sharing the product label with your clinician helps them assess interactions and avoid conflicting advice.</span>
+<span data-l10n="myths.silent_high_glucose">SILENT HIGH GLUCOSE</span>
+<span data-l10n="myths.feeling_fine_nothing_to_worry_about">Feeling fine. Nothing to worry about?</span>
+<span data-l10n="myths.my_glucose_is_high_but_i_feel_perfectly_fine_doesn_t_tha">My glucose is high, but I feel perfectly fine. Doesn't that mean it's harmless?</span>
+<span data-l10n="myths.your_symptoms_and_your_glucose_do_not_always_move_togeth">Your symptoms and your glucose do not always move together.</span>
+<span data-l10n="myths.high_glucose_can_be_quiet">High glucose can be quiet.</span>
+<span data-l10n="myths.type_2_diabetes_may_cause_no_obvious_symptoms_for_years">Type 2 diabetes may cause no obvious symptoms for years. Persistently high glucose can still affect blood vessels and nerves, increasing the risk of problems with the eyes, kidneys, heart and feet. Feeling well cannot replace glucose checks and the follow-up tests recommended by your team. Early care can help reduce these risks.</span>
+<span data-l10n="myths.keep_the_check_ups_and_tests_in_your_care_plan_even_when">Keep the check-ups and tests in your care plan even when you feel well. Ask which targets and screening checks are right for you.</span>
+<span data-l10n="myths.niddk_type_2_diabetes">NIDDK · Type 2 diabetes</span>
+<span data-l10n="myths.read_the_source_niddk_type_2_diabetes">Read the source: NIDDK · Type 2 diabetes</span>
+<span data-l10n="myths.niddk_symptoms">NIDDK · Symptoms</span>
+<span data-l10n="myths.read_the_source_niddk_symptoms">Read the source: NIDDK · Symptoms</span>
+<span data-l10n="myths.high_glucose_is_harmless_if_i_feel_well">High glucose is harmless if I feel well.</span>
+<span data-l10n="myths.a_single_raised_reading_does_not_prove_organ_damage_and">A single raised reading does not prove organ damage, and complications are not inevitable. The purpose of regular checks is to spot patterns and changes early. Your care team can explain why glucose, eye, kidney and foot checks may be useful even when daily life feels normal.</span>
+<span data-l10n="myths.rice_roti_carbs">RICE, ROTI &amp; CARBS</span>
+<span data-l10n="myths.no_sweets_why_is_glucose_still_up">No sweets. Why is glucose still up?</span>
+<span data-l10n="myths.i_don_t_eat_sweets_so_rice_and_roti_can_t_be_the_reason">I don't eat sweets. So rice and roti can't be the reason my glucose rises, right?</span>
+<span data-l10n="myths.not_everything_that_becomes_glucose_tastes_sweet">Not everything that becomes glucose tastes sweet.</span>
+<span data-l10n="myths.starch_counts_even_when_it_isn_t_sweet">Starch counts, even when it isn't sweet.</span>
+<span data-l10n="myths.rice_roti_potatoes_and_other_starchy_foods_contain_carbo">Rice, roti, potatoes and other starchy foods contain carbohydrates that your body breaks down into glucose. Avoiding sweets alone does not account for all the carbohydrate in a meal. That does not make these foods forbidden. Portion size, the type of carbohydrate and the rest of your meal all help shape your glucose response.</span>
+<span data-l10n="myths.ask_your_dietitian_how_your_usual_rice_roti_and_other_st">Ask your dietitian how your usual rice, roti and other staples can fit into balanced meals, with portions matched to your needs.</span>
+<span data-l10n="myths.niddk_food_and_meal_planning">NIDDK · Food and meal planning</span>
+<span data-l10n="myths.read_the_source_niddk_food_and_meal_planning">Read the source: NIDDK · Food and meal planning</span>
+<span data-l10n="myths.diabetes_uk_carbohydrates">Diabetes UK · Carbohydrates</span>
+<span data-l10n="myths.read_the_source_diabetes_uk_carbohydrates">Read the source: Diabetes UK · Carbohydrates</span>
+<span data-l10n="myths.only_sweet_foods_raise_blood_glucose_rice_and_roti_do_no">Only sweet foods raise blood glucose; rice and roti do not count.</span>
+<span data-l10n="myths.carbohydrates_include_sugars_and_starches_a_food_does_no">Carbohydrates include sugars and starches. A food does not need to taste sweet to affect glucose. Rice and roti can remain part of familiar meals; the useful discussion is about portions, fibre and the balance of the meal rather than an automatic ban.</span>
+<span data-l10n="myths.low_blood_glucose">LOW BLOOD GLUCOSE</span>
+<span data-l10n="myths.high_sugar_is_my_only_risk">High sugar is my only risk?</span>
+<span data-l10n="myths.i_have_diabetes_surely_my_blood_sugar_can_t_go_too_low">I have diabetes. Surely my blood sugar can't go too low?</span>
+<span data-l10n="myths.diabetes_management_has_more_than_one_direction">Diabetes management has more than one direction.</span>
+<span data-l10n="myths.some_treatments_can_cause_low_glucose">Some treatments can cause low glucose.</span>
+<span data-l10n="myths.people_with_diabetes_can_have_low_blood_glucose_especial">People with diabetes can have low blood glucose, especially when using insulin or certain medicines that help the body release insulin. Missed meals, extra activity or alcohol can contribute. Shaking or sweating may be signs, but some people have few warnings. Low glucose needs prompt treatment using your agreed plan; ask your team how to recognise and manage it.</span>
+<span data-l10n="myths.ask_which_medicines_can_cause_lows_and_how_to_prevent_an">Ask which medicines can cause lows and how to prevent and treat them. Share your agreed low-glucose plan with someone close to you.</span>
+<span data-l10n="myths.if_a_person_is_unconscious_or_cannot_swallow_safely_call">If a person is unconscious or cannot swallow safely, call emergency services. Do not give food or drink by mouth. Use prescribed glucagon if available and you know how.</span>
+<span data-l10n="myths.niddk_low_glucose">NIDDK · Low glucose</span>
+<span data-l10n="myths.read_the_source_niddk_low_glucose">Read the source: NIDDK · Low glucose</span>
+<span data-l10n="myths.nhs_hypoglycaemia">NHS · Hypoglycaemia</span>
+<span data-l10n="myths.read_the_source_nhs_hypoglycaemia">Read the source: NHS · Hypoglycaemia</span>
+<span data-l10n="myths.people_with_diabetes_cannot_have_low_blood_glucose">People with diabetes cannot have low blood glucose.</span>
+<span data-l10n="myths.not_every_diabetes_medicine_carries_the_same_risk_of_low">Not every diabetes medicine carries the same risk of low glucose. Your own plan should explain the warning signs, what to keep with you and what to do if a low happens. Repeated lows or fewer warning signs deserve a treatment review with your team.</span>
+<span data-l10n="myths.fruit_food_freedom">FRUIT &amp; FOOD FREEDOM</span>
+<span data-l10n="myths.a_lifetime_fruit_ban">A lifetime fruit ban?</span>
+<span data-l10n="myths.do_i_have_to_give_up_mangoes_bananas_and_every_sweet_fru">Do I have to give up mangoes, bananas and every sweet fruit?</span>
+<span data-l10n="myths.sweet_taste_alone_doesn_t_decide_what_belongs_on_your_pl">Sweet taste alone doesn't decide what belongs on your plate.</span>
+<span data-l10n="myths.whole_fruit_can_belong_on_your_plate">Whole fruit can belong on your plate.</span>
+<span data-l10n="myths.whole_fruit_can_be_part_of_an_eating_plan_for_people_wit">Whole fruit can be part of an eating plan for people with diabetes, including fruits such as mangoes and bananas. It supplies fibre and nutrients, but its carbohydrate still counts. Portions and how you spread them through the day matter. Juice and smoothies are different: it is easier to consume a lot quickly, with less intact fibre.</span>
+<span data-l10n="myths.choose_whole_fruit_more_often_than_juice_and_ask_about_p">Choose whole fruit more often than juice, and ask about portions that suit your eating plan. Diabetes does not automatically mean banning your favourites.</span>
+<span data-l10n="myths.diabetes_uk_fruit_myths">Diabetes UK · Fruit myths</span>
+<span data-l10n="myths.read_the_source_diabetes_uk_fruit_myths">Read the source: Diabetes UK · Fruit myths</span>
+<span data-l10n="myths.diabetes_uk_whole_fruit_and_juice">Diabetes UK · Whole fruit and juice</span>
+<span data-l10n="myths.read_the_source_diabetes_uk_whole_fruit_and_juice">Read the source: Diabetes UK · Whole fruit and juice</span>
+<span data-l10n="myths.everyone_with_diabetes_must_stop_eating_sweet_whole_frui">Everyone with diabetes must stop eating sweet whole fruit.</span>
+<span data-l10n="myths.a_blanket_fruit_ban_can_make_eating_feel_unnecessarily_r">A blanket fruit ban can make eating feel unnecessarily restrictive. Whole fruit provides fibre and nutrients, while its carbohydrate still counts. A dietitian can help you choose portions that fit your usual meals and any other health conditions.</span>
+<span data-l10n="myths.body_size_risk">BODY SIZE &amp; RISK</span>
+<span data-l10n="myths.can_a_slim_person_get_diabetes">Can a slim person get diabetes?</span>
+<span data-l10n="myths.i_m_slim_surely_i_can_t_have_type_2_diabetes">I'm slim. Surely I can't have type 2 diabetes?</span>
+<span data-l10n="myths.the_bathroom_scale_doesn_t_tell_the_whole_story">The bathroom scale doesn't tell the whole story.</span>
+<span data-l10n="myths.body_size_cannot_rule_out_diabetes">Body size cannot rule out diabetes.</span>
+<span data-l10n="myths.body_size_alone_cannot_rule_out_type_2_diabetes_family_h">Body size alone cannot rule out type 2 diabetes. Family history, age, ethnicity and where the body stores fat also matter. People of South Asian background can develop type 2 diabetes at a lower body weight. A person can look slim and still have risk factors, so appearance is not a substitute for appropriate testing.</span>
+<span data-l10n="myths.discuss_your_family_history_and_other_risk_factors_with">Discuss your family history and other risk factors with your clinician, even if you look slim. Ask whether diabetes screening is appropriate for you.</span>
+<span data-l10n="myths.niddk_risk_factors">NIDDK · Risk factors</span>
+<span data-l10n="myths.read_the_source_niddk_risk_factors">Read the source: NIDDK · Risk factors</span>
+<span data-l10n="myths.diabetes_uk_body_size_and_risk">Diabetes UK · Body size and risk</span>
+<span data-l10n="myths.read_the_source_diabetes_uk_body_size_and_risk">Read the source: Diabetes UK · Body size and risk</span>
+<span data-l10n="myths.a_slim_person_cannot_develop_type_2_diabetes">A slim person cannot develop type 2 diabetes.</span>
+<span data-l10n="myths.appearance_cannot_reveal_insulin_resistance_or_how_well">Appearance cannot reveal insulin resistance or how well the pancreas is working. Risk comes from several factors together, and testing is more useful than guessing from body shape. This is a prompt for an appropriate screening conversation, not a reason for a slim person to lose weight.</span>
+<span data-l10n="myths.feet_feeling">FEET &amp; FEELING</span>
+<span data-l10n="myths.no_pain_no_problem">No pain. No problem?</span>
+<span data-l10n="myths.there_s_a_small_blister_on_my_foot_but_it_doesn_t_hurt_c">There's a small blister on my foot, but it doesn't hurt. Can I ignore it?</span>
+<span data-l10n="myths.your_feet_can_need_attention_without_sending_a_pain_sign">Your feet can need attention without sending a pain signal.</span>
+<span data-l10n="myths.a_painless_wound_still_needs_attention">A painless wound still needs attention.</span>
+<span data-l10n="myths.diabetes_related_nerve_damage_can_reduce_feeling_in_the">Diabetes-related nerve damage can reduce feeling in the feet, so a blister or wound may be painless. Reduced blood flow can also make healing harder. This does not mean every small wound becomes serious, but pain is an unreliable safety check. Contact your doctor or foot-care team right away about a new blister or sore.</span>
+<span data-l10n="myths.check_your_feet_daily_contact_your_doctor_or_foot_care_t">Check your feet daily. Contact your doctor or foot-care team right away about a new blister, sore, redness or swelling; do not wait for pain.</span>
+<span data-l10n="myths.niddk_foot_care">NIDDK · Foot care</span>
+<span data-l10n="myths.read_the_source_niddk_foot_care">Read the source: NIDDK · Foot care</span>
+<span data-l10n="myths.cdc_feet_and_diabetes">CDC · Feet and diabetes</span>
+<span data-l10n="myths.read_the_source_cdc_feet_and_diabetes">Read the source: CDC · Feet and diabetes</span>
+<span data-l10n="myths.a_painless_foot_blister_can_be_ignored_if_i_have_diabete">A painless foot blister can be ignored if I have diabetes.</span>
+<span data-l10n="myths.nerve_damage_may_make_an_injury_less_noticeable_while_ci">Nerve damage may make an injury less noticeable, while circulation problems may slow healing. Looking at the whole foot, including the sole, can uncover changes that pain would miss. Ask for help or use a mirror if checking your feet is difficult.</span>
+<span data-l10n="myths.sensors_readings">SENSORS &amp; READINGS</span>
+<span data-l10n="myths.two_readings_one_must_be_wrong">Two readings. One must be wrong?</span>
+<span data-l10n="myths.my_sensor_and_finger_prick_meter_show_different_numbers">My sensor and finger-prick meter show different numbers. Is one definitely broken?</span>
+<span data-l10n="myths.they_re_measuring_glucose_in_different_places">They're measuring glucose in different places.</span>
+<span data-l10n="myths.different_readings_can_have_a_reason">Different readings can have a reason.</span>
+<span data-l10n="myths.a_continuous_glucose_monitor_measures_glucose_in_fluid_u">A continuous glucose monitor measures glucose in fluid under the skin; a finger-prick meter measures it in blood. Sensor values can lag when glucose changes quickly, such as around meals or activity. Differences do not automatically mean a device is faulty. However, symptoms that do not match the sensor reading should not be ignored.</span>
+<span data-l10n="myths.follow_your_device_instructions_and_care_plan_use_a_fing">Follow your device instructions and care plan. Use a finger-prick check when symptoms and sensor readings disagree, and ask your team about persistent discrepancies.</span>
+<span data-l10n="myths.diabetes_uk_sensor_readings">Diabetes UK · Sensor readings</span>
+<span data-l10n="myths.read_the_source_diabetes_uk_sensor_readings">Read the source: Diabetes UK · Sensor readings</span>
+<span data-l10n="myths.niddk_cgm">NIDDK · CGM</span>
+<span data-l10n="myths.read_the_source_niddk_cgm">Read the source: NIDDK · CGM</span>
+<span data-l10n="myths.any_difference_between_a_cgm_and_finger_prick_reading_me">Any difference between a CGM and finger-prick reading means a device is broken.</span>
+<span data-l10n="myths.blood_and_the_fluid_around_cells_do_not_change_at_exactl">Blood and the fluid around cells do not change at exactly the same speed. Measurement variation also matters, so a difference alone does not identify which device is wrong. Follow the instructions for your particular device and seek help for persistent differences or symptoms that do not fit the reading.</span>
+<span data-l10n="myths.a_new_medicine_a_personal_failure">A new medicine. A personal failure?</span>
+<span data-l10n="myths.what_does_needing_insulin_really_say_about_your_diabetes">What does needing insulin really say about your diabetes?</span>
+<span data-l10n="myths.treatment_is_support_not_a_judgement">Treatment is support, not a judgement.</span>
+<span data-l10n="myths.ask_why_insulin_is_recommended_for_your_type_of_diabetes">Ask why insulin is recommended for your type of diabetes.</span>
+<span data-l10n="myths.a_reassuring_result_the_end_of_treatment">A reassuring result. The end of treatment?</span>
+<span data-l10n="myths.what_does_a_reassuring_hba1c_result_actually_prove">What does a reassuring HbA1c result actually prove?</span>
+<span data-l10n="myths.good_control_and_cure_are_different">Good control and cure are different.</span>
+<span data-l10n="myths.discuss_any_treatment_changes_with_your_diabetes_team">Discuss any treatment changes with your diabetes team.</span>
+<span data-l10n="myths.a_natural_sweetener_a_different_rule">A natural sweetener. A different rule?</span>
+<span data-l10n="myths.does_a_natural_label_change_what_happens_to_glucose">Does a natural label change what happens to glucose?</span>
+<span data-l10n="myths.natural_sugars_still_count">Natural sugars still count.</span>
+<span data-l10n="myths.ask_how_sweeteners_fit_your_usual_meals_and_portions">Ask how sweeteners fit your usual meals and portions.</span>
+<span data-l10n="myths.a_familiar_remedy_a_replacement">A familiar remedy. A replacement?</span>
+<span data-l10n="myths.a_natural_ingredient_is_not_proof_of_a_diabetes_cure">A natural ingredient is not proof of a diabetes cure.</span>
+<span data-l10n="myths.tell_your_team_what_you_take">Tell your team what you take.</span>
+<span data-l10n="myths.herbs_and_supplements_can_affect_your_treatment_plan">Herbs and supplements can affect your treatment plan.</span>
+<span data-l10n="myths.feeling_well_the_full_picture">Feeling well. The full picture?</span>
+<span data-l10n="myths.can_a_lack_of_symptoms_tell_you_the_whole_story">Can a lack of symptoms tell you the whole story?</span>
+<span data-l10n="myths.checks_can_reveal_what_symptoms_do_not">Checks can reveal what symptoms do not.</span>
+<span data-l10n="myths.keep_the_reviews_recommended_by_your_diabetes_team">Keep the reviews recommended by your diabetes team.</span>
+<span data-l10n="myths.no_sweets_nothing_else_to_count">No sweets. Nothing else to count?</span>
+<span data-l10n="myths.what_do_familiar_staples_become_as_you_digest_them">What do familiar staples become as you digest them?</span>
+<span data-l10n="myths.look_at_the_whole_meal">Look at the whole meal.</span>
+<span data-l10n="myths.build_a_practical_food_plan_around_what_you_actually_eat">Build a practical food plan around what you actually eat.</span>
+<span data-l10n="myths.diabetes_only_means_high_glucose">Diabetes only means high glucose?</span>
+<span data-l10n="myths.can_diabetes_treatment_ever_take_glucose_too_low">Can diabetes treatment ever take glucose too low?</span>
+<span data-l10n="myths.know_your_personal_low_glucose_plan">Know your personal low-glucose plan.</span>
+<span data-l10n="myths.ask_about_symptoms_treatment_and_when_to_get_urgent_help">Ask about symptoms, treatment and when to get urgent help.</span>
+<span data-l10n="myths.a_sweet_taste_a_forbidden_food">A sweet taste. A forbidden food?</span>
+<span data-l10n="myths.do_whole_fruits_need_to_disappear_from_your_plate">Do whole fruits need to disappear from your plate?</span>
+<span data-l10n="myths.whole_fruit_can_fit_your_plan">Whole fruit can fit your plan.</span>
+<span data-l10n="myths.discuss_portions_and_the_difference_between_fruit_and_ju">Discuss portions and the difference between fruit and juice.</span>
+<span data-l10n="myths.a_smaller_body_no_diabetes_risk">A smaller body. No diabetes risk?</span>
+<span data-l10n="myths.body_size_is_only_one_part_of_the_picture">Body size is only one part of the picture.</span>
+<span data-l10n="myths.appearance_cannot_rule_diabetes_out">Appearance cannot rule diabetes out.</span>
+<span data-l10n="myths.ask_about_screening_based_on_your_own_risk_factors">Ask about screening based on your own risk factors.</span>
+<span data-l10n="myths.a_foot_injury_but_no_pain">A foot injury. But no pain?</span>
+<span data-l10n="myths.can_a_painless_skin_break_still_need_attention">Can a painless skin break still need attention?</span>
+<span data-l10n="myths.check_your_feet_even_when_they_feel_fine">Check your feet, even when they feel fine.</span>
+<span data-l10n="myths.get_prompt_advice_about_a_new_foot_wound_or_skin_break">Get prompt advice about a new foot wound or skin break.</span>
+<span data-l10n="myths.two_readings_which_one_is_wrong">Two readings. Which one is wrong?</span>
+<span data-l10n="myths.a_sensor_and_fingerstick_measure_glucose_in_different_pl">A sensor and fingerstick measure glucose in different places.</span>
+<span data-l10n="myths.a_difference_needs_context">A difference needs context.</span>
+<span data-l10n="myths.follow_device_guidance_when_a_reading_does_not_match_how">Follow device guidance when a reading does not match how you feel.</span>
+<span data-l10n="myths.a_small_blue_glucose_drop_character_exploring_a_diabetes">A small blue glucose-drop character exploring a diabetes question</span>
+<span data-l10n="myths.digidr_diabetologist_myth_busters">DigiDr Diabetologist Myth Busters</span>
+<span data-l10n="myths.the_diabetologist_edition">The diabetologist edition</span>
+<span data-l10n="myths.by_digidr">By DigiDr</span>
+<span data-l10n="myths.animate_the_glucose_character">Animate the glucose character</span>
+<span data-l10n="myths.tap_the_glucose_character_to_celebrate">Tap the glucose character to celebrate</span>
+<span data-l10n="myths.replay_the_myth_busters_celebration">Replay the Myth Busters celebration</span>
+<span data-l10n="myths.replay_the_celebration">Replay the celebration</span>
+<span data-l10n="myths.11_diabetes_myths">11 diabetes myths.</span>
+<span data-l10n="myths.big_surprises">Big surprises.</span>
+<span data-l10n="myths.things_you_ve_heard_answers_worth_knowing">Things you’ve heard. Answers worth knowing.</span>
+<span data-l10n="myths.pick_a_myth_see_what_the_evidence_says">Pick a myth. See what the evidence says.</span>
+<span data-l10n="myths.diabetologist_myth_collections">Diabetologist myth collections</span>
+<span data-l10n="myths.choose_your_myth_collection">Choose your myth collection</span>
+<span data-l10n="myths.top">Top</span>
+<span data-l10n="myths.mine">Mine</span>
+<span data-l10n="myths.myth_1_of_11">Myth 1 of 11</span>
+<span data-l10n="myths.previous">Previous</span>
+<span data-l10n="myths.next_myth">Next myth</span>
+<span data-l10n="myths.choose_a_myth">Choose a myth</span>
+<span data-l10n="myths.swipe_a_card_or_choose_a_number_no_rush">Swipe a card or choose a number. No rush.</span>
+<span data-l10n="myths.heard_a_myth_we_haven_t_busted">Heard a myth we haven’t busted?</span>
+<span data-l10n="myths.add_your_question_find_it_under_mine">Add your question. Find it under Mine.</span>
+<span data-l10n="myths.about_the_answers">About the answers</span>
+<span data-l10n="myths.interactive_preview_votes_and_saved_myths_stay_on_this_d">Interactive preview · Votes and saved myths stay on this device. No community totals or doctor replies are simulated.</span>
+<span data-l10n="myths.0_r_top">0&amp;&amp;r.top</span>
+<span data-l10n="myths.math_abs_dy_1_4_this_go_this_index_dx">Math.abs(dy)*1.4)this.go(this.index+(dx</span>
+<span data-l10n="myths.card">CARD</span>
+<span data-l10n="myths.upvote_means_this_topic_is_worth_exploring_not_that_you">Upvote means this topic is worth exploring, not that you agree with the myth</span>
+<span data-l10n="myths.the_myth">THE MYTH</span>
+<span data-l10n="myths.discover_the_answer">Discover the answer</span>
+<span data-l10n="myths.of">of</span>
+<span data-l10n="myths.a_little_curiosity">A LITTLE CURIOSITY</span>
+<span data-l10n="myths.one_tap_a_clearer_picture">One tap. A clearer picture.</span>
+<span data-l10n="myths.let_s_uncover_the_answer">Let’s uncover the answer.</span>
+<span data-l10n="myths.reveal_the_answer">Reveal the answer</span>
+<span data-l10n="myths.a_short_explanation_sources_included">A short explanation. Sources included.</span>
+<span data-l10n="myths.severe_low_glucose">Severe low glucose</span>
+<span data-l10n="myths.ask_your_diabetologist">Ask your diabetologist</span>
+<span data-l10n="myths.sources">Sources:</span>
+<span data-l10n="myths.hide_answer">Hide answer</span>
+<span data-l10n="myths.your_myths">Your myths</span>
+<span data-l10n="myths.questions_you_ve_saved_for_your_diabetologist">Questions you’ve saved for your diabetologist.</span>
+<span data-l10n="myths.your_myth">YOUR MYTH</span>
+<span data-l10n="myths.copy_question">Copy question</span>
+<span data-l10n="myths.remove_local_copy">Remove local copy</span>
+<span data-l10n="myths.close_dialog">Close dialog</span>
+<span data-l10n="myths.all_11_diabetes_myths">All 11 diabetes myths</span>
+<span data-l10n="myths.discovered">Discovered</span>
+<span data-l10n="myths.what_myth_have_you_heard">What myth have you heard?</span>
+<span data-l10n="myths.i_ve_heard_that_is_that_really_true">I’ve heard that… Is that really true?</span>
+<span data-l10n="myths.keep_it_general_leave_out_personal_health_details">Keep it general. Leave out personal health details.</span>
+<span data-l10n="myths.what_would_you_like_to_do_with_it">What would you like to do with it?</span>
+<span data-l10n="myths.ask_my_doctor">Ask my doctor</span>
+<span data-l10n="myths.a_question_for_my_next_visit">A question for my next visit.</span>
+<span data-l10n="myths.suggest_a_future_topic">Suggest a future topic</span>
+<span data-l10n="myths.allow_a_deidentified_topic_after_review">Allow a deidentified topic after review.</span>
+<span data-l10n="myths.view_mine">View Mine</span>
+<span data-l10n="myths.saved_question">Saved question</span>
+<span data-l10n="myths.curated_for_curiosity">Curated for curiosity.</span>
+<span data-l10n="myths.evidence_you_can_open">Evidence you can open.</span>
+<span data-l10n="myths.each_answer_links_to_a_source_from_a_professional_medica">Each answer links to a source from a professional medical organization or clinical guideline. The explanations have linked evidence and await diabetologist review. They are general education, not a diagnosis or a personal treatment plan.</span>
+<span data-l10n="myths.a_vote_means_worth_exploring">A vote means “worth exploring.”</span>
+<span data-l10n="myths.your_privacy">Your privacy.</span>
+<span data-l10n="myths.your_device_has_reduced_motion_enabled_the_illustration">Your device has reduced motion enabled. The illustration stays still.</span>
+<span data-l10n="myths.motion_is_paused_resume_it_to_replay_the_burst">Motion is paused. Resume it to replay the burst.</span>
+<span data-l10n="myths.reduced_motion_is_on_the_scene_still_shows_the_same_clue">Reduced motion is on. The scene still shows the same clues.</span>
+<span data-l10n="myths.replaying_the">Replaying the</span>
+<span data-l10n="myths.your_vote_is_kept_for_this_visit_device_storage_is_unava">Your vote is kept for this visit. Device storage is unavailable.</span>
+<span data-l10n="myths.add_a_little_more_detail_at_least_10_characters">Add a little more detail — at least 10 characters.</span>
+<span data-l10n="myths.question_copied">Question copied.</span>
+<span data-l10n="myths.removed_for_this_visit_browser_storage_could_not_be_upda">Removed for this visit. Browser storage could not be updated.</span>
+<span data-l10n="myths.connected_voting_new_myth_submissions_enter_private_revi">Connected voting · New myth submissions enter private review before any publication.</span>
+<span data-l10n="myths.no_timer_your_pace">No timer. Your pace.</span>
+<span data-l10n="myths.back_to_first">Back to first</span>
+<span data-l10n="myths.add_your_myth">Add your myth</span>
+<span data-l10n="myths.pause_animation">Pause animation</span>
+<span data-l10n="myths.resume_animation">Resume animation</span>
+<span data-l10n="myths.reduced_motion">Reduced motion</span>
+<span data-l10n="myths.replay_scene">Replay scene</span>
+<span data-l10n="myths.a_myth_uncovered">A myth, uncovered</span>
+<span data-l10n="myths.discovered_explore_again">Discovered · explore again</span>
+<span data-l10n="myths.tap_to_discover">Tap to discover</span>
+<span data-l10n="myths.preview_rank">Preview rank</span>
+<span data-l10n="myths.vote_rank">Vote rank</span>
+<span data-l10n="myths.upvote">Upvote</span>
+<span data-l10n="myths.upvoted">Upvoted</span>
+<span data-l10n="myths.myth_busted">MYTH BUSTED</span>
+<span data-l10n="myths.a_closer_look">A closer look</span>
+<span data-l10n="myths.explore_again">Explore again</span>
+<span data-l10n="myths.next_discovery">Next discovery</span>
+<span data-l10n="myths.your_curiosity_belongs_here">Your curiosity belongs here.</span>
+<span data-l10n="myths.something_you_heard_something_you_wonder_start_with_a_qu">Something you heard. Something you wonder. Start with a question.</span>
+<span data-l10n="myths.submit_my_myth">Submit my myth</span>
+<span data-l10n="myths.save_my_myth">Save my myth</span>
+<span data-l10n="myths.add_a_myth">Add a myth</span>
+<span data-l10n="myths.submitted_local_copy">Submitted · Local copy</span>
+<span data-l10n="myths.saved_on_this_device">Saved on this device</span>
+<span data-l10n="myths.a_topic_you_d_like_explained">A topic you’d like explained.</span>
+<span data-l10n="myths.preview_saved_only_in_this_browser_nothing_has_been_sent">Preview: saved only in this browser. Nothing has been sent to a doctor.</span>
+<span data-l10n="myths.these_are_local_copies_of_your_questions_removing_a_copy">These are local copies of your questions. Removing a copy does not delete a submitted record.</span>
+<span data-l10n="myths.saved_under_mine_on_this_device">Saved under Mine on this device.</span>
+<span data-l10n="myths.copy_your_question">Copy your question</span>
+<span data-l10n="myths.select_the_text_below_and_copy_it">Select the text below and copy it.</span>
+<span data-l10n="myths.a_little_context_matters">A little context matters.</span>
+<span data-l10n="myths.answer_to_myth">Answer to myth</span>
+<span data-l10n="myths.read_the_source">Read the source:</span>
+</div>
+</body>
+</html>
