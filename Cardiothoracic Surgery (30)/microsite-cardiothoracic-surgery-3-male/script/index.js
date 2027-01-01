@@ -40,16 +40,16 @@ function showProfileModes(online, offline) {
   }
   const registration = document.querySelector('[data-profile-mci]');
   if (registration) registration.textContent = profileValue(registration.textContent) || 'NA';
+  const languages = document.querySelector('[data-languages-count]');
+  if (languages && !/^[1-9]\d*$/.test(profileValue(languages.textContent))) {
+    languages.textContent = 'NA';
+    languages.removeAttribute('data-counter');
+  }
   const since = document.querySelector('[data-practising-since]');
   if (since) {
     const year = profileValue(since.textContent).match(/\b(?:19|20)\d{2}\b/);
     since.textContent = year ? year[0] : 'NA';
     if (!year) since.removeAttribute('data-counter');
-  }
-  const languages = document.querySelector('[data-languages-count]');
-  if (languages && !/^[1-9]\d*$/.test(profileValue(languages.textContent))) {
-    languages.textContent = 'NA';
-    languages.removeAttribute('data-counter');
   }
   const modes = document.querySelector('[data-profile-mode-count]');
   if (modes) {
@@ -165,7 +165,6 @@ function blobToFile(blob, fileName) {
     return new File([blob], fileName, { type: "image/jpeg" });
 }
 
-
 // Booking date picker (moved out of the testimonials carousel IIFE — it has
 // nothing to do with testimonials, and previously crashed on load because it
 // referenced a `form` variable that didn't exist in that scope)
@@ -182,10 +181,7 @@ function initPhonePlugin() {
         initialCountry: "in",
         countryOrder: ["in"],
         separateDialCode: true,
-        uiTranslations: { selectedCountryAriaLabel: "${dialCode} ${countryName}. Change phone country." },
-        loadUtils: () => location.protocol === "file:"
-            ? import("https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/js/utils.js")
-            : import("./intlTelUtils.js"),
+        loadUtils: () => import("https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/js/utils.js"),
     });
 
     iti.promise.then(() => { phoneUtilsReady = true; }).catch(() => { });
@@ -205,6 +201,7 @@ initPhonePlugin();
     const field = document.getElementById("preferredDateField");
     const calendar = document.getElementById("preferredDateCalendar");
     if (!form || !trigger || !hiddenInput || !field || !calendar) return;
+    if (!profileValue(form.dataset.userid)) return;
 
     const titleEl = calendar.querySelector("[data-cal-title]");
     const gridEl = calendar.querySelector("[data-cal-grid]");
@@ -226,7 +223,6 @@ initPhonePlugin();
     let availableDays = null;
 
     async function loadAvailableDays(type) {
-        if (!doctorId) return;
         try {
             const res = await fetch(`${API_BASE}/api/Patient_Appointment/getavailabledays?userid=${doctorId}&type=${type}`);
             const days = await res.json();
@@ -361,8 +357,6 @@ initPhonePlugin();
     form.addEventListener("slotreset", clearSelectedDate);
 })();
 
-
-
 // Booking Modal & Form Validation
 (function () {
     const modal = document.getElementById("bookingModal");
@@ -375,9 +369,27 @@ initPhonePlugin();
     // late (after several form.dataset.* reads), so a page missing the
     // booking modal/form would throw instead of quietly skipping this IIFE.
     if (!modal || !dialog || !form) return;
+    if (!profileValue(form.dataset.userid)) {
+        const message = document.createElement('p');
+        message.className = 'booking-preview-note';
+        message.textContent = 'Appointment preview. Dates and booking become available when the practice connects its calendar.';
+        form.prepend(message);
+        for (const field of ['preferredDateText','preferredTime','report']) {
+            const control = document.getElementById(field);
+            if (control) control.disabled = true;
+        }
+        form.addEventListener('change', event => {
+            if (event.target.id === 'preferredDate') event.stopImmediatePropagation();
+        }, true);
+        form.addEventListener('submit', event => {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            message.scrollIntoView({block:'nearest'});
+        }, true);
+    }
 
     const consentCheckbox = document.getElementById("consentCheckbox");
-    const submitBtnEl = document.getElementById("submitBtn") || form.querySelector(".booking-submit-btn");
+    const submitBtnEl = document.getElementById("submitBtn") || form?.querySelector(".booking-submit-btn");
 
     if (consentCheckbox && submitBtnEl) {
         submitBtnEl.disabled = !consentCheckbox.checked;
@@ -438,9 +450,21 @@ initPhonePlugin();
             }
 
             const data = await response.json();
-            if (profileValue(document.querySelector('#bookingForm')?.dataset.userid)) showProfileModes(data?.online, data?.offline);
+
             isOnlineAvailable = data.online ?? true;
             isOfflineAvailable = data.offline ?? true;
+
+            // The hero uses confirmed settings; the initial availability display stays visible until then.
+            const card = document.querySelector(".consultation-stat");
+            if (card && typeof data.online === "boolean" && typeof data.offline === "boolean") {
+                const modes = card.querySelector("[data-consultation-modes]");
+                modes.querySelector('[data-consultation-mode="online"]').hidden = !data.online;
+                modes.querySelector('[data-consultation-mode="offline"]').hidden = !data.offline;
+                modes.hidden = !data.online && !data.offline;
+                card.querySelector("[data-consultation-empty]").hidden = data.online || data.offline;
+                const count = card.querySelector("[data-consultation-count]");
+                if (count) count.hidden = true;
+            }
 
             // hide online tab
             if (!isOnlineAvailable && onlineTab) {
@@ -543,7 +567,7 @@ initPhonePlugin();
     }
 
     function checkScrolledToBottom() {
-      if (!consentModal?.classList.contains("is-open") || !consentDialog || !consentAgree?.disabled) return;
+      if (!consentDialog || !consentAgree || !consentAgree.disabled) return;
       const remaining =
         consentDialog.scrollHeight - consentDialog.scrollTop - consentDialog.clientHeight;
       // 8px slack absorbs sub-pixel rounding and zoom levels.
@@ -609,7 +633,6 @@ initPhonePlugin();
     consentClose?.addEventListener("click", () => closeConsentModal(false, "close_button"));
     consentBackdrop?.addEventListener("click", () => closeConsentModal(false, "backdrop"));
     consentAgree?.addEventListener("click", () => closeConsentModal(true, "agree_button"));
-
 
     document.addEventListener("keydown", (event) => {
         if (event.key !== "Escape") return;
@@ -712,8 +735,6 @@ initPhonePlugin();
     infoIcon?.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") toggleInfoTip(true); });
     infoIcon?.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") toggleInfoTip(false); });
     infoIcon?.addEventListener("click", () => toggleInfoTip(infoTip.hidden));
-    onlineTab?.addEventListener("focus", () => toggleInfoTip(true));
-    onlineTab?.addEventListener("blur", () => toggleInfoTip(false));
     document.addEventListener("click", (e) => { if (!infoIcon?.contains(e.target)) toggleInfoTip(false); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") toggleInfoTip(false); });
 
@@ -880,7 +901,7 @@ initPhonePlugin();
 
         const selectedDate = preferredDateInput.value;
 
-        if (!selectedDate || !doctorId) return;
+        if (!selectedDate) return;
 
         try {
 
@@ -1127,7 +1148,7 @@ initPhonePlugin();
         ">
 
             <div style="
-                font-size:calc(65px * var(--type-scale));
+                font-size:65px;
                 margin-bottom:15px;
                 color:${success ? "#28a745" : "#dc3545"};
             ">
@@ -1157,7 +1178,7 @@ initPhonePlugin();
                     padding:10px 35px;
                     border-radius:6px;
                     cursor:pointer;
-                    font-size:calc(15px * var(--type-scale));
+                    font-size:15px;
                 ">
                 OK
             </button>
@@ -1174,7 +1195,6 @@ initPhonePlugin();
     }
 
 })();
-
 
 // Always start fresh on load/refresh: reset scroll position and strip any
 // URL hash left over from in-page nav so a reload never resumes mid-page.
@@ -1230,18 +1250,6 @@ document.addEventListener("click", (event) => {
     }
     section.scrollIntoView({ behavior: "smooth", block: "start" });
 });
-
-/* Normalize Practising Since before the stat counter (parameterization.md). */
-(function () {
-  const since = document.querySelector('[data-practising-since]');
-  if (since) {
-    const raw = since.textContent.trim();
-    const year = raw.match(/\b(?:19|20)\d{2}\b/);
-    since.textContent = year && !raw.includes('{{') ? year[0] : 'NA';
-  }
-  var fel = document.querySelector('[data-hero-fellowship]');
-  if (fel && (!fel.textContent.replace(/Fellowship:/i, "").trim() || fel.textContent.indexOf("{{") !== -1)) { fel.hidden = true; fel.style.display = "none"; }
-})();
 
 // DigiDr Stat Counter
 (function () {
@@ -1352,8 +1360,16 @@ window.__trackBookingSuccess = function (type) {
   window.trackEvent?.("booking_submitted", { appointment_type: type });
 };
 
-
-
+/* Hero: show only the year in "Practising since"; hide the fellowship line when empty */
+(function () {
+  var since = document.querySelector('[data-practising-since]');
+  if (since) {
+    var m = since.textContent.match(/\b(?:19|20)\d{2}\b/);
+    if (m) since.textContent = m[0];
+  }
+  var fel = document.querySelector('[data-hero-fellowship]');
+  if (fel && (!fel.textContent.replace(/Fellowship:/i, "").trim() || fel.textContent.indexOf("{" + "{") !== -1)) { fel.hidden = true; fel.style.display = "none"; }
+})();
 
 // Gallery Lightbox
 (function () {
@@ -1451,9 +1467,9 @@ window.__trackBookingSuccess = function (type) {
 // once and left alone: paging only changes the container's scrollLeft, which
 // the browser handles natively without touching any card.
 (function () {
-    // Read the rendered body slug and hide the feed when it is missing.
+    // Read the rendered slug from the page. Ignore unresolved template values.
     const RAW_SLUG = (document.body.dataset.slug || "").trim();
-    const DOCTOR_SLUG = RAW_SLUG.includes("{{") ? "" : RAW_SLUG;
+    const DOCTOR_SLUG = RAW_SLUG.includes("{" + "{") ? "" : RAW_SLUG;
     const API_BASE = "https://digidrapi.digidr.app";
     const FB_GRAPH_VERSION = "v23.0"; // Deprecated versions render blank, not errors — bump periodically.
     const MAX_CARDS = 5;
@@ -1839,7 +1855,7 @@ if(incomingSectionHash && performance.getEntriesByType('navigation')[0]?.type !=
     var btn = wrap.querySelector(".read-more-btn");
     var content = wrap.querySelector(".read-more-content");
     if (!btn || !content) return;
-    var isTruncated = wrap.classList.contains("is-expanded") || content.scrollHeight > content.clientHeight + 2;
+    var isTruncated = content.scrollHeight > content.clientHeight + 2;
     btn.style.display = isTruncated ? "" : "none";
   }
   function bindToggle(wrap) {
@@ -1875,59 +1891,66 @@ if(incomingSectionHash && performance.getEntriesByType('navigation')[0]?.type !=
   window.addEventListener("resize", debounce(function () { initReadMore(); }, 200));
 })();
 
-
-
-
-// Static previews keep working watch links when opened directly from disk.
-(function initSampleVideoPlayers() {
-  const list = document.getElementById('heart-video-list');
-  if (!list || !['http:', 'https:'].includes(location.protocol)) return;
-  let activeVideo;
-
-  list.addEventListener('click', event => {
-    const poster = event.target.closest('.video-poster');
-    if (!poster || event.defaultPrevented || event.button !== 0 ||
-        event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    const frame = poster.parentElement.querySelector('.video-embed').content.firstElementChild.cloneNode(true);
-    event.preventDefault();
-    if (activeVideo) activeVideo.frame.replaceWith(activeVideo.poster);
-    poster.replaceWith(frame);
-    frame.focus({ preventScroll: true });
-    activeVideo = { frame, poster };
-  });
+// Keep optional contact data meaningful in both legal pages and search metadata.
+(function syncPracticeContacts() {
+  const legalPhone = document.querySelector('[data-legal-phone]');
+  if (legalPhone && !/\d{6,}/.test(legalPhone.textContent.replace(/\D/g, ''))) {
+    legalPhone.replaceWith('NA');
+  }
+  const legalEmail = document.querySelector('[data-legal-email]');
+  if (legalEmail && !/^[^\s@{}]+@[^\s@{}]+\.[^\s@{}]+$/.test(legalEmail.textContent.trim())) {
+    legalEmail.replaceWith('NA');
+  }
+  const element = document.querySelector('script[data-physician-profile]');
+  if (!element) return;
+  const profile = JSON.parse(element.textContent);
+  const phone = document.querySelector('[data-contact-phone]');
+  const email = document.querySelector('[data-contact-email]');
+  if (phone) profile.telephone = phone.getAttribute('href').slice(4);
+  else delete profile.telephone;
+  if (email) profile.email = email.textContent.trim();
+  else delete profile.email;
+  element.textContent = JSON.stringify(profile, null, 2);
 })();
 
-/* Render optional profile and address fields without empty punctuation. */
-(() => {
-  document.querySelectorAll('#mainNav a[href="#"]').forEach(link => link.addEventListener('click', event => {
-    event.preventDefault();
-    document.getElementById('mainNav')?.classList.remove('open');
-    document.getElementById('menuToggle')?.setAttribute('aria-expanded', 'false');
-  }));
-  const clean = value => {
-    const text = String(value || '').trim();
-    return /[{}]/.test(text) || /^(?:n\/?a|not provided|null|undefined|none)$/i.test(text) ? '' : text;
-  };
-  const qualifications = document.querySelector('[data-profile-qualification]');
-  if (qualifications) {
-    const parts = [qualifications.dataset.awards, qualifications.dataset.education].map(clean).filter(Boolean);
-    if (!parts.length) qualifications.remove();
-    else qualifications.querySelector('[data-qualification-value]').textContent = parts.join(', ');
+// Keep the displayed dial code in the country selector's accessible name.
+(function labelCountryChooser() {
+  const input = document.getElementById('phone');
+  const button = input?.closest('.iti')?.querySelector('.iti__selected-country');
+  if (!button) return;
+  function update() {
+    const dial = button.querySelector('.iti__selected-dial-code')?.textContent.trim();
+    if (!dial) return;
+    const label = dial + ' Change country calling code, ' + button.title;
+    if (button.getAttribute('aria-label') !== label) button.setAttribute('aria-label', label);
   }
-  const registration = document.querySelector('[data-profile-registration]');
-  if (registration && !clean(registration.dataset.registration)) registration.remove();
-  const address = document.querySelector('[data-practice-address]');
-  if (address) {
-    const d = address.dataset, name = clean(d.clinic), street = clean(d.street);
-    const locality = [clean(d.district) || clean(d.city), clean(d.state)].filter(Boolean).join(', ');
-    const region = [locality, clean(d.pincode)].filter(Boolean).join(' – ');
-    address.replaceChildren();
-    for (const [index, value] of [name, street, region].entries()) {
-      if (!value) continue;
-      if (address.childNodes.length) address.append(document.createElement('br'));
-      if (index === 0) { const strong = document.createElement('strong'); strong.textContent = value; address.append(strong); }
-      else address.append(document.createTextNode(value));
+  update();
+  input.addEventListener('countrychange', () => queueMicrotask(update));
+  new MutationObserver(update).observe(button, { attributes:true, attributeFilter:['title','aria-label'], childList:true, subtree:true });
+})();
+
+// The shared toggle measures the full bio after a resize. Recheck the seven-line
+// version after collapse so it can be opened again when text still overflows.
+document.addEventListener('click', event => {
+  const toggle = event.target.closest('.read-more-btn[aria-expanded="false"]');
+  if (toggle) window.DigiDrReadMore.check(toggle.closest('.read-more-wrap'));
+});
+if (document.fonts) document.fonts.ready.then(() => window.DigiDrReadMore.init());
+
+(function filterServices() {
+  const section = document.getElementById('services');
+  const usable = text => text && text.trim() && !/[{}]/.test(text);
+  if (section) {
+    for (const card of section.querySelectorAll('.service-card')) {
+      if (!usable(card.querySelector('h3')?.textContent)) card.remove();
     }
-    if (!address.childNodes.length) address.textContent = 'NA';
+    if (!section.querySelector('.service-card')) {
+      document.querySelectorAll('a[href$="#services"]').forEach(link => link.remove());
+      section.remove();
+    }
+  } else {
+    for (const link of document.querySelectorAll('[data-service-titles]')) {
+      if (!usable(link.dataset.serviceTitles)) link.remove();
+    }
   }
 })();

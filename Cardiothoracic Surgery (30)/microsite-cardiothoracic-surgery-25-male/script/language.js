@@ -1,4 +1,5 @@
-﻿/* DigiDr JSON localization. No Google key and no translation-provider calls in the browser. */
+if (location.protocol !== 'file:') {
+/* DigiDr JSON localization. No Google key and no translation-provider calls in the browser. */
 (() => {
     "use strict";
     const normalize = value => String(value ?? "").replace(/\s+/gu, " ").trim();
@@ -403,3 +404,5 @@
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
     else init();
 })();
+
+}

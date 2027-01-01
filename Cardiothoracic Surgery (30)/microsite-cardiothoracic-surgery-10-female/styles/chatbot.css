@@ -750,3 +750,11 @@ body:has(.gallery-lightbox.is-open) .chatbot-fab-wrap {
     visibility: hidden;
     pointer-events: none;
 }
+
+/* Keep the launcher clear of the booking action on narrow phones. */
+@media (max-width:480px) {
+  .chatbot-fab-wrap {right:14px;left:14px;bottom:20px;}
+  .chatbot-fab, .chatbot-fab.is-collapsed {width:52px;min-width:52px;height:52px;padding:6px;gap:0;}
+  .chatbot-fab .chatbot-fab-text {position:absolute;width:1px;height:1px;padding:0;margin:-1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap;}
+  .chatbot-fab img, .chatbot-fab.is-collapsed img {width:34px;height:34px;}
+}

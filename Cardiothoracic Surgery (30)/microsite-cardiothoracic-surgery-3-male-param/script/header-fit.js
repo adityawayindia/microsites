@@ -23,7 +23,7 @@
     const gap = parseFloat(style.columnGap) || 18;
     const hasBooking = booking && !booking.hidden && getComputedStyle(booking).display !== 'none';
     const translationWidth = bar.querySelector('.read-dropdown:not([hidden])')?.getBoundingClientRect().width || 0;
-    const required = (translationWidth ? translationWidth + 12 : 0) + intrinsicWidth(brand) + intrinsicWidth(nav) + (hasBooking ? intrinsicWidth(booking) : 0) + gap * 2 + 16;
+    const required = (translationWidth ? translationWidth + (hasBooking ? 12 : 0) : 0) + intrinsicWidth(brand) + intrinsicWidth(nav) + (hasBooking ? intrinsicWidth(booking) : 0) + gap * 2 + 16;
     const wide = innerWidth > 480 && available >= required;
     bar.classList.add('nav-fit-ready');
     bar.classList.toggle('nav-fit-wide', wide);
