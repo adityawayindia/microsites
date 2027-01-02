@@ -21,12 +21,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Blog article | Dr. Anil Banerjee</title>
-  <meta name="description" content="Read an article from the blog.">
+  <meta name="description" content="Read about anaesthesia, preparing for surgery and recovery on Dr. Anil Banerjee’s blog.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="preload" as="script" href="./content/blog.js">
+  <link rel="preload" as="script" href="./script/blog.js">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=Manrope:wght@500;600;700;800&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="./styles/banner-module.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@29.2.2/dist/css/intlTelInput.css" />
@@ -38,10 +40,35 @@
   <link rel="stylesheet" href="./styles/practice.css?v=glass-1">
   <link rel="stylesheet" href="./styles/profile-qr.css?v=kyd-motion-8">
   <link rel="stylesheet" href="./styles/language-picker.css">
-  <script src="./script/language.js"></script>
   <link rel="stylesheet" href="./styles/blog.css">
-  <script defer src="./content/blog.js"></script>
-  <script defer src="./script/blog.js"></script>
+  <style>
+    #article-loading { min-height: 100vh; }
+    #article-loading .blog-story { position: relative; overflow: hidden; }
+    #article-loading span {
+      display: block;
+      background: color-mix(in srgb, var(--blog-ink) 8%, var(--surface));
+      height: 1em;
+      border-radius: 6px;
+    }
+    #article-loading .blog-back { display: flex; }
+    #article-loading .blog-back span { width: 120px; }
+    #article-loading .blog-headline span { height: .8em; margin-block: .16em; width: 88%; }
+    #article-loading .blog-headline span:last-child { width: 56%; }
+    #article-loading .blog-byline span { width: min(100%, 285px); height: 24px; margin-block: 10px; }
+    #article-loading .blog-byline span:last-child { height: 44px; margin: 0; border-radius: 24px; }
+    #article-loading .blog-body span { margin-bottom: 12px; }
+    #article-loading .blog-body span:last-child { width: 64%; }
+    @media (prefers-reduced-motion: no-preference) {
+      #article-loading .blog-story::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(105deg, transparent 30%, color-mix(in srgb, var(--surface) 52%, transparent), transparent 70%);
+        animation: article-shimmer 1.6s linear 3;
+      }
+      @keyframes article-shimmer { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+    }
+  </style>
 </head>
 <body data-micrositeid="" data-slug="microsite-anaesthesiology-23-male">
 
@@ -51,7 +78,7 @@
     <div class="container navbar">
       <a href="index.html" class="brand" aria-label="Dr. Anil Banerjee, Anaesthesiologist" data-l10n-aria-label="home.doctor_name_anaesthesiologist_3">
         <span class="avatar">
-          <img src="assets/doctor-portrait.jpg" alt="Dr. Anil Banerjee" />
+          <img src="assets/doctor-portrait.jpg" alt="" />
         </span>
         <span class="brand-text">
           <span class="brand-name" title="Dr. Anil Banerjee">Dr. Anil Banerjee</span>
@@ -66,7 +93,6 @@
         <!-- <a href="myth-busters.html" data-ga-event="nav_link_click" data-ga-label="Mythbuster">Mythbuster</a> -->
         <a href="blog.html" aria-current="location" data-ga-event="nav_link_click" data-ga-label="Blog" data-l10n="home.blog">Blog</a>
         <a href="https://web.digidr.app/" class="doc-login" data-ga-event="nav_link_click" data-ga-label="Dr Login" data-l10n="home.dr_login">Dr Login</a>
-              <div class="menu-language-row"><span class="menu-language-label" data-l10n="home.language">Language</span><div class="language-picker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="siteLanguage" aria-label="Website language"><option value="en" lang="en">English</option><option value="hi" lang="hi">हिन्दी</option><option value="or" lang="or">ଓଡ଼ିଆ</option><option value="bn" lang="bn">বাংলা</option></select></div></div><span id="languageStatus" role="status"></span>
       </nav>
 
       <div class="nav-actions">
@@ -96,10 +122,54 @@
 </div>
 </header>
 
-  <main id="main-content" class="dd-blog" data-blog="article"
+  <main id="main-content" class="dd-blog" data-blog="article" tabindex="-1"
+        data-preview-base="https://digidr.app/microsite-anaesthesiology-23-male/"
         data-list-url="blog.html" data-article-url="blog-contents.html">
-    <noscript>Please enable JavaScript to read the blog.</noscript>
+    <noscript>
+      <h1>Blog article</h1>
+      <p>Enable JavaScript to read this article. <a href="blog.html">Back to blog</a></p>
+    </noscript>
+    <div id="article-loading" hidden role="status" aria-label="Loading article">
+      <div class="blog-back"><span></span></div>
+      <div class="blog-story" aria-hidden="true">
+        <div class="blog-heading">
+          <div class="blog-headline"><span></span><span></span></div>
+          <div class="blog-byline"><span></span><span></span></div>
+        </div>
+        <div class="blog-photo"></div>
+        <div class="blog-body"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+    <div id="article-error" class="blog-empty" role="alert" hidden>
+      <h1>Unable to load this article</h1>
+      <a href="blog.html">Back to blog</a>
+    </div>
   </main>
+  <script>
+    (() => {
+      const loading = document.getElementById('article-loading');
+      const error = document.getElementById('article-error');
+      loading.hidden = false;
+      // Ordered dynamic scripts run as soon as ready without blocking page parsing.
+      for (const src of ['./content/blog.js', './script/blog.js']) {
+        const script = document.createElement('script');
+        script.async = false;
+        script.src = src;
+        if (src === './script/blog.js') {
+          script.onload = script.onerror = () => {
+            const rendered = loading.parentElement.querySelector('article.blog-story, h1.blog-masthead');
+            loading.remove();
+            if (rendered) error.remove();
+            else {
+              document.querySelector('meta[name="robots"]').content = 'noindex, follow';
+              error.hidden = false;
+            }
+          };
+        }
+        document.head.append(script);
+      }
+    })();
+  </script>
 
   <template id="profile-shortcut-records">
   <i data-image="assets/gallery-1.webp"></i><i data-image="assets/gallery-2.webp"></i><i data-image="assets/gallery-3.webp"></i>
@@ -257,7 +327,7 @@
       <div class="footer-brand-col">
         <a href="index.html" class="brand">
           <span class="avatar">
-            <img src="assets/doctor-portrait.jpg" alt="Dr. Anil Banerjee" />
+            <img src="assets/doctor-portrait.jpg" alt="" />
           </span>
           <span class="brand-text">
             <span class="brand-name">Dr. Anil Banerjee</span>
@@ -302,8 +372,8 @@
 
       <div class="footer-right-col">
         <div class="footer-links-group">
-          <h4 data-l10n="home.quick_links">Quick Links</h4>
-          <nav class="footer-nav">
+          <h2 id="footer-quick" data-l10n="home.quick_links">Quick Links</h2>
+          <nav class="footer-nav" aria-labelledby="footer-quick">
             <a href="index.html#about" data-ga-event="footer_nav_link_click" data-ga-label="About" data-l10n="home.about">About</a>
             <a href="index.html#services" data-ga-event="footer_nav_link_click" data-ga-label="Services" data-l10n="home.services">Services</a>
             <a href="index.html#contact-us" data-ga-event="footer_nav_link_click" data-ga-label="Contact" data-l10n="home.contact">Contact</a>
@@ -315,8 +385,8 @@
         </div>
 
         <div class="footer-links-group">
-          <h4 data-l10n="home.legal">Legal</h4>
-          <nav class="footer-nav">
+          <h2 id="footer-legal" data-l10n="home.legal">Legal</h2>
+          <nav class="footer-nav" aria-labelledby="footer-legal">
             <a href="privacy-policy.html" data-ga-event="footer_nav_link_click" data-ga-label="Privacy Policy" data-l10n="home.privacy_policy">Privacy Policy</a>
             <a href="terms-of-service.html" data-ga-event="footer_nav_link_click" data-ga-label="Terms of Service" data-l10n="home.terms_of_service">Terms of Service</a>
           </nav>
