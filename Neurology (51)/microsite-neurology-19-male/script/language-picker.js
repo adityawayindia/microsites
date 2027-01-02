@@ -11,9 +11,15 @@
     host.remove();
     return;
   }
-  const header = host.closest('.site-header');
+  const header = host.closest('header,.site-header');
+  const navbar = header?.querySelector('.navbar,[class$="-navbar"],[class*="-navbar "]');
+  const actions = header?.querySelector('.nav-actions,.navbar-actions,[class$="-nav-actions"],[class*="-nav-actions "]');
+  const appointment = header?.querySelector('#openBookingBtn');
   const sticky = header || host;
-  const scope = JSON.parse(document.getElementById('digidr-i18n-config').textContent).micrositeId;
+  let previewId;
+  try { previewId = JSON.parse(document.getElementById('digidr-i18n-config').textContent).micrositeId; }
+  catch { /* Leave configuration validation to the runtime. */ }
+  const scope = previewId || document.body.dataset.micrositeid || document.body.dataset.slug || location.pathname;
   const sessionKey = 'digidr:language-intro:' + scope;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const status = document.getElementById('languageStatus');
@@ -106,7 +112,21 @@
 
   const mobile = matchMedia('(max-width: 640px)');
   let iconIntroPending = !mobile.matches;
-  const anchor = header?.querySelector('#openBookingBtn') || header?.querySelector('.nav-actions, .navbar-actions') || document.querySelector('.legal-article .blog-detail-back-link');
+  const anchor = appointment || actions || document.querySelector('.legal-article .blog-detail-back-link');
+  function alignActions() {
+    if (!appointment || mobile.matches || !host.classList.contains('read-dropdown')) return;
+    const group = appointment.parentElement;
+    // Read the site's layout before applying any local block-to-row adjustment.
+    group.removeAttribute('data-read-row');
+    const display = getComputedStyle(group).display;
+    group.toggleAttribute('data-read-contents',display === 'contents');
+    if (group === actions && display === 'block') group.dataset.readRow = '';
+    host.style.order = getComputedStyle(appointment).order;
+  }
+  if (appointment) {
+    window.addEventListener('resize',alignActions,{passive:true});
+    if (navbar) new MutationObserver(alignActions).observe(navbar,{attributes:true,attributeFilter:['class']});
+  }
   const origin = document.createComment('mobile language picker');
   host.before(origin);
   const trigger = document.createElement('button');
@@ -135,15 +155,20 @@
     host.classList.toggle('read-dropdown',dropdown);
     if (dropdown) {
       if (anchor) anchor.before(host);
-      else (header?.querySelector('.navbar') || document.querySelector('.legal-article'))?.prepend(host);
+      else (navbar || document.querySelector('.legal-article'))?.prepend(host);
+      alignActions();
       bar.prepend(trigger);
     } else {
       trigger.remove();
+      host.style.removeProperty('order');
+      actions?.removeAttribute('data-read-row');
+      appointment?.parentElement?.removeAttribute('data-read-contents');
       origin.after(host);
       requestAnimationFrame(()=>{fit(); reveal(buttons.find(b=>b.lang===picker.value))});
     }
   }
   mobile.addEventListener('change',layout);
+  window.addEventListener('resize',()=>{if (host.classList.contains('read-dropdown') === mobile.matches) layout()},{passive:true});
   layout();
   function openMenu() {
     trigger.setAttribute('aria-expanded','true');
@@ -252,6 +277,7 @@
       if (!bar.isConnected) host.prepend(bar);
       host.hidden = false;
       sticky.classList.add('read-active');
+      alignActions();
       if (iconIntroPending) {
         iconIntroPending = false;
         if (trigger.isConnected && !motion.matches && !document.hidden) {
@@ -357,17 +383,6 @@
     stop();
     trigger.classList.remove('read-glow-intro');
   });
-  // Align the picker with the appointment link in headers using display:contents.
-  if (header && anchor?.matches('.cta-btn')) {
-    const align = () => {
-      if (!trigger.isConnected) return;
-      host.style.order = getComputedStyle(anchor).order;
-    };
-    window.addEventListener('resize',align,{passive:true});
-    mobile.addEventListener('change',align);
-    align();
-  }
-
   const observer = new MutationObserver(sync);
   observer.observe(picker,{subtree:true,childList:true,characterData:true,attributes:true});
   observer.observe(status,{childList:true,subtree:true,characterData:true});
@@ -383,15 +398,33 @@
 // Only the site's fixed welcome text may be translated inside chat history.
 document.addEventListener('DOMContentLoaded', () => {
   if (!document.getElementById('digidr-i18n-config')) return;
-  const welcome = "Hello! I can help with Specialist consultations, clinic information and appointment booking. How can I help?";
   const messages = document.getElementById('chatbotMessages');
+  // Only the built-in day marker and decorative assistant icon belong to the interface.
+  function bindChatUI(row) {
+    if (row.nodeType !== 1) return;
+    if (row.matches('.chatbot-divider') && row.textContent === 'Today') {
+      window.micrositeLanguage?.setMessage?.(row, 'chatbot', 'Today');
+    }
+    row.querySelectorAll('.chatbot-msg-avatar img[alt="bot"]').forEach(icon => {
+      icon.alt = '';
+      icon.setAttribute('aria-hidden', 'true');
+    });
+  }
+  if (messages) {
+    Array.from(messages.children).forEach(bindChatUI);
+    new MutationObserver(records => {
+      for (const record of records) record.addedNodes.forEach(bindChatUI);
+    }).observe(messages, {childList: true});
+  }
   if (messages) {
     const observer = new MutationObserver(bindGreeting);
     function bindGreeting() {
       const bubble = messages.querySelector('[data-l10n-welcome]');
       if (!bubble) return;
       observer.disconnect();
-      if (bubble.textContent === welcome) window.micrositeLanguage?.setMessage?.(bubble, 'chatbot', welcome);
+      // Only the fixed greeting creation branch sets this attribute.
+      const source = bubble.dataset.messageSource || bubble.textContent;
+      if (source) window.micrositeLanguage?.setMessage?.(bubble, 'chatbot', source);
     }
     observer.observe(messages, {childList:true});
     bindGreeting();
@@ -428,6 +461,16 @@ document.addEventListener('DOMContentLoaded', () => {
   refreshPublicLabels();
 
   // Restore the generated media labels exactly, keeping video links and analytics intact.
+  // QR opens with the current display name. Keep the closed card in sync on later switches.
+  document.addEventListener('site-language-change', () => {
+    const identity = document.querySelector('#profile-qr .qr-identity');
+    if (!identity?.querySelector('strong')?.textContent) return;
+    const name = document.querySelector('header .brand-name, h1');
+    const role = document.querySelector('header .brand-role');
+    identity.querySelector('strong').textContent = name?.textContent.trim() || document.title;
+    identity.querySelector('span').textContent = role?.textContent.trim() || '';
+  });
+
   const mediaLabels = new WeakMap();
   function refreshMediaLabels() {
     const api = window.micrositeLanguage;
@@ -456,6 +499,38 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('site-language-change',refreshMediaLabels);
   window.addEventListener('load',refreshMediaLabels,{once:true});
   refreshMediaLabels();
+
+  // Preserve practice-guide checkboxes and localize only their public labels.
+  const topics = [...document.querySelectorAll('.guide-picker input[type="checkbox"]')].map(input => {
+    const name = input.getAttribute('aria-label') || '';
+    return {input, name, subject:name.replace(/^Discuss this topic:\s*/, '')};
+  });
+  if (topics.length) {
+    function refreshGuide() {
+      const api = window.micrositeLanguage;
+      if (!api?.message) return;
+      const tr = text => api.message('home',text);
+      for (const {input,name,subject} of topics) {
+        if (name === subject) continue;
+        const full = tr(name);
+        input.setAttribute('aria-label',full !== name || document.documentElement.lang === 'en'
+          ? full : tr('Discuss this topic:')+' '+tr(subject));
+      }
+      for (const output of document.querySelectorAll('.guide-summary output')) {
+        const boxes = topics.filter(({input})=>output.closest('section')?.contains(input));
+        if (!boxes.length) continue;
+        const n = boxes.filter(({input})=>input.checked).length;
+        const source = n+' of '+boxes.length+' selected';
+        const full = tr(source);
+        const value = full !== source ? full : n+' '+tr('of')+' '+boxes.length+' '+tr('selected');
+        if (output.textContent !== value) output.textContent = value;
+      }
+    }
+    for (const {input} of topics) input.addEventListener('change',refreshGuide);
+    document.addEventListener('site-language-change',refreshGuide);
+    window.addEventListener('pageshow',refreshGuide);
+    refreshGuide();
+  }
 
   // Keep the booking date value and the numeric year unchanged.
   const title = document.querySelector('[data-cal-title]');

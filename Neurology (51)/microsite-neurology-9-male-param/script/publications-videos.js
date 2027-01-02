@@ -187,7 +187,6 @@
   });
 })();
 
-
 (function initPublicationShortcuts() {
   const records = document.getElementById('publication-shortcut-records');
   const section = document.getElementById('research-papers');

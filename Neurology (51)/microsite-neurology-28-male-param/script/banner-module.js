@@ -2,7 +2,7 @@
  * DigiDr Modular Banner System — Client & Backend API Module
  * ============================================================
  * Provides an easy, developer-friendly interface for backend integration.
- *
+ * 
  * Features:
  * 1. Global Manual On/Off Toggle (`DigiDrBanner.enabled`)
  * 2. Automated Date & Time Scheduling (`DigiDrBanner.schedule`)
@@ -23,8 +23,8 @@
     // Format: ISO 8601 string or Date format (e.g., 'YYYY-MM-DDTHH:mm:ss+05:30')
     schedule: {
       enabled: true, // Set to false to bypass schedule checks and rely only on manual toggle
-      startDate: null,
-      endDate: null
+      startDate: '2026-08-11T00:00:00+05:30', // Campaign Start (Today)
+      endDate: '2026-08-15T23:59:59+05:30'    // Campaign End (15 August 11:59 PM IST)
     },
 
     /**
@@ -67,12 +67,11 @@
       if (typeof scheduleConfig.enabled !== 'undefined') {
         this.schedule.enabled = !!scheduleConfig.enabled;
       }
-      var el = this.getElement();
-      for (var entry of [['startDate', 'data-banner-start'], ['endDate', 'data-banner-end']]) {
-        var key = entry[0];
-        if (typeof scheduleConfig[key] === 'undefined') continue;
-        this.schedule[key] = scheduleConfig[key] || null;
-        if (el) el.setAttribute(entry[1], this.schedule[key] || '');
+      if (scheduleConfig.startDate) {
+        this.schedule.startDate = scheduleConfig.startDate;
+      }
+      if (scheduleConfig.endDate) {
+        this.schedule.endDate = scheduleConfig.endDate;
       }
       this.init();
     },
@@ -98,16 +97,52 @@
       var el = this.getElement();
       if (!el) return;
 
-      var attributes = {
-        src: 'data-banner-src', srcMobile: 'data-banner-src-mobile',
-        alt: 'data-banner-alt', href: 'data-banner-href', active: 'data-banner-active'
-      };
-      Object.keys(attributes).forEach(function (key) {
-        if (typeof config[key] !== 'undefined') {
-          el.setAttribute(attributes[key], config[key] == null ? '' : String(config[key]));
+      // Handle global disabled toggle
+      if (!this.enabled) {
+        el.style.display = 'none';
+        el.setAttribute('data-banner-active', 'false');
+        return;
+      }
+
+      var img = el.querySelector('#digidrBannerImg, .digidr-banner-img');
+      var link = el.querySelector('#digidrBannerLink, .digidr-banner-link');
+      var sourceMobile = el.querySelector('source');
+
+      if (typeof config.active !== 'undefined') {
+        el.setAttribute('data-banner-active', config.active ? 'true' : 'false');
+        if (!config.active) {
+          el.style.display = 'none';
+          return;
+        } else {
+          el.style.display = '';
         }
-      });
-      this.init();
+      }
+
+      if (config.src && img) {
+        img.src = config.src;
+        el.setAttribute('data-banner-src', config.src);
+      }
+
+      if (config.srcMobile && sourceMobile) {
+        sourceMobile.srcset = config.srcMobile;
+        el.setAttribute('data-banner-src-mobile', config.srcMobile);
+      }
+
+      if (config.alt && img) {
+        img.alt = config.alt;
+        el.setAttribute('data-banner-alt', config.alt);
+      }
+
+      if (typeof config.href !== 'undefined' && link) {
+        if (config.href && config.href !== '#') {
+          link.href = config.href;
+          link.removeAttribute('tabindex');
+          el.setAttribute('data-banner-href', config.href);
+        } else {
+          link.removeAttribute('href');
+          el.setAttribute('data-banner-href', '#');
+        }
+      }
     },
 
     /**
@@ -132,27 +167,22 @@
       var self = this;
       if (!endpointUrl) return;
 
-      return fetch(endpointUrl)
-        .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+      fetch(endpointUrl)
+        .then(function (res) { return res.json(); })
         .then(function (data) {
           if (data) {
-            function field(names) {
-              for (var name of names) {
-                if (Object.prototype.hasOwnProperty.call(data, name)) return data[name];
-              }
-              return undefined;
-            }
-            var start = field(['startDate', 'start_date']);
-            var end = field(['endDate', 'end_date']);
-            if (start !== undefined || end !== undefined) {
-              self.setSchedule({ startDate: start, endDate: end });
+            if (data.startDate || data.endDate) {
+              self.setSchedule({
+                startDate: data.startDate || data.start_date,
+                endDate: data.endDate || data.end_date
+              });
             }
             self.setBanner({
-              src: field(['src', 'banner_image', 'imageUrl']),
-              srcMobile: field(['srcMobile', 'banner_image_mobile', 'imageUrlMobile', 'src_mobile', 'imageUrl_mobile']),
-              alt: field(['alt', 'banner_alt', 'altText']),
-              href: field(['href', 'target_url', 'linkUrl']),
-              active: typeof data.active !== 'undefined' ? data.active : (data.status ? data.status === 'active' : true)
+              src: data.src || data.banner_image || data.imageUrl,
+              srcMobile: data.srcMobile || data.banner_image_mobile || data.imageUrlMobile || data.src_mobile || data.imageUrl_mobile,
+              alt: data.alt || data.banner_alt || data.altText,
+              href: data.href || data.target_url || data.linkUrl,
+              active: typeof data.active !== 'undefined' ? data.active : (data.status === 'active' || true)
             });
           }
         })
@@ -177,8 +207,8 @@
       // Read schedule override attributes from HTML if present
       var dataStart = el.getAttribute('data-banner-start');
       var dataEnd = el.getAttribute('data-banner-end');
-      if (dataStart !== null) this.schedule.startDate = dataStart || null;
-      if (dataEnd !== null) this.schedule.endDate = dataEnd || null;
+      if (dataStart) this.schedule.startDate = dataStart;
+      if (dataEnd) this.schedule.endDate = dataEnd;
 
       // 2. Handle Date & Time Schedule window check
       if (!this.isWithinSchedule()) {
@@ -208,16 +238,19 @@
       var link = el.querySelector('#digidrBannerLink, .digidr-banner-link');
       var sourceMobile = el.querySelector('source');
 
-      var desktop = src || srcMobile;
-      if (desktop && img && img.getAttribute('src') !== desktop) img.src = desktop;
-      if (sourceMobile) {
-        if (srcMobile) sourceMobile.srcset = srcMobile;
-        else sourceMobile.removeAttribute('srcset');
+      if (src && img && img.getAttribute('src') !== src) {
+        img.src = src;
       }
-      if (img) img.alt = alt || '';
-      if (link) {
-        if (href && href !== '#') link.href = href;
-        else link.removeAttribute('href');
+      if (srcMobile && sourceMobile) {
+        sourceMobile.srcset = srcMobile;
+      }
+      if (alt && img) {
+        img.alt = alt;
+      }
+      if (href && link) {
+        if (href !== '#') {
+          link.href = href;
+        }
       }
     }
   };

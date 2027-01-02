@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0"><title data-l10n-source>Terms of Service | Dr. {{full_name}} · {{speciality}}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"><title data-l10n="metadata.terms_of_service_doctor_name">Terms of Service | Dr. {{full_name}}</title>
 <meta name="description" content="Read the terms for using the website and booking consultations with Dr. {{full_name}}." data-l10n-content="metadata.read_the_terms_for_using_the_website_and_booking_consult">
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://digidr.app/{{slug}}/terms-of-service">
@@ -17,44 +17,43 @@
 <meta name="twitter:title" content="Terms of Service | Dr. {{full_name}}" data-l10n-content="metadata.terms_of_service_doctor_name">
 <meta name="twitter:description" content="Read the terms for using the website and booking consultations with Dr. {{full_name}}." data-l10n-content="metadata.read_the_terms_for_using_the_website_and_booking_consult">
 <meta name="twitter:image" content="{{ogimage}}" />
-
+<meta name="theme-color" content="#503c30">
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer">
 
-
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<link rel="stylesheet" href="{{path}}/styles/style.css?v=a806a761ea">
+<link rel="stylesheet" href="{{path}}/styles/style.css?v=869bb3b71b">
 <link rel="stylesheet" href="{{path}}/styles/legal.css?v=30d9ff7752">
-<link rel="stylesheet" href="{{path}}/styles/chatbot.css?v=79dc7ca71b" id="chatbot-css">
+<link rel="stylesheet" href="{{path}}/styles/chatbot.css?v=8c91854f1a" id="chatbot-css">
 <!-- GA4 measurement ID placeholder retained as requested. -->
 <script async src="https://www.googletagmanager.com/gtag/js?id={{googleanalyticsid}}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','{{googleanalyticsid}}');</script>
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","ymqvcvdc4v");if(typeof clarity==='function'){clarity('set','microsite','{{slug}}');clarity('set','specialty','neurology');}</script>
   <link rel="stylesheet" href="{{path}}/styles/publications-videos.css?v=bc7e838602">
 
-
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-
-
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@500;600;700&amp;display=swap">
-<link rel="stylesheet" href="{{path}}/styles/neurology.css?v=7b69fe378b">
+<link rel="icon" href="https://storage.googleapis.com/digidr/microsites/{{slug}}/assets/favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Outfit:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="{{path}}/styles/navigation.css?v=88bc3015e7">
+<link rel="stylesheet" href="{{path}}/styles/type-scale.css?v=b6c35db24c">
 <link rel="stylesheet" href="{{path}}/styles/language-picker.css">
 <script defer src="{{path}}/script/language-picker.js"></script>
+<link rel="stylesheet" href="{{path}}/styles/practice.css">
+<link rel="stylesheet" href="{{path}}/styles/profile-myths.css">
 </head>
-<body data-micrositeid="{{micrositeId}}" data-slug="{{slug}}">
+<body class="neurology-1 legal-page" data-micrositeid="{{micrositeId}}" data-slug="{{slug}}">
 <div id="siteLanguageFacts" hidden data-doctor_name="Dr. {{full_name}}" data-speciality="{{speciality}}" data-doctor_url="https://digidr.app/{{slug}}/" data-effective_date="{{date}}" data-registration_number="{{mci}}"></div>
 
 <div class="language-picker" hidden>
   <select id="siteLanguage" aria-label="Website language"></select>
   <span id="languageStatus" role="status" aria-live="polite"></span>
 </div>
-
-  <main class="legal-page" id="main-content">
+<a class="skip-link" href="#main-content" data-l10n="home.skip_to_content">Skip to content</a>
+<main class="legal-page" id="main-content">
 <section class="blog-detail-section legal-section">
 <div class="container">
 <article class="blog-detail-article legal-article"><a href="/{{slug}}" class="blog-detail-back-link"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> <span class="locale-fragment" data-l10n="privacy.back_to_home">Back to Home</span></a>
-<p class="blog-detail-meta legal-meta" data-l10n="privacy.legal_information">Legal Information</p>
+<p class="blog-detail-meta legal-meta"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i><span data-l10n="privacy.legal_information">Legal Information</span></p>
 <h1 class="blog-detail-title legal-title" data-l10n="footer.terms_of_service">Terms of Service</h1>
 <p class="legal-lead" data-l10n="terms.these_terms_describe_how_visitors_may_use_this_website_a">These terms describe how visitors may use this website and clarify medical-service limitations.</p>
 <p class="legal-effective-date"><strong data-l10n="privacy.effective_date">Effective Date:</strong> <span class="locale-fragment" data-l10n-fact="effective_date">{{date}}</span></p>
@@ -91,48 +90,76 @@
 </article></div>
 </section>
 </main>
-
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <nav class="footer-nav" aria-label="Footer navigation" data-l10n-aria-label="footer.footer_navigation">
-          <a href="/{{slug}}/#about" data-ga-event="footer_nav_link_click" data-ga-label="About" data-l10n="footer.about">About</a>
-          <a href="/{{slug}}/#services" data-ga-event="footer_nav_link_click" data-ga-label="Services" data-l10n="header.services">Services</a>
-          <a href="/{{slug}}/#contact-us" data-ga-event="footer_nav_link_click" data-ga-label="Contact" data-l10n="header.contact">Contact</a>
-        {{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-publication-shortcut data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden data-l10n="header.research">Research</a>{{/hasresearchpaper}}<a class="footer-research-unavailable" role="link" aria-disabled="true" title="No publications available" data-l10n-title="footer.no_publications_available" data-l10n="header.research">Research</a>
-          <a href="/{{slug}}/#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery" data-profile-images="{{#images}}{{image}}&#10;{{/images}}" hidden data-l10n="footer.gallery">Gallery</a>
-        <a href="/{{slug}}/#faq" data-ga-event="footer_nav_link_click" data-ga-label="FAQ" data-profile-faqs="{{#hasdoctorfaq}}{{#doctorfaq}}{{faqquestion}}|{{faqanswer}}&#10;{{/doctorfaq}}{{/hasdoctorfaq}}" hidden data-l10n="footer.faq">FAQ</a>
-</nav>
-
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand-col">
+      <a href="/{{slug}}" class="brand">
+        <span class="avatar">
+<img src="{{profile}}" alt="" />
+        </span>
+        <span class="brand-text">
+          <span class="brand-name" data-l10n-fact="doctor_name">Dr. {{full_name}}</span>
+          <span class="brand-role" data-l10n-fact="speciality">{{speciality}}</span>
+        </span>
+      </a>
+      <p class="footer-tagline" data-l10n-source>{{speciality}} consultations in clinic and online.</p>
       <div class="footer-social-wrap">
         <span class="footer-social-label" data-l10n="footer.follow_me_on">Follow me on:</span>
-        <div class="footer-social" aria-label="Footer social links" data-l10n-aria-label="footer.footer_social_links">{{#hasFacebook}}<a href="{{facebook}}" class="footer-social-icon footer-social-item" aria-label="Facebook Profile" data-tooltip="Facebook Profile" target="_blank" rel="noopener noreferrer" data-ga-event="footer_social_link_click" data-ga-label="Facebook Profile" data-l10n-aria-label="home.facebook_profile" data-l10n-data-tooltip="home.facebook_profile"><i class="fa-brands fa-facebook" aria-hidden="true"></i></a>{{/hasFacebook}}{{#noFacebook}}<span class="footer-social-icon footer-social-item is-disabled" aria-label="Facebook Profile not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link" data-l10n-aria-label="home.facebook_profile_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-brands fa-facebook" aria-hidden="true"></i></span>{{/noFacebook}}
-{{#hasFacebookPage}}<a href="{{facebookpage}}" class="footer-social-icon footer-social-item" aria-label="Facebook Page" data-tooltip="Facebook Page" target="_blank" rel="noopener noreferrer" data-ga-event="footer_social_link_click" data-ga-label="Facebook Page" data-l10n-aria-label="home.facebook_page" data-l10n-data-tooltip="home.facebook_page"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>{{/hasFacebookPage}}{{#noFacebookPage}}<span class="footer-social-icon footer-social-item is-disabled" aria-label="Facebook Page not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link" data-l10n-aria-label="home.facebook_page_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></span>{{/noFacebookPage}}
-{{#hasInstagram}}<a href="{{instagram}}" class="footer-social-icon footer-social-item" aria-label="Instagram" data-tooltip="Instagram" target="_blank" rel="noopener noreferrer" data-ga-event="footer_social_link_click" data-ga-label="Instagram" data-l10n-aria-label="home.instagram" data-l10n-data-tooltip="home.instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>{{/hasInstagram}}{{#noInstagram}}<span class="footer-social-icon footer-social-item is-disabled" aria-label="Instagram not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link" data-l10n-aria-label="home.instagram_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-brands fa-instagram" aria-hidden="true"></i></span>{{/noInstagram}}
-{{#hasTwitter}}<a href="{{twitter}}" class="footer-social-icon footer-social-item" aria-label="X" data-tooltip="X" target="_blank" rel="noopener noreferrer" data-ga-event="footer_social_link_click" data-ga-label="X" data-l10n-aria-label="home.x" data-l10n-data-tooltip="home.x"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>{{/hasTwitter}}{{#noTwitter}}<span class="footer-social-icon footer-social-item is-disabled" aria-label="X not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link" data-l10n-aria-label="home.x_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></span>{{/noTwitter}}
-{{#hasLinkedin}}<a href="{{linkedin}}" class="footer-social-icon footer-social-item" aria-label="LinkedIn" data-tooltip="LinkedIn" target="_blank" rel="noopener noreferrer" data-ga-event="footer_social_link_click" data-ga-label="LinkedIn" data-l10n-aria-label="home.linkedin" data-l10n-data-tooltip="home.linkedin"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>{{/hasLinkedin}}{{#noLinkedin}}<span class="footer-social-icon footer-social-item is-disabled" aria-label="LinkedIn not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link" data-l10n-aria-label="home.linkedin_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></span>{{/noLinkedin}}
-{{#hasWebsite}}<a href="{{website}}" class="footer-social-icon footer-social-item" aria-label="Website" data-tooltip="Website" target="_blank" rel="noopener noreferrer" data-ga-event="footer_social_link_click" data-ga-label="Website" data-l10n-aria-label="home.website" data-l10n-data-tooltip="home.website"><i class="fa-solid fa-globe" aria-hidden="true"></i></a>{{/hasWebsite}}{{#noWebsite}}<span class="footer-social-icon footer-social-item is-disabled" aria-label="Website not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link" data-l10n-aria-label="home.website_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-solid fa-globe" aria-hidden="true"></i></span>{{/noWebsite}}
-{{#hasWhatsapp}}<a href="https://wa.me/91{{whatsapp}}" class="footer-social-icon footer-social-item" aria-label="WhatsApp" data-tooltip="WhatsApp" target="_blank" rel="noopener noreferrer" data-ga-event="footer_social_link_click" data-ga-label="WhatsApp" data-l10n-aria-label="header.whatsapp" data-l10n-data-tooltip="header.whatsapp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>{{/hasWhatsapp}}{{#noWhatsapp}}<span class="footer-social-icon footer-social-item is-disabled" aria-label="WhatsApp not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link" data-l10n-aria-label="header.whatsapp_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></span>{{/noWhatsapp}}
-{{#hasYoutube}}<a href="{{youtube}}" class="footer-social-icon footer-social-item" aria-label="YouTube" data-tooltip="YouTube" target="_blank" rel="noopener noreferrer" data-ga-event="footer_social_link_click" data-ga-label="YouTube" data-l10n-aria-label="home.youtube" data-l10n-data-tooltip="home.youtube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>{{/hasYoutube}}{{#noYoutube}}<span class="footer-social-icon footer-social-item is-disabled" aria-label="YouTube not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link" data-l10n-aria-label="home.youtube_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-brands fa-youtube" aria-hidden="true"></i></span>{{/noYoutube}}</div>
+        <div class="footer-social">{{#hasFacebook}}<a href="{{facebook}}" class="footer-social-item" aria-label="Facebook Profile" data-tooltip="Facebook Profile" target="_blank" rel="noopener noreferrer" data-ga-event="footer_social_link_click" data-ga-label="Facebook Profile" data-l10n-aria-label="home.facebook_profile" data-l10n-data-tooltip="home.facebook_profile"><i class="fa-brands fa-facebook" aria-hidden="true"></i></a>{{/hasFacebook}}{{#noFacebook}}<span class="footer-social-item is-disabled" aria-label="Facebook Profile not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link" data-l10n-aria-label="home.facebook_profile_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-brands fa-facebook" aria-hidden="true"></i></span>{{/noFacebook}}
+{{#hasFacebookPage}}<a href="{{facebookpage}}" class="footer-social-item" aria-label="Facebook Page" data-tooltip="Facebook Page" target="_blank" rel="noopener noreferrer" data-ga-event="footer_social_link_click" data-ga-label="Facebook Page" data-l10n-aria-label="home.facebook_page" data-l10n-data-tooltip="home.facebook_page"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>{{/hasFacebookPage}}{{#noFacebookPage}}<span class="footer-social-item is-disabled" aria-label="Facebook Page not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link" data-l10n-aria-label="home.facebook_page_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></span>{{/noFacebookPage}}
+{{#hasInstagram}}<a href="{{instagram}}" class="footer-social-item" aria-label="Instagram" data-tooltip="Instagram" target="_blank" rel="noopener noreferrer" data-ga-event="footer_social_link_click" data-ga-label="Instagram" data-l10n-aria-label="home.instagram" data-l10n-data-tooltip="home.instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>{{/hasInstagram}}{{#noInstagram}}<span class="footer-social-item is-disabled" aria-label="Instagram not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link" data-l10n-aria-label="home.instagram_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-brands fa-instagram" aria-hidden="true"></i></span>{{/noInstagram}}
+{{#hasTwitter}}<a href="{{twitter}}" class="footer-social-item" aria-label="X" data-tooltip="X" target="_blank" rel="noopener noreferrer" data-ga-event="footer_social_link_click" data-ga-label="X" data-l10n-aria-label="home.x" data-l10n-data-tooltip="home.x"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>{{/hasTwitter}}{{#noTwitter}}<span class="footer-social-item is-disabled" aria-label="X not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link" data-l10n-aria-label="home.x_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></span>{{/noTwitter}}
+{{#hasLinkedin}}<a href="{{linkedin}}" class="footer-social-item" aria-label="LinkedIn" data-tooltip="LinkedIn" target="_blank" rel="noopener noreferrer" data-ga-event="footer_social_link_click" data-ga-label="LinkedIn" data-l10n-aria-label="home.linkedin" data-l10n-data-tooltip="home.linkedin"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>{{/hasLinkedin}}{{#noLinkedin}}<span class="footer-social-item is-disabled" aria-label="LinkedIn not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link" data-l10n-aria-label="home.linkedin_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></span>{{/noLinkedin}}
+{{#hasWebsite}}<a href="{{website}}" class="footer-social-item" aria-label="Website" data-tooltip="Website" target="_blank" rel="noopener noreferrer" data-ga-event="footer_social_link_click" data-ga-label="Website" data-l10n-aria-label="home.website" data-l10n-data-tooltip="home.website"><i class="fa-solid fa-globe" aria-hidden="true"></i></a>{{/hasWebsite}}{{#noWebsite}}<span class="footer-social-item is-disabled" aria-label="Website not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link" data-l10n-aria-label="home.website_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-solid fa-globe" aria-hidden="true"></i></span>{{/noWebsite}}
+{{#hasWhatsapp}}<a href="https://wa.me/91{{whatsapp}}" class="footer-social-item" aria-label="WhatsApp" data-tooltip="WhatsApp" target="_blank" rel="noopener noreferrer" data-ga-event="footer_social_link_click" data-ga-label="WhatsApp" data-l10n-aria-label="header.whatsapp" data-l10n-data-tooltip="header.whatsapp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>{{/hasWhatsapp}}{{#noWhatsapp}}<span class="footer-social-item is-disabled" aria-label="WhatsApp not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link" data-l10n-aria-label="header.whatsapp_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></span>{{/noWhatsapp}}
+{{#hasYoutube}}<a href="{{youtube}}" class="footer-social-item" aria-label="YouTube" data-tooltip="YouTube" target="_blank" rel="noopener noreferrer" data-ga-event="footer_social_link_click" data-ga-label="YouTube" data-l10n-aria-label="home.youtube" data-l10n-data-tooltip="home.youtube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>{{/hasYoutube}}{{#noYoutube}}<span class="footer-social-item is-disabled" aria-label="YouTube not linked" data-tooltip="Not Enabled" aria-disabled="true" tabindex="0" role="link" data-l10n-aria-label="home.youtube_not_linked" data-l10n-data-tooltip="header.not_enabled"><i class="fa-brands fa-youtube" aria-hidden="true"></i></span>{{/noYoutube}}</div>
       </div>
-
-      <div class="footer-links">
-        <a href="/{{slug}}/privacy-policy" data-l10n="consentModal.privacy_policy">Privacy Policy</a>
-        <span class="footer-divider">|</span>
-        <a href="/{{slug}}/terms-of-service" data-l10n="footer.terms_of_service">Terms of Service</a>
-      </div>
-
-      <p class="footer-copy" data-l10n="footer.doctor_name_all_rights_reserved">Dr. {{full_name}}. All rights reserved</p>
     </div>
-      <p class="footer-disclaimer"><span class="locale-fragment" data-l10n="footer.information_not_advice_content_on_this_site_is_for_gener">Information, not advice. Content on this site is for general public awareness. It is not medical advice, does not create a doctor–patient relationship and does not replace a consultation.</span><br><span class="locale-fragment" data-l10n="footer.in_an_emergency_call_112_or_go_to_the_nearest_hospital">In an emergency, call 112 or go to the nearest hospital.</span></p>
 
-<div class="footer-visitor-badge" role="status" aria-label="Visitors" data-l10n-aria-label="footer.visitors"><i class="fa-solid fa-users footer-visitor-badge-icon" aria-hidden="true"></i> <span class="footer-visitor-badge-label" data-l10n="footer.no_of_visitors">No. of Visitors</span> <strong class="footer-visitor-badge-count" id="visitorCount">0</strong></div>
+    <div class="footer-right-col">
+      <div class="footer-links-group">
+        <h4 aria-level="2" data-l10n="footer.quick_links">Quick Links</h4>
+        <nav class="footer-nav" aria-label="Quick links" data-l10n-aria-label="footer.quick_links_4b4e15">
+          <a href="/{{slug}}/#about" data-ga-event="footer_nav_link_click" data-ga-label="About" data-l10n="footer.about">About</a>
+          <a data-service-titles="{{#services}}{{title}} {{/services}}" href="/{{slug}}/#services" data-ga-event="footer_nav_link_click" data-ga-label="Services" data-l10n="header.services">Services</a>
+          <a href="/{{slug}}/#contact-us" data-ga-event="footer_nav_link_click" data-ga-label="Contact" data-l10n="header.contact">Contact</a>
+        {{#hasresearchpaper}}<a href="/{{slug}}/#research-papers" data-publication-shortcut data-paper-titles="{{#researchpaper}}{{title}} {{/researchpaper}}" data-ga-event="footer_nav_link_click" data-ga-label="Research" hidden data-l10n="header.research">Research</a>{{/hasresearchpaper}}
+          <a href="/{{slug}}/#gallery" data-ga-event="footer_nav_link_click" data-ga-label="Gallery" data-profile-images="{{#images}}{{image}}&#10;{{/images}}" hidden data-l10n="gallery.gallery">Gallery</a>
+        <a href="/{{slug}}/#faq" data-ga-event="footer_nav_link_click" data-ga-label="FAQ" data-profile-faqs="{{#hasdoctorfaq}}{{#doctorfaq}}{{faqquestion}}|{{faqanswer}}&#10;{{/doctorfaq}}{{/hasdoctorfaq}}" hidden data-l10n="footer.faq">FAQ</a>
+        <a href="/{{slug}}/myth-busters" data-ga-event="footer_nav_link_click" data-ga-label="Myth Busters" data-l10n="footer.myth_busters">Myth Busters</a>
+        
+</nav>
+      </div>
+
+      <div class="footer-links-group">
+        <h4 aria-level="2" data-l10n="footer.legal">Legal</h4>
+        <nav class="footer-nav" aria-label="Legal" data-l10n-aria-label="footer.legal">
+          <a href="/{{slug}}/privacy-policy" data-ga-event="footer_nav_link_click" data-ga-label="Privacy Policy" data-l10n="consentModal.privacy_policy">Privacy Policy</a>
+          <a href="/{{slug}}/terms-of-service" data-ga-event="footer_nav_link_click" data-ga-label="Terms of Service" data-l10n="footer.terms_of_service">Terms of Service</a>
+        </nav>
+      </div>
+
+      <div class="footer-visitor-badge" role="status">
+        <i class="fa-solid fa-users footer-visitor-badge-icon" aria-hidden="true"></i>
+        <span class="footer-visitor-badge-label" data-l10n="footer.no_of_visitor">No. of Visitor:</span>
+        <strong class="footer-visitor-badge-count" id="visitorCount">0</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom-row">
+    <p><span class="locale-fragment" data-l10n="footer.2026_doctor_name">&copy; 2026 Dr. {{full_name}}.</span> <span class="footer-rights" data-l10n="footer.all_rights_reserved">All rights reserved.</span></p>
+  </div>
+  <p class="footer-disclaimer"><span class="locale-fragment" data-l10n="footer.information_not_advice_content_on_this_site_is_for_gener">Information, not advice. Content on this site is for general public awareness. It is not medical advice, does not create a doctor–patient relationship and does not replace a consultation.</span><br><span class="locale-fragment" data-l10n="footer.in_an_emergency_call_112_or_go_to_the_nearest_hospital">In an emergency, call 112 or go to the nearest hospital.</span></p>
 </footer>
 
-  <script src="{{path}}/script/analytics.js?v=b81cbefeec"></script>
-  <script src="{{path}}/script/index.js?v=524a9e3b19"></script>
 <template id="publication-shortcut-records">{{#hasresearchpaper}}{{#researchpaper}}<span data-l10n-source>{{title}}</span>{{/researchpaper}}{{/hasresearchpaper}}</template>
-  <script src="{{path}}/script/publications-videos.js?v=4b12441986"></script>
+
+<script src="{{path}}/script/analytics.js"></script>
+<script src="{{path}}/script/index.js?v=d54dc9cabf"></script>
 <script defer src="{{path}}/script/chatbot.js?v=e6232c5d05"></script>
+<script src="{{path}}/script/publications-videos.js?v=4b12441986"></script>
+<script defer src="{{path}}/script/header-fit.js?v=31653f651d"></script>
 <script>
     (function () {
         const micrositeId = document.body.dataset.micrositeid;
@@ -148,6 +175,22 @@
             })
             .catch(err => console.error("Visitor count error:", err));
     })();
+</script>
+<script>
+// Use the translated launcher text as its accessible name, even after a collapse.
+document.addEventListener('DOMContentLoaded', function () {
+  const action = document.getElementById('chatbotFab');
+  const label = action?.querySelector('.chatbot-fab-text');
+  if (label) {
+    label.id = 'assistant-action-label';
+    const badge = document.getElementById('chatbotBadge');
+    if (badge) badge.before(' ');
+    const nameAction = () => action.setAttribute('aria-labelledby',
+      badge && !badge.hidden && badge.style.display !== 'none' ? label.id + ' ' + badge.id : label.id);
+    nameAction();
+    if (badge) new MutationObserver(nameAction).observe(badge, {attributes:true, attributeFilter:['hidden','style']});
+  }
+});
 </script>
 </body>
 </html>

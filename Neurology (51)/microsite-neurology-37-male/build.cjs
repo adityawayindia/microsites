@@ -38,7 +38,11 @@ for (const code of ['en', ...Object.keys(site.languages).filter(k=>k!=='en')]) {
   const doctorHash = read('content/doctor.'+code+'.json','doctor');
   for (const key of ['doctor_name','speciality'])
     assert(current['doctor.display_facts.'+key],code+' missing display_facts.'+key);
-  assert(Object.keys(current).some(key=>key.startsWith('ui.myths.')),code+' missing public Myth Busters catalog');
+  if (site.hasMythBusters === false) {
+    assert(!fs.existsSync('myth-busters.html'), 'A Myth Busters page exists. Include its public catalog.');
+  } else {
+    assert(Object.keys(current).some(key=>key.startsWith('ui.myths.')),code+' missing public Myth Busters catalog');
+  }
   const version = sha(uiHash+':'+doctorHash);
   if (code==='en') { english=current; sourceHash=version; }
   else {

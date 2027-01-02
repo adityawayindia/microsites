@@ -40,16 +40,16 @@ function showProfileModes(online, offline) {
   }
   const registration = document.querySelector('[data-profile-mci]');
   if (registration) registration.textContent = profileValue(registration.textContent) || 'NA';
+  const languages = document.querySelector('[data-languages-count]');
+  if (languages && !/^[1-9]\d*$/.test(profileValue(languages.textContent))) {
+    languages.textContent = 'NA';
+    languages.removeAttribute('data-counter');
+  }
   const since = document.querySelector('[data-practising-since]');
   if (since) {
     const year = profileValue(since.textContent).match(/\b(?:19|20)\d{2}\b/);
     since.textContent = year ? year[0] : 'NA';
     if (!year) since.removeAttribute('data-counter');
-  }
-  const languages = document.querySelector('[data-languages-count]');
-  if (languages && !/^[1-9]\d*$/.test(profileValue(languages.textContent))) {
-    languages.textContent = 'NA';
-    languages.removeAttribute('data-counter');
   }
   const modes = document.querySelector('[data-profile-mode-count]');
   if (modes) {
@@ -165,7 +165,6 @@ function blobToFile(blob, fileName) {
     return new File([blob], fileName, { type: "image/jpeg" });
 }
 
-
 // Booking date picker (moved out of the testimonials carousel IIFE — it has
 // nothing to do with testimonials, and previously crashed on load because it
 // referenced a `form` variable that didn't exist in that scope)
@@ -202,6 +201,7 @@ initPhonePlugin();
     const field = document.getElementById("preferredDateField");
     const calendar = document.getElementById("preferredDateCalendar");
     if (!form || !trigger || !hiddenInput || !field || !calendar) return;
+    if (!profileValue(form.dataset.userid)) return;
 
     const titleEl = calendar.querySelector("[data-cal-title]");
     const gridEl = calendar.querySelector("[data-cal-grid]");
@@ -357,8 +357,6 @@ initPhonePlugin();
     form.addEventListener("slotreset", clearSelectedDate);
 })();
 
-
-
 // Booking Modal & Form Validation
 (function () {
     const modal = document.getElementById("bookingModal");
@@ -371,6 +369,24 @@ initPhonePlugin();
     // late (after several form.dataset.* reads), so a page missing the
     // booking modal/form would throw instead of quietly skipping this IIFE.
     if (!modal || !dialog || !form) return;
+    if (!profileValue(form.dataset.userid)) {
+        const message = document.createElement('p');
+        message.className = 'booking-preview-note';
+        message.textContent = 'Appointment preview. Dates and booking become available when the practice connects its calendar.';
+        form.prepend(message);
+        for (const field of ['preferredDateText','preferredTime','report']) {
+            const control = document.getElementById(field);
+            if (control) control.disabled = true;
+        }
+        form.addEventListener('change', event => {
+            if (event.target.id === 'preferredDate') event.stopImmediatePropagation();
+        }, true);
+        form.addEventListener('submit', event => {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            message.scrollIntoView({block:'nearest'});
+        }, true);
+    }
 
     const consentCheckbox = document.getElementById("consentCheckbox");
     const submitBtnEl = document.getElementById("submitBtn") || form?.querySelector(".booking-submit-btn");
@@ -425,6 +441,7 @@ initPhonePlugin();
     (async () => {
         try {
 
+            if (!doctorId) return;
             const response = await fetch(`${API_BASE}/api/Patient_Appointment/getappointment?userid=${doctorId}`);
 
             if (!response.ok) {
@@ -433,10 +450,21 @@ initPhonePlugin();
             }
 
             const data = await response.json();
-            if (profileValue(document.querySelector('#bookingForm')?.dataset.userid)) showProfileModes(data?.online, data?.offline);
 
             isOnlineAvailable = data.online ?? true;
             isOfflineAvailable = data.offline ?? true;
+
+            // The hero uses confirmed settings; the initial availability display stays visible until then.
+            const card = document.querySelector(".consultation-stat");
+            if (card && typeof data.online === "boolean" && typeof data.offline === "boolean") {
+                const modes = card.querySelector("[data-consultation-modes]");
+                modes.querySelector('[data-consultation-mode="online"]').hidden = !data.online;
+                modes.querySelector('[data-consultation-mode="offline"]').hidden = !data.offline;
+                modes.hidden = !data.online && !data.offline;
+                card.querySelector("[data-consultation-empty]").hidden = data.online || data.offline;
+                const count = card.querySelector("[data-consultation-count]");
+                if (count) count.hidden = true;
+            }
 
             // hide online tab
             if (!isOnlineAvailable && onlineTab) {
@@ -539,7 +567,6 @@ initPhonePlugin();
     }
 
     function checkScrolledToBottom() {
-      if (!consentModal?.classList.contains("is-open")) return;
       if (!consentDialog || !consentAgree || !consentAgree.disabled) return;
       const remaining =
         consentDialog.scrollHeight - consentDialog.scrollTop - consentDialog.clientHeight;
@@ -595,8 +622,6 @@ initPhonePlugin();
     consentCheckbox?.addEventListener("click", (event) => {
       if (!consentModal) return;
       if (consentCheckbox.checked) {
-        // Track the activation here because opening the notice cancels the native change.
-        if (event.isTrusted) window.trackEvent?.("consent_checkbox_click", { checked: true });
         event.preventDefault();
         consentCheckbox.checked = false;
         openConsentModal();
@@ -608,7 +633,6 @@ initPhonePlugin();
     consentClose?.addEventListener("click", () => closeConsentModal(false, "close_button"));
     consentBackdrop?.addEventListener("click", () => closeConsentModal(false, "backdrop"));
     consentAgree?.addEventListener("click", () => closeConsentModal(true, "agree_button"));
-
 
     document.addEventListener("keydown", (event) => {
         if (event.key !== "Escape") return;
@@ -634,6 +658,34 @@ initPhonePlugin();
     if (tabsBar && "ResizeObserver" in window) new ResizeObserver(moveTabIndicator).observe(tabsBar);
     window.addEventListener("resize", moveTabIndicator);
 
+    // Gentle mode-change feedback without an initial jump or forced layout restart.
+    const rowRevealId = 'booking-row-reveal';
+    const reducedModeMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    function cancelModeTransition() {
+        for (const animation of form.getAnimations({ subtree: true })) {
+            if (animation.id === rowRevealId) animation.cancel();
+        }
+    }
+    reducedModeMotion.addEventListener('change', () => {
+        if (reducedModeMotion.matches) cancelModeTransition();
+    });
+    function animateModeChange() {
+        if (!modal.classList.contains('is-open') || reducedModeMotion.matches || !form.animate) return;
+        const groups = form.querySelectorAll(':scope > .booking-form-row, :scope > .booking-field, :scope > .booking-submit-btn');
+        let delay = 0;
+        for (const group of groups) {
+            if (!group.getClientRects().length) continue;
+            const previous = group.getAnimations().find(animation => animation.id === rowRevealId);
+            const opacity = previous ? getComputedStyle(group).opacity : .25;
+            previous?.cancel();
+            const reveal = group.animate([{ opacity }, { opacity: 1 }], {
+                duration: 210, delay, easing: 'ease-out', fill: 'backwards'
+            });
+            reveal.id = rowRevealId;
+            delay += 24;
+        }
+    }
+
     function setActiveTab(active) {
         if (!clinicTab || !onlineTab) return;
         const alreadyActive = (active === "clinic" ? clinicTab : onlineTab).classList.contains("is-active");
@@ -657,9 +709,7 @@ initPhonePlugin();
             if (timeSelect) timeSelect.innerHTML = '<option value="">Select Time Slot</option>';
             showError("preferredDate", "");
             showError("preferredTime", "");
-            form.classList.remove("is-switching");
-            void form.offsetWidth; // restart the animation
-            form.classList.add("is-switching");
+            animateModeChange();
         }
     }
 
@@ -1146,7 +1196,6 @@ initPhonePlugin();
 
 })();
 
-
 // Always start fresh on load/refresh: reset scroll position and strip any
 // URL hash left over from in-page nav so a reload never resumes mid-page.
 if ("scrollRestoration" in history) {
@@ -1319,10 +1368,8 @@ window.__trackBookingSuccess = function (type) {
     if (m) since.textContent = m[0];
   }
   var fel = document.querySelector('[data-hero-fellowship]');
-  if (fel && (!fel.textContent.replace(/Fellowship:/i, "").trim() || fel.textContent.indexOf("{{") !== -1)) { fel.hidden = true; fel.style.display = "none"; }
+  if (fel && (!fel.textContent.replace(/Fellowship:/i, "").trim() || fel.textContent.indexOf("{" + "{") !== -1)) { fel.hidden = true; fel.style.display = "none"; }
 })();
-
-
 
 // Gallery Lightbox
 (function () {
@@ -1420,9 +1467,9 @@ window.__trackBookingSuccess = function (type) {
 // once and left alone: paging only changes the container's scrollLeft, which
 // the browser handles natively without touching any card.
 (function () {
-    // Read the rendered body slug and hide the feed when it is missing.
+    // Read the rendered slug from the page. Ignore unresolved template values.
     const RAW_SLUG = (document.body.dataset.slug || "").trim();
-    const DOCTOR_SLUG = RAW_SLUG.includes("{{") ? "" : RAW_SLUG;
+    const DOCTOR_SLUG = RAW_SLUG.includes("{" + "{") ? "" : RAW_SLUG;
     const API_BASE = "https://digidrapi.digidr.app";
     const FB_GRAPH_VERSION = "v23.0"; // Deprecated versions render blank, not errors — bump periodically.
     const MAX_CARDS = 5;
@@ -1844,47 +1891,66 @@ if(incomingSectionHash && performance.getEntriesByType('navigation')[0]?.type !=
   window.addEventListener("resize", debounce(function () { initReadMore(); }, 200));
 })();
 
-// Keep validation feedback aligned with edits, including keyboard and assistive input.
-(function connectFieldFeedback() {
-  const form = document.getElementById('bookingForm');
-  if (!form) return;
-  const fields = ['fullName', 'phone', 'email', 'reason', 'preferredDate', 'preferredTime'];
-  for (const name of fields) {
-    const field = form.elements.namedItem(name);
-    const message = form.querySelector('[data-error-for="' + name + '"]');
-    if (!field || !message) continue;
-    const visibleField = name === 'preferredDate' ? document.getElementById('preferredDateText') : field;
-    message.id = name + 'Feedback';
-    message.setAttribute('aria-live', 'polite');
-    if (visibleField) visibleField.setAttribute('aria-describedby', message.id);
-    field.addEventListener(name === 'preferredDate' || name === 'preferredTime' ? 'change' : 'input', function () {
-      if (message.textContent && field.value.trim()) message.textContent = '';
-    });
+// Keep optional contact data meaningful in both legal pages and search metadata.
+(function syncPracticeContacts() {
+  const legalPhone = document.querySelector('[data-legal-phone]');
+  if (legalPhone && !/\d{6,}/.test(legalPhone.textContent.replace(/\D/g, ''))) {
+    legalPhone.replaceWith('NA');
   }
+  const legalEmail = document.querySelector('[data-legal-email]');
+  if (legalEmail && !/^[^\s@{}]+@[^\s@{}]+\.[^\s@{}]+$/.test(legalEmail.textContent.trim())) {
+    legalEmail.replaceWith('NA');
+  }
+  const element = document.querySelector('script[data-physician-profile]');
+  if (!element) return;
+  const profile = JSON.parse(element.textContent);
+  const phone = document.querySelector('[data-contact-phone]');
+  const email = document.querySelector('[data-contact-email]');
+  if (phone) profile.telephone = phone.getAttribute('href').slice(4);
+  else delete profile.telephone;
+  if (email) profile.email = email.textContent.trim();
+  else delete profile.email;
+  element.textContent = JSON.stringify(profile, null, 2);
 })();
 
-// Render optional contact fields without empty phone links or isolated punctuation.
-(function completeContactDetails() {
-  const card = document.querySelector('.legal-contact-card');
-  const form = document.getElementById('bookingForm');
-  const info = (card || form)?.dataset;
-  if (!info) return;
-  const location = [info.district, info.state].filter(Boolean).join(', ');
-  const region = [location, info.pincode].filter(Boolean).join(' – ');
-  if (card) {
-    const email = card.querySelector('a[href^="mailto:"]');
-    const phone = card.querySelector('a[href^="tel:"]');
-    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.textContent.trim())) email.replaceWith('NA');
-    if (phone && phone.getAttribute('href').replace(/\D/g, '').length < 6) phone.replaceWith('NA');
-    const address = card.querySelector('[data-practice-address]');
-    if (address) address.textContent = 'Address: ' + ([info.clinicname, info.address, region].filter(Boolean).join(', ') || 'NA');
+// Keep the displayed dial code in the country selector's accessible name.
+(function labelCountryChooser() {
+  const input = document.getElementById('phone');
+  const button = input?.closest('.iti')?.querySelector('.iti__selected-country');
+  if (!button) return;
+  function update() {
+    const dial = button.querySelector('.iti__selected-dial-code')?.textContent.trim();
+    if (!dial) return;
+    const label = dial + ' Change country calling code, ' + button.title;
+    if (button.getAttribute('aria-label') !== label) button.setAttribute('aria-label', label);
+  }
+  update();
+  input.addEventListener('countrychange', () => queueMicrotask(update));
+  new MutationObserver(update).observe(button, { attributes:true, attributeFilter:['title','aria-label'], childList:true, subtree:true });
+})();
+
+// The shared toggle measures the full bio after a resize. Recheck the seven-line
+// version after collapse so it can be opened again when text still overflows.
+document.addEventListener('click', event => {
+  const toggle = event.target.closest('.read-more-btn[aria-expanded="false"]');
+  if (toggle) window.DigiDrReadMore.check(toggle.closest('.read-more-wrap'));
+});
+if (document.fonts) document.fonts.ready.then(() => window.DigiDrReadMore.init());
+
+(function filterServices() {
+  const section = document.getElementById('services');
+  const usable = text => text && text.trim() && !/[{}]/.test(text);
+  if (section) {
+    for (const card of section.querySelectorAll('.service-card')) {
+      if (!usable(card.querySelector('h3')?.textContent)) card.remove();
+    }
+    if (!section.querySelector('.service-card')) {
+      document.querySelectorAll('a[href$="#services"]').forEach(link => link.remove());
+      section.remove();
+    }
   } else {
-    const address = document.querySelector('[data-contact-keep] p');
-    if (!address || address.hasAttribute('data-profile-clinic') || (info.address && info.district && info.state && info.pincode)) return;
-    const name = document.createElement('strong');
-    name.textContent = info.clinicname || 'Clinic address';
-    address.replaceChildren(name);
-    for (const part of [info.address, region].filter(Boolean)) address.append(document.createElement('br'), document.createTextNode(part));
-    if (!info.address && !region) address.append(document.createElement('br'), document.createTextNode('NA'));
+    for (const link of document.querySelectorAll('[data-service-titles]')) {
+      if (!usable(link.dataset.serviceTitles)) link.remove();
+    }
   }
 })();

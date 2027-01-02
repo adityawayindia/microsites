@@ -139,7 +139,7 @@
     poster.dataset.gaLabel = frame.title;
 
     const thumbnail = poster.querySelector('.video-thumbnail');
-    const supplied = publicUrl(thumbnail.dataset.src || thumbnail.getAttribute('src'));
+    const supplied = thumbnail.dataset.src === 'assets/synapse.webp' ? new URL('assets/synapse.webp', document.baseURI) : publicUrl(thumbnail.dataset.src || thumbnail.getAttribute('src'));
     const fallback = id === 'videoseries' ? '' : 'https://i.ytimg.com/vi/' + id + '/mqdefault.jpg';
     thumbnail.removeAttribute('data-src');
     thumbnail.addEventListener('error', () => {
@@ -186,7 +186,6 @@
     activeVideo = { frame, poster };
   });
 })();
-
 
 (function initPublicationShortcuts() {
   const records = document.getElementById('publication-shortcut-records');

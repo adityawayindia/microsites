@@ -3,7 +3,7 @@
 body span.locale-fragment {color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit}
 .language-picker {
   /* Map these to the practice’s site-wide tokens on every page. */
-  --read-bg:var(--brand-dark,var(--brand,var(--text,currentColor)));
+  --read-bg:var(--brand-dark,var(--primary-dark,var(--navy-dark,var(--coral-dark,var(--mint-dark,var(--brand,var(--text)))))));
   --read-surface:var(--surface,white);
   --read-text:var(--type-scale,.855);
   background:var(--read-bg);
@@ -45,8 +45,8 @@ body > .language-picker.read-active {position:sticky;z-index:500}
 .read-in-credit {display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 12px;background:white;padding:6px 10px;margin-block:10px}
 .read-in-credit img {width:176px;max-width:100%;height:auto}
 .read-in-credit a {display:inline-flex;align-items:center;min-height:44px;color:#164a92;text-decoration:underline}
-.site-header.read-active :is(.brand,.brand-text) {min-width:0}
-.site-header.read-active .brand-name {display:block;max-width:none;overflow:visible;white-space:normal;overflow-wrap:anywhere;line-clamp:none;-webkit-line-clamp:unset;text-overflow:clip}
+:is(header,.site-header).read-active :is(.brand,.brand-text) {min-width:0}
+:is(header,.site-header).read-active .brand-name {display:block;max-width:none;overflow:visible;white-space:normal;overflow-wrap:anywhere;line-clamp:none;-webkit-line-clamp:unset;text-overflow:clip}
 @media(max-width:640px){
   .read-in-bar{justify-content:flex-start}
   /* Keep the picker below a visible verification strip in the same sticky wrapper. */
@@ -69,27 +69,21 @@ body > .language-picker.read-active {position:sticky;z-index:500}
   position:relative;flex:none;z-index:5;background:transparent;color:var(--read-bg);
 }
 .legal-article > .read-dropdown {float:right}
-/* The booking action and picker share one desktop gap. */
-.site-header.read-active .navbar :is(.nav-actions,.navbar-actions):has(> .read-dropdown) {
-  overflow:visible;
-}
-.site-header.read-active .navbar :is(.nav-actions,.navbar-actions):has(> .read-dropdown + .cta-btn:not([hidden])) {
+/* Match the desktop query to this site's full navigation breakpoint. */
+[data-read-row]:has(> .read-dropdown:not([hidden])) {display:flex;align-items:center;flex-wrap:nowrap;column-gap:10px}
+:is(header,.site-header).read-active :is(.nav-actions,.navbar-actions,[class$="-nav-actions"],[class*="-nav-actions "]):has(> .read-dropdown:not([hidden])) {overflow:visible}
+:where(header,.site-header).read-active .read-dropdown {align-self:center;flex:none}
+:where(header,.site-header).read-active .read-dropdown .read-toggle {white-space:nowrap;box-sizing:border-box}
+/* Follow the measured menu state, including when a translation changes the label width. */
+.site-header.read-active .navbar.nav-fit-wide .nav-actions:has(> .read-dropdown:not([hidden]) + #openBookingBtn:not([hidden])) {
   column-gap:12px;
 }
-.site-header.read-active .navbar .read-dropdown + .cta-btn {margin-inline-start:0}
-.site-header.read-active .navbar:has(> .read-dropdown + .cta-btn:not([hidden])) {column-gap:12px}
-.site-header.read-active .navbar > .read-dropdown {margin-inline-start:auto}
-.site-header.read-active .read-dropdown {align-self:center;flex:none}
-.site-header .read-dropdown .read-toggle {white-space:nowrap}
-@media (min-width:641px) and (max-width:1024px) {
-  .site-header.read-active .navbar.nav-fit-compact :is(.nav-actions,.navbar-actions):has(> .read-dropdown + .cta-btn) {column-gap:10px}
-  .site-header.read-active .navbar > .read-dropdown {order:1}
+.site-header.read-active .navbar .read-dropdown:not([hidden]) + #openBookingBtn {
+  margin-inline-start:0;
 }
-@media (max-width:640px) {
-  .site-header.read-active .read-in-bar {width:100%}
+.site-header.read-active .brand-name {
+  white-space:normal;overflow-wrap:anywhere;max-width:none;overflow:visible;-webkit-line-clamp:unset;
 }
-
-
 .read-dropdown .read-in-bar {padding:0;min-height:0;display:block}
 .read-dropdown :is(.read-in-label,.read-in-line) {display:none}
 .read-dropdown .read-toggle {
@@ -162,7 +156,6 @@ body > .language-picker.read-active {position:sticky;z-index:500}
 }
 @media(prefers-reduced-motion:reduce){.read-dropdown .read-toggle,.read-dropdown .read-toggle::after{transition:none}}
 
-
 .hero-section :is(.languages,.hero-reg-id,.hero-credentials) span {color:inherit}
 .site-footer .read-in-credit {
   display:flex;align-items:center;justify-content:center;gap:10px;
@@ -171,8 +164,3 @@ body > .language-picker.read-active {position:sticky;z-index:500}
 }
 .site-footer .read-in-credit a {min-height:44px;color:inherit;font-size:calc(16px * var(--type-scale,.855));font-weight:500}
 .site-footer .read-in-credit img {width:144px;background:white;border-radius:4px;padding:4px}
-
-.site-header.read-active .navbar .read-dropdown + #openBookingBtn {margin-inline-start:0}
-.site-header.read-active .navbar.nav-fit-wide :is(.nav-actions,.navbar-actions):has(> .read-dropdown + #openBookingBtn:not([hidden])) {column-gap:12px}
-.site-header.read-active .navbar:has(> .read-dropdown + #openBookingBtn:not([hidden])) {column-gap:12px}
-.language-picker.read-dropdown .read-toggle {box-sizing:border-box}
